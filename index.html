@@ -1258,7 +1258,6 @@ function uolCheck(val) {
   const r = it.k === "para" ? judgePara(it, val) : judgeText(val, it.a, it.o);
   if (r.empty) { $("uIn").focus(); return; }
   $("uIn").disabled = true; $("uGo").disabled = true; $("uTip").disabled = true;
-  if (r.unknown) uolPending(it, val, r.n);
   uolResult(r, val);
 }
 function uolResult(r, val) {
@@ -1272,7 +1271,7 @@ function uolResult(r, val) {
   else { const V = paraVariants(it); sol = `${esc(it.pre)} <b>${esc(it.pre ? V[0] : cap1(V[0]) + ",")}</b> ${esc(it.post)}`;
     if (V.length > 1) also = `<div class="note">Also correct: ${V.slice(1, 7).map(v => esc(v)).join(" · ")}${V.length > 7 ? ` (+${V.length - 7} more)` : ""}</div>`; }
   const head = r.ok ? `<b>Right!</b> <span class="xp">+${xp} points${uq.tip ? " (with tip)" : ""}</span>`
-    : r.unknown ? `<b>Not in our solutions.</b> <span class="xp">Your teacher will check your answer. If it is correct, you get the points later.</span>`
+    : r.unknown ? `<b>Not correct.</b> <span class="xp">Your answer is not one of the accepted solutions. No points.</span>`
     : r.rule ? `<b>Not accepted.</b> <span class="xp">${esc(r.rule)}</span>` : `<b>Not quite.</b>`;
   const spell = r.spell && un(val) !== un(r.spell) ? `<div class="uspell">Watch your spelling: <b>${esc(r.spell)}</b> (no XP lost)</div>` : "";
   $("uFb").innerHTML = `<div class="fb ${r.ok ? "ok" : "no"}">${svg(r.ok ? "ok" : "no")}<div>${head}${spell}<div class="usol">Solution: ${sol}</div>${also}${it.e ? `<div class="note">${esc(it.e)}</div>` : ""}</div></div>
@@ -1520,9 +1519,7 @@ function teacherHome() {
     <button class="tile wide big" type="button" id="tRank"><span class="ic" style="background:var(--sun)">${svg("trophy")}</span><span class="txt"><b>Manage ranking</b><span>PIN reset, delete names</span></span></button>`);
   $("tLive").addEventListener("click", () => liveTeacher());
   $("tRank").addEventListener("click", rankScreen);
-  const n = Object.keys(PEND).length, tc = document.createElement("button"); tc.type = "button"; tc.className = "tile wide big";
-  tc.innerHTML = `<span class="ic" style="background:var(--violet)">${svg("type")}</span><span class="txt"><b>Check answers${n ? " (" + n + ")" : ""}</b><span>Paraphrasing answers that are not in the solutions yet</span></span>`;
-  tc.addEventListener("click", reviewScreen); $("tRank").after(tc); uolWatch();
+  uolWatch();
 }
 let liveDur = 10, liveMode = "free";
 async function liveNew() {
@@ -1581,7 +1578,7 @@ function liveTeacher(refresh) {
   } else {
     const win = c.state === "ended" ? (t.A.xp === t.B.xp ? "It's a draw!" : (t.A.xp > t.B.xp ? TM().A.name : TM().B.name) + " win!") : "";
     body = `<div class="ttop">${c.state === "running" ? `<div class="tclock" id="ltTime">${c.ends ? leftStr() : "LIVE"}</div>` : `<div class="twin">${win}</div>`}
-      <span class="chip">Code ${c.code} · ${all.length} players${c.mode && c.mode !== "free" ? " · " + esc((UMODES.find(m => m.id === c.mode) || {}).name || "") : ""}</span>${Object.keys(PEND).length ? `<button class="btn small" type="button" id="tCheck">Check answers (${Object.keys(PEND).length})</button>` : ""}
+      <span class="chip">Code ${c.code} · ${all.length} players${c.mode && c.mode !== "free" ? " · " + esc((UMODES.find(m => m.id === c.mode) || {}).name || "") : ""}</span>
       ${c.state === "running" ? `<button class="btn small" type="button" id="tPlus">+2 min</button><button class="btn small no" type="button" id="tStop">Stop</button>` : `<button class="btn small" type="button" id="tAgain">Continue</button><button class="btn small go" type="button" id="tNew">New session</button>`}</div>
       <div class="tgrid three">${teamCol("A")}${teamCol("B")}${indiv}</div>`;
   }
