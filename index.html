@@ -90,6 +90,10 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .btn.yes { background: var(--lime); color: #15210A; box-shadow: 0 4px 0 color-mix(in srgb, var(--lime) 60%, #000); }
 .btn.no { background: var(--bad); color: #FFFFFF; box-shadow: 0 4px 0 color-mix(in srgb, var(--bad) 60%, #000); }
 .btn.small { padding: 8px 12px; font-size: 14px; }
+.btn.count { position: relative; overflow: hidden; }
+.btn.count::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: rgba(255, 255, 255, .7); animation: cdbar var(--dur) linear forwards; }
+@keyframes cdbar { from { width: 100%; } to { width: 0; } }
+.btn .cd { display: inline-block; min-width: 1.6em; margin-left: 6px; padding: 0 6px; border-radius: 99px; background: rgba(255, 255, 255, .25); font-variant-numeric: tabular-nums; text-align: center; }
 .inp { flex: 1 1 220px; min-width: 0; font-size: 22px; padding: 14px 16px; border: 2px solid var(--line); border-radius: 16px; background: var(--bg); }
 .fb { border-radius: 16px; padding: 14px 16px; font-size: 16px; display: flex; gap: 12px; align-items: flex-start; }
 .fb svg { width: 26px; height: 26px; flex: none; }
@@ -506,7 +510,7 @@ function choice({ title, prompt, note, options, answer, en, explain, xp = 10, af
       document.querySelectorAll(".ans").forEach(c => { c.disabled = true; if (c.textContent === answer) c.classList.add("right"); });
       if (!ok) { b.classList.add("wrong"); b.classList.add("shake"); }
       award(en, ok, after ? 2 : xp);
-      if (after) after(ok); else feedback(ok, answer, explain, xp);
+      if (after) after(ok); else feedback(ok, answer, explain, xp, "choice");
     });
     $("ch").appendChild(b);
   });
@@ -524,15 +528,30 @@ function typed({ title, prompt, note, answers, en, explain, hint, xp = 15 }) {
     $("inp").disabled = true; $("f").querySelectorAll("button").forEach(b => b.disabled = true);
     if (!ok) $("inp").classList.add("shake");
     const gain = h ? Math.max(5, xp - 5 * h) : xp;
-    award(en, ok, gain); feedback(ok, answers.join(" / "), explain, gain);
+    award(en, ok, gain); feedback(ok, answers.join(" / "), explain, gain, "typed");
   });
   setTimeout(() => $("inp") && $("inp").focus(), 40);
 }
-function feedback(ok, answer, explain, xp) {
+// auto next: a short countdown on the Next button, "Stop" keeps the page open
+let autoT = null;
+function stopAuto() { if (autoT) { clearInterval(autoT); autoT = null; } }
+function autoNext(sec) {
+  const b = $("go"); stopAuto(); if (!b || !sec) return;
+  const label = b.textContent; let left = sec;
+  b.classList.add("count"); b.style.setProperty("--dur", sec + "s"); b.innerHTML = `${esc(label)}<span class="cd">${left}</span>`;
+  const stay = document.createElement("button"); stay.type = "button"; stay.className = "btn small"; stay.textContent = "Stop"; b.after(stay);
+  stay.addEventListener("click", () => { stopAuto(); b.classList.remove("count"); b.textContent = label; stay.remove(); b.focus(); });
+  autoT = setInterval(() => {
+    if (!document.body.contains(b)) return stopAuto();
+    left--; if (left <= 0) { stopAuto(); b.click(); } else { const c = b.querySelector(".cd"); if (c) c.textContent = left; }
+  }, 1000);
+}
+function feedback(ok, answer, explain, xp, kind) {
   $("fb").innerHTML = `<div class="fb ${ok ? "ok" : "no"} pop">${svg(ok ? "ok" : "no")}<div><b>${ok ? rnd(["Nice!", "Great!", "Yes!", "Correct!", "Well done!"]) : "Not quite."}</b>
     ${ok ? `<span class="xp">+${xp} XP</span>` : ` Answer: <b>${esc(answer)}</b>`}${explain ? `<div class="note">${esc(explain)}</div>` : ""}</div></div>`;
   $("nx").innerHTML = `<button class="btn go" type="button" id="go">Next</button>`;
-  $("go").addEventListener("click", () => RENDER[mode]()); setTimeout(() => $("go") && $("go").focus(), 40);
+  $("go").addEventListener("click", () => { stopAuto(); RENDER[mode](); }); setTimeout(() => $("go") && $("go").focus(), 40);
+  autoNext(ok ? 3 : kind === "choice" ? 5 : 0);
 }
 function others(right, key, n = 3) { return shuffle(WORDS.filter(w => key(w) !== key(right))).slice(0, n).map(key); }
 
@@ -1293,7 +1312,8 @@ function uolResult(r, val) {
   const spell = r.spell && un(val) !== un(r.spell) ? `<div class="uspell">Watch your spelling: <b>${esc(r.spell)}</b> <span class="pz">(no XP lost)</span></div>` : "";
   $("uFb").innerHTML = `<div class="fb ${r.ok ? "ok" : "no"}">${svg(r.ok ? "ok" : "no")}<div>${head}${spell}<div class="usol">Solution: ${sol}</div>${also}${it.e ? `<div class="note">${esc(it.e)}</div>` : ""}</div></div>
     <div class="row"><button class="btn go" type="button" id="go">${uq.i + 1 < uq.items.length ? "Next" : "Finish round"}</button></div>`;
-  $("go").addEventListener("click", () => { uq.i++; uolItem(); window.scrollTo(0, 0); });
+  $("go").addEventListener("click", () => { stopAuto(); uq.i++; uolItem(); window.scrollTo(0, 0); });
+  autoNext(r.ok ? (it.k === "para" ? 5 : 3) : 0);
   setTimeout(() => $("go") && $("go").focus(), 40);
 }
 const UCAT = { gap: "gram", para: "para", voc: "voc" };
