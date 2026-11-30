@@ -428,11 +428,23 @@ const level = w => st.lvl[w.en] || 0;
 
 let combo = 0, mode = "home", speed = null;
 
-function pickWord(list = WORDS) {
-  const pool = [];
-  list.forEach(w => { const n = [4, 3, 2, 1][level(w)]; for (let i = 0; i < n; i++) pool.push(w); });
-  return rnd(pool);
+// every item comes once before any item comes again; the last ones of a round go to the end of the next round
+const BAGS = {};
+function fromBag(key, list, idf, prio) {
+  let bag = BAGS[key];
+  if (!bag || bag.n !== list.length) bag = BAGS[key] = { n: list.length, q: [], last: [] };
+  if (!bag.q.length) {
+    const gap = Math.floor(list.length / 2), avoid = new Set(bag.last.slice(-gap));
+    let q = shuffle(list.slice());
+    if (prio) q = q.map(x => [x, Math.random() + prio(x)]).sort((a, b) => a[1] - b[1]).map(a => a[0]);
+    const pos = x => bag.last.lastIndexOf(idf(x));
+    bag.q = [...q.filter(x => !avoid.has(idf(x))), ...q.filter(x => avoid.has(idf(x))).sort((a, b) => pos(a) - pos(b))];
+  }
+  const x = bag.q.shift(); bag.last.push(idf(x)); if (bag.last.length > 200) bag.last.shift();
+  return x;
 }
+// weaker words come earlier in each round, but no word comes twice before all others have come
+function pickWord(list = WORDS) { return fromBag("w:" + mode + ":" + list.length, list, w => w.en, w => level(w) * 0.35); }
 function award(en, ok, xp, rank = true) {
   const w = WORDS.find(x => x.en === en);
   if (w) { const l = level(w); st.lvl[en] = ok ? Math.min(3, l + 1) : Math.max(1, l - 1); }
@@ -589,16 +601,16 @@ const RENDER = {
     choice({ title: after ? "Speed round" : "Synonyms & opposites", after, xp: 8, prompt: `${syn ? "Same meaning as" : "Opposite of"} “${plain(w.en)}”`, note: syn ? "synonym" : "opposite", options: opts, answer: ans, en: w.en, explain: `${w.en} = ${w.de}` });
   },
   family() {
-    const f = rnd(FAMILIES), end = { noun: "Typical endings: -ion, -th, -ment, -ance", adjective: "Typical endings: -al, -ous, -ful, -able, -ive" }[f[1]] || "";
+    const f = fromBag("fam", FAMILIES, x => x[0]), end = { noun: "Typical endings: -ion, -th, -ment, -ance", adjective: "Typical endings: -al, -ous, -ful, -able, -ive" }[f[1]] || "";
     typed({ title: "Word families", xp: 20, prompt: `${f[0]} → ${f[1]}`, note: end, answers: f[2], en: f[3], hint: f[2][0].slice(0, 2) + "…", explain: `${f[0]} → ${f[2].join(" / ")}` });
   },
   coll(after) {
-    const c = rnd(COLLS), verb = c[0].startsWith("___");
+    const c = fromBag("coll", COLLS, x => x[0] + "|" + x[1]), verb = c[0].startsWith("___");
     const opts = [c[1], ...shuffle(COLLS.filter(x => x[1] !== c[1] && x[0].startsWith("___") === verb)).slice(0, 3).map(x => x[1])];
     choice({ title: after ? "Speed round" : "Collocations", after, xp: 8, prompt: c[0].replace("___", "……"), note: verb ? "Which verb fits?" : "Which word fits?", options: opts, answer: c[1], en: c[2], explain: c[0].replace("___", c[1]).replace(/\s*\(.*\)$/, "") });
   },
   gaps() {
-    const s = rnd(SENTS), w = WORDS.find(x => x.en === s[2]);
+    const s = fromBag("sent", SENTS, x => x[0]), w = WORDS.find(x => x.en === s[2]);
     typed({ title: "Sentences", prompt: s[0].replace("___", "……"), note: w ? "German: " + w.de : "", answers: [s[1]], en: s[2], explain: s[0].replace("___", s[1]) });
   },
   list() {
@@ -1223,15 +1235,20 @@ function genCompSent(i) {
   return { k: "gap", id: `c_${i}_${useSup ? 1 : 0}`, src: "Mr. H", title: "Comparison of adjectives", s: useSup ? s2 : s1, w: adj, a: A, o: wrong.filter(x => !A.includes(x)).slice(0, 2), e: useSup ? "Superlativ: the + -est oder the most." : "Komparativ mit „than“: -er oder more." };
 }
 function genVoc() {
-  const w = rnd(WORDS), r = Math.random(), others = n => shuffle(WORDS.filter(x => x !== w)).slice(0, n);
+  const w = fromBag("uolw", WORDS, x => x.en), r = Math.random(), others = n => shuffle(WORDS.filter(x => x !== w)).slice(0, n);
   if (r < 0.34 && w.syn) return { k: "voc", id: "w_s_" + w.en, src: "Word list", q: "Same meaning as", t: plain(w.en), a: [w.syn], o: others(2).map(x => x.syn || plain(x.en)) };
   if (r < 0.67 && w.opp) return { k: "voc", id: "w_o_" + w.en, src: "Word list", q: "Opposite of", t: plain(w.en), a: [w.opp], o: others(2).map(x => x.opp || plain(x.en)) };
   return { k: "voc", id: "w_d_" + w.en, src: "Word list", q: "What’s the word?", t: w.def, a: [plain(w.en)], o: others(2).map(x => plain(x.en)) };
 }
 const UC = {};
 function cursor(key, make) {
-  if (!UC[key] || !UC[key].list.length) UC[key] = { list: shuffle(make()) };
-  return UC[key].list.shift();
+  const idf = x => JSON.stringify(x && x.id ? x.id : x);
+  if (!UC[key] || !UC[key].list.length) {
+    const last = UC[key] ? UC[key].last : [], all = shuffle(make()), avoid = new Set(last.slice(-Math.floor(all.length / 2)));
+    UC[key] = { list: [...all.filter(x => !avoid.has(idf(x))), ...all.filter(x => avoid.has(idf(x))).sort((a, b) => last.lastIndexOf(idf(a)) - last.lastIndexOf(idf(b)))], last };
+  }
+  const x = UC[key].list.shift(); UC[key].last.push(idf(x)); if (UC[key].last.length > 200) UC[key].last.shift();
+  return x;
 }
 function uolReset() { Object.keys(UC).forEach(k => delete UC[k]); }
 const allTexts = () => [...(EXAM ? EXAM.texts : []), ...UOL.texts.map(t => ({ ...t, src: t.src || "Mr. H" }))];
