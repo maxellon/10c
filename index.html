@@ -117,6 +117,33 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .list td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .list td:first-child { font-weight: 700; }
 .tablewrap { overflow-x: auto; }
+.avbtn { position: relative; width: 96px; height: 120px; padding: 0; background: none; border: 0; border-radius: 20px; flex: none; }
+.avbtn .avatar { width: 96px; height: 120px; display: block; }
+.avpen { position: absolute; right: -4px; bottom: 6px; width: 30px; height: 30px; border-radius: 50%; background: var(--coral); color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 0 rgba(0, 0, 0, .15); }
+.avpen svg { width: 16px; height: 16px; }
+.avbtn.new { background: var(--bg2); border: 2px dashed var(--soft); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--soft); }
+.avbtn.new .avnew { font-family: var(--display); font-size: 36px; line-height: 1; font-weight: 700; color: var(--coral); }
+.avbtn.new small { font-size: 12px; font-weight: 700; padding: 0 6px; text-align: center; line-height: 1.2; }
+.avstage { display: flex; justify-content: center; }
+.avstage .avatar { width: 170px; height: 212px; }
+.avsec { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--soft); margin: 4px 0 -6px; }
+.avrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.avopt { background: var(--bg2); border: 2px solid transparent; border-radius: 14px; padding: 5px; min-width: 52px; min-height: 48px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: none; }
+.avopt.txt { padding: 8px 20px; font-size: 16px; }
+.avopt.on { border-color: var(--coral); background: var(--card); }
+.avopt .sw { width: 32px; height: 32px; border-radius: 50%; display: block; border: 1px solid rgba(0, 0, 0, .15); }
+.avmini { width: 34px; height: 34px; border-radius: 50%; flex: none; display: block; overflow: hidden; }
+.avmini.big { width: 54px; height: 54px; }
+.avmini.ph { background: var(--bg2); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 700; color: var(--soft); }
+.avlv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.avlv div { background: var(--bg2); border-radius: 14px; padding: 6px 4px 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.avlv .avatar { width: 100%; max-width: 96px; height: auto; }
+.avlv b { font-family: var(--display); font-size: 14px; }
+.avlv small { color: var(--soft); font-size: 12px; }
+.avlv .lock .avatar { filter: grayscale(1); opacity: .35; }
+html:not(.calm) .calmonly { display: none !important; }
+.tlist li > span { display: flex; align-items: center; gap: 8px; }
+.tlist .avmini { width: 30px; height: 30px; }
 ol.grow { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 ol.grow li { display: grid; grid-template-columns: minmax(0, 1fr) 72px auto; gap: 12px; align-items: center; background: var(--bg2); border-radius: 14px; padding: 10px 12px; }
 .gw { display: flex; flex-direction: column; min-width: 0; }
@@ -436,6 +463,130 @@ const level = w => st.lvl[w.en] || 0;
 
 let combo = 0, mode = "home", speed = null;
 
+// ---------- avatar: chooses boy/girl, grows with the level ----------
+const AV = {
+  skin: ["#F7D7C1", "#EEBE94", "#D49B6A", "#A96C42", "#70442C"],
+  hairC: ["#2A2220", "#4B3022", "#7B4A28", "#D9AA55", "#B4502A", "#EBD3A7"],
+  col: ["#D97757", "#3D7EC2", "#4F8A3A", "#7D5BC4", "#2E9A93", "#D9A531"],
+  hairB: ["Short", "Spiky", "Curly", "Side part", "Buzz"],
+  hairG: ["Long", "Ponytail", "Bun", "Curls", "Bob", "Braids"],
+  glasses: ["None", "Sunglasses", "Glasses"],
+  hat: ["None", "Cap", "Sun hat", "Beanie"],
+  outfit: ["Hawaiian shirt and camera", "Backpack", "Explorer vest and binoculars", "Jacket, scarf and compass", "Travel jacket and suitcase", "Cape and gold medal"]
+};
+const avDef = () => ({ g: "b", h: 0, hc: 1, sk: 1, gl: 0, hat: 0, c: 0 });
+const avOf = a => Object.assign(avDef(), a || {});
+function shade(hex, f) { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255, m = x => Math.max(0, Math.min(255, Math.round(f < 0 ? x * (1 + f) : x + (255 - x) * f)));
+  return "#" + [m(r), m(g), m(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+function avatarSVG(a, lv = 0, opt = {}) {
+  a = avOf(a); lv = Math.max(0, Math.min(5, lv | 0));
+  const S = AV.skin[a.sk] || AV.skin[1], H = AV.hairC[a.hc] || AV.hairC[1], C = AV.col[a.c] || AV.col[0], Cd = shade(C, -0.25), Hd = shade(H, -0.3), girl = a.g === "g";
+  const o = [];
+  if (!opt.noBg) o.push(`<circle cx="60" cy="78" r="58" fill="${opt.bg || "var(--bg2)"}"/>`);
+  // things behind the figure
+  if (lv === 5) o.push(`<path d="M34 104 C20 120 16 140 18 150 L102 150 C104 140 100 120 86 104 Z" fill="${Cd}"/>`);
+  if (lv === 1) o.push(`<rect x="27" y="100" width="66" height="44" rx="14" fill="#7A5A3C"/><rect x="33" y="96" width="54" height="14" rx="7" fill="#8E6B49"/>`);
+  const bk = [], hd = [];
+  if (girl) {
+    if (a.h === 0) bk.push(`<path d="M27 54 C25 26 43 15 60 15 C77 15 95 26 93 54 L95 110 C82 116 38 116 25 110 Z" fill="${H}"/>`);
+    if (a.h === 1) bk.push(`<path d="M80 30 C104 34 110 64 100 98 C96 84 92 64 82 48 Z" fill="${H}"/><circle cx="86" cy="36" r="5" fill="${C}"/>`);
+    if (a.h === 3) bk.push(`<path d="M27 54 C25 26 43 15 60 15 C77 15 95 26 93 54 L94 100 L26 100 Z" fill="${H}"/>` + [[27, 62], [25, 78], [29, 94], [93, 62], [95, 78], [91, 94]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="${H}"/>`).join(""));
+    if (a.h === 4) bk.push(`<path d="M27 52 C25 26 43 15 60 15 C77 15 95 26 93 52 L93 80 C86 84 78 82 74 78 L46 78 C42 82 34 84 27 80 Z" fill="${H}"/>`);
+  }
+  o.push(`<g transform="translate(0 7)">${bk.join("")}</g>`);
+  // neck and body
+  o.push(`<rect x="53" y="80" width="14" height="24" rx="5" fill="${shade(S, -0.08)}"/>`);
+  const body = girl ? "M33 150 C33 117 43 100 60 100 C77 100 87 117 87 150 Z" : "M28 150 C28 115 40 99 60 99 C80 99 92 115 92 150 Z";
+  const top = lv === 2 ? "#C9B37E" : lv === 3 || lv === 4 ? "#F4F1EA" : C;
+  o.push(`<path d="${body}" fill="${top}"/>`);
+  if (lv === 3 || lv === 4) { // open jacket
+    o.push(`<path d="${body}" fill="${lv === 4 ? "#3E4A5C" : C}"/><path d="M50 101 L60 124 L70 101 C68 132 66 150 66 150 L54 150 C54 150 52 132 50 101 Z" fill="#F4F1EA"/>`); }
+  if (lv === 5) o.push(`<path d="${body}" fill="${C}"/><path d="M60 101 L60 150" stroke="${Cd}" stroke-width="2"/>`);
+  // neckline
+  o.push(girl ? `<path d="M50 100 C52 108 68 108 70 100" fill="${shade(S, -0.08)}"/>` : `<path d="M51 100 L60 110 L69 100 Z" fill="${shade(S, -0.08)}"/>`);
+  // level details
+  if (lv === 0) {
+    o.push([[40, 122], [50, 138], [76, 118], [82, 136], [44, 146], [70, 146]].map(([x, y]) => `<g fill="#FFFFFF" opacity=".85"><circle cx="${x}" cy="${y - 3}" r="2.4"/><circle cx="${x + 3}" cy="${y}" r="2.4"/><circle cx="${x}" cy="${y + 3}" r="2.4"/><circle cx="${x - 3}" cy="${y}" r="2.4"/></g><circle cx="${x}" cy="${y}" r="1.6" fill="#F2C14E"/>`).join(""));
+    o.push(`<path d="M52 101 L60 126 L68 101" fill="none" stroke="#3A3A3A" stroke-width="2"/><rect x="49" y="122" width="22" height="16" rx="3" fill="#3A3A3A"/><circle cx="60" cy="130" r="5" fill="#9FB7C9" stroke="#1F1F1F" stroke-width="2"/><rect x="64" y="124" width="4" height="3" rx="1" fill="#E9E9E9"/>`);
+  }
+  if (lv === 1) o.push(`<path d="M42 104 C40 120 41 136 43 150 M78 104 C80 120 79 136 77 150" stroke="#5B4330" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="38" y="124" width="9" height="5" rx="2" fill="#2E2E2E"/><rect x="73" y="124" width="9" height="5" rx="2" fill="#2E2E2E"/>`);
+  if (lv === 2) o.push(`<path d="M44 104 C40 124 42 140 44 150 L50 150 L50 112 Z M76 104 C80 124 78 140 76 150 L70 150 L70 112 Z" fill="${shade("#C9B37E", -0.25)}"/><rect x="38" y="116" width="12" height="10" rx="2" fill="${shade("#C9B37E", -0.12)}"/><rect x="70" y="116" width="12" height="10" rx="2" fill="${shade("#C9B37E", -0.12)}"/>
+    <path d="M52 102 L50 122 M68 102 L70 122" stroke="#3A3A3A" stroke-width="2"/><g fill="#2F2F2F"><rect x="45" y="120" width="13" height="18" rx="5"/><rect x="62" y="120" width="13" height="18" rx="5"/><rect x="55" y="124" width="10" height="6"/></g><circle cx="51.5" cy="136" r="4" fill="#6D8BA3"/><circle cx="68.5" cy="136" r="4" fill="#6D8BA3"/>`);
+  if (lv === 3) o.push(`<path d="M44 98 C52 106 68 106 76 98 L78 106 C66 114 54 114 42 106 Z" fill="#C8453A"/><path d="M66 108 L72 132 L64 130 Z" fill="#C8453A"/><circle cx="46" cy="128" r="7" fill="#E2B33C" stroke="#9C7A1F" stroke-width="2"/><path d="M46 123 L48 128 L46 133 L44 128 Z" fill="#9C2F25"/>`);
+  if (lv === 4) o.push(`<path d="M52 101 L58 128 M68 101 L62 128" stroke="#D97757" stroke-width="2.5"/><rect x="53" y="126" width="14" height="18" rx="2" fill="#24415E"/><circle cx="60" cy="133" r="3.5" fill="none" stroke="#E2B33C" stroke-width="1.4"/>
+    <g transform="translate(92 112)"><rect x="-2" y="-14" width="4" height="14" fill="#555"/><rect x="-10" y="-16" width="20" height="4" rx="2" fill="#555"/><rect x="-12" y="0" width="26" height="34" rx="5" fill="${C}"/><circle cx="-6" cy="10" r="4" fill="#F2C14E"/><rect x="2" y="16" width="9" height="6" rx="1.5" fill="#FFFFFF"/><circle cx="-2" cy="26" r="3" fill="#3D7EC2"/></g>`);
+  if (lv === 5) o.push(`<path d="M50 100 L56 122 M70 100 L64 122" stroke="#C8453A" stroke-width="4"/><circle cx="60" cy="128" r="9" fill="#F2C14E" stroke="#B88A12" stroke-width="2"/><path d="M60 122 L61.8 126.5 L66.5 126.7 L62.8 129.6 L64.1 134.2 L60 131.5 L55.9 134.2 L57.2 129.6 L53.5 126.7 L58.2 126.5 Z" fill="#FFF3C4"/>
+    <g fill="#F2C14E"><path d="M16 34 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M100 22 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/><path d="M104 66 l1.3 3.2 3.2 1.3 -3.2 1.3 -1.3 3.2 -1.3 -3.2 -3.2 -1.3 3.2 -1.3z"/></g>`);
+  // head
+  hd.push(`<circle cx="31" cy="56" r="6" fill="${S}"/><circle cx="89" cy="56" r="6" fill="${S}"/><circle cx="60" cy="52" r="30" fill="${S}"/>`);
+  hd.push(`<ellipse cx="49" cy="56" rx="3.4" ry="4.4" fill="#2A2220"/><ellipse cx="71" cy="56" rx="3.4" ry="4.4" fill="#2A2220"/><circle cx="50.2" cy="54.4" r="1.2" fill="#FFFFFF"/><circle cx="72.2" cy="54.4" r="1.2" fill="#FFFFFF"/>
+    <path d="M44 47 Q49 44 54 47 M66 47 Q71 44 76 47" stroke="${Hd}" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <circle cx="42" cy="65" r="4.5" fill="#F08F8F" opacity=".35"/><circle cx="78" cy="65" r="4.5" fill="#F08F8F" opacity=".35"/>
+    <path d="M52 66 Q60 73 68 66" stroke="#8A3B2E" stroke-width="2.6" stroke-linecap="round" fill="none"/>`);
+  // front hair
+  const hp = d => `<path d="${d}" fill="${H}"/>`;
+  if (!girl) {
+    if (a.h === 0) hd.push(hp("M30 52 C28 29 42 18 60 18 C80 18 93 30 90 52 C87 43 81 37 73 35 C63 39 47 38 37 41 C34 44 31 48 30 52 Z"));
+    if (a.h === 1) hd.push(hp("M30 50 C29 34 37 23 45 20 L48 10 L55 18 L61 8 L66 18 L75 11 L76 21 C87 26 92 38 90 50 C84 41 76 36 60 37 C46 37 36 41 30 50 Z"));
+    if (a.h === 2) hd.push(hp("M31 48 C30 30 44 20 60 20 C78 20 90 30 89 48 C80 39 40 39 31 48 Z") + [[36, 41, 8], [42, 31, 9], [53, 24, 10], [66, 24, 10], [78, 30, 9], [85, 41, 8], [47, 36, 6], [72, 36, 6]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${H}"/>`).join(""));
+    if (a.h === 3) hd.push(hp("M30 54 C27 30 44 17 62 18 C80 19 93 32 90 54 C88 45 85 40 80 37 C68 30 50 34 40 44 C35 47 32 50 30 54 Z") + `<path d="M40 44 C50 30 70 26 82 34" stroke="${Hd}" stroke-width="1.5" fill="none" opacity=".6"/>`);
+    if (a.h === 4) hd.push(`<path d="M31 47 C31 30 44 21 60 21 C76 21 89 30 89 47 C80 38 40 38 31 47 Z" fill="${H}" opacity=".85"/>`);
+  } else {
+    if (a.h === 0 || a.h === 3 || a.h === 4) hd.push(a.h === 4 ? hp("M30 50 C29 28 44 17 60 17 C76 17 91 28 90 50 L90 43 C80 40 40 40 30 43 Z")
+      : a.h === 3 ? hp("M31 48 C30 30 44 20 60 20 C78 20 90 30 89 48 C80 39 40 39 31 48 Z") + [[37, 40, 8], [44, 30, 9], [56, 24, 10], [68, 25, 9], [79, 31, 9], [85, 42, 7]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${H}"/>`).join("")
+      : hp("M29 56 C27 30 43 17 60 17 C78 17 93 30 91 56 C87 42 78 34 66 32 C60 40 46 43 34 46 C32 49 30 52 29 56 Z"));
+    if (a.h === 1) hd.push(hp("M30 50 C29 30 43 19 60 19 C78 19 91 30 90 50 C86 40 76 34 60 34 C46 34 35 40 30 50 Z"));
+    if (a.h === 2) hd.push(`<circle cx="60" cy="16" r="11" fill="${H}"/><rect x="52" y="23" width="16" height="4" rx="2" fill="${C}"/>` + hp("M30 50 C29 30 43 20 60 20 C78 20 91 30 90 50 C86 40 76 35 60 35 C46 35 35 40 30 50 Z"));
+    if (a.h === 5) hd.push(hp("M30 54 C28 28 44 18 60 18 C76 18 92 28 90 54 C86 40 70 32 60 30 C50 32 34 40 30 54 Z")
+      + [30, 90].map(x => [66, 75, 84, 93, 102].map(y => `<ellipse cx="${x}" cy="${y}" rx="5.5" ry="5" fill="${H}"/>`).join("") + `<rect x="${x - 4}" y="106" width="8" height="4" rx="2" fill="${C}"/>`).join(""));
+  }
+  if (girl && lv === 0) hd.push(`<g transform="translate(80 30)"><circle cx="0" cy="-5" r="4" fill="#F28FA8"/><circle cx="5" cy="0" r="4" fill="#F28FA8"/><circle cx="0" cy="5" r="4" fill="#F28FA8"/><circle cx="-5" cy="0" r="4" fill="#F28FA8"/><circle r="2.8" fill="#F2C14E"/></g>`);
+  // glasses
+  if (a.gl === 1) hd.push(`<rect x="39" y="49" width="19" height="13" rx="5" fill="#1F1F1F"/><rect x="62" y="49" width="19" height="13" rx="5" fill="#1F1F1F"/><path d="M58 54 L62 54 M39 53 L32 51 M81 53 L88 51" stroke="#1F1F1F" stroke-width="2.4"/><path d="M42 52 L47 52" stroke="#FFFFFF" stroke-width="1.6" opacity=".6"/><path d="M65 52 L70 52" stroke="#FFFFFF" stroke-width="1.6" opacity=".6"/>`);
+  if (a.gl === 2) hd.push(`<circle cx="49" cy="56" r="8" fill="none" stroke="#2A2A2A" stroke-width="2.2"/><circle cx="71" cy="56" r="8" fill="none" stroke="#2A2A2A" stroke-width="2.2"/><path d="M57 55 Q60 53 63 55 M41 55 L33 53 M79 55 L87 53" stroke="#2A2A2A" stroke-width="2.2" fill="none"/>`);
+  // hats
+  if (a.hat === 1) hd.push(`<path d="M29 40 C29 20 43 12 60 12 C77 12 91 20 91 40 Z" fill="${C}"/><path d="M60 40 C74 38 92 38 102 44 C96 48 74 46 60 44 Z" fill="${Cd}"/><circle cx="60" cy="13" r="3" fill="${Cd}"/><path d="M60 13 L60 40" stroke="${Cd}" stroke-width="1.5" opacity=".6"/>`);
+  if (a.hat === 2) hd.push(`<ellipse cx="60" cy="36" rx="46" ry="9" fill="#E3C27A"/><path d="M36 36 C36 16 46 10 60 10 C74 10 84 16 84 36 Z" fill="#E8CB88"/><path d="M36 30 C50 33 70 33 84 30 L84 35 C70 38 50 38 36 35 Z" fill="${C}"/>`);
+  if (a.hat === 3) hd.push(`<path d="M29 42 C27 18 43 10 60 10 C77 10 93 18 91 42 Z" fill="${C}"/><rect x="27" y="36" width="66" height="11" rx="5" fill="${Cd}"/><circle cx="60" cy="8" r="7" fill="#FFFFFF"/>`);
+  o.push(`<g transform="translate(0 7)">${hd.join("")}</g>`);
+  const vb = opt.head ? "22 14 76 76" : "0 0 120 150";
+  return `<svg class="${opt.cls || "avatar"}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${opt.head ? `<defs><clipPath id="hc"><circle cx="60" cy="52" r="38"/></clipPath></defs><g clip-path="url(#hc)">` : ""}${o.join("")}${opt.head ? "</g>" : ""}</svg>`;
+}
+
+const PEN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>`;
+const avLevel = () => Math.min(LEVELS.length - 1, Math.floor((st.xp || 0) / XP_PER_LEVEL));
+function avHero() {
+  return st.av ? `<button class="avbtn" type="button" data-av="1" aria-label="Change your avatar">${avatarSVG(st.av, avLevel())}<span class="avpen">${PEN}</span></button>`
+    : `<button class="avbtn new" type="button" data-av="1"><span class="avnew">+</span><small>Create your avatar</small></button>`;
+}
+function avCalm() { return `<section class="hero calmonly">${avHero()}<div class="lvl"><div class="name">Your traveller</div><div class="meta">Tap to change your look.</div></div></section>`; }
+function bindAv() { document.querySelectorAll("[data-av]").forEach(b => b.addEventListener("click", avScreen)); }
+function avMini(av, xp, name) {
+  return av ? avatarSVG(av, Math.min(LEVELS.length - 1, Math.floor((xp || 0) / XP_PER_LEVEL)), { head: true, cls: "avmini" }) : `<span class="avmini ph">${esc(String(name || "?").charAt(0).toUpperCase())}</span>`;
+}
+function avScreen() {
+  mode = "avatar"; stopAuto(); const a = avOf(st.av), lv = avLevel();
+  const opt = (k, v, inner, label, cls = "") => `<button type="button" class="avopt${cls}${a[k] === v ? " on" : ""}" data-k="${k}" data-v="${v}" aria-label="${esc(label)}" title="${esc(label)}">${inner}</button>`;
+  const head = p => avatarSVG(Object.assign({}, a, p), lv, { head: true, cls: "avmini big", noBg: true });
+  const sw = (k, arr) => arr.map((c, i) => opt(k, i, `<span class="sw" style="background:${c}"></span>`, "Colour " + (i + 1))).join("");
+  const hairs = a.g === "g" ? AV.hairG : AV.hairB;
+  shell("Your avatar", `<div class="avstage">${avatarSVG(a, lv)}</div>
+    <div class="avsec">I am a</div><div class="avrow">${opt("g", "b", "Boy", "Boy", " txt")}${opt("g", "g", "Girl", "Girl", " txt")}</div>
+    <div class="avsec">Hair</div><div class="avrow">${hairs.map((n, i) => opt("h", i, head({ h: i, hat: 0, gl: 0 }), n)).join("")}</div>
+    <div class="avsec">Hair colour</div><div class="avrow">${sw("hc", AV.hairC)}</div>
+    <div class="avsec">Skin</div><div class="avrow">${sw("sk", AV.skin)}</div>
+    <div class="avsec">Glasses</div><div class="avrow">${AV.glasses.map((n, i) => opt("gl", i, head({ gl: i, hat: 0 }), n)).join("")}</div>
+    <div class="avsec">Hat</div><div class="avrow">${AV.hat.map((n, i) => opt("hat", i, head({ hat: i }), n)).join("")}</div>
+    <div class="avsec">Colour</div><div class="avrow">${sw("c", AV.col)}</div>
+    <div class="avsec">Your outfit grows with you</div>
+    <div class="avlv">${LEVELS.map((n, i) => `<div class="${i > lv ? "lock" : ""}" title="${esc(AV.outfit[i])}">${avatarSVG(a, i)}<b>${n}</b><small>${i === lv ? "now" : i < lv ? "done" : "Level " + (i + 1)}</small></div>`).join("")}</div>
+    <div class="row"><button class="btn go" type="button" id="avDone">Done</button></div>`);
+  document.querySelectorAll(".avopt").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.k, n = avOf(st.av); n[k] = k === "g" ? b.dataset.v : +b.dataset.v; if (k === "g") n.h = 0;
+    st.av = n; save(); const y = window.scrollY; avScreen(); window.scrollTo(0, y);
+  }));
+  $("avDone").addEventListener("click", () => { st.av = avOf(st.av); save(); home(); });
+}
 // ---- growing words: a private list of the words that need a bit more time
 const SPROUT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 13C12 9 9.5 7 5 7c0 4 2.5 6 7 6z"/><path d="M12 11c0-3.5 2.5-6 7-6 0 4-2.5 6-7 6z"/></svg>`;
 let FOCUS = null;
@@ -500,14 +651,12 @@ function home() {
   const lv = Math.min(LEVELS.length - 1, Math.floor(st.xp / XP_PER_LEVEL)), inLv = st.xp - lv * XP_PER_LEVEL;
   const known = WORDS.filter(w => level(w) === 3).length;
   const goal = Math.min(1, st.done / DAILY_GOAL), C = 2 * Math.PI * 40;
-  $("app").innerHTML = `${calmToggle()}
+  $("app").innerHTML = `${calmToggle()}${avCalm()}
     <section class="hero pz" aria-label="Your progress">
-      <div class="ring"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="var(--bg2)" stroke-width="10"/>
-        <circle cx="46" cy="46" r="40" fill="none" stroke="var(--lime)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - goal)}"/></svg>
-        <div class="num">${Math.min(st.done, DAILY_GOAL)}/${DAILY_GOAL}<small>today</small></div></div>
+      ${avHero()}
       <div class="lvl"><div class="meta">Level ${lv + 1}</div><div class="name">${LEVELS[lv]}</div>
         <div class="xpbar" aria-label="XP"><i style="width:${lv === LEVELS.length - 1 ? 100 : inLv / XP_PER_LEVEL * 100}%"></i></div>
-        <div class="stats"><span class="chip">${st.xp} XP</span><span class="chip">${known}/${WORDS.length} words</span><span class="chip">Best speed: ${st.best}</span></div></div>
+        <div class="stats"><span class="chip">${Math.min(st.done, DAILY_GOAL)}/${DAILY_GOAL} today</span><span class="chip">${st.xp} XP</span><span class="chip">${known}/${WORDS.length} words</span><span class="chip">Best speed: ${st.best}</span></div></div>
     </section>
     <button class="tile wide pz" type="button" id="goSpeed"><span class="ic" style="background:var(--coral)">${svg("speed")}</span><span class="txt"><b>Speed round</b><span>60 seconds · 2 XP per answer · record +10 XP</span></span></button>
     <button class="tile wide" type="button" id="goLessonH"><span class="ic" style="background:var(--brand2)">${svg("live")}</span><span class="txt"><b>Lesson</b><span>Live challenge in class</span></span></button>
@@ -531,7 +680,7 @@ function home() {
     b.innerHTML = `<span class="ic" style="background:${m.color}">${svg(m.id)}</span><b>${m.name}</b><span>${subTxt(m.sub)}</span>`;
     b.addEventListener("click", () => start(m.id)); $("tiles").appendChild(b);
   });
-  $("goSpeed").addEventListener("click", () => start("speed")); bindCalm(home);
+  $("goSpeed").addEventListener("click", () => start("speed")); bindCalm(home); bindAv();
   $("goGrow").addEventListener("click", growScreen);
   $("goRank").addEventListener("click", rankScreen);
   $("goLessonH").addEventListener("click", () => lessonScreen());
@@ -753,7 +902,7 @@ function getDb() {
 }
 function payload() {
   const wk = weekKey();
-  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, t: Date.now() };
+  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, t: Date.now() };
 }
 function scheduleSync() {
   if (!me) return;
@@ -792,6 +941,7 @@ function merge(a, b) {
   out.uol = Object.assign({}, a.uol || {}); Object.entries(b.uol || {}).forEach(([k, v]) => { out.uol[k] = Math.max(out.uol[k] || 0, v || 0); });
   out.games = Object.assign({}, a.games || {});
   Object.entries(b.games || {}).forEach(([k, v]) => { const g = GAMES.find(x => x.id === k); if (!g || !v) return; const c = out.games[k]; out.games[k] = !c ? v : g.low ? Math.min(c, v) : Math.max(c, v); });
+  if (!a.av && b.av) out.av = b.av;
   out.lvl = Object.assign({}, a.lvl || {}); let bl = b.lvl || {}; try { if (b.lvlJ) bl = JSON.parse(b.lvlJ); } catch (e) {}
   Object.entries(bl).forEach(([k, v]) => { out.lvl[k] = Math.max(out.lvl[k] || 0, v); });
   return out;
@@ -869,7 +1019,7 @@ function drawRank() {
     if (r.v !== prev) { place = i + 1; prev = r.v; }
     const medal = r.v > 0 && place <= 3 ? ` m${place}` : "";
     const tools = teacher ? `<span class="tt"><button class="btn small" type="button" data-pin="${esc(r.id)}">PIN reset</button><button class="btn small no" type="button" data-del="${esc(r.id)}">Delete</button></span>` : "";
-    return `<li class="${me && r.id === me.id ? "me" : ""}"><span class="pl${medal}">${place}</span><span class="nm">${esc(r.name)}${r.bad ? " <small>(hidden: blocked name)</small>" : ""}${me && r.id === me.id ? " <small>(you)</small>" : ""}</span><span class="vl">${t.fmt(r.v)}</span>${tools}</li>`;
+    return `<li class="${me && r.id === me.id ? "me" : ""}"><span class="pl${medal}">${place}</span>${avMini(r.u.av, r.u.xp, r.name)}<span class="nm">${esc(r.name)}${r.bad ? " <small>(hidden: blocked name)</small>" : ""}${me && r.id === me.id ? " <small>(you)</small>" : ""}</span><span class="vl">${t.fmt(r.v)}</span>${tools}</li>`;
   }).join("") || `<li class="note">Nobody is here yet.</li>`;
   $("rankNote").textContent = t.uol ? `${t.name}: all points so far. Right without tip = full points, with tip = fewer points.` : t.game ? `${t.name}: ${t.low ? "fastest time" : "best score"}. Games do not give XP.` : rankTab === "week" ? "The weekly ranking starts again every Monday." : rankTab === "streak" ? "Days in a row with at least one right answer." : rankTab === "speed" ? "Best score in the 60-second speed round." : "All XP you have collected.";
   if (teacher) {
@@ -1416,7 +1566,7 @@ function uolTile(m) {
 function gramHome() {
   mode = "home"; stopSpeed(); offRank(); stopGame(); document.body.classList.remove("wide");
   const lv = Math.min(LEVELS.length - 1, Math.floor(st.xp / XP_PER_LEVEL)), inLv = st.xp - lv * XP_PER_LEVEL;
-  $("app").innerHTML = `${calmToggle()}<section class="hero pz" aria-label="Your progress" style="grid-template-columns:1fr">
+  $("app").innerHTML = `${calmToggle()}${avCalm()}<section class="hero pz" aria-label="Your progress">${avHero()}
       <div class="lvl"><div class="meta">Level ${lv + 1}</div><div class="name">${LEVELS[lv]}</div>
         <div class="xpbar" aria-label="XP"><i style="width:${lv === LEVELS.length - 1 ? 100 : inLv / XP_PER_LEVEL * 100}%"></i></div>
         <div class="stats"><span class="chip">Grammar ${(st.uol || {}).gram || 0} pts</span><span class="chip">Paraphrasing ${(st.uol || {}).para || 0} pts</span><span class="chip">Use of language ${(st.uol || {}).voc || 0} pts</span></div></div></section>
@@ -1427,7 +1577,7 @@ function gramHome() {
   UMODES.filter(m => m.area !== "voc").forEach(m => $("gtiles2").appendChild(uolTile(m)));
   $("goRank").addEventListener("click", rankScreen);
   $("goLessonH").addEventListener("click", () => lessonScreen());
-  bindCalm(home);
+  bindCalm(home); bindAv();
   $("toVoc").addEventListener("click", () => { st.area = "voc"; save(); drawTop(); home(); });
   window.scrollTo(0, 0);
 }
@@ -1547,7 +1697,7 @@ function liveUpdate(stateChanged) {
 function teamStats() {
   const t = { A: { xp: 0, n: 0, list: [] }, B: { xp: 0, n: 0, list: [] } }, all = [];
   Object.entries(live.players).forEach(([id, p]) => {
-    if (!p || !p.name) return; const r = { id, name: p.name, team: p.team, xp: (p.xp || 0) + (p.bonus || 0) }; all.push(r);
+    if (!p || !p.name) return; const r = { id, name: p.name, team: p.team, xp: (p.xp || 0) + (p.bonus || 0), av: p.av || null, lv: p.lv || 0 }; all.push(r);
     if (t[p.team]) { t[p.team].xp += r.xp; t[p.team].n++; t[p.team].list.push(r); }
   });
   all.sort((a, b) => b.xp - a.xp || a.name.localeCompare(b.name));
@@ -1605,7 +1755,7 @@ async function liveJoin() {
   if (v !== String(c.code)) { $("lErr").textContent = "Wrong code. Look at the board."; return; }
   const ex = live.players[me.id];
   live.joinedId = c.id; live.xp = ex ? ex.xp || 0 : 0; liveStore();
-  await d.ref(LIVE + "/players/" + me.id).update({ name: me.name, xp: live.xp, t: Date.now() });
+  await d.ref(LIVE + "/players/" + me.id).update({ name: me.name, xp: live.xp, t: Date.now(), av: st.av || null, lv: avLevel() });
   lessonScreen();
 }
 
@@ -1657,9 +1807,9 @@ function liveTeacher(refresh) {
   const teamCol = k => { const tm = TM()[k], s = t[k], max = Math.max(1, t.A.xp, t.B.xp);
     return `<div class="tcol"><div class="thead" style="background:${tm.color}"><span class="temoji">${tm.emoji}</span><span>${tm.name.replace(tm.emoji + " ", "")}</span><b>${s.xp}</b><small>XP · ${s.n} ${s.n === 1 ? "player" : "players"}${s.n ? " · Ø " + Math.round(s.xp / s.n) + " per player" : ""}</small></div>
       <div class="tbar"><i style="width:${s.xp / max * 100}%;background:${tm.color}"></i></div>
-      <ol class="tlist">${s.list.map(r => `<li><span>${esc(r.name)}</span><b>${r.xp}</b></li>`).join("")}</ol></div>`; };
+      <ol class="tlist">${s.list.map(r => `<li><span>${r.av ? avatarSVG(r.av, r.lv, { head: true, cls: "avmini" }) : ""}${esc(r.name)}</span><b>${r.xp}</b></li>`).join("")}</ol></div>`; };
   const indiv = `<div class="tcol"><div class="thead dark"><span>Individual ranking</span><b>${all.length}</b><small>players</small></div>
-    <ol class="tlist">${all.slice(0, 12).map((r, i) => `<li><span><span class="tdot" style="background:${TM()[r.team] ? TM()[r.team].color : "var(--line)"}"></span>${i + 1}. ${esc(r.name)}</span><b>${r.xp}</b></li>`).join("")}</ol></div>`;
+    <ol class="tlist">${all.slice(0, 12).map((r, i) => `<li><span><span class="tdot" style="background:${TM()[r.team] ? TM()[r.team].color : "var(--line)"}"></span>${i + 1}. ${r.av ? avatarSVG(r.av, r.lv, { head: true, cls: "avmini" }) : ""}${esc(r.name)}</span><b>${r.xp}</b></li>`).join("")}</ol></div>`;
   let body;
   if (!c || c.state === "ended" && !all.length) {
     body = `<div class="lwait"><b>Start a live session</b><span>The students choose “Lesson” in the app and type in the code from the board.</span></div>
