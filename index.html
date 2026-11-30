@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#16141C">
+<meta name="theme-color" content="#FFFFFF">
+<script>(function(){function t(){var h=new Date().getHours(),d=h>=18||h<8,r=document.documentElement;r.setAttribute("data-theme",d?"dark":"light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?"#000000":"#FFFFFF";}t();setInterval(t,60000);document.addEventListener("visibilitychange",t);})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="10c">
@@ -16,22 +17,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: phone-first game app. Home = level card + grid of colourful mode tiles; each mode = one big card with chunky answer buttons. Night-sky ink with coral, lime and sky accents. */
+/* Layout: phone-first game app. Home = level card + grid of colourful mode tiles; each mode = one big card with chunky answer buttons. Logo colours: white by day, black 18-8 h. */
 :root {
-  --bg: #F6F3EE; --bg2: #ECE7DF; --card: #FFFFFF; --ink: #1F1D24; --soft: #625D6B; --line: #DDD6CC;
-  --coral: #E4664A; --coral-ink: #FFFFFF; --lime: #5E9E1E; --lime-bg: #E6F4D3; --sky: #2C7FC0; --violet: #7A55D6; --sun: #C98A00;
-  --bad: #C2413A; --bad-bg: #FBE3DF;
+  --bg: #FFFFFF; --bg2: #F3F1EE; --card: #FFFFFF; --ink: #1F1E1D; --soft: #6B6560; --line: #E6E1DA;
+  --coral: #D97757; --coral-ink: #FFFFFF; --lime: #4F8A1B; --lime-bg: #E8F3DA; --sky: #2F78B5; --violet: #7357C9; --sun: #B98200;
+  --bad: #C2413A; --bad-bg: #FBE3DF; --brand2: #1F1E1D;
   --display: 'Space Grotesk', Arial, sans-serif; --text: 'Inter', Arial, sans-serif;
-  --shadow: 0 6px 0 rgba(31, 29, 36, 0.12);
+  --shadow: 0 6px 0 rgba(31, 30, 29, 0.10); color-scheme: light;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #16141C; --bg2: #201D28; --card: #26222F; --ink: #F4F1FA; --soft: #B5AEC2; --line: #39344A;
-  --coral: #FF7A59; --coral-ink: #1A1520; --lime: #B8E86A; --lime-bg: #2A3A1C; --sky: #6EC8FF; --violet: #B49BFF; --sun: #FFC94D;
-  --bad: #FF8A7A; --bad-bg: #3E2226; --shadow: 0 6px 0 rgba(0, 0, 0, 0.35); color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --bg: #16141C; --bg2: #201D28; --card: #26222F; --ink: #F4F1FA; --soft: #B5AEC2; --line: #39344A;
-  --coral: #FF7A59; --coral-ink: #1A1520; --lime: #B8E86A; --lime-bg: #2A3A1C; --sky: #6EC8FF; --violet: #B49BFF; --sun: #FFC94D;
-  --bad: #FF8A7A; --bad-bg: #3E2226; --shadow: 0 6px 0 rgba(0, 0, 0, 0.35); color-scheme: dark; }
+  --bg: #000000; --bg2: #151515; --card: #1A1A1A; --ink: #F5F3F0; --soft: #A9A39C; --line: #2E2C2A;
+  --coral: #E8896B; --coral-ink: #1F1E1D; --lime: #B8E86A; --lime-bg: #1F2A14; --sky: #6EC8FF; --violet: #B49BFF; --sun: #FFC94D;
+  --bad: #FF8A7A; --bad-bg: #3A1E1E; --brand2: #3A3735; --shadow: 0 6px 0 rgba(0, 0, 0, 0.5); color-scheme: dark; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { min-height: 100%; }
 body { background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 16px; line-height: 1.45;
@@ -450,7 +447,7 @@ function home() {
         <div class="stats"><span class="chip">${st.xp} XP</span><span class="chip">${known}/${WORDS.length} words</span><span class="chip">Best speed: ${st.best}</span></div></div>
     </section>
     <button class="tile wide" type="button" id="goSpeed"><span class="ic" style="background:var(--coral)">${svg("speed")}</span><span class="txt"><b>Speed round</b><span>60 seconds · 2 XP per answer · record +10 XP</span></span></button>
-    <button class="tile wide" type="button" id="goLessonH"><span class="ic" style="background:#1F1E1D">${svg("live")}</span><span class="txt"><b>Lesson</b><span>Live challenge in class</span></span></button>
+    <button class="tile wide" type="button" id="goLessonH"><span class="ic" style="background:var(--brand2)">${svg("live")}</span><span class="txt"><b>Lesson</b><span>Live challenge in class</span></span></button>
     <button class="tile wide" type="button" id="goRank"><span class="ic" style="background:var(--sun)">${svg("trophy")}</span><span class="txt"><b>Ranking</b><span>${me ? "See where you are in the 10c" : "Sign in and compete with the 10c"}</span></span></button>
     <div class="sec">Practise</div>
     <div class="grid" id="tiles"></div>
@@ -1311,8 +1308,8 @@ function uolSummary() {
 function areaPick(next) {
   mode = "area";
   $("app").innerHTML = `<section class="play pop"><p class="prompt" style="font-size:28px">What do you want to practise?</p>
-    <button class="tile wide big" type="button" id="aVoc"><span class="ic" style="background:var(--violet)">${svg("cards")}</span><span class="txt"><b>Vocabulary</b><span>Words, use of language, games</span></span></button>
-    <button class="tile wide big" type="button" id="aGram"><span class="ic" style="background:var(--sky)">${svg("gaps")}</span><span class="txt"><b>Grammar</b><span>Fill in the text, paraphrasing</span></span></button></section>`;
+    <button class="tile wide big" type="button" id="aVoc"><span class="ic" style="background:var(--coral)">${svg("cards")}</span><span class="txt"><b>Vocabulary</b><span>Words, use of language, games</span></span></button>
+    <button class="tile wide big" type="button" id="aGram"><span class="ic" style="background:var(--brand2)">${svg("gaps")}</span><span class="txt"><b>Grammar</b><span>Fill in the text, paraphrasing</span></span></button></section>`;
   $("aVoc").addEventListener("click", () => { st.area = "voc"; save(); drawTop(); next(); });
   $("aGram").addEventListener("click", () => { st.area = "gram"; save(); drawTop(); next(); });
 }
@@ -1328,7 +1325,7 @@ function gramHome() {
       <div class="lvl"><div class="meta">Level ${lv + 1}</div><div class="name">${LEVELS[lv]}</div>
         <div class="xpbar" aria-label="XP"><i style="width:${lv === LEVELS.length - 1 ? 100 : inLv / XP_PER_LEVEL * 100}%"></i></div>
         <div class="stats"><span class="chip">Grammar ${(st.uol || {}).gram || 0} pts</span><span class="chip">Paraphrasing ${(st.uol || {}).para || 0} pts</span><span class="chip">Use of language ${(st.uol || {}).voc || 0} pts</span></div></div></section>
-    <button class="tile wide" type="button" id="goLessonH"><span class="ic" style="background:#1F1E1D">${svg("live")}</span><span class="txt"><b>Lesson</b><span>Live challenge in class</span></span></button>
+    <button class="tile wide" type="button" id="goLessonH"><span class="ic" style="background:var(--brand2)">${svg("live")}</span><span class="txt"><b>Lesson</b><span>Live challenge in class</span></span></button>
     <button class="tile wide" type="button" id="goRank"><span class="ic" style="background:var(--sun)">${svg("trophy")}</span><span class="txt"><b>Ranking</b><span>${me ? "See where you are in the 10c" : "Sign in and compete with the 10c"}</span></span></button>
     <div class="sec">Grammar · use of language</div><div class="grid" id="gtiles2"></div>
     <button class="btn" type="button" id="toVoc">Switch to vocabulary</button>`;
@@ -1406,7 +1403,7 @@ let later = false; try { later = localStorage.getItem("app-10c-later") === "1" |
 function startScreen() {
   mode = "start"; stopSpeed(); offRank(); stopGame(); document.body.classList.remove("wide");
   $("app").innerHTML = `<section class="play pop"><p class="prompt" style="font-size:28px">Where are you today?</p>
-    <button class="tile wide big" type="button" id="goHome"><span class="ic" style="background:var(--lime)">${svg("home")}</span><span class="txt"><b>Home</b><span>Practise vocabulary and play</span></span></button>
+    <button class="tile wide big" type="button" id="goHome"><span class="ic" style="background:var(--brand2)">${svg("home")}</span><span class="txt"><b>Home</b><span>Practise vocabulary and play</span></span></button>
     <button class="tile wide big" type="button" id="goLesson"><span class="ic" style="background:var(--coral)">${svg("live")}</span><span class="txt"><b>Lesson</b><span>Live challenge in class</span></span></button></section>`;
   $("goHome").addEventListener("click", () => areaPick(() => { if (me || later) home(); else joinScreen(); }));
   $("goLesson").addEventListener("click", () => areaPick(() => { if (me) lessonScreen(); else { afterJoin = lessonScreen; joinScreen(); } }));
