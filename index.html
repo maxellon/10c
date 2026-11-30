@@ -117,6 +117,14 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .list td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .list td:first-child { font-weight: 700; }
 .tablewrap { overflow-x: auto; }
+ol.grow { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+ol.grow li { display: grid; grid-template-columns: minmax(0, 1fr) 72px auto; gap: 12px; align-items: center; background: var(--bg2); border-radius: 14px; padding: 10px 12px; }
+.gw { display: flex; flex-direction: column; min-width: 0; }
+.gw b { font-family: var(--display); font-size: 17px; }
+.gw span { color: var(--soft); font-size: 13px; }
+.gbar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.gbar i { display: block; height: 100%; background: var(--lime); border-radius: 99px; }
+ol.grow small { color: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums; }
 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
 .foot { color: var(--soft); font-size: 13px; text-align: center; }
 .confirm { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
@@ -428,6 +436,26 @@ const level = w => st.lvl[w.en] || 0;
 
 let combo = 0, mode = "home", speed = null;
 
+// ---- growing words: a private list of the words that need a bit more time
+const SPROUT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 13C12 9 9.5 7 5 7c0 4 2.5 6 7 6z"/><path d="M12 11c0-3.5 2.5-6 7-6 0 4-2.5 6-7 6z"/></svg>`;
+let FOCUS = null;
+function trackWord(en, ok) { st.wst = st.wst || {}; const r = st.wst[en] || (st.wst[en] = [0, 0]); r[ok ? 0 : 1]++; }
+function growList() {
+  const W = st.wst || {};
+  const rows = WORDS.filter(w => W[w.en] && W[w.en][1] > 0).map(w => ({ w, ok: W[w.en][0], no: W[w.en][1], lv: level(w) }));
+  const growing = rows.filter(r => r.lv < 3).sort((a, b) => (b.no - b.ok / 2) - (a.no - a.ok / 2) || a.lv - b.lv);
+  const grown = rows.filter(r => r.lv === 3).sort((a, b) => b.no - a.no);
+  return { growing, grown };
+}
+function growScreen() {
+  mode = "grow"; stopAuto(); const { growing, grown } = growList();
+  const row = r => `<li><div class="gw"><b>${esc(r.w.en)}</b><span>${esc(r.w.de)}</span></div><div class="gbar" title="${r.ok} right so far"><i style="width:${Math.round(r.ok / (r.ok + r.no) * 100)}%"></i></div><small>${r.ok} of ${r.ok + r.no}</small></li>`;
+  shell("Growing words", `<p class="note">These words need a bit more time. Every try helps them grow. Only you can see this list.</p>
+    ${growing.length ? `<ol class="grow">${growing.slice(0, 20).map(row).join("")}</ol><div class="row"><button class="btn go" type="button" id="gPr">Practise these words</button></div>`
+      : `<p class="note center">Nothing to grow right now. When a word needs a bit more time, you will find it here.</p>`}
+    ${grown.length ? `<div class="sec">Grown 🌳</div><p class="note">These were tricky once. Now you know them!</p><ol class="grow">${grown.slice(0, 20).map(row).join("")}</ol>` : ""}`);
+  if ($("gPr")) $("gPr").addEventListener("click", () => { FOCUS = growing.slice(0, 20).map(r => r.w); start("quiz"); });
+}
 // every item comes once before any item comes again; the last ones of a round go to the end of the next round
 const BAGS = {};
 function fromBag(key, list, idf, prio) {
@@ -444,9 +472,10 @@ function fromBag(key, list, idf, prio) {
   return x;
 }
 // weaker words come earlier in each round, but no word comes twice before all others have come
-function pickWord(list = WORDS) { return fromBag("w:" + mode + ":" + list.length, list, w => w.en, w => level(w) * 0.35); }
+function pickWord(list = FOCUS || WORDS) { return fromBag("w:" + mode + ":" + list.length, list, w => w.en, w => level(w) * 0.35); }
 function award(en, ok, xp, rank = true) {
   const w = WORDS.find(x => x.en === en);
+  if (w) trackWord(en, ok);
   if (w) { const l = level(w); st.lvl[en] = ok ? Math.min(3, l + 1) : Math.max(1, l - 1); }
   if (ok) {
     combo++;
@@ -465,6 +494,7 @@ function speak(text) {
 
 // ---------- home ----------
 function home() {
+  FOCUS = null;
   if (st.area === "gram") return gramHome();
   mode = "home"; stopSpeed(); offRank(); stopGame(); document.body.classList.remove("wide");
   const lv = Math.min(LEVELS.length - 1, Math.floor(st.xp / XP_PER_LEVEL)), inLv = st.xp - lv * XP_PER_LEVEL;
@@ -482,6 +512,7 @@ function home() {
     <button class="tile wide pz" type="button" id="goSpeed"><span class="ic" style="background:var(--coral)">${svg("speed")}</span><span class="txt"><b>Speed round</b><span>60 seconds · 2 XP per answer · record +10 XP</span></span></button>
     <button class="tile wide" type="button" id="goLessonH"><span class="ic" style="background:var(--brand2)">${svg("live")}</span><span class="txt"><b>Lesson</b><span>Live challenge in class</span></span></button>
     <button class="tile wide pz" type="button" id="goRank"><span class="ic" style="background:var(--sun)">${svg("trophy")}</span><span class="txt"><b>Ranking</b><span>${me ? "See where you are in the 10c" : "Sign in and compete with the 10c"}</span></span></button>
+    <button class="tile wide" type="button" id="goGrow"><span class="ic" style="background:var(--lime)">${SPROUT}</span><span class="txt"><b>Growing words</b><span>${growList().growing.length ? growList().growing.length + " words are growing right now" : "Your personal word garden"}</span></span></button>
     <div class="sec">Practise</div>
     <div class="grid" id="tiles"></div>
     <div class="sec">B Teil: Use of language</div>
@@ -501,6 +532,7 @@ function home() {
     b.addEventListener("click", () => start(m.id)); $("tiles").appendChild(b);
   });
   $("goSpeed").addEventListener("click", () => start("speed")); bindCalm(home);
+  $("goGrow").addEventListener("click", growScreen);
   $("goRank").addEventListener("click", rankScreen);
   $("goLessonH").addEventListener("click", () => lessonScreen());
   window.scrollTo(0, 0);
@@ -660,7 +692,7 @@ function resetIdle() {
   if (me) $("so").addEventListener("click", signOut);
   $("rs").addEventListener("click", () => {
     $("resetBox").innerHTML = `Delete all your progress? <button class="btn small no" type="button" id="rsY">Yes, delete</button><button class="btn small" type="button" id="rsN">Cancel</button>`;
-    $("rsY").addEventListener("click", () => { st = Object.assign(load(), { lvl: {}, xp: 0, best: 0, done: 0, days: 0, last: "", wk: "", wxp: 0 }); save(); resetIdle(); drawTop(); home(); });
+    $("rsY").addEventListener("click", () => { st = Object.assign(load(), { lvl: {}, xp: 0, best: 0, done: 0, days: 0, last: "", wk: "", wxp: 0, wst: {} }); save(); resetIdle(); drawTop(); home(); });
     $("rsN").addEventListener("click", resetIdle);
   });
 }
@@ -1317,6 +1349,7 @@ function uolResult(r, val) {
   uq.done = true;
   const it = uq.items[uq.i], [full, tipx] = UXP[it.k], xp = r.ok ? (uq.tip ? tipx : full) : 0;
   if (r.ok) { uq.right++; uq.pts += xp; }
+  if (it.id && /^w_[sod]_/.test(it.id)) trackWord(it.id.slice(4), !!r.ok);
   uolScore(it.k, !!r.ok, xp);
   let sol, also = "";
   if (it.k === "gap") sol = esc(it.s).replace("___", `<b>${esc(it.a[0])}</b>`) + (it.a.length > 1 ? `<div class="note">Also correct: ${it.a.slice(1).map(esc).join(" · ")}</div>` : "");
