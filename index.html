@@ -1040,9 +1040,19 @@ function drawRank() {
     }));
   }
 }
-async function teacherLogin() {
-  const c = prompt("Teacher code");
-  if (c && await sha(normCode(c)) === TEACHER_HASH) { teacher = true; try { sessionStorage.setItem("app-10c-teacher", "1"); } catch (e) {} try { examKey = await deriveExamKey(c); sessionStorage.setItem("app-10c-ek", examKey); loadExam(examKey); } catch (e) {} uolWatch(); teacherHome(); }
+async function teacherLogin(err) {
+  mode = "tLogin"; stopSpeed(); offRank(); stopGame(); document.body.classList.remove("wide");
+  shell("Teacher", `<label class="fld"><span>Teacher code</span><input class="inp" id="tCode" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    ${typeof err === "string" && err ? `<div class="fb no">${svg("no")}<div>${esc(err)}</div></div>` : ""}
+    <div class="row"><button class="btn go" type="button" id="tGo">Sign in</button></div>`);
+  const run = async () => {
+    const c = $("tCode").value;
+    if (c && await sha(normCode(c)) === TEACHER_HASH) { teacher = true; try { sessionStorage.setItem("app-10c-teacher", "1"); } catch (e) {} try { examKey = await deriveExamKey(c); sessionStorage.setItem("app-10c-ek", examKey); loadExam(examKey); } catch (e) {} uolWatch(); teacherHome(); }
+    else teacherLogin("That code is not correct.");
+  };
+  $("tGo").addEventListener("click", run);
+  $("tCode").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); run(); } });
+  $("tCode").focus();
 }
 if (new URLSearchParams(location.search).has("teacher") && !teacher) setTimeout(teacherLogin, 400);
 
