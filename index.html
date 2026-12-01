@@ -506,7 +506,7 @@ const AV = {
   outfit: ["Hawaiian shirt and camera", "Backpack", "Explorer vest and map", "Jacket, scarf and compass", "Travel jacket and suitcase", "Cape and gold medal"]
 };
 const avDef = () => ({ g: "b", h: 0, hc: 1, sk: 1, gl: 0, hat: 0, c: 0, e: 0, m: 0, x: 0, bg: 0, f: 0 });
-const FRAMES = [{ n: "None", xp: 0 }, { n: "Bronze", xp: 100 }, { n: "Silver", xp: 300 }, { n: "Gold", xp: 600 }, { n: "Sunset", xp: 1000 }, { n: "Rainbow", xp: 1500 }, { n: "Legend", xp: 2500 }, { n: "Emerald", xp: 4000 }, { n: "Sapphire", xp: 7000 }, { n: "Ruby", xp: 10000 }, { n: "Amethyst", xp: 15000 }, { n: "Diamond", xp: 20000 }, { n: "Obsidian", xp: 30000 }, { n: "Galaxy", xp: 50000 }];
+const FRAMES = [{ n: "None", xp: 0 }, { n: "Bronze", xp: 100 }, { n: "Silver", xp: 300 }, { n: "Gold", xp: 600 }, { n: "Sunset", xp: 1000 }, { n: "Rainbow", xp: 1500 }, { n: "Legend", xp: 2500 }, { n: "Emerald", xp: 4000 }, { n: "Sapphire", xp: 7000 }, { n: "Ruby", xp: 10000 }, { n: "Amethyst", xp: 15000 }, { n: "Diamond", xp: 20000 }, { n: "Obsidian", xp: 30000 }, { n: "Galaxy", xp: 50000 }, { n: "Aurora", xp: 75000 }, { n: "Phoenix", xp: 100000 }, { n: "Titan", xp: 150000 }, { n: "Cosmic", xp: 250000 }, { n: "Infinity", xp: 500000 }];
 function frameSVG(f, cx, cy, r, w) {
   const ring = (col, ww = w, extra = "") => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="${ww}" ${extra}/>`;
   const pt = (d, q, shape) => { const x = cx + r * Math.cos(d * Math.PI / 180), y = cy + r * Math.sin(d * Math.PI / 180), p = (a, b) => (x + a).toFixed(1) + " " + (y + b).toFixed(1); return shape === "s" ? `M${p(0, -q)} L${p(q * 0.32, -q * 0.32)} L${p(q, 0)} L${p(q * 0.32, q * 0.32)} L${p(0, q)} L${p(-q * 0.32, q * 0.32)} L${p(-q, 0)} L${p(-q * 0.32, -q * 0.32)} Z` : `M${p(0, -q)} L${p(q * 0.72, 0)} L${p(0, q)} L${p(-q * 0.72, 0)} Z`; };
@@ -519,6 +519,14 @@ function frameSVG(f, cx, cy, r, w) {
   if (f === 11) return `<defs><linearGradient id="frd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#7FD0F5"/><stop offset="1" stop-color="#E8F8FF"/></linearGradient></defs>` + ring("url(#frd)") + ring("#FFFFFF", w * 0.25) + A8.map(d => `<path d="${pt(d, w * 0.9, "s")}" fill="#FFFFFF" stroke="#4FA8D0" stroke-width="${(w * 0.14).toFixed(1)}"/>`).join("");
   if (f === 12) return ring("#2B2F3A") + ring("#E2B33C", w * 0.25) + A8.map(d => `<path d="${pt(d, w * 0.85)}" fill="#F2C14E" stroke="#8A6A12" stroke-width="${(w * 0.14).toFixed(1)}"/>`).join("");
   if (f === 13) return `<defs><linearGradient id="frg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B1E78"/><stop offset=".5" stop-color="#D0348A"/><stop offset="1" stop-color="#F2C14E"/></linearGradient></defs>` + ring("url(#frg)", w * 1.15) + A8.map((d, i) => `<path d="${pt(d + 22, w * (i % 2 ? 0.6 : 1), "s")}" fill="#FFFFFF" opacity="${i % 2 ? ".8" : "1"}"/>`).join("");
+  const grad = (id, cols) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${cols.map((c, i) => `<stop offset="${(i / (cols.length - 1)).toFixed(2)}" stop-color="${c}"/>`).join("")}</linearGradient></defs>`;
+  const spin = (inner, dur) => `<g><animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="${dur}s" repeatCount="indefinite"/>${inner}</g>`;
+  const sw2 = (w * 0.14).toFixed(1);
+  if (f === 14) return grad("fra", ["#35D0A0", "#3D7EC2", "#B45BD0"]) + ring("url(#fra)", w * 1.1) + ring("#EFFFF8", w * 0.2) + A6.map(d => `<path d="${pt(d + 30, w * 0.8, "s")}" fill="#FFFFFF"/>`).join("");
+  if (f === 15) return grad("frp", ["#F2C14E", "#F07A2A", "#C8203A"]) + ring("url(#frp)", w * 1.15) + A8.map(d => `<path d="${pt(d, w * 0.9)}" fill="#FFE08A" stroke="#B3261E" stroke-width="${sw2}"/>`).join("");
+  if (f === 16) return ring("#5B6B7D", w * 1.2) + ring("#DCE6F0", w * 0.3) + A8.map(d => `<path d="${pt(d, w * 0.9)}" fill="#9FD4FF" stroke="#1F3F66" stroke-width="${sw2}"/>`).join("");
+  if (f === 17) return grad("frc", ["#E5484D", "#F2C14E", "#35D0A0", "#3D7EC2", "#B45BD0"]) + ring("#101433", w * 1.25) + ring("url(#frc)", w * 0.45) + spin(A8.map((d, i) => `<path d="${pt(d, w * (i % 2 ? 0.55 : 0.95), "s")}" fill="#FFFFFF"/>`).join(""), 18);
+  if (f === 18) return grad("fri", ["#FFFFFF", "#F2C14E", "#FFF6D6", "#F2C14E", "#FFFFFF"]) + ring("url(#fri)", w * 1.3) + ring("#FFFFFF", w * 0.25) + spin(A8.map((d, i) => `<path d="${pt(d, w * 0.95)}" fill="${["#E5484D", "#F07A2A", "#F2C14E", "#4F8A3A", "#35D0A0", "#3D7EC2", "#7D5BC4", "#E07BA6"][i]}" stroke="#FFFFFF" stroke-width="${sw2}"/>`).join(""), 12);
   if (f === 1) return ring("#B87333");
   if (f === 2) return ring("#AEB6BF") + ring("#E8ECEF", w * 0.3);
   if (f === 3) return ring("#E2B33C") + ring("#FFF3C4", w * 0.3);
