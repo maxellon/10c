@@ -506,9 +506,19 @@ const AV = {
   outfit: ["Hawaiian shirt and camera", "Backpack", "Explorer vest and map", "Jacket, scarf and compass", "Travel jacket and suitcase", "Cape and gold medal"]
 };
 const avDef = () => ({ g: "b", h: 0, hc: 1, sk: 1, gl: 0, hat: 0, c: 0, e: 0, m: 0, x: 0, bg: 0, f: 0 });
-const FRAMES = [{ n: "None", xp: 0 }, { n: "Bronze", xp: 100 }, { n: "Silver", xp: 300 }, { n: "Gold", xp: 600 }, { n: "Sunset", xp: 1000 }, { n: "Rainbow", xp: 1500 }, { n: "Legend", xp: 2500 }];
+const FRAMES = [{ n: "None", xp: 0 }, { n: "Bronze", xp: 100 }, { n: "Silver", xp: 300 }, { n: "Gold", xp: 600 }, { n: "Sunset", xp: 1000 }, { n: "Rainbow", xp: 1500 }, { n: "Legend", xp: 2500 }, { n: "Emerald", xp: 4000 }, { n: "Sapphire", xp: 7000 }, { n: "Ruby", xp: 10000 }, { n: "Amethyst", xp: 15000 }, { n: "Diamond", xp: 20000 }, { n: "Obsidian", xp: 30000 }, { n: "Galaxy", xp: 50000 }];
 function frameSVG(f, cx, cy, r, w) {
   const ring = (col, ww = w, extra = "") => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="${ww}" ${extra}/>`;
+  const pt = (d, q, shape) => { const x = cx + r * Math.cos(d * Math.PI / 180), y = cy + r * Math.sin(d * Math.PI / 180), p = (a, b) => (x + a).toFixed(1) + " " + (y + b).toFixed(1); return shape === "s" ? `M${p(0, -q)} L${p(q * 0.32, -q * 0.32)} L${p(q, 0)} L${p(q * 0.32, q * 0.32)} L${p(0, q)} L${p(-q * 0.32, q * 0.32)} L${p(-q, 0)} L${p(-q * 0.32, -q * 0.32)} Z` : `M${p(0, -q)} L${p(q * 0.72, 0)} L${p(0, q)} L${p(-q * 0.72, 0)} Z`; };
+  const gems = (col, light, dark, angs) => ring(col) + ring(light, w * 0.3) + angs.map(d => `<path d="${pt(d, w * 0.95)}" fill="${light}" stroke="${dark}" stroke-width="${(w * 0.16).toFixed(1)}"/>`).join("");
+  const A4 = [45, 135, 225, 315], A6 = [0, 60, 120, 180, 240, 300], A8 = [0, 45, 90, 135, 180, 225, 270, 315];
+  if (f === 7) return gems("#2FA36B", "#A8EBC9", "#17603D", A4);
+  if (f === 8) return gems("#2F6FD0", "#B5D0F7", "#173F80", A4);
+  if (f === 9) return gems("#D0344A", "#F7B5BE", "#801726", A6);
+  if (f === 10) return gems("#8A4FD0", "#D9C4F7", "#4A2380", A6);
+  if (f === 11) return `<defs><linearGradient id="frd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#7FD0F5"/><stop offset="1" stop-color="#E8F8FF"/></linearGradient></defs>` + ring("url(#frd)") + ring("#FFFFFF", w * 0.25) + A8.map(d => `<path d="${pt(d, w * 0.9, "s")}" fill="#FFFFFF" stroke="#4FA8D0" stroke-width="${(w * 0.14).toFixed(1)}"/>`).join("");
+  if (f === 12) return ring("#2B2F3A") + ring("#E2B33C", w * 0.25) + A8.map(d => `<path d="${pt(d, w * 0.85)}" fill="#F2C14E" stroke="#8A6A12" stroke-width="${(w * 0.14).toFixed(1)}"/>`).join("");
+  if (f === 13) return `<defs><linearGradient id="frg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B1E78"/><stop offset=".5" stop-color="#D0348A"/><stop offset="1" stop-color="#F2C14E"/></linearGradient></defs>` + ring("url(#frg)", w * 1.15) + A8.map((d, i) => `<path d="${pt(d + 22, w * (i % 2 ? 0.6 : 1), "s")}" fill="#FFFFFF" opacity="${i % 2 ? ".8" : "1"}"/>`).join("");
   if (f === 1) return ring("#B87333");
   if (f === 2) return ring("#AEB6BF") + ring("#E8ECEF", w * 0.3);
   if (f === 3) return ring("#E2B33C") + ring("#FFF3C4", w * 0.3);
@@ -536,7 +546,7 @@ function avatarSVG(a, lv = 0, opt = {}) {
     : a.m === 4 ? `<path d="M50 65 Q60 78 70 65 Z" fill="#8A3B2E"/><path d="M56 70 Q60 79 64 70 Z" fill="#F08F8F"/>`
     : `<path d="M52 66 Q60 73 68 66" stroke="#8A3B2E" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
   if (!opt.noBg) o.push(`<circle cx="60" cy="78" r="58" fill="${opt.bg || AV.bg[a.bg] || "var(--bg2)"}"/>`);
-  if (fr && !opt.head) o.push(frameSVG(fr, 60, 78, 55.5, 5));
+  if (fr && !opt.head) o.push(frameSVG(fr, 60, 78, 54.5, 5));
   // things behind the figure
   if (lv === 5) o.push(`<path d="M34 104 C20 120 16 140 18 150 L102 150 C104 140 100 120 86 104 Z" fill="${Cd}"/>`);
   if (lv === 1) o.push(`<rect x="27" y="100" width="66" height="44" rx="14" fill="#7A5A3C"/><rect x="33" y="96" width="54" height="14" rx="7" fill="#8E6B49"/>`);
@@ -608,7 +618,7 @@ function avatarSVG(a, lv = 0, opt = {}) {
   if (a.x === 3) hd.push(`<circle cx="30.5" cy="63" r="2.8" fill="#F2C14E" stroke="#B88A12" stroke-width=".8"/><circle cx="89.5" cy="63" r="2.8" fill="#F2C14E" stroke="#B88A12" stroke-width=".8"/>`);
   o.push(`<g transform="translate(0 7)">${hd.join("")}</g>`);
   const vb = opt.head ? "22 14 76 76" : "0 0 120 150";
-  return `<svg class="${opt.cls || "avatar"}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${opt.head ? `<defs><clipPath id="hc"><circle cx="60" cy="52" r="38"/></clipPath></defs><g clip-path="url(#hc)">` : ""}${o.join("")}${opt.head ? "</g>" + (fr ? frameSVG(fr, 60, 52, 36, 4) : "") : ""}</svg>`;
+  return `<svg class="${opt.cls || "avatar"}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${opt.head ? `<defs><clipPath id="hc"><circle cx="60" cy="52" r="38"/></clipPath></defs><g clip-path="url(#hc)">` : ""}${o.join("")}${opt.head ? "</g>" + (fr ? frameSVG(fr, 60, 52, 34.5, 3.6) : "") : ""}</svg>`;
 }
 
 const PEN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>`;
@@ -661,7 +671,7 @@ function avScreen() {
     <div class="avsec">Mouth</div><div class="avrow">${AV.mouth.map((n, i) => opt("m", i, head({ m: i, hat: 0, gl: 0 }), n)).join("")}</div>
     <div class="avsec">Extras</div><div class="avrow">${AV.extra.map((n, i) => opt("x", i, head({ x: i, hat: 0 }), n)).join("")}</div>
     <div class="avsec">Background</div><div class="avrow">${sw("bg", AV.bg)}</div>
-    <div class="pz"><div class="avsec">Frame</div><div class="avrow" style="margin-top:12px">${FRAMES.map((F, i) => `<button type="button" class="avopt fr${a.f === i ? " on" : ""}${st.xp < F.xp ? " lock" : ""}" data-k="f" data-v="${i}" ${st.xp < F.xp ? "disabled" : ""} title="${F.n}"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">${i ? frameSVG(i, 22, 22, 16, 4) : `<circle cx="22" cy="22" r="16" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="3 4"/>`}</svg><small>${F.xp ? F.xp + " XP" : "None"}</small></button>`).join("")}</div>
+    <div class="pz"><div class="avsec">Frame</div><div class="avrow" style="margin-top:12px">${FRAMES.map((F, i) => `<button type="button" class="avopt fr${a.f === i ? " on" : ""}${st.xp < F.xp ? " lock" : ""}" data-k="f" data-v="${i}" ${st.xp < F.xp ? "disabled" : ""} title="${F.n}"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">${i ? frameSVG(i, 22, 22, 16, 4) : `<circle cx="22" cy="22" r="16" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="3 4"/>`}</svg><small>${F.xp ? (F.xp >= 10000 ? F.xp / 1000 + "k" : F.xp) + " XP" : "None"}</small></button>`).join("")}</div>
     <p class="note" style="margin-top:8px">${(nf => nf ? `Next frame: ${nf.n} at ${nf.xp} XP. You have ${st.xp} XP.` : "You have unlocked all frames.")(FRAMES.find(F => F.xp > st.xp))}</p></div>
     <div class="avsec">Your outfit grows with you</div>
     <div class="avlv">${LEVELS.map((n, i) => `<div class="${i > lv ? "lock" : ""}" title="${esc(AV.outfit[i])}">${avatarSVG(a, i)}<b>${n}</b><small>${i === lv ? "now" : i < lv ? "done" : "Level " + (i + 1)}</small></div>`).join("")}</div>
