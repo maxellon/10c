@@ -1144,7 +1144,7 @@ function gameOver(g, v, line) {
     <div class="row" style="justify-content:center"><button class="btn go" type="button" id="go">Play again</button><button class="btn" type="button" id="gHome">Back</button></div>
     <div class="pz"><div class="sec">Class ranking</div><div id="gboard"></div></div>`);
   $("go").addEventListener("click", () => GSTART[g.id]());
-  $("gHome").addEventListener("click", home);
+  $("gHome").addEventListener("click", () => inLive() && live.cur.mode === "games" && live.cur.state !== "ended" ? gamesScreen() : home());
   setTimeout(() => $("gboard") && !calmOn() && gameBoard(g, $("gboard")), rec && me ? 1800 : 0);
 }
 
@@ -1168,7 +1168,7 @@ function dropGame() {
     if (busy) return; busy = true; held = false;
     const ok = b && b.dataset.ok === "1";
     baskets.querySelectorAll(".basket").forEach(x => { if (x.dataset.ok === "1") x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
-    if (ok) { streak++; score += 10 + Math.floor(speed / 10) + (streak % 5 === 0 ? 20 : 0); speed = Math.min(170, speed * 1.07); fall.classList.add("good"); if (streak % 5 === 0) confetti(); }
+    if (ok) { if (!calmOn()) liveAddXP(2); streak++; score += 10 + Math.floor(speed / 10) + (streak % 5 === 0 ? 20 : 0); speed = Math.min(170, speed * 1.07); fall.classList.add("good"); if (streak % 5 === 0) confetti(); }
     else { streak = 0; lives--; fall.classList.add("bad"); fall.textContent = plain(cur.en) + " = " + shortDe(cur.de); }
     hud();
     setTimeout(() => { if (lives <= 0) gameOver(g, score, "Game over!"); else next(); }, ok ? 380 : 1300);
@@ -1234,7 +1234,7 @@ function pairGame(g, boards, perBoard, makeAll, valid, leftLabel, rightLabel) {
       const l = a.classList.contains("pl1") ? a : t, r = a.classList.contains("pl1") ? t : a;
       if (!l.classList.contains("pl1") || !r.classList.contains("pr1")) return;
       if (valid(l.dataset.v, r.dataset.v)) {
-        [l, r].forEach(x => { x.classList.add("gone", "good"); });
+        [l, r].forEach(x => { x.classList.add("gone", "good"); }); if (!calmOn()) liveAddXP(2);
         if (--left === 0) { if (round < boards) setTimeout(board, 350); else { tick(); const v = Math.round(((performance.now() - t0) / 1000 + pen) * 10); setTimeout(() => gameOver(g, v, "All pairs found!"), 400); } }
       } else { pen += 3; [l, r].forEach(x => flash(x, "shake")); $("pNote").textContent = "Not a pair: +3 seconds"; tick(); }
     };
@@ -1281,7 +1281,7 @@ function buildGame() {
   }
   function judge(el) {
     if (busy || !el) return; picked = null;
-    if (el.dataset.a === cur[2]) { busy = true; score += 10; $("stem").textContent = cur[3]; $("stem").classList.add("good"); $("bNote").textContent = `${cur[0]} + ${cur[2]} → ${cur[3]}`; hud(); setTimeout(next, 700); }
+    if (el.dataset.a === cur[2]) { busy = true; score += 10; if (!calmOn()) liveAddXP(2); $("stem").textContent = cur[3]; $("stem").classList.add("good"); $("bNote").textContent = `${cur[0]} + ${cur[2]} → ${cur[3]}`; hud(); setTimeout(next, 700); }
     else { score = Math.max(0, score - 5); flash(el, "shake"); el.classList.add("gone"); $("bNote").textContent = "Not this one: −5"; hud(); }
   }
   gameT = setInterval(() => { left--; $("bTime").textContent = left + " s"; $("bBar").style.width = (left / 60 * 100) + "%"; if (left <= 0) gameOver(g, score, "Time is up!"); }, 1000);
@@ -1827,14 +1827,14 @@ function lessonScreen(refresh) {
     const score = tm ? `<div class="lscore"><div><small>${TM().A.name}</small><b style="color:${TM().A.color}">${t.A.xp}</b></div><div><small>${TM().B.name}</small><b style="color:${TM().B.color}">${t.B.xp}</b></div></div>` : "";
     if (c.state === "lobby") body = teamCard + (tm ? `<p class="note center">Wait for the start. Then collect as many XP as you can for your team.</p>` : "");
     else if (c.state === "running") body = teamCard + `<div class="big" id="lsTime">${leftStr()}</div>` + score +
-      `<p class="note center">You: <b>${live.xp} XP</b> · place ${rank} of ${all.length}</p>${c.mode && c.mode !== "free" ? `<button class="btn go" type="button" id="lGo">Start: ${esc((UMODES.find(m => m.id === c.mode) || {}).name || "")}</button><p class="note center">Right without tip = full points, with tip = fewer points.</p>` : `<button class="btn go" type="button" id="lGo">Go and collect XP!</button><p class="note center">All exercises count. Flashcards and games give no XP.</p>`}`;
+      `<p class="note center">You: <b>${live.xp} XP</b> · place ${rank} of ${all.length}${all.length && all[0].xp ? " · Leader: " + esc(all[0].name) + " (" + all[0].xp + " XP)" : ""}</p>${c.mode && c.mode !== "free" ? `<button class="btn go" type="button" id="lGo">Start: ${esc(ltName(c.mode))}</button><p class="note center">${UMODES.some(m => m.id === c.mode) ? "Right without tip = full points, with tip = fewer points." : "Every right answer gives XP for your team."}</p>` : `<button class="btn go" type="button" id="lGo">Go and collect XP!</button><p class="note center">All exercises and games count. Flashcards give no XP.</p>`}`;
     else { const win = t.A.xp === t.B.xp ? "It's a draw!" : (t.A.xp > t.B.xp ? TM().A.name : TM().B.name) + " win!";
       body = `<div class="lwait"><b>${win}</b></div>` + score + `<p class="note center">You: <b>${live.xp} XP</b> · place ${rank} of ${all.length}</p>`; }
   }
   const keep = $("lCode") ? $("lCode").value : "";
   shell("Lesson", body);
   if ($("lCode")) { $("lCode").value = keep; $("lJoin").addEventListener("click", liveJoin); $("lCode").addEventListener("keydown", e => { if (e.key === "Enter") liveJoin(); }); if (!refresh) $("lCode").focus(); }
-  if ($("lGo")) $("lGo").addEventListener("click", () => { if (c && c.mode && c.mode !== "free") uolStart(c.mode); else home(); });
+  if ($("lGo")) $("lGo").addEventListener("click", () => { ltGo(c && c.mode || "free"); });
 }
 async function liveJoin() {
   const v = $("lCode").value.trim(), c = live.cur, d = getDb();
@@ -1847,6 +1847,30 @@ async function liveJoin() {
 }
 
 // ---------- teacher: live view for the board ----------
+// ---- live tasks: vocabulary, games, use of language ----
+const LTASKS = () => [
+  ["General", [["free", "All exercises and games"]]],
+  ["Vocabulary", [["voc", "Vocabulary: all exercises and games"], ["m_speed", "Speed round"], ...MODES.filter(m => m.id !== "cards" && m.id !== "list").map(m => ["m_" + m.id, m.name])]],
+  ["Games", [["games", "All games together"], ...GAMES.map(g => ["g_" + g.id, g.name])]],
+  ["Use of language", UMODES.map(m => [m.id, m.name])]
+];
+const ltName = id => { for (const [, l] of LTASKS()) { const x = l.find(y => y[0] === id); if (x) return x[1]; } return ""; };
+function gamesScreen() {
+  stopSpeed(); offRank(); stopGame(); mode = "games"; document.body.classList.remove("wide");
+  shell("Games", `<p class="note">Play any game. In a live lesson every right answer gives 2 XP for your team.</p><div class="grid" id="gtiles2"></div>`);
+  GAMES.forEach(g => { const b = document.createElement("button"); b.type = "button"; b.className = "tile";
+    b.innerHTML = `<span class="ic" style="background:${g.color}">${gsvg(g.id)}</span><b>${g.name}</b><span>${g.sub}</span>`;
+    b.addEventListener("click", () => openGame(g.id)); $("gtiles2").appendChild(b); });
+  window.scrollTo(0, 0);
+}
+function ltGo(id) {
+  if (id === "voc") { st.area = "voc"; save(); drawTop(); home(); }
+  else if (id === "games") gamesScreen();
+  else if (/^g_/.test(id)) openGame(id.slice(2));
+  else if (/^m_/.test(id)) { st.area = "voc"; save(); drawTop(); start(id.slice(2)); }
+  else if (UMODES.some(m => m.id === id)) uolStart(id);
+  else home();
+}
 function teacherHome() {
   stopSpeed(); offRank(); stopGame(); mode = "tHome"; document.body.classList.remove("wide");
   shell("Teacher", `<button class="tile wide big" type="button" id="tLive"><span class="ic" style="background:var(--coral)">${svg("live")}</span><span class="txt"><b>Live lesson</b><span>Teams, live score, view for the board</span></span></button>
@@ -1905,14 +1929,14 @@ function liveTeacher(refresh) {
     body = `<div class="tcode"><small>Lesson → code</small><b>${c.code}</b><span>${all.length} joined</span></div>
       <div class="lnames">${names}</div>
       <div class="row"><button class="btn" type="button" id="tNames">New team names</button><button class="btn" type="button" id="tDraw">${c.drawn ? "Draw teams again" : "Draw teams"}</button>
-      <label class="note">Task <select id="tMode" class="btn small"><option value="free">All exercises</option>${UMODES.map(m => `<option value="${m.id}" ${m.id === liveMode ? "selected" : ""}>${m.name}</option>`).join("")}</select></label>
+      <label class="note">Task <select id="tMode" class="btn small">${LTASKS().map(([grp, l]) => `<optgroup label="${grp}">${l.map(([id, nm]) => `<option value="${id}" ${id === liveMode ? "selected" : ""}>${nm}</option>`).join("")}</optgroup>`).join("")}</select></label>
       <label class="note">Time <select id="tDur" class="btn small">${[5, 10, 15, 20, 30, 0].map(m => `<option value="${m}" ${m === liveDur ? "selected" : ""}>${m ? m + " min" : "no limit"}</option>`).join("")}</select></label>
       <button class="btn go" type="button" id="tStart">Start challenge</button></div>
       ${c.drawn ? `<div class="tgrid">${teamCol("A")}${teamCol("B")}</div>` : ""}`;
   } else {
     const win = c.state === "ended" ? (t.A.xp === t.B.xp ? "It's a draw!" : (t.A.xp > t.B.xp ? TM().A.name : TM().B.name) + " win!") : "";
     body = `<div class="ttop">${c.state === "running" ? `<div class="tclock" id="ltTime">${c.ends ? leftStr() : "LIVE"}</div>` : `<div class="twin">${win}</div>`}
-      <span class="chip">Code ${c.code} · ${all.length} players${c.mode && c.mode !== "free" ? " · " + esc((UMODES.find(m => m.id === c.mode) || {}).name || "") : ""}</span>
+      <span class="chip">Code ${c.code} · ${all.length} players${c.mode && c.mode !== "free" ? " · " + esc(ltName(c.mode)) : ""}</span>${all.length && all[0].xp ? `<span class="chip" style="background:var(--sun);color:#1F1E1D">Leader: ${esc(all[0].name)} · ${all[0].xp} XP</span>` : ""}
       ${c.state === "running" ? `<button class="btn small" type="button" id="tPlus">+2 min</button><button class="btn small no" type="button" id="tStop">Stop</button>` : `<button class="btn small" type="button" id="tAgain">Continue</button><button class="btn small go" type="button" id="tNew">New session</button>`}</div>
       <div class="tgrid three">${teamCol("A")}${teamCol("B")}${indiv}</div>`;
   }
