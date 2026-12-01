@@ -142,6 +142,23 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .avopt .sw { width: 32px; height: 32px; border-radius: 50%; display: block; border: 1px solid rgba(0, 0, 0, .15); }
 .avmini { width: 34px; height: 34px; border-radius: 50%; flex: none; display: block; overflow: hidden; }
 .avmini.big { width: 54px; height: 54px; }
+.avopt.fr { flex-direction: column; gap: 2px; padding: 4px 6px; }
+.avopt.fr small { font-size: 11px; font-weight: 700; color: var(--soft); }
+.avopt.lock { opacity: .4; }
+.rank li[data-u] { cursor: pointer; }
+.prof { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.prof .pname { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1.1; }
+.prof .stats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.prof .avmini.ph.big { width: 120px; height: 120px; font-size: 54px; }
+.pframes { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.pframes svg { width: 34px; height: 34px; }
+.pframes .off { opacity: .22; }
+.prof .rank { text-align: left; }
+#lcloud { position: fixed; right: 20px; bottom: 24px; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
+#lcloud > div { display: flex; align-items: center; gap: 10px; background: var(--card); color: var(--ink); border: 3px solid var(--sun); border-radius: 999px; padding: 10px 24px 10px 12px; font-family: var(--display); font-weight: 700; font-size: clamp(18px, 2.2vw, 30px); box-shadow: 0 10px 30px rgba(0, 0, 0, .25); animation: lcl 4.2s ease forwards; }
+#lcloud small { font-size: .7em; color: var(--soft); font-weight: 700; }
+#lcloud .avmini { width: 40px; height: 40px; }
+@keyframes lcl { 0% { opacity: 0; transform: translateY(-14px) scale(.9); } 8% { opacity: 1; transform: none; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
 .avmini.ph { background: var(--bg2); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 700; color: var(--soft); }
 .avlv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .avlv div { background: var(--bg2); border-radius: 14px; padding: 6px 4px 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
@@ -476,15 +493,31 @@ let combo = 0, mode = "home", speed = null;
 // ---------- avatar: chooses boy/girl, grows with the level ----------
 const AV = {
   skin: ["#F7D7C1", "#EEBE94", "#D49B6A", "#A96C42", "#70442C"],
-  hairC: ["#2A2220", "#4B3022", "#7B4A28", "#D9AA55", "#B4502A", "#EBD3A7"],
-  col: ["#D97757", "#3D7EC2", "#4F8A3A", "#7D5BC4", "#2E9A93", "#D9A531"],
+  hairC: ["#2A2220", "#4B3022", "#7B4A28", "#D9AA55", "#B4502A", "#EBD3A7", "#9A9A9A", "#4A7FD0", "#E07BA6", "#4FA98A"],
+  col: ["#D97757", "#3D7EC2", "#4F8A3A", "#7D5BC4", "#2E9A93", "#D9A531", "#C8453A", "#E07BA6", "#3A3F4A", "#8FC6E8"],
   hairB: ["Short", "Spiky", "Curly", "Side part", "Buzz"],
   hairG: ["Long", "Ponytail", "Bun", "Curls", "Bob", "Braids"],
   glasses: ["None", "Sunglasses", "Glasses"],
   hat: ["None", "Cap", "Sun hat", "Beanie"],
+  eyes: ["Normal", "Happy", "Wink", "Big"],
+  mouth: ["Smile", "Big grin", "Smirk", "Surprised", "Tongue"],
+  extra: ["None", "Headphones", "Freckles", "Earrings"],
+  bg: ["var(--bg2)", "#FCE3D6", "#DCEBFA", "#E1F0D5", "#EADFF7", "#FFF0C2", "#D5EFEC", "#2B2F3A"],
   outfit: ["Hawaiian shirt and camera", "Backpack", "Explorer vest and map", "Jacket, scarf and compass", "Travel jacket and suitcase", "Cape and gold medal"]
 };
-const avDef = () => ({ g: "b", h: 0, hc: 1, sk: 1, gl: 0, hat: 0, c: 0 });
+const avDef = () => ({ g: "b", h: 0, hc: 1, sk: 1, gl: 0, hat: 0, c: 0, e: 0, m: 0, x: 0, bg: 0, f: 0 });
+const FRAMES = [{ n: "None", xp: 0 }, { n: "Bronze", xp: 100 }, { n: "Silver", xp: 300 }, { n: "Gold", xp: 600 }, { n: "Sunset", xp: 1000 }, { n: "Rainbow", xp: 1500 }, { n: "Legend", xp: 2500 }];
+function frameSVG(f, cx, cy, r, w) {
+  const ring = (col, ww = w, extra = "") => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="${ww}" ${extra}/>`;
+  if (f === 1) return ring("#B87333");
+  if (f === 2) return ring("#AEB6BF") + ring("#E8ECEF", w * 0.3);
+  if (f === 3) return ring("#E2B33C") + ring("#FFF3C4", w * 0.3);
+  if (f === 4) return ring("#D97757") + ring("#F2C14E", w * 0.5, `stroke-dasharray="${(r * 0.12).toFixed(1)} ${(r * 0.3).toFixed(1)}" stroke-linecap="round"`);
+  if (f === 5) return `<defs><linearGradient id="frb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5484D"/><stop offset=".25" stop-color="#F2C14E"/><stop offset=".5" stop-color="#4F8A3A"/><stop offset=".75" stop-color="#3D7EC2"/><stop offset="1" stop-color="#7D5BC4"/></linearGradient></defs>` + ring("url(#frb)");
+  if (f === 6) return ring("#E2B33C") + ring("#FFF3C4", w * 0.3) + [0, 60, 120, 180, 240, 300].map(d => { const x = cx + r * Math.cos(d * Math.PI / 180), y = cy + r * Math.sin(d * Math.PI / 180), q = w * 0.95, k = q * 0.32, p = (a, b) => (x + a).toFixed(1) + " " + (y + b).toFixed(1);
+    return `<path d="M${p(0, -q)} L${p(k, -k)} L${p(q, 0)} L${p(k, k)} L${p(0, q)} L${p(-k, k)} L${p(-q, 0)} L${p(-k, -k)} Z" fill="#FFF3C4" stroke="#B88A12" stroke-width="${(w * 0.16).toFixed(1)}"/>`; }).join("");
+  return "";
+}
 const avOf = a => Object.assign(avDef(), a || {});
 function shade(hex, f) { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255, m = x => Math.max(0, Math.min(255, Math.round(f < 0 ? x * (1 + f) : x + (255 - x) * f)));
   return "#" + [m(r), m(g), m(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
@@ -492,7 +525,18 @@ function avatarSVG(a, lv = 0, opt = {}) {
   a = avOf(a); lv = Math.max(0, Math.min(5, lv | 0));
   const S = AV.skin[a.sk] || AV.skin[1], H = AV.hairC[a.hc] || AV.hairC[1], C = AV.col[a.c] || AV.col[0], Cd = shade(C, -0.25), Hd = shade(H, -0.3), girl = a.g === "g";
   const o = [];
-  if (!opt.noBg) o.push(`<circle cx="60" cy="78" r="58" fill="${opt.bg || "var(--bg2)"}"/>`);
+  const fr = opt.noBg || !FRAMES[a.f] || (opt.xp != null && opt.xp < FRAMES[a.f].xp) ? 0 : a.f;
+  const EY = a.e === 1 ? `<path d="M44.5 57.5 Q49 51.5 53.5 57.5 M66.5 57.5 Q71 51.5 75.5 57.5" stroke="#2A2220" stroke-width="2.8" stroke-linecap="round" fill="none"/>`
+    : a.e === 2 ? `<ellipse cx="49" cy="56" rx="3.4" ry="4.4" fill="#2A2220"/><circle cx="50.2" cy="54.4" r="1.2" fill="#FFFFFF"/><path d="M66.5 55.5 Q71 59.5 75.5 55.5" stroke="#2A2220" stroke-width="2.8" stroke-linecap="round" fill="none"/>`
+    : a.e === 3 ? `<ellipse cx="49" cy="56" rx="4.6" ry="5.6" fill="#2A2220"/><ellipse cx="71" cy="56" rx="4.6" ry="5.6" fill="#2A2220"/><circle cx="50.6" cy="53.8" r="1.7" fill="#FFFFFF"/><circle cx="72.6" cy="53.8" r="1.7" fill="#FFFFFF"/><circle cx="47.6" cy="58" r=".9" fill="#FFFFFF"/><circle cx="69.6" cy="58" r=".9" fill="#FFFFFF"/>`
+    : `<ellipse cx="49" cy="56" rx="3.4" ry="4.4" fill="#2A2220"/><ellipse cx="71" cy="56" rx="3.4" ry="4.4" fill="#2A2220"/><circle cx="50.2" cy="54.4" r="1.2" fill="#FFFFFF"/><circle cx="72.2" cy="54.4" r="1.2" fill="#FFFFFF"/>`;
+  const MO = a.m === 1 ? `<path d="M50 65 Q60 78 70 65 Z" fill="#8A3B2E"/><path d="M52.5 66 L67.5 66 Q60 70.5 52.5 66 Z" fill="#FFFFFF"/>`
+    : a.m === 2 ? `<path d="M53 68 Q62 70.5 68 64" stroke="#8A3B2E" stroke-width="2.6" stroke-linecap="round" fill="none"/>`
+    : a.m === 3 ? `<ellipse cx="60" cy="68.5" rx="3.4" ry="4.2" fill="#8A3B2E"/>`
+    : a.m === 4 ? `<path d="M50 65 Q60 78 70 65 Z" fill="#8A3B2E"/><path d="M56 70 Q60 79 64 70 Z" fill="#F08F8F"/>`
+    : `<path d="M52 66 Q60 73 68 66" stroke="#8A3B2E" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
+  if (!opt.noBg) o.push(`<circle cx="60" cy="78" r="58" fill="${opt.bg || AV.bg[a.bg] || "var(--bg2)"}"/>`);
+  if (fr && !opt.head) o.push(frameSVG(fr, 60, 78, 55.5, 5));
   // things behind the figure
   if (lv === 5) o.push(`<path d="M34 104 C20 120 16 140 18 150 L102 150 C104 140 100 120 86 104 Z" fill="${Cd}"/>`);
   if (lv === 1) o.push(`<rect x="27" y="100" width="66" height="44" rx="14" fill="#7A5A3C"/><rect x="33" y="96" width="54" height="14" rx="7" fill="#8E6B49"/>`);
@@ -530,10 +574,10 @@ function avatarSVG(a, lv = 0, opt = {}) {
     <g fill="#F2C14E"><path d="M16 34 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M100 22 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/><path d="M104 66 l1.3 3.2 3.2 1.3 -3.2 1.3 -1.3 3.2 -1.3 -3.2 -3.2 -1.3 3.2 -1.3z"/></g>`);
   // head
   hd.push(`<circle cx="31" cy="56" r="6" fill="${S}"/><circle cx="89" cy="56" r="6" fill="${S}"/><circle cx="60" cy="52" r="30" fill="${S}"/>`);
-  hd.push(`<ellipse cx="49" cy="56" rx="3.4" ry="4.4" fill="#2A2220"/><ellipse cx="71" cy="56" rx="3.4" ry="4.4" fill="#2A2220"/><circle cx="50.2" cy="54.4" r="1.2" fill="#FFFFFF"/><circle cx="72.2" cy="54.4" r="1.2" fill="#FFFFFF"/>
+  hd.push(`${EY}
     <path d="M44 47 Q49 44 54 47 M66 47 Q71 44 76 47" stroke="${Hd}" stroke-width="2.4" stroke-linecap="round" fill="none"/>
     <circle cx="42" cy="65" r="4.5" fill="#F08F8F" opacity=".35"/><circle cx="78" cy="65" r="4.5" fill="#F08F8F" opacity=".35"/>
-    <path d="M52 66 Q60 73 68 66" stroke="#8A3B2E" stroke-width="2.6" stroke-linecap="round" fill="none"/>`);
+    ${MO}`);
   // front hair
   const hp = d => `<path d="${d}" fill="${H}"/>`;
   if (!girl) {
@@ -559,21 +603,45 @@ function avatarSVG(a, lv = 0, opt = {}) {
   if (a.hat === 1) hd.push(`<path d="M29 40 C29 20 43 12 60 12 C77 12 91 20 91 40 Z" fill="${C}"/><path d="M60 40 C74 38 92 38 102 44 C96 48 74 46 60 44 Z" fill="${Cd}"/><circle cx="60" cy="13" r="3" fill="${Cd}"/><path d="M60 13 L60 40" stroke="${Cd}" stroke-width="1.5" opacity=".6"/>`);
   if (a.hat === 2) hd.push(`<ellipse cx="60" cy="36" rx="46" ry="9" fill="#E3C27A"/><path d="M36 36 C36 16 46 10 60 10 C74 10 84 16 84 36 Z" fill="#E8CB88"/><path d="M36 30 C50 33 70 33 84 30 L84 35 C70 38 50 38 36 35 Z" fill="${C}"/>`);
   if (a.hat === 3) hd.push(`<path d="M29 42 C27 18 43 10 60 10 C77 10 93 18 91 42 Z" fill="${C}"/><rect x="27" y="36" width="66" height="11" rx="5" fill="${Cd}"/><circle cx="60" cy="8" r="7" fill="#FFFFFF"/>`);
+  if (a.x === 1) hd.push(`<path d="M28 50 C26 10 94 10 92 50" fill="none" stroke="#2E2E2E" stroke-width="5" stroke-linecap="round"/><rect x="21" y="44" width="13" height="25" rx="6.5" fill="${C}"/><rect x="86" y="44" width="13" height="25" rx="6.5" fill="${C}"/>`);
+  if (a.x === 2) hd.push([[42, 62], [46.5, 64.5], [39.5, 65.5], [78, 62], [73.5, 64.5], [80.5, 65.5]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.2" fill="${shade(S, -0.35)}"/>`).join(""));
+  if (a.x === 3) hd.push(`<circle cx="30.5" cy="63" r="2.8" fill="#F2C14E" stroke="#B88A12" stroke-width=".8"/><circle cx="89.5" cy="63" r="2.8" fill="#F2C14E" stroke="#B88A12" stroke-width=".8"/>`);
   o.push(`<g transform="translate(0 7)">${hd.join("")}</g>`);
   const vb = opt.head ? "22 14 76 76" : "0 0 120 150";
-  return `<svg class="${opt.cls || "avatar"}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${opt.head ? `<defs><clipPath id="hc"><circle cx="60" cy="52" r="38"/></clipPath></defs><g clip-path="url(#hc)">` : ""}${o.join("")}${opt.head ? "</g>" : ""}</svg>`;
+  return `<svg class="${opt.cls || "avatar"}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${opt.head ? `<defs><clipPath id="hc"><circle cx="60" cy="52" r="38"/></clipPath></defs><g clip-path="url(#hc)">` : ""}${o.join("")}${opt.head ? "</g>" + (fr ? frameSVG(fr, 60, 52, 36, 4) : "") : ""}</svg>`;
 }
 
 const PEN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>`;
 const avLevel = () => Math.min(LEVELS.length - 1, Math.floor((st.xp || 0) / XP_PER_LEVEL));
 function avHero() {
-  return st.av ? `<button class="avbtn" type="button" data-av="1" aria-label="Change your avatar">${avatarSVG(st.av, avLevel())}<span class="avpen">${PEN}</span></button>`
+  return st.av ? `<button class="avbtn" type="button" data-av="1" aria-label="Change your avatar">${avatarSVG(st.av, avLevel(), { xp: st.xp })}<span class="avpen">${PEN}</span></button>`
     : `<button class="avbtn new" type="button" data-av="1"><span class="avnew">+</span><small>Create your avatar</small></button>`;
 }
 function avCalm() { return `<section class="hero calmonly">${avHero()}<div class="lvl"><div class="name">Your traveller</div><div class="meta">Tap to change your look.</div></div></section>`; }
 function bindAv() { document.querySelectorAll("[data-av]").forEach(b => b.addEventListener("click", avScreen)); }
 function avMini(av, xp, name) {
-  return av ? avatarSVG(av, Math.min(LEVELS.length - 1, Math.floor((xp || 0) / XP_PER_LEVEL)), { head: true, cls: "avmini" }) : `<span class="avmini ph">${esc(String(name || "?").charAt(0).toUpperCase())}</span>`;
+  return av ? avatarSVG(av, Math.min(LEVELS.length - 1, Math.floor((xp || 0) / XP_PER_LEVEL)), { head: true, cls: "avmini", xp: xp || 0 }) : `<span class="avmini ph">${esc(String(name || "?").charAt(0).toUpperCase())}</span>`;
+}
+function profileScreen(id) {
+  const u = rankData[id]; if (!u) return;
+  mode = "profile"; offRank(); stopSpeed();
+  const xp = u.xp || 0, lv = Math.min(LEVELS.length - 1, Math.floor(xp / XP_PER_LEVEL)), mine = !!(me && id === me.id);
+  const av = u.av ? avatarSVG(u.av, lv, { xp }) : `<span class="avmini ph big">${esc(String(u.name || "?").charAt(0).toUpperCase())}</span>`;
+  let body;
+  if (u.calm && !mine && !teacher) body = `<p class="note center">${esc(u.name)} is practising without ranking right now.</p>`;
+  else {
+    let known = 0; try { known = Object.values(JSON.parse(u.lvlJ || "{}")).filter(v => v >= 3).length; } catch (e) {}
+    const sn = streakNow(u), rows = [...TABS.slice(1), ...UTABS, ...GTABS].map(t => [t.name, t.val(u), t.fmt]).filter(r => r[1] > 0);
+    body = `<p class="note center">Level ${lv + 1} · ${LEVELS[lv]}</p>
+      <div class="stats"><span class="chip">${xp} XP</span><span class="chip">${known}/${WORDS.length} words</span>${sn ? `<span class="chip">${sn} ${sn === 1 ? "day" : "days"} in a row</span>` : ""}</div>
+      <div class="pframes">${FRAMES.slice(1).map((F, i) => `<svg viewBox="0 0 44 44" class="${xp >= F.xp ? "" : "off"}"><title>${F.n} · ${F.xp} XP</title>${frameSVG(i + 1, 22, 22, 16, 4)}</svg>`).join("")}</div>`
+      + (rows.length ? `<div class="sec" style="align-self:stretch;text-align:left">Records</div><ol class="rank" style="align-self:stretch">${rows.map(r => `<li><span class="nm">${r[0]}</span><span class="vl">${r[2](r[1])}</span></li>`).join("")}</ol>` : `<p class="note center">No records yet.</p>`);
+  }
+  shell("Profile", `<div class="prof"><div class="avstage">${av}</div><div class="pname">${esc(u.name)}${mine ? " <small>(you)</small>" : ""}</div>${body}</div>
+    <div class="row"><button class="btn go" type="button" id="pBack">Back to ranking</button></div>`);
+  $("back").replaceWith($("back").cloneNode(true)); $("back").addEventListener("click", rankScreen);
+  $("pBack").addEventListener("click", rankScreen);
+  window.scrollTo(0, 0);
 }
 function avScreen() {
   mode = "avatar"; stopAuto(); const a = avOf(st.av), lv = avLevel();
@@ -581,7 +649,7 @@ function avScreen() {
   const head = p => avatarSVG(Object.assign({}, a, p), lv, { head: true, cls: "avmini big", noBg: true });
   const sw = (k, arr) => arr.map((c, i) => opt(k, i, `<span class="sw" style="background:${c}"></span>`, "Colour " + (i + 1))).join("");
   const hairs = a.g === "g" ? AV.hairG : AV.hairB;
-  shell("Your avatar", `<div class="avstage">${avatarSVG(a, lv)}</div>
+  shell("Your avatar", `<div class="avstage">${avatarSVG(a, lv, { xp: st.xp })}</div>
     <div class="avsec">I am a</div><div class="avrow">${opt("g", "b", "Boy", "Boy", " txt")}${opt("g", "g", "Girl", "Girl", " txt")}</div>
     <div class="avsec">Hair</div><div class="avrow">${hairs.map((n, i) => opt("h", i, head({ h: i, hat: 0, gl: 0 }), n)).join("")}</div>
     <div class="avsec">Hair colour</div><div class="avrow">${sw("hc", AV.hairC)}</div>
@@ -589,6 +657,12 @@ function avScreen() {
     <div class="avsec">Glasses</div><div class="avrow">${AV.glasses.map((n, i) => opt("gl", i, head({ gl: i, hat: 0 }), n)).join("")}</div>
     <div class="avsec">Hat</div><div class="avrow">${AV.hat.map((n, i) => opt("hat", i, head({ hat: i }), n)).join("")}</div>
     <div class="avsec">Colour</div><div class="avrow">${sw("c", AV.col)}</div>
+    <div class="avsec">Eyes</div><div class="avrow">${AV.eyes.map((n, i) => opt("e", i, head({ e: i, hat: 0, gl: 0 }), n)).join("")}</div>
+    <div class="avsec">Mouth</div><div class="avrow">${AV.mouth.map((n, i) => opt("m", i, head({ m: i, hat: 0, gl: 0 }), n)).join("")}</div>
+    <div class="avsec">Extras</div><div class="avrow">${AV.extra.map((n, i) => opt("x", i, head({ x: i, hat: 0 }), n)).join("")}</div>
+    <div class="avsec">Background</div><div class="avrow">${sw("bg", AV.bg)}</div>
+    <div class="pz"><div class="avsec">Frame</div><div class="avrow" style="margin-top:12px">${FRAMES.map((F, i) => `<button type="button" class="avopt fr${a.f === i ? " on" : ""}${st.xp < F.xp ? " lock" : ""}" data-k="f" data-v="${i}" ${st.xp < F.xp ? "disabled" : ""} title="${F.n}"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">${i ? frameSVG(i, 22, 22, 16, 4) : `<circle cx="22" cy="22" r="16" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="3 4"/>`}</svg><small>${F.xp ? F.xp + " XP" : "None"}</small></button>`).join("")}</div>
+    <p class="note" style="margin-top:8px">${(nf => nf ? `Next frame: ${nf.n} at ${nf.xp} XP. You have ${st.xp} XP.` : "You have unlocked all frames.")(FRAMES.find(F => F.xp > st.xp))}</p></div>
     <div class="avsec">Your outfit grows with you</div>
     <div class="avlv">${LEVELS.map((n, i) => `<div class="${i > lv ? "lock" : ""}" title="${esc(AV.outfit[i])}">${avatarSVG(a, i)}<b>${n}</b><small>${i === lv ? "now" : i < lv ? "done" : "Level " + (i + 1)}</small></div>`).join("")}</div>
     <div class="row"><button class="btn go" type="button" id="avDone">Done</button></div>`);
@@ -913,7 +987,7 @@ function getDb() {
 }
 function payload() {
   const wk = weekKey();
-  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, t: Date.now() };
+  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, t: Date.now() };
 }
 function scheduleSync() {
   if (!me) return;
@@ -1030,9 +1104,10 @@ function drawRank() {
     if (r.v !== prev) { place = i + 1; prev = r.v; }
     const medal = r.v > 0 && place <= 3 ? ` m${place}` : "";
     const tools = teacher ? `<span class="tt"><button class="btn small" type="button" data-pin="${esc(r.id)}">PIN reset</button><button class="btn small no" type="button" data-del="${esc(r.id)}">Delete</button></span>` : "";
-    return `<li class="${me && r.id === me.id ? "me" : ""}"><span class="pl${medal}">${place}</span>${avMini(r.u.av, r.u.xp, r.name)}<span class="nm">${esc(r.name)}${r.bad ? " <small>(hidden: blocked name)</small>" : ""}${me && r.id === me.id ? " <small>(you)</small>" : ""}</span><span class="vl">${t.fmt(r.v)}</span>${tools}</li>`;
+    return `<li class="${me && r.id === me.id ? "me" : ""}" data-u="${esc(r.id)}" title="Show profile"><span class="pl${medal}">${place}</span>${avMini(r.u.av, r.u.xp, r.name)}<span class="nm">${esc(r.name)}${r.bad ? " <small>(hidden: blocked name)</small>" : ""}${me && r.id === me.id ? " <small>(you)</small>" : ""}</span><span class="vl">${t.fmt(r.v)}</span>${tools}</li>`;
   }).join("") || `<li class="note">Nobody is here yet.</li>`;
   $("rankNote").textContent = t.uol ? `${t.name}: all points so far. Right without tip = full points, with tip = fewer points.` : t.game ? `${t.name}: ${t.low ? "fastest time" : "best score"}. Games do not give XP.` : rankTab === "week" ? "The weekly ranking starts again every Monday." : rankTab === "streak" ? "Days in a row with at least one right answer." : rankTab === "speed" ? "Best score in the 60-second speed round." : "All XP you have collected.";
+  list.querySelectorAll("li[data-u]").forEach(li => li.addEventListener("click", e => { if (e.target.closest("button")) return; profileScreen(li.dataset.u); }));
   if (teacher) {
     list.querySelectorAll("[data-pin]").forEach(b => b.addEventListener("click", () => { getDb().ref(ROOT + "/users/" + b.dataset.pin + "/pin").remove(); b.textContent = "PIN removed"; b.disabled = true; }));
     list.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => {
@@ -1909,18 +1984,38 @@ function liveDuties() {
     }
   }
 }
+let lcPrev = null; const lcSeen = {};
+function cloud(html, color) {
+  let box = $("lcloud"); if (!box) { box = document.createElement("div"); box.id = "lcloud"; document.body.appendChild(box); }
+  while (box.children.length >= 3) box.firstChild.remove();
+  const el = document.createElement("div"); if (color) el.style.borderColor = color; el.innerHTML = html; box.appendChild(el);
+  setTimeout(() => el.remove(), 4300);
+}
+function liveClouds(c, all, t) {
+  if (!c || c.state !== "running") { lcPrev = null; return; }
+  const rank = {}; all.forEach((r, i) => { rank[r.id] = i + 1; });
+  const lead = t.A.xp === t.B.xp ? "" : t.A.xp > t.B.xp ? "A" : "B";
+  if (lcPrev && lcPrev.id === c.id) {
+    all.forEach((r, i) => { const was = lcPrev.rank[r.id], is = i + 1;
+      if (r.xp > 0 && was && is < was && (is <= 5 || was - is >= 3) && Date.now() - (lcSeen[r.id] || 0) > 8000) { lcSeen[r.id] = Date.now();
+        cloud(`${r.av ? avatarSVG(r.av, r.lv, { head: true, cls: "avmini" }) : ""}<span>${esc(r.name)} <small>${is === 1 ? "takes the lead!" : "is now #" + is}</small></span>`, TM()[r.team] ? TM()[r.team].color : ""); } });
+    if (lead && lcPrev.lead && lead !== lcPrev.lead) cloud(`<span>${esc(TM()[lead].name)} <small>take the lead!</small></span>`, TM()[lead].color);
+  }
+  lcPrev = { id: c.id, rank, lead: lead || (lcPrev && lcPrev.id === c.id ? lcPrev.lead : "") };
+}
 function liveTeacher(refresh) {
   if (refresh && mode !== "liveT") return;
   if (!refresh) { stopSpeed(); offRank(); stopGame(); }
   mode = "liveT"; document.body.classList.add("wide"); liveWatch();
   const c = live.cur, { t, all } = teamStats();
+  liveClouds(c, all, t);
   const names = all.map(r => `<span class="lname" style="${TM()[r.team] ? "background:" + TM()[r.team].color + ";color:#fff;border-color:transparent" : ""}">${esc(r.name)}</span>`).join("") || `<span class="note">Nobody has joined yet.</span>`;
   const teamCol = k => { const tm = TM()[k], s = t[k], max = Math.max(1, t.A.xp, t.B.xp);
     return `<div class="tcol"><div class="thead" style="background:${tm.color}"><span class="temoji">${tm.emoji}</span><span>${tm.name.replace(tm.emoji + " ", "")}</span><b>${s.xp}</b><small>XP · ${s.n} ${s.n === 1 ? "player" : "players"}${s.n ? " · Ø " + Math.round(s.xp / s.n) + " per player" : ""}</small></div>
       <div class="tbar"><i style="width:${s.xp / max * 100}%;background:${tm.color}"></i></div>
       <ol class="tlist">${s.list.map(r => `<li><span>${r.av ? avatarSVG(r.av, r.lv, { head: true, cls: "avmini" }) : ""}${esc(r.name)}</span><b>${r.xp}</b></li>`).join("")}</ol></div>`; };
-  const indiv = `<div class="tcol"><div class="thead dark"><span>Individual ranking</span><b>${all.length}</b><small>players</small></div>
-    <ol class="tlist">${all.slice(0, 12).map((r, i) => `<li><span><span class="tdot" style="background:${TM()[r.team] ? TM()[r.team].color : "var(--line)"}"></span>${i + 1}. ${r.av ? avatarSVG(r.av, r.lv, { head: true, cls: "avmini" }) : ""}${esc(r.name)}</span><b>${r.xp}</b></li>`).join("")}</ol></div>`;
+  const indiv = `<div class="tcol"><div class="thead dark"><span>Top 5</span><b>${all.length}</b><small>players</small></div>
+    <ol class="tlist">${all.slice(0, 5).map((r, i) => `<li><span><span class="tdot" style="background:${TM()[r.team] ? TM()[r.team].color : "var(--line)"}"></span>${i + 1}. ${r.av ? avatarSVG(r.av, r.lv, { head: true, cls: "avmini" }) : ""}${esc(r.name)}</span><b>${r.xp}</b></li>`).join("")}</ol></div>`;
   let body;
   if (!c || c.state === "ended" && !all.length) {
     body = `<div class="lwait"><b>Start a live session</b><span>The students choose “Lesson” in the app and type in the code from the board.</span></div>
