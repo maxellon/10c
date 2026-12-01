@@ -2014,8 +2014,8 @@ function liveTeacher(refresh) {
     return `<div class="tcol"><div class="thead" style="background:${tm.color}"><span class="temoji">${tm.emoji}</span><span>${tm.name.replace(tm.emoji + " ", "")}</span><b>${s.xp}</b><small>XP · ${s.n} ${s.n === 1 ? "player" : "players"}${s.n ? " · Ø " + Math.round(s.xp / s.n) + " per player" : ""}</small></div>
       <div class="tbar"><i style="width:${s.xp / max * 100}%;background:${tm.color}"></i></div>
       <ol class="tlist">${s.list.map(r => `<li><span>${r.av ? avatarSVG(r.av, r.lv, { head: true, cls: "avmini" }) : ""}${esc(r.name)}</span><b>${r.xp}</b></li>`).join("")}</ol></div>`; };
-  const indiv = `<div class="tcol"><div class="thead dark"><span>Top 5</span><b>${all.length}</b><small>players</small></div>
-    <ol class="tlist">${all.slice(0, 5).map((r, i) => `<li><span><span class="tdot" style="background:${TM()[r.team] ? TM()[r.team].color : "var(--line)"}"></span>${i + 1}. ${r.av ? avatarSVG(r.av, r.lv, { head: true, cls: "avmini" }) : ""}${esc(r.name)}</span><b>${r.xp}</b></li>`).join("")}</ol></div>`;
+  const indiv = `<div class="tcol"><div class="thead dark"><span>Individual ranking</span><b>${all.length}</b><small>players</small></div>
+    <ol class="tlist">${all.slice(0, 12).map((r, i) => `<li><span><span class="tdot" style="background:${TM()[r.team] ? TM()[r.team].color : "var(--line)"}"></span>${i + 1}. ${r.av ? avatarSVG(r.av, r.lv, { head: true, cls: "avmini" }) : ""}${esc(r.name)}</span><b>${r.xp}</b></li>`).join("")}</ol></div>`;
   let body;
   if (!c || c.state === "ended" && !all.length) {
     body = `<div class="lwait"><b>Start a live session</b><span>The students choose “Lesson” in the app and type in the code from the board.</span></div>
