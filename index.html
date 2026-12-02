@@ -1047,6 +1047,31 @@ async function flushSync(now) {
   } catch (e) { return; }
   if (me !== who) return;
   ref.update(payload()).catch(() => {});
+  histSave(d, who.id);
+}
+// Daily backup of every player: the best state of each day is kept for 30 days. The teacher can restore a day under Manage ranking.
+let histT = 0, histClean = false;
+function histSave(d, id) {
+  if (Date.now() - histT < 60000) return; histT = Date.now();
+  const n = new Date(), day = n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0"), p = payload();
+  const ref = d.ref(ROOT + "/hist/" + id + "/" + day);
+  ref.get().then(s => { const o = s.val(); if (!o || (p.xp || 0) >= (o.xp || 0)) ref.set({ name: p.name, xp: p.xp, best: p.best, days: p.days, last: p.last, wk: p.wk, wxp: p.wxp, games: p.games, uol: p.uol, lvlJ: p.lvlJ, t: p.t }).catch(() => {}); }).catch(() => {});
+  if (!histClean) { histClean = true; d.ref(ROOT + "/hist/" + id).get().then(s => { const keys = Object.keys(s.val() || {}).sort(); keys.slice(0, Math.max(0, keys.length - 30)).forEach(k => d.ref(ROOT + "/hist/" + id + "/" + k).remove().catch(() => {})); }).catch(() => {}); }
+}
+function histScreen(id) {
+  mode = "hist"; offRank(); const u = rankData[id] || {};
+  shell("History", `<p class="note">Daily backups of ${esc(u.name || id)}. Restore brings back the state of that day. Higher values on the student’s device stay.</p>
+    <ol class="rank" id="hList"><li class="note">Loading …</li></ol><div class="row"><button class="btn" type="button" id="hBack">Back to ranking</button></div>`);
+  $("back").replaceWith($("back").cloneNode(true)); $("back").addEventListener("click", rankScreen); $("hBack").addEventListener("click", rankScreen);
+  const d = getDb(); if (!d) { $("hList").innerHTML = `<li class="note">No connection.</li>`; return; }
+  d.ref(ROOT + "/hist/" + id).get().then(s => { const v = s.val() || {}, days = Object.keys(v).sort().reverse(); if (!$("hList")) return;
+    $("hList").innerHTML = days.map(k => `<li><span class="nm">${esc(k)}</span><span class="vl">${v[k].xp || 0} XP</span><span class="tt"><button class="btn small" type="button" data-rs="${esc(k)}">Restore</button></span></li>`).join("") || `<li class="note">No backups yet.</li>`;
+    $("hList").querySelectorAll("[data-rs]").forEach(b => b.addEventListener("click", () => {
+      if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Sure? Restore"; return; }
+      const o = v[b.dataset.rs];
+      d.ref(ROOT + "/users/" + id).update({ xp: o.xp || 0, best: o.best || 0, days: o.days || 0, last: o.last || "", wk: o.wk || "", wxp: o.wxp || 0, games: o.games || {}, uol: o.uol || {}, lvlJ: o.lvlJ || "{}", t: Date.now() }).then(() => { b.textContent = "Restored"; b.disabled = true; }).catch(() => { b.textContent = "Did not work"; });
+    }));
+  }).catch(() => { if ($("hList")) $("hList").innerHTML = `<li class="note">Not reachable right now.</li>`; });
 }
 function merge(a, b) {
   const wk = weekKey(), out = Object.assign({}, a);
@@ -1134,12 +1159,13 @@ function drawRank() {
   list.innerHTML = rows.map((r, i) => {
     if (r.v !== prev) { place = i + 1; prev = r.v; }
     const medal = r.v > 0 && place <= 3 ? ` m${place}` : "";
-    const tools = teacher ? `<span class="tt"><button class="btn small" type="button" data-pin="${esc(r.id)}">PIN reset</button><button class="btn small no" type="button" data-del="${esc(r.id)}">Delete</button></span>` : "";
+    const tools = teacher ? `<span class="tt"><button class="btn small" type="button" data-hist="${esc(r.id)}">History</button><button class="btn small" type="button" data-pin="${esc(r.id)}">PIN reset</button><button class="btn small no" type="button" data-del="${esc(r.id)}">Delete</button></span>` : "";
     return `<li class="${me && r.id === me.id ? "me" : ""}" data-u="${esc(r.id)}" title="Show profile"><span class="pl${medal}">${place}</span>${avMini(r.u.av, r.u.xp, r.name)}<span class="nm">${esc(r.name)}${r.bad ? " <small>(hidden: blocked name)</small>" : ""}${me && r.id === me.id ? " <small>(you)</small>" : ""}</span><span class="vl">${t.fmt(r.v)}</span>${tools}</li>`;
   }).join("") || `<li class="note">Nobody is here yet.</li>`;
   $("rankNote").textContent = t.uol ? `${t.name}: all points so far. Right without tip = full points, with tip = fewer points.` : t.game ? `${t.name}: ${t.low ? "fastest time" : "best score"}. Games do not give XP.` : rankTab === "week" ? "The weekly ranking starts again every Monday." : rankTab === "streak" ? "Days in a row with at least one right answer." : rankTab === "speed" ? "Best score in the 60-second speed round." : "All XP you have collected.";
   list.querySelectorAll("li[data-u]").forEach(li => li.addEventListener("click", e => { if (e.target.closest("button")) return; profileScreen(li.dataset.u); }));
   if (teacher) {
+    list.querySelectorAll("[data-hist]").forEach(b => b.addEventListener("click", () => histScreen(b.dataset.hist)));
     list.querySelectorAll("[data-pin]").forEach(b => b.addEventListener("click", () => { getDb().ref(ROOT + "/users/" + b.dataset.pin + "/pin").remove(); b.textContent = "PIN removed"; b.disabled = true; }));
     list.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => {
       if (b.dataset.sure) getDb().ref(ROOT + "/users/" + b.dataset.del).remove(); else { b.dataset.sure = "1"; b.textContent = "Sure? Delete"; }
