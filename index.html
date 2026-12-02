@@ -709,6 +709,17 @@ button.pat { cursor: pointer; }
 .avstage.avz .avatar, .avstage.avz .avatar.full { max-width: 100%; }
 .tabs.avtabs { flex-wrap: wrap; justify-content: center; }
 .avtabs .tab { font-size: 13px; padding: 9px 10px; }
+.hsline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 12.5px; font-weight: 700; color: var(--soft); margin: -4px 0 4px; }
+.hsline i { font-style: normal; opacity: .6; }
+.hsline span { padding: 3px 8px; border-radius: 99px; background: var(--bg2); }
+.hsline span.on { color: var(--ink); }
+.hsline span.now { background: var(--coral); color: var(--coral-ink); }
+.tabs.shoptabs { flex-wrap: wrap; justify-content: center; }
+.shoptabs .tab { font-size: 13px; padding: 8px 10px; }
+.shoptabs .tab small { opacity: .6; font-weight: 600; }
+.pet2.tabs { align-self: center; }
+.pet2.row { justify-content: center; }
+.setopt:disabled { opacity: .4; cursor: default; border-style: dashed; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -926,7 +937,7 @@ let st = load();
 const SETIDS = () => ["unit", ...TOPICS.map((_, i) => "t" + i)];
 function setsOn() {
   if (st.set) { if (!st.sets) st.sets = /^t\d+$/.test(st.set) ? [st.set] : st.set === "all" ? TOPICS.map((_, i) => "t" + i) : null; st.set = null; }
-  const all = SETIDS(), on = Array.isArray(st.sets) ? st.sets.filter(x => all.includes(x)) : []; return on.length ? on : all;
+  const all = SETIDS(), on = Array.isArray(st.sets) ? st.sets.filter(x => all.includes(x)) : []; return topicFilter(on.length ? on : all, all);
 }
 function setWords() {
   if (!topicsOpen()) WORDS = UNITW;
@@ -1197,11 +1208,12 @@ const walChip = () => `<span class="chip wal" data-x="wallet" role="button" titl
 function shopScreen(focus) {
   if (ltBlock("shop")) return;
   mode = "shop"; stopSpeed(); stopAuto(); offRank();
-  const items = SHOP.filter(it => (shopLive(it) || owns(it.id)) && !(it.hide && it.hide())).sort((a, b) => a.p - b.p || a.n.localeCompare(b.n));
+  if (focus) { const fi = SHOP.find(x => x.id === focus); if (fi && shopTab !== "all") shopTab = shopCat(fi); }
+  const items = SHOP.filter(shopCatOk).filter(it => (shopLive(it) || owns(it.id)) && !(it.hide && it.hide())).sort((a, b) => a.p - b.p || a.n.localeCompare(b.n));
   shell("XP shop", `<div class="hwcard wallet"><span class="wic">${WALI}</span><div class="wmain"><small>Your wallet</small><b>${wallet()} XP</b></div><div class="wsum"><span>Collected: ${st.xp} XP</span><span>Spent: ${st.spent || 0} XP</span>${giftIn() ? `<span>Gifts: +${giftIn()} XP</span>` : ""}</div></div>
     <p class="note">Shopping costs XP from your wallet. Your ranking and your level keep all your XP.</p>
     <details class="shophelp"><summary>More about the shop</summary><ul><li>The cheapest things come first.</li><li>Limited items are only here for a short time. What you buy stays yours.</li><li>Many things are free when you reach a higher level.</li><li>Locked clothes, frames and pet things can be unlocked early: look for the price on them.</li><li>${hobTxt()}</li></ul></details>
-    <div class="shopgrid">${items.map(it => { const own = owns(it.id), can = wallet() >= it.p && !(it.need > lvOf(st.xp));
+    ${shopTabs()}<div class="shopgrid">${items.map(it => { const own = owns(it.id), can = wallet() >= it.p && !(it.need > lvOf(st.xp));
       return `<div class="shopit${own ? " own" : ""}${focus === it.id ? " focus" : ""}" id="si_${it.id}">${shopPic(it)}<b>${esc(it.n)}</b>${it.until ? `<span class="ltd">Limited · until ${dueTxt(it.until)}</span>` : ""}${it.lv != null && !own ? `<span class="ltd free">Free from level ${it.lv + 1}</span>` : ""}${!own && it.need > lvOf(st.xp) ? `<span class="ltd need">From level ${it.need + 1}</span>` : ""}${it.rep && partyOn(st) ? `<span class="ltd free">Running until ${dueTxt(st.party)}, ${clockTxt(st.party)}</span>` : ""}${it.th && it.th.includes(myTh()) ? `<span class="ltd hob">For ${esc(hobNm())} fans</span>` : ""}
         ${own ? `<button class="btn small" type="button" data-wear="${it.id}">${it.k === "tagx" ? "Show this tag" : it.k === "key" ? "Open my house" : it.k === "nc" ? "Use it" : it.k === "car" ? "Park it" : it.k === "hm" ? "Put it out" : it.k === "joke" ? "Admire it" : "Wear it"}</button>` : `<button class="btn small${can ? " go" : ""}" type="button" data-buy="${it.id}" ${can ? "" : "disabled"}>${buyAsk === it.id ? "Sure? Buy for " : ""}${it.p} XP</button>`}</div>`; }).join("")}</div>`);
   document.querySelectorAll("[data-buy]").forEach(b => b.addEventListener("click", () => shopBuy(b.dataset.buy)));
@@ -1348,6 +1360,7 @@ function avatarSVG(a, lv = 0, opt = {}) {
   o.push(girl ? `<path d="M50 100 C52 108 68 108 70 100" fill="${shade(S, -0.08)}"/>` : `<path d="M51 100 L60 110 L69 100 Z" fill="${shade(S, -0.08)}"/>`);
   if (thm) o.push(thm.f(tl, { C: KC, S, girl }));
   else if (own) o.push((a.tp | 0) >= 10 ? topSVG2(a, body, girl) + (a.br ? ((a.br | 0) >= 9 ? printSVG2(a.br | 0, 71, 115) : (a.br | 0) < 7 ? printSVG(a.br | 0, 71, 115, "#FFFFFF") : "") : "") : topSVG(a, body, girl) + ((a.br | 0) >= 9 ? printSVG2(a.br | 0, (a.tp | 0) === 8 || (a.tp | 0) === 9 ? 74 : 71, 115) : ""));
+  if (own) o.push(patSVG(a, body, girl));
   // level details
   if (!own && lv === 0) {
     o.push([[40, 122], [50, 138], [76, 118], [82, 136], [44, 146], [70, 146]].map(([x, y]) => `<g fill="#FFFFFF" opacity=".85"><circle cx="${x}" cy="${y - 3}" r="2.4"/><circle cx="${x + 3}" cy="${y}" r="2.4"/><circle cx="${x}" cy="${y + 3}" r="2.4"/><circle cx="${x - 3}" cy="${y}" r="2.4"/></g><circle cx="${x}" cy="${y}" r="1.6" fill="#F2C14E"/>`).join(""));
@@ -1465,6 +1478,7 @@ function avScreen() {
     <p class="note">${a.ow === 1 ? "You choose every piece. Your level outfit is still there: switch back at any time." : `Your level outfit now: ${esc(TRK[a.th] ? lvName(lv, a.th) : AV.outfit[Math.min(lv, 5)])}. It changes with your level. Choose “My own clothes” to put together your own look.`}</p>
     ${a.ow === 1 ? `<div class="avsec">Top</div><div class="avrow">${TOPS.map((t, i) => lopt("tp", i, th({ tp: i, br: 0, gd: 0 }, "18 92 84 60"), t[0], t[1], t[2])).join("")}</div>
     ${(a.tp | 0) < 10 ? `<div class="avsec">Top colour</div><div class="avrow">${sw("tc", TOPC)}</div>` : ""}
+    <div class="avsec">Top pattern</div><div class="avrow">${PATS.map((n, i) => opt("pn", i, th({ pn: i, br: 0, gd: 0 }, "18 92 84 60") + `<small>${n}</small>`, n, " cl2")).join("")}</div>
     <div class="avsec">Print</div><div class="avrow">${PRINTS.map((t, i) => lopt("br", i, th({ br: i, gd: 0 }, "18 92 84 60"), t[0], t[1], t[2])).join("")}</div>` : ""}
     <div class="avsec">Trousers</div><div class="avrow">${BOTTOMS.map((t, i) => lopt("bt", i, th({ bt: i, sh: a.sh }, "24 140 72 82", true), t[0], t[1], t[2])).join("")}</div>
     <div class="avsec">Trousers colour</div><div class="avrow">${sw("bc", BOTC)}</div>
@@ -1556,6 +1570,7 @@ function requeue(w) { const bag = BAGS[LASTBAG]; if (!w || !bag || bag.last[bag.
 function award(en, ok, xp, rank = true) {
   const w = ALLW.find(x => x.en === en);
   if (w) trackWord(en, ok);
+  if (w && ok && rank) { try { topicUse(en); } catch (e) {} }
   if (w) { const l = level(w); st.lvl[en] = ok ? Math.min(3, l + 1) : Math.max(1, l - 1); }
   if (ok) {
     combo++;
@@ -1858,7 +1873,7 @@ function getDb() {
 }
 function payload() {
   const wk = weekKey();
-  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, tgu: st.tgu || null, bal: st.bal || null, mt: st.mt || null, party: st.party || null, gq: st.gq || null, gf: st.gf || null, gd: st.gd || null, t: Date.now() };
+  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, tgu: st.tgu || null, bal: st.bal || null, mt: st.mt || null, party: st.party || null, gq: st.gq || null, gf: st.gf || null, gd: st.gd || null, pet2: st.pet2 || null, tu: st.tu || null, tmd: st.tmd || null, setD: st.setD || null, t: Date.now() };
 }
 function scheduleSync() {
   if (!me) return;
@@ -1942,6 +1957,9 @@ function merge(a, b) {
   if (b.mt) { out.mt = Object.assign({}, a.mt || {}); Object.entries(b.mt).forEach(([k, y]) => { const x = out.mt[k]; if (!x || (y.u || 0) > (x.u || 0) || ((y.u || 0) === (x.u || 0) && (y.t || 0) > (x.t || 0) && (y.s || 0) > (x.s || 0))) out.mt[k] = y; }); }
   if ((b.party || 0) > (a.party || 0)) out.party = b.party;
   if (b.gf) out.gf = Object.assign({}, b.gf, a.gf || {});
+  if (!a.pet2 && b.pet2) out.pet2 = b.pet2;
+  if (b.tu) out.tu = Object.assign({}, b.tu, a.tu || {});
+  if (b.tmd && (!a.tmd || (a.tmd.d === b.tmd.d && (b.tmd.n || 0) > (a.tmd.n || 0)))) out.tmd = b.tmd;
   if (b.gd && (!a.gd || (a.gd.d === b.gd.d && (b.gd.n || 0) > (a.gd.n || 0)))) out.gd = b.gd;
   if (b.gq) { out.gq = Object.assign({}, a.gq || {}); Object.entries(b.gq).forEach(([k, v]) => { out.gq[k] = Math.max(out.gq[k] || 0, v || 0); }); }
   if (b.bal) { const x = Object.assign({ v: 0, g: 0, c: 0 }, a.bal || {}), y = Object.assign({ v: 0, g: 0, c: 0 }, b.bal); out.bal = y.c > x.c ? y : y.c < x.c ? x : { v: Math.max(x.v, y.v), g: Math.max(x.g, y.g), c: x.c }; }
@@ -2676,7 +2694,7 @@ function areaPick(next, calmOpt) {
   $("app").innerHTML = `<section class="play pop"><p class="prompt" style="font-size:28px">What do you want to practise?</p>
     <button class="tile wide big pic" type="button" id="aVoc" style="--pic:var(--pic-lexis)"><span class="ic" style="background:var(--coral)">${svg("cards")}</span><span class="txt"><b>Lexis</b><span>Vocabulary: words, use of language, games</span></span></button>
     <button class="tile wide big pic" type="button" id="aGram" style="--pic:var(--pic-gram)"><span class="ic" style="background:var(--brand2)">${svg("gaps")}</span><span class="txt"><b>Grammar</b><span>Use of language, fill in the text, paraphrasing</span></span></button></section>`;
-  $("aVoc").addEventListener("click", () => { st.area = "voc"; save(); drawTop(); if (calmOpt && topicsOpen()) setScreen(next); else next(); });
+  $("aVoc").addEventListener("click", () => { st.area = "voc"; save(); drawTop(); if (calmOpt && topicsOpen() && st.setD !== dayStr()) setScreen(next); else next(); });
   $("aGram").addEventListener("click", () => { st.area = "gram"; save(); drawTop(); next(); });
   bindCalm(() => areaPick(next, calmOpt));
 }
@@ -3161,7 +3179,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
   const df = t.closest("[data-diff]"); if (df) { st.diff = df.dataset.diff; save(); keepY(home); return; }
   const sp = t.closest("[data-shop]"); if (sp) { shopScreen(sp.dataset.shop); return; }
   const b = t.closest("[data-go]"); if (!b) return;
-  const f = { me: () => meScreen(), sets: () => setScreen(), grow: () => growScreen(), god: () => godIntro(), test: () => testScreen(), pet: () => petScreen(), home: () => homeScreen(), shop: () => shopScreen(), hol: () => { st.hol = holOn() ? 0 : 1; save(); holApply(); hdrTree(); keepY(home); }, snow: () => { if (st.fx === 0) { st.fx = 1; st.snow = 1; } else st.snow = st.snow === 0 ? 1 : 0; save(); holApply(); keepY(home); }, fx: () => { st.fx = st.fx === 0 ? 1 : 0; save(); holApply(); keepY(home); } }[b.dataset.go]; if (f) f(); });
+  const f = { me: () => meScreen(), sets: () => setScreen(), grow: () => growScreen(), god: () => godIntro(), test: () => testScreen(), pet: () => petScreen(), home: () => homeScreen(), shop: () => shopScreen(), hol: () => { st.hol = holOn() ? 0 : 1; save(); holApply(); hdrTree(); keepY(home); }, snow: () => { if (st.fx === 0) { st.fx = 1; st.snow = 1; } else st.snow = st.snow === 0 ? 1 : 0; save(); holApply(); keepY(home); }, fx: () => { st.fx = st.fx === 0 ? 1 : 0; save(); holApply(); keepY(home); }, mus: () => { musToggle(); keepY(home); }, snd: () => { st.snd = st.snd === 0 ? 1 : 0; save(); if (st.snd !== 0) sfxCrystal(2); keepY(home); } }[b.dataset.go]; if (f) f(); });
 
 // ---------- word sets: every topic can be switched on or off, all topics are on by default ----------
 function setScreen(after) {
@@ -3169,9 +3187,9 @@ function setScreen(after) {
   mode = "sets"; stopSpeed(); stopAuto();
   const ids = SETIDS(), on = new Set(setsOn());
   const cnt = id => id === "unit" ? UNITW.length : XWORDS.filter(w => "t" + w.t === id).length, nm = id => id === "unit" ? "Unit: " + UNIT : TOPICS[+id.slice(1)];
-  shell("Your words", `${typeof after === "function" ? `<p class="prompt" style="font-size:24px">Which words do you want to practise today?</p>` : ""}<p class="note">Tap a unit or topic to switch it on or off. You can change this later: tap the line under “10c” at the top.</p>
+  shell("Your words", `${typeof after === "function" ? `<p class="prompt" style="font-size:24px">Which words do you want to practise today?</p>` : ""}<p class="note">Tap a unit or topic to switch it on or off. You can change this later: tap the line under “10c” at the top. The app keeps your choice for today. A topic you have practised on ${TOP_DAYS} days takes a break of ${TOP_LOCK} days, then you choose new topics.</p>
     <div class="row"><button class="btn small" type="button" id="sAll">All on</button><span class="chip" id="sCount"></span></div>
-    <div class="setlist">${ids.map(id => `<button type="button" class="setopt${on.has(id) ? " on" : ""}" data-set="${id}" aria-pressed="${on.has(id)}"><span class="tick">${svg("ok")}</span>${topicIconOfSet(id)}<b>${esc(nm(id))}</b><small>${cnt(id)} words</small></button>`).join("")}</div>
+    <div class="setlist">${ids.map(id => `<button type="button" class="setopt${on.has(id) ? " on" : ""}" data-set="${id}" aria-pressed="${on.has(id)}"${topicLocked(id) ? " disabled" : ""}><span class="tick">${svg("ok")}</span>${topicIconOfSet(id)}<b>${esc(nm(id))}</b><small>${cnt(id)} words${topicNote(id)}</small></button>`).join("")}</div>
     <div class="row"><button class="btn go" type="button" id="sDone">Done</button></div>`);
   const draw = () => { document.querySelectorAll("[data-set]").forEach(b => { const o = on.has(b.dataset.set); b.classList.toggle("on", o); b.setAttribute("aria-pressed", o); });
     const seen = new Set(); let n = 0; [...(on.has("unit") ? UNITW : []), ...XWORDS.filter(w => on.has("t" + w.t))].forEach(w => { if (!seen.has(w.en)) { seen.add(w.en); n++; } });
@@ -3180,7 +3198,7 @@ function setScreen(after) {
   document.querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => { const id = b.dataset.set; if (on.has(id)) { if (on.size > 1) on.delete(id); } else on.add(id); draw(); keep(); }));
   $("sAll").addEventListener("click", () => { ids.forEach(id => on.add(id)); draw(); keep(); });
   if (typeof after === "function") $("sDone").textContent = "Start";
-  $("sDone").addEventListener("click", () => (typeof after === "function" ? after : home)());
+  $("sDone").addEventListener("click", () => { st.setD = dayStr(); save(); (typeof after === "function" ? after : home)(); });
   draw(); window.scrollTo(0, 0);
 }
 
@@ -3638,13 +3656,13 @@ function petSVG(p, stage, cls) {
     panda: `<circle cx="40" cy="31" r="8.5" fill="${d}"/><circle cx="80" cy="31" r="8.5" fill="${d}"/>`,
     owl: `<path d="M40 36 L37 17 L53 29 Z M80 36 L83 17 L67 29 Z" fill="${d}"/>`,
     polar: `<circle cx="41" cy="31" r="7.5" fill="${c}" stroke="${d}" stroke-width="1.5"/><circle cx="79" cy="31" r="7.5" fill="${c}" stroke="${d}" stroke-width="1.5"/><circle cx="41" cy="31" r="3.5" fill="${d}"/><circle cx="79" cy="31" r="3.5" fill="${d}"/>`,
-    unicorn: `<path d="M37 40 q-9 16 -3 32 q6 -10 9 -22 z" fill="#B49BFF"/><path d="M83 40 q9 16 3 32 q-6 -10 -9 -22 z" fill="#F4A6B4"/><path d="M44 34 L42 19 L54 29 Z M76 34 L78 19 L66 29 Z" fill="${c}" stroke="${d}" stroke-width="1.2"/><path d="M56 27 L60 3 L64 27 Z" fill="#F2C14E" stroke="#B88A12" stroke-width="1"/><path d="M57.2 20.5 l5.6 -2 M58.2 13.5 l3.6 -1.3" stroke="#B88A12" stroke-width="1"/>` }[p.k] || "";
+    unicorn: `<path d="M37 40 q-9 16 -3 32 q6 -10 9 -22 z" fill="#B49BFF"/><path d="M83 40 q9 16 3 32 q-6 -10 -9 -22 z" fill="#F4A6B4"/><path d="M44 34 L42 19 L54 29 Z M76 34 L78 19 L66 29 Z" fill="${c}" stroke="${d}" stroke-width="1.2"/><path d="M56 27 L60 3 L64 27 Z" fill="#F2C14E" stroke="#B88A12" stroke-width="1"/><path d="M57.2 20.5 l5.6 -2 M58.2 13.5 l3.6 -1.3" stroke="#B88A12" stroke-width="1"/>` }[p.k] || (PXE[p.k] ? PXE[p.k][0](c, d, l) : "");
   const tail = { dog: `<path d="M83 92 q16 -4 13 -20" fill="none" stroke="${d}" stroke-width="6" stroke-linecap="round"/>`, cat: `<path d="M83 98 q20 0 15 -24" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`,
     fox: `<path d="M82 98 q26 -2 20 -30 q-8 14 -20 16 z" fill="${c}"/><path d="M102 68 q2 10 -5 15 q4 -8 1 -13 z" fill="${l}"/>`, bunny: `<circle cx="85" cy="97" r="6" fill="#fff" stroke="${d}" stroke-width="1"/>`, penguin: "",
     dragon: `<path d="M83 100 q22 4 22 -14 l5 6 l-1 -10 l-9 3 q4 12 -14 8 z" fill="${c}"/><path d="M36 76 q-18 -14 -8 -28 q6 12 14 16 z M84 76 q18 -14 8 -28 q-6 12 -14 16 z" fill="${d}"/>`,
     reindeer: `<ellipse cx="84" cy="90" rx="6" ry="4.5" fill="${l}" stroke="${d}" stroke-width="1"/>`, pig: `<path d="M83 92 q9 -1 7 -8 q-2 -5 -6 -1 q-3 4 3 6" fill="none" stroke="${d}" stroke-width="3" stroke-linecap="round"/>`,
     elephant: `<path d="M83 94 q9 4 7 13" fill="none" stroke="${d}" stroke-width="3" stroke-linecap="round"/><path d="M88 106 l3 4 l1 -5 z" fill="${d}"/>`, panda: `<circle cx="84" cy="97" r="5.5" fill="${d}"/>`, polar: `<circle cx="84" cy="97" r="5.5" fill="${c}" stroke="${d}" stroke-width="1"/>`,
-    owl: `<path d="M53 108 l7 7 l7 -7 z" fill="${d}"/>`, unicorn: `<path d="M82 92 q21 0 16 22 q-6 -10 -14 -12 z" fill="#B49BFF"/><path d="M90 97 q9 6 7 15" fill="none" stroke="#F4A6B4" stroke-width="3" stroke-linecap="round"/>` }[p.k] || "";
+    owl: `<path d="M53 108 l7 7 l7 -7 z" fill="${d}"/>`, unicorn: `<path d="M82 92 q21 0 16 22 q-6 -10 -14 -12 z" fill="#B49BFF"/><path d="M90 97 q9 6 7 15" fill="none" stroke="#F4A6B4" stroke-width="3" stroke-linecap="round"/>` }[p.k] || (PXE[p.k] ? PXE[p.k][1](c, d, l) : "");
   const face = PFACE[p.k] ? PFACE[p.k](c, d, l) : p.k === "penguin" ? `<ellipse cx="60" cy="56" rx="17" ry="16" fill="${l}"/><path d="M54 58 h12 l-6 8 z" fill="#F2A33A"/>`
     : p.k === "dragon" ? `<ellipse cx="60" cy="62" rx="14" ry="9" fill="${l}"/><circle cx="55" cy="60" r="1.5" fill="${d}"/><circle cx="65" cy="60" r="1.5" fill="${d}"/><path d="M53 66 q7 5 14 0" fill="none" stroke="${d}" stroke-width="1.6" stroke-linecap="round"/>`
     : `<ellipse cx="60" cy="62" rx="${p.k === "fox" ? 15 : 12}" ry="9" fill="${l}"/><path d="M56.5 57 h7 l-3.5 4.5 z" fill="${p.k === "bunny" || p.k === "cat" ? "#E58AA0" : "#2A2220"}"/><path d="M60 61.5 v3 M60 64.5 q-4 4 -7 1 M60 64.5 q4 4 7 1" fill="none" stroke="#2A2220" stroke-width="1.4" stroke-linecap="round"/>${p.k === "cat" ? `<path d="M40 58 h-9 M40 62 l-8 3 M80 58 h9 M80 62 l8 3" stroke="${d}" stroke-width="1" stroke-linecap="round"/>` : ""}`;
@@ -3672,9 +3690,9 @@ function petCardOld() {
 }
 function petScreen() {
   if (ltBlock("pet")) return;
-  mode = "pet"; stopSpeed(); stopAuto(); offRank();
+  mode = "pet"; stopSpeed(); stopAuto(); offRank(); petMirror();
   if (!st.pet) {
-    shell("Choose your pet", `<p class="note">Your pet starts as a baby. Every right answer gives food. Feed it and it grows and evolves into two more forms. You can change its clothes at any time.</p><div class="petpick">${Object.entries(PETS).map(([k, P]) => { const it = petShop(k); if (petOwned(k)) return `<button type="button" class="tile" data-pk="${k}">${petSVG({ k }, 0)}<b>${P[0]}</b></button>`; return shopLive(it) ? `<button type="button" class="tile lock shop" data-shop="${it.id}">${petSVG({ k }, 0)}<b>${P[0]}</b><small class="pr">Shop · ${it.p} XP</small></button>` : ""; }).join("")}</div>`);
+    shell("Choose your pet", `${petTwoRow()}<p class="note">Your pet starts as a baby. Every right answer gives food. Feed it and it grows and evolves into two more forms. You can change its clothes at any time.</p><div class="petpick">${Object.entries(PETS).map(([k, P]) => { const it = petShop(k); if (petOwned(k)) return `<button type="button" class="tile" data-pk="${k}">${petSVG({ k }, 0)}<b>${P[0]}</b></button>`; return shopLive(it) ? `<button type="button" class="tile lock shop" data-shop="${it.id}">${petSVG({ k }, 0)}<b>${P[0]}</b><small class="pr">Shop · ${it.p} XP</small></button>` : ""; }).join("")}</div>`);
     document.querySelectorAll("[data-pk]").forEach(b => b.addEventListener("click", () => { st.pet = { k: b.dataset.pk, hat: "santa", sc: "none", ex: "none", n: Math.floor(Math.random() * PET_NM.length), o: st.okn || 0 }; save(); petScreen(); }));
     return window.scrollTo(0, 0);
   }
@@ -3683,7 +3701,7 @@ function petScreen() {
     if (sid && !owns(sid)) { const it = SHOP.find(x => x.id === sid); return it && shopLive(it) ? `<button type="button" class="avopt lock shop" data-shop="${sid}" title="${esc(nm)}">${pic}<small>${it.p} XP</small></button>` : ""; }
     if (need > s && !ownE("u_p" + key + id)) return `<button type="button" class="avopt lock early" data-early="u_p${key}${id}" data-ep="${PETEP[need]}" data-ek="pet" data-pk="${key}" data-ev="${id}" title="${esc(nm)}">${pic}<small class="pr">${PETEP[need]} XP now</small></button>`; need = 0;
     return `<button type="button" class="avopt${p[key] === id ? " on" : ""}${need > s ? " lock" : ""}" data-pkey="${key}" data-pv="${id}" ${need > s ? "disabled" : ""} title="${esc(nm)}${need > s ? " · from " + PET_ST[need][1] : ""}">${pic}<small>${need > s ? "from " + PET_ST[need][1] : esc(nm)}</small></button>`; }).join("")}</div>`;
-  shell("Your pet", `<div class="petstage">${petSVG(p, s, "big")}</div><p class="pname">${esc(PET_NM[p.n] || "")} <small>${petFormName(p, s)}</small></p>
+  shell("Your pet", `${petTwoRow()}<div class="petstage">${petSVG(p, s, "big")}</div><p class="pname">${esc(PET_NM[p.n] || "")} <small>${petFormName(p, s)}</small></p>
     ${petInfo(p, s)}
     <div class="row" style="justify-content:center"><label class="note">Name <select id="petN" class="btn small">${PET_NM.map((n, i) => `<option value="${i}" ${i === p.n ? "selected" : ""}>${n}</option>`).join("")}</select></label>
       <label class="note">Animal <select id="petK" class="btn small">${Object.entries(PETS).filter(([k]) => petOwned(k) || k === p.k).map(([k, P]) => `<option value="${k}" ${k === p.k ? "selected" : ""}>${P[0]}</option>`).join("")}</select></label></div>
@@ -3759,7 +3777,7 @@ function treeSVG(h, x, y, s = 1) {
 }
 function homeSVG(hh, lv, av, pet, petStg, vb) {
   const O = typeof vb === "string" ? { vb } : (vb || {}), tsc = TREE_ST[treeStage(O.okn == null ? st.okn : O.okn)][2];
-  const h = homeOf(hh), has = lv >= HOME_LV || !!h.key, sn = !!h.sn, o = [];
+  const h = homeOf(hh), has = lv >= HOME_LV || !!h.key, sn = !!h.sn, o = [], HS = hsStage(lv, h);
   const SK = skyNow(h.pl, O.vb), sky = SK.c;
   o.push(`<defs><linearGradient id="hsky-${h.pl}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><radialGradient id="hglow"><stop offset="0" stop-color="#FFB347" stop-opacity=".55"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient></defs>`);
   o.push(`<rect width="320" height="210" fill="url(#hsky-${h.pl})"/>`);
@@ -3775,6 +3793,7 @@ function homeSVG(hh, lv, av, pet, petStg, vb) {
     o.push(`<rect x="234" y="128" width="72" height="46" fill="${shade(WALLC[h.wc] || WALLC[0], -0.08)}"/><path d="M230 130 L270 112 L310 130 Z" fill="${ROOFC[h.rc] || ROOFC[0]}"/><rect x="242" y="140" width="56" height="34" rx="2" fill="${h.car >= 0 ? "#2A2E33" : "#B8BDC4"}"/>${h.car >= 0 ? "" : [146, 152, 158, 164, 170].map(y => `<path d="M242 ${y} h56" stroke="#9AA3AD" stroke-width="1"/>`).join("")}`);
     if (sn) o.push(`<path d="M230 130 L270 112 L310 130 L306 131 L270 116 L234 131 Z" fill="#FFFFFF"/>`);
     // house
+    o.push(hsExtra(h, HS, "back", sn) + `<g transform="${hsTf(HS)}">`);
     const W = WALLC[h.wc] || WALLC[0], Rf = ROOFC[h.rc] || ROOFC[0], Dr = DOORC[h.dc] || DOORC[0], hs = h.hs | 0, win = (x, y) => `<rect x="${x}" y="${y}" width="18" height="16" rx="1.5" fill="#F7D98A"/><path d="M${x + 9} ${y} v16 M${x} ${y + 8} h18" stroke="${shade(W, -0.4)}" stroke-width="1.6"/><rect x="${x}" y="${y}" width="18" height="16" rx="1.5" fill="none" stroke="${shade(W, -0.4)}" stroke-width="1.6"/>`;
     let roofPts;
     if (hs === 1) { roofPts = [[120, 98], [234, 98]];
@@ -3797,6 +3816,7 @@ function homeSVG(hh, lv, av, pet, petStg, vb) {
       o.push(`<path d="${pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + (p[1] + 2).toFixed(1)).join(" ")}" fill="none" stroke="#2A2220" stroke-width=".6"/>` + pts.map(([px, py], i) => `<circle cx="${px.toFixed(1)}" cy="${(py + 3).toFixed(1)}" r="2" fill="${h.li === 1 ? "#FFE7A3" : ["#E5484D", "#F2C14E", "#4FE08A", "#4AA3E0"][i % 4]}"${h.li === 3 ? ` class="hbl" style="animation-delay:${(i % 4) * 0.35}s"` : ""}/>`).join("")); }
     if (h.sm) { const cx = hs === 1 ? 203 : 206, cy = hs === 1 ? 74 : (hs === 2 ? 60 : hs === 3 ? 82 : 72); o.push([0, 1, 2].map(k => `<circle cx="${cx}" cy="${cy}" r="${4 + k}" fill="#D9DEE5" class="hsm" style="animation-delay:${k * 1.1}s"/>`).join("")); }
     if (h.la) o.push([[168, 196], [196, 196], [172, 182], [192, 182]].map(([x, y]) => `<rect x="${x - 2}" y="${y - 10}" width="4" height="10" fill="#3A3F4A"/><rect x="${x - 3.5}" y="${y - 16}" width="7" height="7" rx="1.5" fill="#FFE7A3" stroke="#3A3F4A" stroke-width="1"/>`).join(""));
+    o.push("</g>" + hsExtra(h, HS, "front", sn));
     if (h.car >= 0) o.push(carSVG(h.car, h.cc, h.cp, 236, 150, 0.95));
   } else {
     o.push(`<path d="M150 176 L182 122 L214 176 Z" fill="#E8792B"/><path d="M182 122 L172 176 L192 176 Z" fill="#2A2220" opacity=".8"/><path d="M182 122 L182 112" stroke="#6B4A2F" stroke-width="2"/><path d="M182 112 l10 4 -10 4 z" fill="#E5484D"/>`);
@@ -3808,6 +3828,7 @@ function homeSVG(hh, lv, av, pet, petStg, vb) {
   o.push(homeX2SVG(h) + homeXSVG(h, has));
   if (av) o.push(avatarSVG(av, lv, { full: true, noBg: true, cls: "hav" }).replace("<svg ", `<svg x="${has ? 128 : 132}" y="${has ? 128 : 124}" width="${has ? 32 : 34}" height="${has ? 61 : 64}" `));
   if (pet && PETS[pet.k]) o.push(petSVG(pet, petStg | 0, "hpet").replace("<svg ", `<svg x="${has ? 150 : 210}" y="${has ? 166 : 162}" width="26" height="26" `));
+  if (pet && pet.b && PETS[pet.b.k]) o.push(petSVG(pet.b, pet.b.s | 0, "hpet").replace("<svg ", `<svg x="${has ? 192 : 232}" y="${has ? 170 : 166}" width="24" height="24" `));
   if (sn) o.push(Array.from({ length: 22 }, (_, i) => `<circle cx="${(i * 37 + 11) % 320}" cy="-4" r="${1 + (i % 3) * 0.5}" fill="#FFFFFF" class="hsf" style="animation-duration:${6 + (i % 5)}s;animation-delay:-${(i * 0.7) % 9}s"/>`).join(""));
   if (O.hit) o.push(homeHits(h, has));
   return `<svg viewBox="${O.vb || "0 0 320 210"}" class="homesvg" role="img" aria-label="House and garden">${o.join("")}</svg>`;
@@ -4072,12 +4093,12 @@ function myTeam() {
 function teamInvites() { if (!me) return []; const n = Date.now(); return Object.entries(TEAMS).filter(([, t]) => t && t.st === "inv" && t.m && t.m[me.id] && t.m[me.id].j === 0 && n - (t.t || 0) < 600000).map(([id, t]) => Object.assign({ id }, t)); }
 const teamSum = t => Object.values(t.m || {}).filter(x => x && x.j === 1).reduce((s, x) => s + (x.c || 0), 0);
 const teamRun = () => { const t = myTeam(); return t && t.st === "run" && Date.now() < (t.ends || 0) ? t : null; };
-const teamX = () => { try { return teamRun() && !calmOn() && !inLive() ? 1.2 : 1; } catch (e) { return 1; } };
+const teamX = () => { try { return teamRun() && !calmOn() && !liveBusy() ? 1.2 : 1; } catch (e) { return 1; } };
 const keepN = (o, n) => { const k = Object.keys(o).sort((a, b) => o[a] - o[b]); k.slice(0, Math.max(0, k.length - n)).forEach(x => delete o[x]); };
 function watchTeams() { const d = getDb(); if (!d || teamRef) return; teamRef = d.ref(ROOT + "/teams"); teamRef.on("value", s => { TEAMS = s.val() || {}; teamSync(); }, () => {}); setInterval(teamSync, 1000); }
 function teamSync() {
   if (!me) return; const d = getDb(), T = myTeam(), now = Date.now();
-  if (T && T.st === "won" && !(st.tmw || {})[T.id]) { st.tmw = Object.assign({}, st.tmw || {}, { [T.id]: now }); keepN(st.tmw, 30); st.tmn = (st.tmn || 0) + 1; if (!calmOn()) addXP(TEAM_BONUS); save(); drawTop(); confetti(); toast(`<b>Team challenge won!</b><span>+${TEAM_BONUS} XP for everybody in the team.</span>`); bdgT = 0; checkBadges(); }
+  if (T && T.st === "won" && !(st.tmw || {})[T.id]) { st.tmw = Object.assign({}, st.tmw || {}, { [T.id]: now }); keepN(st.tmw, 30); st.tmn = (st.tmn || 0) + 1; const tb = !calmOn() && teamBonusOk(); if (tb) { addXP(TEAM_BONUS); teamBonusUse(); } save(); drawTop(); confetti(); toast(`<b>Team challenge won!</b><span>${tb ? "+" + TEAM_BONUS + " XP for you." : "You already had three bonuses today. Tomorrow there is XP again."}</span>`); bdgT = 0; checkBadges(); }
   if (T && T.st === "run" && d) { if (teamSum(T) >= (T.goal || 1)) d.ref(ROOT + "/teams/" + T.id).update({ st: "won", wt: now }).catch(() => {}); else if (now > (T.ends || 0) + 1500) d.ref(ROOT + "/teams/" + T.id + "/st").set("end").catch(() => {}); }
   if (d && Math.random() < 0.02) Object.entries(TEAMS).forEach(([id, t]) => { if (!t || now - (t.t || 0) > 3 * 3600000) d.ref(ROOT + "/teams/" + id).remove().catch(() => {}); });
   const ts = T ? T.id + T.st + teamSum(T) + "." + Object.keys(T.m || {}).length : ""; if (ts !== teamSig) { teamSig = ts; if ($("onlCard")) $("onlCard").outerHTML = teamCard(); }
@@ -4085,7 +4106,7 @@ function teamSync() {
   if (mode === "team") teamLive();
 }
 function teamTick(ok) {
-  const T = teamRun(); if (!ok || !T || calmOn() || !me || inLive()) return; const d = getDb(), m = T.m[me.id]; if (!m) return;
+  const T = teamRun(); if (!ok || !T || calmOn() || !me || liveBusy()) return; const d = getDb(), m = T.m[me.id]; if (!m) return;
   TEAMC[T.id] = Math.max(TEAMC[T.id] || 0, m.c || 0) + 1; m.c = TEAMC[T.id];
   if (d) d.ref(ROOT + "/teams/" + T.id + "/m/" + me.id + "/c").set(TEAMC[T.id]).catch(() => {});
   teamBarDraw(T);
@@ -4093,7 +4114,7 @@ function teamTick(ok) {
 function xTick(ok, cat) {
   try { treeGrow(ok); } catch (e) {}
   if (ok) { const h = new Date().getHours(), n = Date.now(); if (h >= 21) st.owl = 1; if (h >= 4 && h < 7) st.bird = 1; if (n <= HOL_END && n >= new Date(2026, 11, 1).getTime()) st.hxo = (st.hxo || 0) + 1; }
-  teamTick(ok && cat != null);
+  teamTick(ok && (cat != null || teamGame()));
 }
 function teamLine(T) {
   const sum = teamSum(T), j = Object.values(T.m || {}).filter(x => x && x.j === 1).length;
@@ -4116,13 +4137,13 @@ let tmHtml = "";
 function teamLive() { const box = $("tmBox"); if (!box) return; const h = teamHtml(); if (h !== tmHtml) { tmHtml = h; box.innerHTML = h; } teamBarDraw(myTeam()); }
 function teamHtml() {
   const T = myTeam(), on = onlNow().filter(u => u.id !== me.id), inv = teamInvites();
-  let h = `<p class="note">Invite up to ${TEAM_MAX - 1} classmates who are online. Together you have 5 minutes. Every player needs about ${TEAM_PER} right answers, all answers count together. During the challenge all your XP count +20 %. If you make it, everybody gets ${TEAM_BONUS} XP extra.</p>`;
+  let h = `<p class="note">Invite up to ${TEAM_MAX - 1} classmates who are online. Together you have 5 minutes. Every player needs about ${TEAM_PER} right answers, all answers count together. During the challenge all your XP count +20 %. If you make it, everybody gets ${TEAM_BONUS} XP extra, up to three times a day.</p>`;
   inv.forEach(t => { h += `<div class="tmcard inv"><b>${esc(t.hn || "Someone")} invites you to a team challenge.</b><div class="row"><button class="btn go small" type="button" data-tm="yes" data-id="${t.id}">Join</button><button class="btn small" type="button" data-tm="no" data-id="${t.id}">No, thanks</button></div></div>`; });
   if (T) {
     const mem = Object.entries(T.m || {}).filter(([, x]) => x), sum = teamSum(T), host = T.host === me.id, jn = mem.filter(([, x]) => x.j === 1).length;
     const rows = mem.map(([id, x]) => `<li><span class="nm">${esc(x.n)}${id === me.id ? " <small>(you)</small>" : ""}</span><span class="vl">${T.st === "inv" ? (x.j ? "ready" : "invited …") : (x.c || 0) + " right"}</span></li>`).join("");
     if (T.st === "inv") h += `<div class="tmcard"><b>Your team</b><ol class="rank">${rows}</ol>${host ? `<div class="row"><button class="btn go" type="button" data-tm="start" data-id="${T.id}" ${jn < 2 ? "disabled" : ""}>Start the challenge</button><button class="btn" type="button" data-tm="leave" data-id="${T.id}">Cancel</button></div><p class="note">${jn < 2 ? "Wait until at least one classmate has joined." : "Tap Start. Then everybody practises in the app."}</p>` : `<p class="note">Wait until ${esc(T.hn || "the team starter")} starts the challenge.</p><div class="row"><button class="btn" type="button" data-tm="leave" data-id="${T.id}">Leave the team</button></div>`}</div>`;
-    else if (T.st === "run") h += `<div class="tmcard run"><b>${sum} of ${T.goal} right answers</b><div class="xpbar"><i style="width:${Math.min(100, sum / T.goal * 100)}%"></i></div><p class="note"><span class="tmclock"></span> · +20 % XP on everything</p><ol class="rank">${rows}</ol><div class="row"><button class="btn go" type="button" data-x="home">Practise now</button></div><p class="note">Every task in the app counts: words, grammar, use of language, God mode.</p></div>`;
+    else if (T.st === "run") h += `<div class="tmcard run"><b>${sum} of ${T.goal} right answers</b><div class="xpbar"><i style="width:${Math.min(100, sum / T.goal * 100)}%"></i></div><p class="note"><span class="tmclock"></span> · +20 % XP on everything</p><ol class="rank">${rows}</ol><div class="row"><button class="btn go" type="button" data-x="home">Practise now</button></div><p class="note">Every task in the app counts: words, grammar, use of language, God mode. In the games every second hit counts.</p></div>`;
     else h += `<div class="tmcard${T.st === "won" ? " won" : ""}"><b>${T.st === "won" ? `You made it: ${sum} of ${T.goal} right. +${TEAM_BONUS} XP for everybody.` : `Time is up: ${sum} of ${T.goal} right. Try again!`}</b><ol class="rank">${rows}</ol><div class="row"><button class="btn go" type="button" data-tm="close" data-id="${T.id}">New team</button></div></div>`;
   }
   const canInv = !T || (T.st === "inv" && T.host === me.id) || T.st === "won" || T.st === "end";
@@ -4246,7 +4267,7 @@ const qi = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${QI[k]}</svg>`;
 const qbtn = (attr, bg, icon, title, sub, cls = "") => `<button class="qbtn${cls}" type="button" ${attr}><span class="ic" style="background:${bg}">${icon}</span><span class="tx"><b>${title}</b>${sub ? `<small>${sub}</small>` : ""}</span></button>`;
 function topToggles() {
   const t = (go, on, label, ic) => `<button class="tgl${on ? " on" : ""}" type="button" data-go="${go}" aria-pressed="${on}" aria-label="${label}: ${on ? "on" : "off"}" title="${label}: ${on ? "on" : "off"}">${qi(ic)}<span>${label}</span></button>`;
-  return `<div class="toprow"><button class="btn small myprof" type="button" data-x="prof">${qi("person")}My profile</button><span class="tgls">${holSeason() ? t("hol", holOn(), "Holiday", "tree") : ""}${holOn() ? t("snow", !(st.snow === 0 || st.fx === 0), "Snow", "snow") : ""}${t("fx", st.fx !== 0, "Effects", "fx")}</span></div>`;
+  return `<div class="toprow"><button class="btn small myprof" type="button" data-x="prof">${qi("person")}My profile</button><span class="tgls">${holSeason() ? t("hol", holOn(), "Holiday", "tree") : ""}${holOn() ? t("snow", !(st.snow === 0 || st.fx === 0), "Snow", "snow") : ""}${holOn() ? t("mus", st.mus === 1, "Music", "note") : ""}${t("snd", st.snd !== 0, "Sound", "bell")}${t("fx", st.fx !== 0, "Effects", "fx")}</span></div>`;
 }
 const othersOn = () => { try { return onlNow().filter(u => !me || u.id !== me.id).length; } catch (e) { return 0; } };
 function homeTabs() {
@@ -4499,10 +4520,11 @@ function homeScreen() {
   const P = {
     all: `<p class="note">Tap something in the picture to change it: your ${has ? "house, the garage" : "tent"}, the tree, the garden or yourself.</p>
       <div class="avsec">Where do you live?</div><div class="avrow">${PLACES.map(([k, n]) => b("pl", k, n)).join("")}${onoff("sn", "Snow")}</div>`,
-    house: has ? `<div class="avsec">House</div><div class="avrow">${HSTYLES.map((n, i) => b("hs", i, n)).join("")}</div>
+    house: has ? `${hsInfo(lv, h)}<div class="avsec">House</div><div class="avrow">${HSTYLES.map((n, i) => b("hs", i, n)).join("")}</div>
       <div class="avsec">Walls</div><div class="avrow">${swh("wc", WALLC)}</div><div class="avsec">Roof</div><div class="avrow">${swh("rc", ROOFC)}</div><div class="avsec">Door</div><div class="avrow">${swh("dc", DOORC)}</div>
       <div class="avsec">Lights on the roof</div><div class="avrow">${LIGHTS.map((n, i) => b("li", i, n)).join("")}</div>
-      <div class="avsec">Decoration</div><div class="avrow">${onoff("wr", "Wreath")}${onoff("sm", "Smoke from the chimney")}${onoff("la", "Lanterns")}</div>`
+      <div class="avsec">Decoration</div><div class="avrow">${onoff("wr", "Wreath")}${onoff("sm", "Smoke from the chimney")}${onoff("la", "Lanterns")}${homeXtra3(h, onoff)}</div>
+      <p class="note">More for your house is in the XP shop: disco lights, a golden door, a tower room.</p>`
       : `<p class="note">Your own house with a garage comes at level ${LEVELS[HOME_LV]} (${LVXP[HOME_LV]} XP). Until then you live in a tent.</p><div class="row"><button class="btn small" type="button" data-shop="u_house">Move in now: house key in the XP shop</button></div>`,
     tree: `<p class="note"><b>${TREE_ST[ts][1]}.</b> Your tree grows with every right answer. ${nx ? `${nx[0] - (st.okn || 0)} more and it is a ${nx[1].toLowerCase()}.` : "It is fully grown."}</p>
       <div class="avrow">${onoff("tr", "Christmas tree")}</div>
@@ -5046,7 +5068,7 @@ function profTiles(u, lv) {
 }
 function profCap(u, v, lv, has, mine) {
   const h = homeOf(u.home), okn = lj(u).okn || 0, who = mine ? "You" : esc(u.name);
-  if (v === "house") return has ? `${HSTYLES[h.hs] || "House"} in the ${(PLACES.find(p => p[0] === h.pl) || ["", "countryside"])[1].toLowerCase()}.` : `${who} still ${mine ? "live" : "lives"} in a tent. The house comes at level ${LEVELS[HOME_LV]}.`;
+  if (v === "house") return has ? `${HS_NM[hsStage(lv, h)]}: ${(HSTYLES[h.hs] || "House").toLowerCase()} in the ${(PLACES.find(p => p[0] === h.pl) || ["", "countryside"])[1].toLowerCase()}.` : `${who} still ${mine ? "live" : "lives"} in a tent. The house comes at level ${LEVELS[HOME_LV]}.`;
   if (v === "tree") return `${TREE_ST[treeStage(okn)][1]}. It has grown with ${num(okn)} right answers.`;
   if (v === "garden") { const n = ["fi", "sw", "gn", "fl", "ufo", "bike", "bal", "fw", "hel", "rkt"].filter(k => h[k]).length; return n ? `${n} ${n === 1 ? "thing" : "things"} in the garden.` : "The garden is still empty."; }
   if (v === "garage") return h.car >= 0 && CARS[h.car] ? `${CARS[h.car][0]} in the garage.` : "The garage is empty.";
@@ -5427,6 +5449,170 @@ function avTabs() {
   stage.after(bar);
   bar.querySelectorAll("[data-avt]").forEach(b => b.addEventListener("click", () => { avTab = b.dataset.avt; const y = window.scrollY; avScreen(); window.scrollTo(0, Math.min(y, 0)); }));
 }
+
+// ====================================================================================================
+// v53 · The home grows in six stages · shop groups, horse, second pet, house extras · word topics rotate · team challenge fixes
+// ====================================================================================================
+// ---- home stages: tent → hut → cottage → family house → villa → mansion with pool ----
+const HS_LV = [0, 3, 8, 14, 21, 27], HS_NM = ["Tent", "Hut", "Cottage", "Family house", "Villa", "Mansion"];
+function hsStage(lv, h) { let s = 0; HS_LV.forEach((L, i) => { if (lv >= L) s = i; }); if (!s && h && h.key) s = 1; return s; }
+const hsTf = s => { const k = [1, 0.7, 0.85, 1, 1, 1][s] || 1; return k === 1 ? "" : `translate(177 174) scale(${k}) translate(-177 -174)`; };
+function hsExtra(h, HS, where, sn) {
+  const W = WALLC[h.wc] || WALLC[0], Rf = ROOFC[h.rc] || ROOFC[0], ln = shade(W, -0.4), o = [], tf = hsTf(HS);
+  const win = (x, y, w = 14) => `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="1.5" fill="#F7D98A" stroke="${ln}" stroke-width="1.4"/><path d="M${x + w / 2} ${y} v${w} M${x} ${y + w / 2} h${w}" stroke="${ln}" stroke-width="1.2"/>`;
+  if (where === "back") {
+    o.push(`<g transform="${tf}">`);
+    if (HS >= 5) o.push(`<rect x="214" y="58" width="24" height="72" fill="${shade(W, -0.1)}"/><path d="M208 60 L226 34 L244 60 Z" fill="${Rf}"/>${sn ? `<path d="M217 47 L226 34 L235 47 L232 46 L226 38 L220 46 Z" fill="#FFFFFF"/>` : ""}<path d="M226 34 v-13" stroke="#5A4A3A" stroke-width="1.6"/><path d="M226 21 l11 4 l-11 4 z" fill="#E5484D"/>${win(220, 70, 12)}${win(220, 92, 12)}`);
+    if (HS >= 3 || h.tw) o.push(`<rect x="158" y="46" width="38" height="62" fill="${shade(W, -0.06)}"/><path d="M151 48 L177 22 L203 48 Z" fill="${Rf}"/><path d="M151 48 L177 22 L203 48" fill="none" stroke="${shade(Rf, -0.3)}" stroke-width="1.6"/>${sn ? `<path d="M164 35 L177 22 L190 35 L186 34 L177 26 L168 34 Z" fill="#FFFFFF"/>` : ""}${win(170, 54)}`);
+    if (HS >= 4) o.push(`<rect x="98" y="132" width="34" height="42" fill="${shade(W, -0.1)}"/><rect x="95" y="127" width="40" height="6" fill="${Rf}"/>${sn ? `<rect x="95" y="124" width="40" height="4" rx="2" fill="#FFFFFF"/>` : ""}<path d="M98 127 v-10 h32 v10 M106 117 v10 M114 117 v10 M122 117 v10" fill="none" stroke="${ln}" stroke-width="1.4"/>${win(107, 142)}`);
+    o.push(`</g>`);
+  } else {
+    o.push(`<g transform="${tf}">`);
+    if (h.gdr) o.push(`<rect x="170" y="146" width="16" height="28" rx="1.5" fill="#E2B33C" stroke="#8A6508" stroke-width="1"/><path d="M173 149.5 h10 v9 h-10 z M173 161.5 h10 v9.5 h-10 z" fill="none" stroke="#FFF3C4" stroke-width="1"/><circle cx="182.5" cy="160" r="1.4" fill="#FFF3C4"/><path d="M168 144 l3 -3 M188 144 l-3 -3 M178 142 v-3" stroke="#FFE08A" stroke-width="1.2" stroke-linecap="round" class="hbl"/>`);
+    if (h.dl) o.push([[132, 122], [146, 119], [160, 122], [194, 122], [208, 119], [222, 122], [166, 143], [190, 143], [131, 171], [225, 171], [150, 171], [206, 171]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${["#FF4FA3", "#35D0FF", "#B4FF3A", "#FFD23A", "#B45BFF"][i % 5]}" class="hbl" style="animation-delay:${(i % 5) * 0.25}s;animation-duration:${0.7 + (i % 3) * 0.2}s"/>`).join(""));
+    o.push(`</g>`);
+    if (HS >= 5) o.push(`<rect x="204" y="192" width="100" height="16" rx="8" fill="#DCEAF2"/><rect x="207" y="194" width="94" height="12" rx="6" fill="#3FB8E8"/><path d="M214 199 q5 -3 10 0 t10 0 M246 202 q5 -3 10 0 t10 0 M274 198 q5 -3 10 0 t10 0" fill="none" stroke="#C8EEFB" stroke-width="1.3" stroke-linecap="round"/><path d="M300 190 v10 M296 190 h8" stroke="#8A9AA8" stroke-width="1.6" stroke-linecap="round"/>`);
+  }
+  return o.join("");
+}
+function hsInfo(lv, h) {
+  const s = hsStage(lv, h), nx = HS_LV[s + 1];
+  return `<p class="note"><b>${HS_NM[s]}</b> · stage ${s + 1} of ${HS_NM.length}. ${nx != null ? `Next: ${HS_NM[s + 1].toLowerCase()} at level ${nx + 1} (${num(LVXP[nx])} XP).` : "You live in the biggest home there is."} Your home grows with your level.</p>
+    <div class="hsline">${HS_NM.map((n, i) => `<span class="${i <= s ? "on" : ""}${i === s ? " now" : ""}">${n}</span>`).join("<i>›</i>")}</div>`;
+}
+function homeXtra3(h, onoff) { const own = id => !!(st.own || {})[id]; return [["y_gdoor", "gdr", "Golden door"], ["y_disco", "dl", "Disco lights"], ["y_tower", "tw", "Tower room"]].filter(x => own(x[0])).map(x => onoff(x[1], x[2])).join(""); }
+SHOP.push({ id: "y_disco", k: "hm", v: "dl", n: "Disco lights for the house", p: 1800 }, { id: "y_gdoor", k: "hm", v: "gdr", n: "Golden front door", p: 4000, need: 5 }, { id: "y_tower", k: "hm", v: "tw", n: "Tower room on the roof", p: 7000, need: 8 },
+  { id: "a_horse", k: "pet", v: "horse", n: "Horse (pet)", p: 2500, need: 4 }, { id: "u_pet2", k: "p2", v: 1, n: "A second pet", p: 4000, need: 9, hide: () => owns("u_pet2") });
+
+// ---- a new animal: the horse ----
+PETS.horse = ["Horse", "#B5763A", "#6E4320", "#F3DDC0"];
+PEVO.horse = ["wind", "Colt", "Windrunner", "Storm stallion"];
+PFACE.horse = (c, d, l) => `<path d="M57 29 q3 -3 6 0 l-1 15 h-4 z" fill="#FFFFFF" opacity=".85"/><ellipse cx="60" cy="63" rx="13" ry="10" fill="${l}"/><ellipse cx="55.5" cy="62" rx="1.6" ry="2.3" fill="${d}"/><ellipse cx="64.5" cy="62" rx="1.6" ry="2.3" fill="${d}"/><path d="M55 68.5 q5 3 10 0" fill="none" stroke="${d}" stroke-width="1.4" stroke-linecap="round"/>`;
+const PXE = { horse: [(c, d, l) => `<path d="M44 33 L41 13 L54 26 Z M76 33 L79 13 L66 26 Z" fill="${c}" stroke="${d}" stroke-width="1.2"/><path d="M81 34 q12 14 6 36 q-7 -9 -10 -22 z" fill="${d}"/><path d="M51 28 q9 -13 18 0 q-3 8 -9 10 q-6 -2 -9 -10 z" fill="${d}"/>`, (c, d, l) => `<path d="M82 90 q22 2 17 26 q-8 -9 -15 -11 z" fill="${d}"/>`] };
+
+// ---- a second pet: both live with you, one of them is the one you look after right now ----
+const petBrief = p => p ? { k: p.k, hat: p.hat, sc: p.sc, ex: p.ex, s: petStage(p, st.okn) } : null;
+function petMirror() { if (!st.pet) return; if (st.pet2 && PETS[st.pet2.k]) st.pet.b = petBrief(st.pet2); else delete st.pet.b; }
+function petSwap() {
+  if (!owns("u_pet2")) return;
+  const a = st.pet, b = st.pet2 || null; if (a) delete a.b;
+  st.pet = b; st.pet2 = a || null; petMirror(); save(); petScreen(); window.scrollTo(0, 0);
+}
+function petTwoRow() {
+  if (!owns("u_pet2")) { const it = SHOP.find(x => x.id === "u_pet2"); return st.pet ? `<div class="row pet2"><button class="btn small" type="button" data-shop="u_pet2">A second pet · ${it.p} XP · from level ${it.need + 1}</button></div>` : ""; }
+  const o = st.pet2, nm = p => esc(PET_NM[p.n] || PETS[p.k][0]);
+  if (!st.pet) return o ? `<div class="row pet2"><button class="btn small" type="button" data-petswap="1">Back to ${nm(o)}</button></div>` : "";
+  return `<div class="pet2 tabs"><button type="button" class="tab on">${nm(st.pet)}</button><button type="button" class="tab" data-petswap="1">${o ? nm(o) : "+ Choose your second pet"}</button></div>`;
+}
+
+// ---- shop groups ----
+var shopTab = "all";
+const SHOP_CAT = [["all", "Everything"], ["look", "Look"], ["gadget", "Gadgets"], ["pet", "Pets"], ["home", "Home"], ["car", "Cars"], ["fun", "Fun"]];
+const shopCat = it => ({ tp: "look", sh: "look", bg: "look", br: "look", av: "look", nc: "look", tagx: "look", gd: "gadget", pet: "pet", hat: "pet", sc: "pet", p2: "pet", hm: "home", key: "home", car: "car", joke: "fun", party: "fun" })[it.k] || "fun";
+const shopCatOk = it => shopTab === "all" || shopCat(it) === shopTab;
+function shopTabs() {
+  const live = SHOP.filter(it => (shopLive(it) || owns(it.id)) && !(it.hide && it.hide()));
+  return `<div class="tabs shoptabs">${SHOP_CAT.map(([k, n]) => { const c = k === "all" ? live.length : live.filter(it => shopCat(it) === k).length; return c ? `<button type="button" class="tab${k === shopTab ? " on" : ""}" data-shc="${k}">${n} <small>${c}</small></button>` : ""; }).join("")}</div>`;
+}
+
+// ---- word topics: the choice is kept for the day, a topic takes a break after three days of practice ----
+var TOP_MIN = 15, TOP_DAYS = 3, TOP_LOCK = 7;
+function topicE(id) { return (st.tu || {})[id] || null; }
+function topicLocked(id) { const e = topicE(id), n = Date.now(); return !!(e && e.lk && n >= e.lk[0] && n < e.lk[1]); }
+function topicDays(id) { const e = topicE(id); return e && e.d ? Object.values(e.d).filter(v => v >= TOP_MIN).length : 0; }
+function topicFilter(on, all) { const a = on.filter(id => !topicLocked(id)); if (a.length) return a; const b = all.filter(id => !topicLocked(id)); return b.length ? b : all; }
+function topicNote(id) {
+  if (id === "unit") return "";
+  const e = topicE(id); if (topicLocked(id)) return ` · break until ${new Date(e.lk[1]).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`;
+  if (e && e.lk && Date.now() < e.lk[0]) return ` · last day, then a break of ${TOP_LOCK} days`;
+  const d = topicDays(id); return d ? ` · day ${d} of ${TOP_DAYS}` : "";
+}
+function topicUse(en) {
+  const w = WORDS.find(x => x.en === en) || ALLW.find(x => x.en === en); if (!w || w.t == null) return;          // the unit of the class never takes a break
+  const id = "t" + w.t, day = dayStr(); st.tu = st.tu || {}; const e = st.tu[id] || (st.tu[id] = { d: {} });
+  if (e.lk && Date.now() >= e.lk[1]) { delete e.lk; e.d = {}; }
+  if (e.lk) return;
+  e.d = e.d || {}; e.d[day] = (e.d[day] || 0) + 1;
+  const keys = Object.keys(e.d); if (keys.length > 8) delete e.d[keys[0]];
+  if (e.d[day] === TOP_MIN && topicDays(id) >= TOP_DAYS) { const t = new Date(); t.setHours(24, 0, 0, 0); e.lk = [t.getTime(), t.getTime() + TOP_LOCK * 86400000];
+    toast(`<span><b>${esc(TOPICS[w.t])}: day ${TOP_DAYS} of ${TOP_DAYS}</b><span>From tomorrow this topic takes a break of ${TOP_LOCK} days. Choose new topics then.</span></span>`); }
+}
+// ---- team challenge: a finished live lesson does not block it any more, games count too ----
+const liveBusy = () => { try { return inLive() && !!live.cur && live.cur.state !== "ended"; } catch (e) { return false; } };
+let teamGameN = 0;
+const teamGame = () => { if (mode !== "game") return false; teamGameN++; return teamGameN % 2 === 0; };
+const teamBonusOk = () => { const d = dayStr(); return !(st.tmd && st.tmd.d === d && st.tmd.n >= 3); };
+const teamBonusUse = () => { const d = dayStr(); st.tmd = { d, n: (st.tmd && st.tmd.d === d ? st.tmd.n : 0) + 1 }; };
+
+document.addEventListener("click", e => {
+  const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+  const sc = t.closest("[data-shc]"); if (sc && mode === "shop") { shopTab = sc.dataset.shc; shopScreen(); return; }
+  const ps = t.closest("[data-petswap]"); if (ps && mode === "pet") { petSwap(); return; }
+});
+window.addEventListener("load", () => { try { petMirror(); setWords(); } catch (e) {} });
+
+// ---- patterns for the top: checks, dots, circles, stripes ----
+const PATS = ["Plain", "Checks", "Dots", "Circles", "Stripes", "Diagonal", "Zigzag"];
+function patSVG(a, body, girl) {
+  const k = a.pn | 0; if (!k || !PATS[k]) return "";
+  const base = (a.tp | 0) < 10 ? (TOPC[a.tc | 0] || "#888888") : "#888888", v = [1, 3, 5].map(i => parseInt(base.slice(i, i + 2), 16)), lum = (v[0] * 0.299 + v[1] * 0.587 + v[2] * 0.114) / 255;
+  const c = lum > 0.72 ? "#1F1E1D" : "#FFFFFF", op = lum > 0.72 ? 0.28 : 0.5, id = "tpn" + (girl ? "g" : "b"), o = [];
+  if (k === 1) { for (let x = 24; x <= 98; x += 9) o.push(`<path d="M${x} 90 V158" stroke="${c}" stroke-width="2.2"/>`); for (let y = 94; y <= 158; y += 9) o.push(`<path d="M22 ${y} H98" stroke="${c}" stroke-width="2.2"/>`); }
+  if (k === 2) for (let y = 96, r = 0; y <= 156; y += 8, r++) for (let x = 26 + (r % 2) * 4.5; x <= 96; x += 9) o.push(`<circle cx="${x}" cy="${y}" r="2.1" fill="${c}"/>`);
+  if (k === 3) for (let y = 99, r = 0; y <= 156; y += 12, r++) for (let x = 28 + (r % 2) * 6.5; x <= 96; x += 13) o.push(`<circle cx="${x}" cy="${y}" r="4" fill="none" stroke="${c}" stroke-width="1.6"/>`);
+  if (k === 4) for (let y = 97; y <= 156; y += 10) o.push(`<rect x="22" y="${y}" width="76" height="4.5" fill="${c}"/>`);
+  if (k === 5) for (let x = -40; x <= 100; x += 10) o.push(`<path d="M${x} 160 L${x + 70} 90" stroke="${c}" stroke-width="3"/>`);
+  if (k === 6) for (let y = 100; y <= 156; y += 11) o.push(`<path d="M22 ${y} ${Array.from({ length: 13 }, (_, i) => "L" + (28 + i * 6) + " " + (y + (i % 2 ? 0 : -5))).join(" ")}" fill="none" stroke="${c}" stroke-width="2"/>`);
+  return `<defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs><g clip-path="url(#${id})" opacity="${op}">${o.join("")}</g>`;
+}
+
+// ---- Christmas music box: old songs that belong to everybody, played by the app itself. Only in the menus. ----
+QI.note = '<path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="16.5" cy="16" r="2.6" fill="currentColor"/>';
+const MUS_SONGS = [[176, "E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 G4:1 G4:1 F4:1 D4:1 C4:4 R:2"],
+  [92, "G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1 G4:1 E4:1 G4:1.5 F4:.5 D4:1 C4:3 R:3"],
+  [150, "G4:1 C5:1 C5:.5 D5:.5 C5:.5 B4:.5 A4:1 A4:1 A4:1 D5:1 D5:.5 E5:.5 D5:.5 C5:.5 B4:1 G4:1 G4:1 E5:1 E5:.5 F5:.5 E5:.5 D5:.5 C5:1 A4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:2 G4:1 C5:1 C5:1 C5:1 B4:2 B4:1 C5:1 B4:1 A4:1 G4:2 D5:1 E5:1 D5:1 C5:1 G5:1 G4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:3 R:3"]
+].map(([bpm, s]) => ({ bpm, n: s.split(" ").map(x => { const [nm, b] = x.split(":"); if (nm === "R") return [0, +b]; const semi = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[nm[0]] + (+nm[1] + 1) * 12; return [440 * Math.pow(2, (semi + 12 - 69) / 12), +b]; }) }));
+let musCtx = null, musOut = null, musT = 0, musI = 0, musS = 0;
+const MUS_MENU = ["home", "me", "shop", "home2", "pet", "avatar", "town", "profile", "rank", "stats", "team", "sets", "area", "start"];
+const musWant = () => { try { return st.mus === 1 && holOn() && MUS_MENU.includes(mode) && !document.hidden; } catch (e) { return false; } };
+function musInit() {
+  if (musCtx || st.mus !== 1) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  try { musCtx = new AC(); musOut = musCtx.createGain(); musOut.gain.value = 0.5; musOut.connect(musCtx.destination); musT = 0; } catch (e) { musCtx = null; }
+}
+function musNote() {
+  const S = MUS_SONGS[musS % MUS_SONGS.length], [f, b] = S.n[musI], dur = b * 60 / S.bpm, t = musT;
+  if (f) [[f, "triangle", 0.2], [f * 2, "sine", 0.05]].forEach(([fr, type, vol]) => { const o = musCtx.createOscillator(), g = musCtx.createGain(); o.type = type; o.frequency.value = fr;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(1.5, dur * 1.7 + 0.25)); o.connect(g); g.connect(musOut); o.start(t); o.stop(t + Math.min(1.6, dur * 1.7 + 0.3)); });
+  musT += dur; musI++; if (musI >= S.n.length) { musI = 0; musS++; }
+}
+function musTick() {
+  if (!musCtx) return;
+  if (!musWant()) { if (musCtx.state === "running") musCtx.suspend().catch(() => {}); return; }
+  if (musCtx.state === "suspended") musCtx.resume().catch(() => {});
+  if (musT < musCtx.currentTime + 0.05) musT = musCtx.currentTime + 0.12;
+  let n = 0; while (musT < musCtx.currentTime + 1.5 && n++ < 24) musNote();
+}
+function musToggle() { st.mus = st.mus === 1 ? 0 : 1; save(); if (st.mus === 1) { musInit(); musTick(); } else if (musCtx && musCtx.state === "running") musCtx.suspend().catch(() => {}); }
+setInterval(musTick, 400);
+document.addEventListener("pointerdown", () => { try { musInit(); } catch (e) {} }, true);
+
+// ---- reward sound: a short crystal chime when something has worked out (streak of 5, level, trophy, evolution, team win) ----
+QI.bell = '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>';
+let sfxCtx = null, sfxLast = 0;
+function sfxCrystal(n) {
+  try {
+    if (st.snd === 0 || document.hidden) return; const now = Date.now(); if (now - sfxLast < 350) return; sfxLast = now;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; if (!sfxCtx) sfxCtx = new AC(); if (sfxCtx.state === "suspended") sfxCtx.resume().catch(() => {});
+    // the longer the streak, the more notes and the higher the chime climbs
+    const k = Math.max(1, Math.min(6, n | 0)), scale = [1568, 1760, 2093, 2349, 2637, 3136, 3520, 4186, 4699, 5274], notes = scale.slice(Math.min(k - 1, 3), Math.min(k - 1, 3) + 2 + k), t0 = sfxCtx.currentTime + 0.02;
+    notes.forEach((f, i) => { const o = sfxCtx.createOscillator(), g = sfxCtx.createGain(), t = t0 + i * 0.065; o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09 + k * 0.012, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55 + k * 0.08); o.connect(g); g.connect(sfxCtx.destination); o.start(t); o.stop(t + 0.65 + k * 0.08); });
+  } catch (e) {}
+}
+// strength 1 to 6: streak of 5, 10, 15 … or a big moment (level, evolution, trophy)
+const sfxLevel = () => { try { if (mode === "pet" || mode === "profile" || mode === "shop") return 5; return Math.max(1, Math.min(6, Math.floor((combo || 0) / 5))); } catch (e) { return 1; } };
+const confetti0 = confetti;
+confetti = function () { sfxCrystal(sfxLevel()); return confetti0.apply(this, arguments); };
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
