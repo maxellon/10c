@@ -772,6 +772,21 @@ html.nofx .tvme { animation: none; }
 .rank.xal .tt { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .xacut { font: inherit; width: 104px; padding: 8px 10px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
 .fld input:not(.inp) { font: inherit; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
+.ccside .xpbar.team i { background: linear-gradient(90deg, var(--sky), var(--lime)); }
+.bkscene { --bk: #2C7FC0; border-radius: 22px; overflow: hidden; background: var(--bg2); }
+.bkpic { position: relative; height: 150px; background: var(--bk); background: linear-gradient(135deg, var(--bk), color-mix(in srgb, var(--bk) 55%, #1F1E1D)); display: flex; align-items: center; justify-content: center; color: #FFFFFF; overflow: hidden; }
+.bkpic svg { width: 92px; height: 92px; position: relative; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .18)); }
+.bkpic i { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .14); }
+.bkpic i:first-child { width: 190px; height: 190px; left: -50px; top: -70px; }
+.bkpic i:nth-child(2) { width: 130px; height: 130px; right: -30px; bottom: -50px; }
+.bktxt { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; }
+.bktxt h3 { margin: 0; font-family: var(--display); font-size: 22px; }
+.bktxt p { margin: 0; font-size: 16px; line-height: 1.45; }
+.dccard { align-items: center; gap: 12px; }
+.dccard .tpi { flex: none; width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; }
+.dccard .tpi svg { width: 28px; height: 28px; }
+.dccard .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.dccard .xpbar { display: block; height: 9px; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -1618,11 +1633,11 @@ function fromBag(key, list, idf, prio, again) {
 // weaker words come earlier in each round, but no word comes twice before all others have come
 let LASTBAG = "";
 const hardWord = w => { const r = (st.wst || {})[w.en]; return !!r && r[1] >= 1 && r[1] * 2 >= r[0] && level(w) < 3; };
-function pickWord(list = FOCUS || WORDS) { LASTBAG = "w:" + mode + ":" + list.length; return fromBag(LASTBAG, list, w => w.en, w => level(w) * 0.35, hardWord); }
+function pickWord(list = FOCUS || bkWords()) { LASTBAG = "w:" + mode + ":" + list.length; return fromBag(LASTBAG, list, w => w.en, w => level(w) * 0.35, hardWord); }
 // a word that was wrong comes back once in the same round, after 8 other words
 function requeue(w) { const bag = BAGS[LASTBAG]; if (!w || !bag || bag.last[bag.last.length - 1] !== w.en) return; if (bag.q.includes(w)) return; if (bag.q.length >= 8) bag.q.splice(8, 0, w); else if (bag.q.length) bag.q.push(w); }
 function award(en, ok, xp, rank = true) {
-  XFADE = null;
+  XFADE = null; if (rank) tbTrack();
   const w = ALLW.find(x => x.en === en);
   if (w) trackWord(en, ok);
   if (w && ok && rank) { try { topicUse(en); } catch (e) {} }
@@ -1630,7 +1645,7 @@ function award(en, ok, xp, rank = true) {
   if (ok) {
     combo++;
     const t = dayStr();
-    if (rank) addXP(Math.round(xpFade(en, xp) * streakX()));
+    if (rank) { addXP(Math.round(xpFade(en, xp) * streakX())); dcTick(en); }
     if (rank && st.last !== t) { const y = new Date(); y.setDate(y.getDate() - 1); st.days = st.last === dayStr(y) ? st.days + 1 : 1; st.last = t; }
     if (combo % 5 === 0) confetti();
   } else { combo = 0; requeue(w); }
@@ -1644,7 +1659,7 @@ function speak(text) {
 }
 
 // ---------- home ----------
-function start(id) { if (ltBlock(id)) return; if (id === "speed" && balLock()) return balScreen(); if (id === "speed" && mlLock(id)) return mlScreen(id); mode = id; combo = 0; if (id === "speed") startSpeed(); else RENDER[id](); window.scrollTo(0, 0); }
+function start(id) { if (ltBlock(id)) return; if (tbGate(id)) return; if (id === "speed" && balLock()) return balScreen(); if (id === "speed" && mlLock(id)) return mlScreen(id); mode = id; combo = 0; if (id === "speed") startSpeed(); else RENDER[id](); window.scrollTo(0, 0); }
 function shell(title, body) {
   $("app").innerHTML = `<section class="play pop"><div class="playtop"><button class="back" type="button" id="back" aria-label="Back to start">${svg("back")}</button>
     <span class="mode">${esc(title)}</span>${combo >= 2 ? `<span class="chip pz${combo >= 10 ? " boost" : ""}">${combo} in a row${combo >= 10 ? " · ×1.5" : ""}</span>` : ""}</div>${body}</section>`;
@@ -1748,21 +1763,21 @@ const RENDER = {
     typed({ title: "Definitions", prompt: w.def, note: "Which word is it? Write it in English. You don’t need sth. or sb.", answers: [...new Set([w.en, w.en.replace(/[()]/g, ""), ...(w.en.includes("(") ? [] : w.en.split(" / "))])], en: w.en, explain: `${w.en} · ${w.de}`, hint: "In German: " + w.de, hintLabel: "Tip: German" });
   },
   synant(after) {
-    const P0 = WORDS.filter(x => x.syn || x.opp), SRC = P0.length >= 5 ? WORDS : ALLW, w = pickWord(P0.length >= 5 ? P0 : ALLW.filter(x => x.syn || x.opp)), syn = w.syn && (!w.opp || Math.random() < 0.5), ans = syn ? w.syn : w.opp;
+    const P1 = bkWords().filter(x => x.syn || x.opp), P0 = P1.length >= 5 ? P1 : WORDS.filter(x => x.syn || x.opp), SRC = P0.length >= 5 ? WORDS : ALLW, w = pickWord(P0.length >= 5 ? P0 : ALLW.filter(x => x.syn || x.opp)), syn = w.syn && (!w.opp || Math.random() < 0.5), ans = syn ? w.syn : w.opp;
     const opts = [ans, ...shuffle([...new Set(SRC.flatMap(x => [x.syn, x.opp]).filter(x => x && x !== ans))]).slice(0, 3)];
     choice({ title: after ? "Speed round" : "Synonyms & opposites", after, xp: 8, prompt: `${syn ? "Same meaning as" : "Opposite of"} “${plain(w.en)}”`, note: syn ? "synonym" : "opposite", options: opts, answer: ans, en: w.en, explain: `${w.en} = ${w.de}` });
   },
   family() {
-    const f = fromBag("fam", FAMILIES, x => x[0]), end = { noun: "Typical endings: -ion, -th, -ment, -ance", adjective: "Typical endings: -al, -ous, -ful, -able, -ive" }[f[1]] || "";
+    const f = fromBag("fam", bkList(FAMILIES, x => x[3]), x => x[0]), end = { noun: "Typical endings: -ion, -th, -ment, -ance", adjective: "Typical endings: -al, -ous, -ful, -able, -ive" }[f[1]] || "";
     typed({ title: "Word families", xp: 20, prompt: `${f[0]} → ${f[1]}`, note: end, answers: f[2], en: f[3], hint: f[2][0].slice(0, 2) + "…", explain: `${f[0]} → ${f[2].join(" / ")}` });
   },
   coll(after) {
-    const c = fromBag("coll", COLLS, x => x[0] + "|" + x[1]), verb = c[0].startsWith("___");
+    const c = fromBag("coll", bkList(COLLS, x => x[2]), x => x[0] + "|" + x[1]), verb = c[0].startsWith("___");
     const opts = [c[1], ...shuffle(COLLS.filter(x => x[1] !== c[1] && x[0].startsWith("___") === verb)).slice(0, 3).map(x => x[1])];
     choice({ title: after ? "Speed round" : "Collocations", after, xp: 8, prompt: c[0].replace("___", "……"), note: verb ? "Which verb fits?" : "Which word fits?", options: opts, answer: c[1], en: c[2], explain: c[0].replace("___", c[1]).replace(/\s*\(.*\)$/, "") });
   },
   gaps() {
-    const s = fromBag("sent", SENTS, x => x[0]), w = WORDS.find(x => x.en === s[2]);
+    const s = fromBag("sent", bkList(SENTS, x => x[2]), x => x[0]), w = WORDS.find(x => x.en === s[2]);
     typed({ title: "Sentences", xp: 20, prompt: s[0].replace("___", "……"), note: w ? "German: " + w.de : "", answers: [s[1]], en: s[2], explain: s[0].replace("___", s[1]) });
   },
   list() {
@@ -3040,6 +3055,7 @@ function teacherHome() {
     <button class="tile wide big" type="button" id="tGodB"><span class="ic" style="background:#1F1E1D">${GODI}</span><span class="txt"><b>God mode: time limit</b><span>Now: ${godLim() ? godLim() + " seconds per task" : "no limit"}</span></span></button>
     <button class="tile wide big" type="button" id="tBalB"><span class="ic" style="background:var(--brand2)">${svg("gaps")}</span><span class="txt"><b>Lexis and grammar</b><span>Now: ${balOn() ? minTxt(balV()) + " of words, then " + minTxt(balG()) + " of grammar" : "off"}</span></span></button>
     <button class="tile wide big" type="button" id="tMlB"><span class="ic" style="background:var(--coral)">${svg("speed")}</span><span class="txt"><b>Time limit per exercise</b><span>Now: ${mlOn() ? minTxt(mlMin()) + ", then " + (mlCd() / 3600000) + " h pause" : "off"}</span></span></button>
+    <button class="tile wide big" type="button" data-tbtch="1"><span class="ic" style="background:var(--lime)">${qi("bolt")}</span><span class="txt"><b>More topics, more XP: ${tbOn() ? "on" : "off"}</b><span>${tbOn() ? "All topics ×1.5, few topics down to ×0.4. After two days with the same few topics students must choose more. Tap to switch off, for example before a class test." : "Every choice of topics gives the same XP. Tap to switch on again."}</span></span></button>
     <button class="tile wide big" type="button" data-xatch="open"><span class="ic" style="background:var(--coral)">${qi("chart")}</span><span class="txt"><b>XP correction</b><span>Take XP away with a message, for example after too many Word families</span></span></button>
     <button class="tile wide big" type="button" data-cctch="open"><span class="ic" style="background:var(--sky)">${qi("tree")}</span><span class="txt"><b>Class challenge</b><span>${ccCfg() ? Math.floor(ccPct()) + " % · " + num(ccSum()) + " of " + num(ccCfg().goal) + " XP" : "Switched off"}</span></span></button>
     <button class="tile wide big" type="button" data-names="1"><span class="ic" style="background:var(--sun)">${qi("person")}</span><span class="txt"><b>Names</b><span>${namePend().length ? namePend().length + " waiting for your OK" : "Approve new names, delete and block names"}</span></span></button>
@@ -3187,7 +3203,7 @@ function learnTick(cat, ok) {
   const sec = (actLast && now - actLast < 60000 ? Math.min(45000, now - actLast) : 8000) / 1000; actLast = now;
   st.act = st.act || {}; st.act[day] = Math.round((st.act[day] || 0) + sec); keepDays(st.act, 14);
   st.at = Math.round((st.at || 0) + sec);
-  hwTick(sec); try { xTick(ok, cat); } catch (e) {} try { balTick(cat, sec); } catch (e) {} try { mlTick(sec); } catch (e) {}
+  hwTick(sec); try { xTick(ok, cat); } catch (e) {} try { balTick(cat, sec); } catch (e) {} try { mlTick(sec); } catch (e) {} try { bkTick(sec); } catch (e) {}
   if (cat) { st.sk = st.sk || {}; const r = st.sk[cat] || (st.sk[cat] = [0, 0]); r[ok ? 0 : 1]++; }
   if (ok) { st.okn = (st.okn || 0) + 1; st.mc = Math.max(st.mc || 0, combo); }
   checkBadges();
@@ -3256,18 +3272,18 @@ function setScreen(after) {
   mode = "sets"; stopSpeed(); stopAuto();
   const ids = SETIDS(), on = new Set(setsOn());
   const cnt = id => id === "unit" ? UNITW.length : XWORDS.filter(w => "t" + w.t === id).length, nm = id => id === "unit" ? "Unit: " + UNIT : TOPICS[+id.slice(1)];
-  shell("Your words", `${typeof after === "function" ? `<p class="prompt" style="font-size:24px">Which words do you want to practise today?</p>` : ""}<p class="note">Tap a unit or topic to switch it on or off. You can change this later: tap the line under “10c” at the top. The app keeps your choice for today. A topic you have practised on ${TOP_DAYS} days takes a break of ${TOP_LOCK} days, then you choose new topics.</p>
+  shell("Your words", `${typeof after === "function" ? `<p class="prompt" style="font-size:24px">Which words do you want to practise today?</p>` : ""}<p class="note">Tap a unit or topic to switch it on or off. You can change this later: tap the line under “10c” at the top. The app keeps your choice for today. A topic you have practised on ${TOP_DAYS} days takes a break of ${TOP_LOCK} days, then you choose new topics.</p>${tbIntro()}
     <div class="row"><button class="btn small" type="button" id="sAll">All on</button><span class="chip" id="sCount"></span></div>
     <div class="setlist">${ids.map(id => `<button type="button" class="setopt${on.has(id) ? " on" : ""}" data-set="${id}" aria-pressed="${on.has(id)}"${topicLocked(id) ? " disabled" : ""}><span class="tick">${svg("ok")}</span>${topicIconOfSet(id)}<b>${esc(nm(id))}</b><small>${cnt(id)} words${topicNote(id)}</small></button>`).join("")}</div>
     <div class="row"><button class="btn go" type="button" id="sDone">Done</button></div>`);
   const draw = () => { document.querySelectorAll("[data-set]").forEach(b => { const o = on.has(b.dataset.set); b.classList.toggle("on", o); b.setAttribute("aria-pressed", o); });
     const seen = new Set(); let n = 0; [...(on.has("unit") ? UNITW : []), ...XWORDS.filter(w => on.has("t" + w.t))].forEach(w => { if (!seen.has(w.en)) { seen.add(w.en); n++; } });
-    $("sCount").textContent = on.size + " of " + ids.length + " topics · " + n + " words"; };
+    $("sCount").textContent = on.size + " of " + ids.length + " topics · " + n + " words" + tbChip(on.size); };
   const keep = () => { st.sets = on.size === ids.length ? null : ids.filter(id => on.has(id)); save(); setWords(); FOCUS = null; drawTop(); };
   document.querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => { const id = b.dataset.set; if (on.has(id)) { if (on.size > 1) on.delete(id); } else on.add(id); draw(); keep(); }));
   $("sAll").addEventListener("click", () => { ids.forEach(id => on.add(id)); draw(); keep(); });
   if (typeof after === "function") $("sDone").textContent = "Start";
-  $("sDone").addEventListener("click", () => { st.setD = dayStr(); save(); (typeof after === "function" ? after : home)(); });
+  $("sDone").addEventListener("click", () => { if (!tbDone(on)) return; st.setD = dayStr(); save(); (typeof after === "function" ? after : home)(); });
   draw(); window.scrollTo(0, 0);
 }
 
@@ -4353,7 +4369,7 @@ function heroHtml(chips) {
 function tabLearnVoc() {
   const gl = growList().growing.length;
   return `${hwCard()}${testCard()}
-    ${topicsOpen() ? `<div class="setbox"><div><b>Your words: ${esc(setName())}</b><span class="note">${WORDS.length} words from ${setsOn().length} of ${SETIDS().length} topics</span></div><button class="btn small" type="button" data-go="sets">Choose topics</button></div>` : ""}
+    ${topicsOpen() ? `<div class="setbox"><div><b>Your words: ${esc(setName())}</b><span class="note">${WORDS.length} words from ${setsOn().length} of ${SETIDS().length} topics${tbChip(setsOn().length)}</span></div><button class="btn small" type="button" data-go="sets">Choose topics</button></div>` : ""}
     <div class="sec">Practise</div>
     <div class="grid cmp" id="tiles"></div>
     <div class="qgrid">${qbtn('id="goSpeed" data-x="speed"', "var(--coral)", svg("speed"), "Speed round", "60 seconds", " pz")}${qbtn('id="goBoost" data-x="boost"', "var(--sun)", qi("bolt"), "Booster test", esc(boostTxt()), " pz")}${qbtn('id="goGrow" data-go="grow"', "var(--lime)", SPROUT, "Growing words", gl ? gl + " growing" : "Your word garden")}</div>
@@ -4403,7 +4419,7 @@ function home() {
   const gram = st.area === "gram", u = st.uol || {};
   const chips = gram ? `<span class="chip">${st.xp} XP</span>${walChip()}<span class="chip">Grammar ${u.gram || 0} pts</span><span class="chip">Paraphrasing ${u.para || 0} pts</span>`
     : `<span class="chip">${Math.min(st.done, DAILY_GOAL)}/${DAILY_GOAL} today</span><span class="chip">${st.xp} XP</span>${walChip()}<span class="chip">${WORDS.filter(w => level(w) === 3).length}/${WORDS.length} words</span>`;
-  $("app").innerHTML = topToggles() + nameBanner() + heroHtml(chips) + ccCard() + homeTabs() + (hTab === "me" ? tabMe() : hTab === "class" ? tabClass() : gram ? tabLearnGram() : tabLearnVoc()) + calmToggle();
+  $("app").innerHTML = topToggles() + nameBanner() + heroHtml(chips) + ccCard() + dcCard() + homeTabs() + (hTab === "me" ? tabMe() : hTab === "class" ? tabClass() : gram ? tabLearnGram() : tabLearnVoc()) + calmToggle();
   if (hTab !== "me" && hTab !== "class") { (gram ? fillLearnGram : fillLearnVoc)(); balDecor(); mlDecor(); }
   bindCalm(home); bindAv();
   window.scrollTo(0, 0);
@@ -5599,6 +5615,7 @@ function topicNote(id) {
   const d = topicDays(id); return d ? ` · day ${d} of ${TOP_DAYS}` : "";
 }
 function topicUse(en) {
+  if (tbOn() && !tbNarrowN(setsOn().length)) return;          // with many topics switched on, no topic has to take a break
   const w = WORDS.find(x => x.en === en) || ALLW.find(x => x.en === en); if (!w || w.t == null) return;          // the unit of the class never takes a break
   const id = "t" + w.t, day = dayStr(); st.tu = st.tu || {}; const e = st.tu[id] || (st.tu[id] = { d: {} });
   if (e.lk && Date.now() >= e.lk[1]) { delete e.lk; e.d = {}; }
@@ -6169,13 +6186,13 @@ function townMapFit() { const w = $("tvWrap"); if (!w) return; try { w.scrollLef
 // ====================================================================================================
 // Class challenge: the whole class collects XP together until a deadline. A snowman grows with the progress.
 // ====================================================================================================
-var CC_DEF = { id: "c1", t0: Date.UTC(2026, 11, 2, 19, 0), t1: Date.UTC(2026, 11, 9, 19, 0), goal: 250000, rw: "20 minutes of chill time at the end of a lesson" };
+var CC_DEF = { id: "c1", t0: Date.UTC(2026, 11, 2, 19, 0), t1: Date.UTC(2026, 11, 9, 19, 0), goal: 250000, minN: 15, minX: 3000, rw: "20 minutes of chill time at the end of a lesson" };
 var CCFG, CCU = {}, ccRefU = null, ccRefId = "", ccPushed = -1, tmTab = "", ccSig = "";
 function ccCfg() { const c = CCFG && CCFG.id ? CCFG : CC_DEF; return !c || c.off || !(c.goal > 0) || !(c.t1 > c.t0) ? null : c; }
 function ccMine() { const c = ccCfg(); return c && st.cc && st.cc.id === c.id ? Math.round(st.cc.x || 0) : 0; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if (!me || id !== me.id) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
-function ccState() { const c = ccCfg(); if (!c) return ""; const n = Date.now(); return n < c.t0 ? "soon" : ccSum() >= c.goal ? "won" : n < c.t1 ? "run" : "over"; }
-function ccPct() { const c = ccCfg(); return c ? Math.max(0, Math.min(100, ccSum() / c.goal * 100)) : 0; }
+function ccState() { const c = ccCfg(); if (!c) return ""; const n = Date.now(); return n < c.t0 ? "soon" : ccSum() >= c.goal && ccTeamOk() ? "won" : n < c.t1 ? "run" : "over"; }
+function ccPct() { const c = ccCfg(); return c ? Math.max(0, Math.min(ccTeamOk() ? 100 : 95, ccSum() / c.goal * 100)) : 0; }
 function ccAdd(n) {
   try { const c = ccCfg(), t = Date.now(); if (!c || !me || teacher || !(n > 0) || t < c.t0 || t >= c.t1 || me.id === "hees") return;
     if (!st.cc || st.cc.id !== c.id) st.cc = { id: c.id, x: 0 }; st.cc.x = Math.round((st.cc.x || 0) + n); } catch (e) {}
@@ -6211,13 +6228,13 @@ function ccSnow(pct, small) {
 function ccInner() {
   const c = ccCfg(); if (!c) return `<p class="note">There is no class challenge right now.</p>`;
   const s = ccState(), sum = ccSum(), pct = ccPct(), now = Date.now(), nx = CC_STEPS.find(x => x[0] > pct), helpers = Object.values(CCU || {}).filter(v => +v > 0).length + (me && ccMine() > 0 && !((CCU || {})[me.id] > 0) ? 1 : 0);
-  if (s === "soon") return `<div class="ccstage">${ccSnow(0)}<div class="ccside"><b class="ccpct">Soon</b><span>The class challenge starts in ${ccLeft(c.t0 - now)}.</span></div></div><p class="note"><b>The goal:</b> Together you collect ${num(c.goal)} XP until ${ccEnd(c)}.<br><b>The reward:</b> ${esc(c.rw || "")}</p>`;
+  if (s === "soon") return `<div class="ccstage">${ccSnow(0)}<div class="ccside"><b class="ccpct">Soon</b><span>The class challenge starts in ${ccLeft(c.t0 - now)}.</span></div></div><p class="note"><b>The goal:</b> Together you collect ${num(c.goal)} XP until ${ccEnd(c)}.${ccRule(c)}<br><b>The reward:</b> ${esc(c.rw || "")}</p>`;
   const exp = c.goal * Math.min(1, (now - c.t0) / (c.t1 - c.t0)), diff = sum - exp, left = Math.max(0, c.goal - sum), days = Math.max(1 / 24, (c.t1 - now) / 86400000);
   const t = (v, l, sub) => `<div class="cct"><b>${v}</b><small>${l}</small>${sub ? `<em>${sub}</em>` : ""}</div>`;
-  return `<div class="ccstage${s === "won" ? " won" : ""}">${ccSnow(pct)}<div class="ccside"><b class="ccpct">${Math.floor(pct)} %</b><div class="xpbar"><i style="width:${pct.toFixed(1)}%"></i></div><span>${num(sum)} of ${num(c.goal)} XP</span>${nx && s === "run" ? `<small>Next at ${nx[0]} %: ${nx[1]}</small>` : ""}</div></div>
-    ${s === "won" ? `<div class="tmcard won"><b>You did it! The snowman is finished.</b><span>The reward for the whole class: ${esc(c.rw || "")}</span></div>` : s === "over" ? `<div class="tmcard"><b>Time is up.</b><span>The class reached ${Math.floor(pct)} %. Next time you can do it!</span></div>` : ""}
-    <p class="note"><b>The goal:</b> Together the class collects ${num(c.goal)} XP until ${ccEnd(c)}. Every XP you earn in the app counts.<br><b>The reward:</b> ${esc(c.rw || "")}</p>
-    <div class="ccgrid">${s === "run" ? t(ccLeft(c.t1 - now), "time left") + t(num(Math.ceil(left / days)), "XP per day needed", "for the whole class") + t((diff >= 0 ? "+" : "−") + num(Math.abs(diff)), diff >= 0 ? "XP ahead of the plan" : "XP behind the plan") : ""}${t(num(ccMine()), "XP from you")}${t(helpers, helpers === 1 ? "classmate helps" : "classmates help")}</div>
+  return `<div class="ccstage${s === "won" ? " won" : ""}">${ccSnow(pct)}<div class="ccside"><b class="ccpct">${Math.floor(pct)} %</b><div class="xpbar"><i style="width:${pct.toFixed(1)}%"></i></div><span>${num(sum)} of ${num(c.goal)} XP</span>${c.minN > 0 ? `<div class="xpbar team"><i style="width:${Math.min(100, ccHelpers() / c.minN * 100).toFixed(1)}%"></i></div><span>${ccHelpers()} of ${c.minN} classmates with ${num(c.minX || 0)} XP</span>` : ""}${nx && s === "run" ? `<small>Next at ${nx[0]} %: ${nx[1]}</small>` : ""}</div></div>
+    ${s === "won" ? `<div class="tmcard won"><b>You did it! The snowman is finished.</b><span>The reward for the whole class: ${esc(c.rw || "")}</span></div>` : s === "run" && sum >= c.goal && !ccTeamOk() ? `<div class="tmcard run"><b>The XP are there. Now it is about the team.</b><span>${c.minN - ccHelpers()} more ${c.minN - ccHelpers() === 1 ? "classmate needs" : "classmates need"} ${num(c.minX || 0)} XP. Help them: practise together.</span></div>` : s === "over" ? `<div class="tmcard"><b>Time is up.</b><span>The class reached ${Math.floor(pct)} %. Next time you can do it!</span></div>` : ""}
+    <p class="note"><b>The goal:</b> Together the class collects ${num(c.goal)} XP until ${ccEnd(c)}. Every XP you earn in the app counts.${ccRule(c)}<br><b>The reward:</b> ${esc(c.rw || "")}</p>
+    <div class="ccgrid">${s === "run" ? t(ccLeft(c.t1 - now), "time left") + t(num(Math.ceil(left / days)), "XP per day needed", "for the whole class") + t((diff >= 0 ? "+" : "−") + num(Math.abs(diff)), diff >= 0 ? "XP ahead of the plan" : "XP behind the plan") : ""}${t(num(ccMine()), "XP from you")}${c.minN > 0 ? t(ccHelpers() + " of " + c.minN, "classmates with " + num(c.minX || 0) + " XP or more", ccMine() >= (c.minX || 0) ? "You are one of them." : "You need " + num((c.minX || 0) - ccMine()) + " XP more.") : t(helpers, helpers === 1 ? "classmate helps" : "classmates help")}</div>
     ${s === "run" ? `<div class="row"><button class="btn go" type="button" data-x="home">Practise now</button></div>` : ""}
     <details class="shophelp"><summary>How the snowman grows</summary><ul>${CC_STEPS.slice(1).map(x => `<li>${x[0]} %: ${x[1]}${pct >= x[0] ? " ✓" : ""}</li>`).join("")}</ul></details>`;
 }
@@ -6227,16 +6244,16 @@ function ccHtml() { return `<div id="ccBox">${ccInner()}</div>`; }
 function ccCard() {
   const c = ccCfg(), s = ccState(); if (!c || !me || teacher || calmOn() || s === "soon") return `<span id="ccCard"></span>`;
   const pct = ccPct();
-  return `<button class="tile wide cccard" type="button" id="ccCard" data-x="team" data-cc="class">${ccSnow(pct, true)}<span class="txt"><b>Class challenge: ${Math.floor(pct)} %</b><span class="xpbar"><i style="width:${pct.toFixed(1)}%"></i></span><span>${s === "won" ? "Done! " + esc(c.rw || "") : s === "over" ? "Time is up." : num(ccSum()) + " of " + num(c.goal) + " XP · " + ccLeft(c.t1 - Date.now()) + " left"}</span></span></button>`;
+  return `<button class="tile wide cccard" type="button" id="ccCard" data-x="team" data-cc="class">${ccSnow(pct, true)}<span class="txt"><b>Class challenge: ${Math.floor(pct)} %</b><span class="xpbar"><i style="width:${pct.toFixed(1)}%"></i></span><span>${s === "won" ? "Done! " + esc(c.rw || "") : s === "over" ? "Time is up." : num(ccSum()) + " of " + num(c.goal) + " XP · " + (c.minN > 0 ? ccHelpers() + " of " + c.minN + " classmates · " : "") + ccLeft(c.t1 - Date.now()) + " left"}</span></span></button>`;
 }
 function ccDraw() {
-  try { const sig = ccState() + Math.floor(ccPct() * 10) + ccMine() + Object.keys(CCU || {}).length; if (sig === ccSig) return; ccSig = sig;
+  try { const sig = ccState() + Math.floor(ccPct() * 10) + ccMine() + Object.keys(CCU || {}).length + "h" + ccHelpers(); if (sig === ccSig) return; ccSig = sig;
     if ($("ccCard")) $("ccCard").outerHTML = ccCard();
     if ($("ccBox")) $("ccBox").innerHTML = ccInner();
     if ($("ccTBox")) $("ccTBox").innerHTML = ccInner(); } catch (e) {}
 }
 // pop-up: once when the challenge has started, once when the class has made it
-function ccPopTick() {
+function ccPopTick0() {
   try { const c = ccCfg(), s = ccState(); if (!c || !me || teacher || calmOn() || $("ccPop")) return;
     if (!["home", "home2", "team", "shop", "town", "profile", "rank", "avatar", "pet"].includes(mode) || liveBusy()) return;
     const seen = st.ccS || {};
@@ -6244,7 +6261,7 @@ function ccPopTick() {
     if (s === "won" && seen.w !== c.id) return ccPop("won", c);
   } catch (e) {}
 }
-function ccPop(kind, c) {
+function ccPop0(kind, c) {
   st.ccS = Object.assign({}, st.ccS || {}, kind === "won" ? { w: c.id, i: c.id } : { i: c.id }); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
   const el = document.createElement("div"); el.id = "ccPop"; el.className = "ccpop"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
   el.innerHTML = `<div class="ccpopin">${ccSnow(kind === "won" ? 100 : 90)}<h3>${kind === "won" ? "You did it!" : "New: the class challenge"}</h3>
@@ -6272,7 +6289,7 @@ function ccTeacher(act) {
     if (act === "off") n = Object.assign({}, c, { off: 1 }); else if (act === "on") n = Object.assign({}, c, { off: null });
     else { const g = Math.round(+$("ccG").value || 0), t0 = new Date($("ccT0").value).getTime(), t1 = new Date($("ccT1").value).getTime(), rw = String($("ccR").value || "").slice(0, 120);
       if (!(g > 0) || !(t1 > t0)) { toast(`<b>Please check the numbers.</b><span>The goal must be more than 0 and the end must be after the start.</span>`); return; }
-      n = { id: act === "new" ? "c" + Date.now() : c.id, t0, t1, goal: g, rw, off: null }; }
+      n = { id: act === "new" ? "c" + Date.now() : c.id, t0, t1, goal: g, rw, off: null, minN: Math.max(0, Math.round(+$("ccN").value || 0)) || null, minX: Math.max(0, Math.round(+$("ccX").value || 0)) || null }; }
     d.ref(ROOT + "/config/cc").set(n).then(() => { toast(`<b>Saved</b><span>${act === "new" ? "A new class challenge starts. Everybody gets the pop-up again." : "The class challenge is updated."}</span>`); CCFG = n; ccWatch(); ccTeacher("open"); }).catch(() => toast(`<b>Saving did not work.</b><span>Try again.</span>`));
     return;
   }
@@ -6280,6 +6297,8 @@ function ccTeacher(act) {
   shell("Class challenge", `<div id="ccTBox">${off ? `<p class="note">The class challenge is switched off.</p>` : ccInner()}</div>
     <div class="sec">Settings</div>
     <label class="fld"><span>Goal for the whole class in XP</span><input id="ccG" type="number" inputmode="numeric" min="1" step="1000" value="${c.goal}"></label>
+    <label class="fld"><span>How many students must take part (0 = no rule)</span><input id="ccN" type="number" inputmode="numeric" min="0" step="1" value="${c.minN || 0}"></label>
+    <label class="fld"><span>Minimum XP for each of them</span><input id="ccX" type="number" inputmode="numeric" min="0" step="500" value="${c.minX || 0}"></label>
     <label class="fld"><span>Start</span><input id="ccT0" type="datetime-local" value="${loc(c.t0)}"></label>
     <label class="fld"><span>End</span><input id="ccT1" type="datetime-local" value="${loc(c.t1)}"></label>
     <label class="fld"><span>Reward</span><input id="ccR" type="text" maxlength="120" value="${esc(c.rw || "")}"></label>
@@ -6294,7 +6313,7 @@ function ccTeacher(act) {
 // v59 · Fair XP: a task gives full XP twice a day, then less · all bonuses together ×2.5 at most · ten more levels
 // ====================================================================================================
 var XP_CAP = 2.5, XKEY = "", XFADE = null;
-function xpMulAll() { try { return Math.min(xpMult() * kingX() * diffX() * teamX(), XP_CAP / streakX()) * mdX(); } catch (e) { return 1; } }
+function xpMulAll() { try { return Math.min(xpMult() * kingX() * diffX() * teamX(), XP_CAP / streakX()) * mdX() * tbX(); } catch (e) { return 1; } }
 function xpFade(en, xp) {
   try { const d = dayStr(); if (!st.xr || st.xr.d !== d) st.xr = { d, c: {} };
     const key = hsh((XKEY || mode) + "|" + (en || "")).toString(36), n = st.xr.c[key] || 0; st.xr.c[key] = n + 1;
@@ -6306,6 +6325,7 @@ function xpNote(xp) {
   if (calmOn()) return ""; let s = "";
   if (XFADE && XFADE.raw === xp && XFADE.n >= 2) s += XFADE.n < 4 ? " (third or fourth time today: half XP)" : " (done many times today: try other words)";
   if (xpMult() * kingX() * diffX() * teamX() * streakX() > XP_CAP + 0.001) s += " (all bonuses together: ×" + XP_CAP + " at most)";
+  if (tbX() !== 1) s += tbX() > 1 ? " (many topics: ×" + tbX() + ")" : " (few topics: ×" + tbX() + ", choose more topics for more XP)";
   if (mdX() < 1) s += " (over " + minTxt(mdHalfAt()) + " in this exercise today: half XP)";
   return s;
 }
@@ -6414,6 +6434,142 @@ async function speedBoard(box) {
       ${mine >= 10 ? `<li class="me"><span class="pl">${mine + 1}</span><span class="nm">${esc(me.name)} <small>(you)</small></span><span class="vl">${rows[mine].v} words</span></li>` : ""}</ol>`;
   } catch (e) { if (box) box.innerHTML = ""; }
 }
+
+
+// ====================================================================================================
+// v62 · Class challenge: at least N classmates need a minimum of XP each · sound also starts on phones
+// ====================================================================================================
+function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
+function ccTeamOk() { const c = ccCfg(); return !c || !(c.minN > 0) || ccHelpers() >= c.minN; }
+function ccRule(c) { return c && c.minN > 0 ? ` And at least <b>${c.minN} of you</b> collect <b>${num(c.minX || 0)} XP or more</b> each. Only then the snowman is finished.` : ""; }
+function ccKey(c) { return c.id + (c.minN > 0 ? "|" + c.minN + "x" + (c.minX || 0) : ""); }
+function ccPopTick() {
+  try { const c = ccCfg(), s = ccState(); if (!c || !me || teacher || calmOn() || $("ccPop")) return;
+    if (!["home", "home2", "team", "shop", "town", "profile", "rank", "avatar", "pet"].includes(mode) || liveBusy()) return;
+    const seen = st.ccS || {}, key = ccKey(c), old = String(seen.i || "");
+    if (s === "run" && old !== key) return ccPop(old === c.id || old.startsWith(c.id + "|") ? "rule" : "start", c);
+    if (s === "won" && seen.w !== c.id) return ccPop("won", c);
+  } catch (e) {}
+}
+function ccPop(kind, c) {
+  st.ccS = Object.assign({}, st.ccS || {}, kind === "won" ? { w: c.id, i: ccKey(c) } : { i: ccKey(c) }); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  const el = document.createElement("div"); el.id = "ccPop"; el.className = "ccpop"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+  el.innerHTML = `<div class="ccpopin">${ccSnow(kind === "won" ? 100 : 90)}<h3>${kind === "won" ? "You did it!" : kind === "rule" ? "Class challenge: one more rule" : "New: the class challenge"}</h3>
+    <p>${kind === "won" ? `The whole class collected ${num(c.goal)} XP together. The snowman is finished.` : kind === "rule" ? `It is a challenge for the whole class. So at least <b>${c.minN} of you</b> must collect <b>${num(c.minX || 0)} XP or more</b> each. The goal stays: ${num(c.goal)} XP together until ${ccEnd(c)}.` : `Together the whole class collects <b>${num(c.goal)} XP</b> until <b>${ccEnd(c)}</b>. Every XP you earn counts. The snowman grows with you.${ccRule(c)}`}</p>
+    <p class="ccrw"><b>The reward:</b> ${esc(c.rw || "")}</p>
+    <div class="row"><button class="btn go" type="button" data-ccpop="show">Show me</button><button class="btn" type="button" data-ccpop="ok">OK</button></div></div>`;
+  document.body.appendChild(el); if (kind === "won") { try { confetti(); } catch (e) {} }
+}
+// sound on phones: the audio has to be started inside a tap, so every tap wakes it up
+function audUnlock() {
+  try { musInit(); if (musCtx && musCtx.state !== "running" && musWant()) musCtx.resume().catch(() => {});
+    if (musCtx && !musCtx._ul) { const b = musCtx.createBuffer(1, 1, 22050), s = musCtx.createBufferSource(); s.buffer = b; s.connect(musCtx.destination); s.start(0); musCtx._ul = 1; }
+    if (typeof sfxCtx !== "undefined" && sfxCtx && sfxCtx.state !== "running") sfxCtx.resume().catch(() => {}); } catch (e) {}
+}
+["touchend", "pointerup", "click", "keydown"].forEach(ev => document.addEventListener(ev, audUnlock, true));
+document.addEventListener("visibilitychange", () => { try { if (!document.hidden) musTick(); } catch (e) {} });
+
+// ---- more topics, more XP: all topics ×1.5, few topics less · after two days with the same few topics the student must choose more or different ones · the teacher can switch it off ----
+var TBCFG = null, tbNeed = null, tbRefOn = false;
+var TB_MODES = ["quiz", "type", "defw", "synant", "family", "coll", "gaps", "speed", "boost"];
+function tbOn() { try { return topicsOpen() && !(TBCFG && TBCFG.off); } catch (e) { return false; } }
+function tbFree() { return SETIDS().filter(id => !topicLocked(id)).length || 1; }
+function tbXn(n, N) { if (n >= N) return 1.5; if (n <= 1) return 0.4; if (n === 2) return 0.5; return Math.round((0.5 + (n - 2) / Math.max(1, N - 2) * 0.8) * 20) / 20; }
+function tbX() { try { return tbOn() && !teacher && !inLive() && TB_MODES.includes(mode) ? tbXn(setsOn().length, tbFree()) : 1; } catch (e) { return 1; } }
+function tbNarrowN(n) { return n < Math.ceil(tbFree() / 2); }
+function tbDay() { return Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000); }
+function tbTrack() { try { if (!tbOn()) return; const on = setsOn(), sig = on.slice().sort().join(","); if (!st.tb || st.tb.sig !== sig) st.tb = { sig, n: on.length, d0: tbDay() }; } catch (e) {} }
+function tbStale() { try { if (!tbOn() || teacher || inLive()) return false; const on = setsOn(), sig = on.slice().sort().join(","); return !!st.tb && st.tb.sig === sig && tbNarrowN(on.length) && tbDay() - st.tb.d0 >= 2; } catch (e) { return false; } }
+function tbGate(id) {
+  if (!TB_MODES.includes(id) || id === "boost" || !tbStale()) return false;
+  tbNeed = { ids: setsOn().slice(), n: setsOn().length }; setScreen(() => start(id)); return true;
+}
+function tbDone(on) {
+  if (!tbNeed) return true;
+  if (!tbOn() || on.size > tbNeed.n || ![...on].some(id => tbNeed.ids.includes(id))) { tbNeed = null; st.tb = null; return true; }
+  toast(`<b>Please choose more topics.</b><span>More than the ${tbNeed.n} from before, or completely different ones.</span>`); return false;
+}
+function tbChip(n) { return tbOn() ? " · XP ×" + tbXn(n, tbFree()) : ""; }
+function tbIntro() {
+  if (!tbOn()) return "";
+  return `<p class="note"><b>More topics, more XP:</b> all topics give ×1.5, about two thirds give ×1, one or two topics only ×0.4 to ×0.5.</p>${tbNeed ? `<div class="tmcard inv"><b>Time for more words.</b><span>You have practised the same ${tbNeed.n === 1 ? "topic" : tbNeed.n + " topics"} for two days. Choose more topics than before, or completely different ones. Then it goes on.</span></div>` : ""}`;
+}
+function tbWatch() { const d = getDb(); if (!d || tbRefOn) return; tbRefOn = true; d.ref(ROOT + "/config/topx").on("value", s => { TBCFG = s.val(); if (mode === "home") home(); if (mode === "tHome") teacherHome(); }, () => {}); }
+setTimeout(() => { try { tbWatch(); } catch (e) {} }, 900); setInterval(() => { try { if (!tbRefOn) tbWatch(); } catch (e) {} }, 5000);
+document.addEventListener("click", e => { const t = e.target && e.target.closest ? e.target.closest("[data-tbtch]") : null; if (!t || !teacher) return; e.stopPropagation();
+  const d = getDb(); if (!d) return; const n = tbOn() ? { off: 1, t: Date.now() } : { off: null, t: Date.now() }; TBCFG = n; d.ref(ROOT + "/config/topx").set(n).catch(() => {}); teacherHome(); }, true);
+
+// ---- topic blocks: with several topics switched on, the app stays in one topic for 4 minutes, announces the change and opens the next topic with a small scene ----
+var BK = null, BKQ = [], BK_LEN = 240, BK_MODES = ["quiz", "type", "defw", "synant", "family", "coll", "gaps"];
+var BK_FRAME = {
+  unit: "You are at the airport. Your holiday starts today and your suitcase is packed. What do you need to say on your trip?",
+  t0: "It is exam day. You open the paper and read the tasks. Do you know exactly what each task wants from you?",
+  t1: "Your town is planning a climate day. You help to write the posters. Which words do you need to talk about our planet?",
+  t2: "You are on a hike through a national park. A ranger shows you plants and animals. Can you follow her tour in English?",
+  t3: "You feel ill on a school trip to England. At the pharmacy and in the café you have to explain what you need.",
+  t4: "You plan a city trip with your friends. You book a hostel, check the route and ask for the way.",
+  t5: "Your train is cancelled and your phone battery is almost empty. You need a new way to get home.",
+  t6: "Your class visits a museum about human rights. A guide tells stories from history. You want to ask good questions.",
+  t7: "You start your first holiday job. Your boss explains the rules, the pay and your tasks.",
+  t8: "An exchange student asks what you do after school. You tell her about your hobbies, your team and your favourite music.",
+  t9: "You want to buy new headphones online. You compare prices, read reviews and watch out for fake offers.",
+  t10: "You write a review of a film you saw last night. Was it brilliant, boring or something in between? Say it exactly.",
+  t11: "Your friend from London calls you. You tell him everything that happened this week. You need many verbs for that.",
+  t12: "You write a comment for the school blog. Your ideas are good. Now you connect them so that the text flows."
+};
+function bkOf(w) { return w.t == null ? "unit" : "t" + w.t; }
+function bkInfo(id) { const k = +String(id).slice(1); return id === "unit" || !TPT[k] ? { ic: TPU[0], col: TPU[1], name: "Unit: " + UNIT } : { ic: TPT[k][0], col: TPT[k][1], name: TOPICS[k] }; }
+function bkActive() { try { return topicsOpen() && !teacher && !inLive() && !FOCUS && BK_MODES.includes(mode) && setsOn().length >= 2; } catch (e) { return false; } }
+function bkPick() { const on = setsOn(); BKQ = BKQ.filter(id => on.includes(id)); if (!BKQ.length) BKQ = shuffle(on.slice()); let id = BKQ.shift(); if (BK && id === BK.id && BKQ.length) { BKQ.push(id); id = BKQ.shift(); } return id; }
+function bkWords() { try { if (!bkActive()) return WORDS; if (!BK || !setsOn().includes(BK.id)) BK = { id: bkPick(), s: 0 }; const L = WORDS.filter(w => bkOf(w) === BK.id); return L.length >= 4 ? L : WORDS; } catch (e) { return WORDS; } }
+function bkList(list, enf) { try { if (!bkActive() || !BK) return list; const ids = new Set(WORDS.filter(w => bkOf(w) === BK.id).map(w => w.en)), L = list.filter(x => ids.has(enf(x))); return L.length >= 8 ? L : list; } catch (e) { return list; } }
+function bkTick(sec) {
+  if (!bkActive() || !BK) return; BK.s = (BK.s || 0) + sec;
+  if (!BK.w && BK.s >= BK_LEN - 30) { BK.w = 1; BK.nx = bkPick(); if (BK.nx !== BK.id) toast(`<span><b>Topic change in 30 seconds</b><span>Next: ${esc(bkInfo(BK.nx).name)}. Finish your task.</span></span>`); }
+  if (BK.s >= BK_LEN) BK.due = 1;
+}
+function bkNeedScene() {
+  if (!bkActive()) return false; const on = setsOn();
+  if (!BK || !on.includes(BK.id)) { BK = { id: bkPick(), s: 0 }; return true; }
+  if (BK.due) { const nx = BK.nx && on.includes(BK.nx) ? BK.nx : bkPick(), same = nx === BK.id; BK = { id: nx, s: 0 }; return !same; }
+  return false;
+}
+function bkSceneHtml(id, small) {
+  const t = bkInfo(id);
+  return `<div class="bkscene${small ? " small" : ""}" style="--bk:${t.col}"><div class="bkpic"><i></i><i></i><svg viewBox="0 0 24 24" aria-hidden="true">${TPI[t.ic]}</svg></div><div class="bktxt"><h3>${esc(t.name)}</h3><p>${esc(BK_FRAME[id] || "")}</p></div></div>`;
+}
+function bkScene(cont) {
+  const id = BK.id, n = WORDS.filter(w => bkOf(w) === id).length, m = mode;
+  shell("New topic", `<p class="note center">The next ${Math.round(BK_LEN / 60)} minutes: one topic, ${n} words.</p>${bkSceneHtml(id)}<div class="row" style="justify-content:center"><button class="btn go" type="button" id="bkGo">Let’s go</button></div>`);
+  $("bkGo").addEventListener("click", () => { mode = m; cont(); window.scrollTo(0, 0); }); window.scrollTo(0, 0); setTimeout(() => $("bkGo") && $("bkGo").focus(), 40);
+}
+BK_MODES.forEach(m => { const f = RENDER[m]; if (typeof f !== "function") return; RENDER[m] = function () { const a = arguments; try { if (!a.length && bkNeedScene()) return bkScene(() => f.apply(RENDER, a)); } catch (e) {} return f.apply(RENDER, a); }; });
+
+// ---- daily challenge: every day another topic · 25 right answers there give double XP for one hour ----
+var DC_N = 25, DC_MS = 3600000;
+function dcId() { const ids = SETIDS(); return ids[tbDay() % ids.length]; }
+function dcWords() { const id = dcId(); return id === "unit" ? UNITW : XWORDS.filter(w => "t" + w.t === id); }
+function dcOn() { try { return topicsOpen() && !calmOn() && !teacher; } catch (e) { return false; } }
+function dcSt() { const d = dayStr(); if (!st.dc || st.dc.d !== d) st.dc = { d, n: 0 }; return st.dc; }
+function dcTick(en) {
+  try { if (!dcOn() || inLive()) return; const w = ALLW.find(x => x.en === en); if (!w || bkOf(w) !== dcId()) return; const s = dcSt(); if (s.done) return; s.n++;
+    if (s.n >= DC_N) { s.done = 1; const until = Date.now() + DC_MS; if (!(st.boost && st.boost.until > until && st.boost.m >= 2)) st.boost = { m: 2, until }; save();
+      setTimeout(() => { try { confetti(); toast(`<span><b>Daily challenge done!</b><span>Double XP for one hour, until ${clockTxt(until)}.</span></span>`); } catch (e) {} }, 900); } } catch (e) {}
+}
+function dcCard() {
+  if (!dcOn() || !me) return ""; const s = dcSt(), t = bkInfo(dcId()), bo = st.boost && st.boost.until > Date.now() && st.boost.m >= 2;
+  return `<button class="tile wide dccard" type="button" data-dc="open">${tpIcon(t.ic, t.col)}<span class="txt"><b>Daily challenge: ${esc(t.name)}</b><span class="xpbar"><i style="width:${Math.min(100, s.n / DC_N * 100).toFixed(0)}%"></i></span><span>${s.done ? (bo ? "Done! Double XP until " + clockTxt(st.boost.until) + "." : "Done for today. A new topic comes tomorrow.") : s.n + " of " + DC_N + " right answers · reward: 1 hour of double XP"}</span></span></button>`;
+}
+function dcScreen() {
+  if (ltBlock("sets")) return; mode = "dc"; stopSpeed(); stopAuto(); const s = dcSt(), id = dcId(), L = dcWords();
+  shell("Daily challenge", `${bkSceneHtml(id)}<p class="note"><b>${s.done ? "Done for today." : s.n + " of " + DC_N + " right answers."}</b> Today’s topic has ${L.length} words. Get ${DC_N} answers right in this topic. Your reward: double XP on everything for one hour. Tomorrow there is another topic.</p>
+    <div class="xpbar"><i style="width:${Math.min(100, s.n / DC_N * 100).toFixed(0)}%"></i></div>
+    <div class="row">${[["quiz", "Quiz"], ["type", "Type it"], ["defw", "Definitions"]].map(([m, n]) => `<button class="btn${m === "quiz" ? " go" : ""}" type="button" data-dc="${m}">${n}</button>`).join("")}</div>
+    <div class="row"><button class="btn" type="button" data-x="home">Back to start</button></div>`);
+  window.scrollTo(0, 0);
+}
+document.addEventListener("click", e => { const t = e.target && e.target.closest ? e.target.closest("[data-dc]") : null; if (!t) return; e.stopPropagation(); const a = t.dataset.dc;
+  if (a === "open") return dcScreen(); const L = dcWords(); if (L.length < 4) return; FOCUS = L.slice(); start(a); }, true);
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
