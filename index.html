@@ -222,6 +222,23 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .shopit .ltd { font-size: 12px; font-weight: 700; color: #fff; background: var(--coral); border-radius: 99px; padding: 2px 8px; }
 .shopit.own { border-color: var(--lime); background: var(--lime-bg); }
 .shopit.focus { outline: 3px solid var(--sun); }
+.homecard { display: flex; flex-direction: column; gap: 8px; text-align: left; width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 22px; padding: 8px 8px 12px; font: inherit; cursor: pointer; box-shadow: var(--shadow); }
+.homecard .homesvg { width: 100%; height: auto; border-radius: 16px; display: block; }
+.homecard .txt { display: flex; flex-direction: column; gap: 2px; padding: 0 6px; }
+.homecard b { font-family: var(--display); font-size: 18px; }
+.homecard .txt > span { color: var(--soft); font-size: 14px; }
+.homestage .homesvg, .phome .homesvg { width: 100%; height: auto; border-radius: 20px; display: block; }
+.phome { align-self: stretch; }
+.shopit svg.cl { width: 120px; height: 56px; }
+#htree svg { width: 24px; height: 40px; display: block; }
+.hbl { animation: twinkle 1.4s ease-in-out infinite; }
+.hsm { animation: hsm 3.3s ease-out infinite; transform-box: fill-box; transform-origin: center; opacity: 0; }
+@keyframes hsm { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 20% { opacity: .8; } 100% { opacity: 0; transform: translate(10px, -40px) scale(1.7); } }
+.hfl { animation: hfl .5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes hfl { from { transform: scaleY(.85) scaleX(1.05); } to { transform: scaleY(1.12) scaleX(.95); } }
+.hsf { animation: hsf 7s linear infinite; }
+@keyframes hsf { to { transform: translate(-14px, 220px); } }
+@media (prefers-reduced-motion: reduce) { .hbl, .hsm, .hfl, .hsf { animation: none; } .hsf { display: none; } }
 .diffbox { display: flex; align-items: stretch; gap: 6px; background: var(--bg2); border-radius: 18px; padding: 6px; }
 .diffbox .dl { align-self: center; padding: 0 8px 0 10px; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--soft); }
 .dopt { flex: 1; border: 0; background: transparent; color: var(--soft); border-radius: 13px; padding: 7px 4px; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
@@ -884,6 +901,7 @@ const bgShop = i => SHOP.find(x => x.k === "bg" && x.v === i);
 let buyAsk = null;
 function shopPic(it) {
   const a = avOf(st.av), lv = avLevel();
+  if (it.k === "car") return `<svg viewBox="-2 0 84 38" class="cl">${carSVG(it.v, st.home ? st.home.cc | 0 : 0, 0)}</svg>`;
   if (it.k === "pet") return petSVG({ k: it.v, hat: "none", sc: "none", ex: "none" }, 2);
   if (it.k === "hat" || it.k === "sc") return petSVG(Object.assign({ k: st.pet ? st.pet.k : "fox", hat: "none", sc: "none", ex: "none" }, { [it.k]: it.v }), 3);
   if (it.k === "sh") return avatarSVG(Object.assign({}, a, { sh: it.v }), lv, { noBg: true, full: true, cls: "cl", vb: "24 178 72 44" });
@@ -912,7 +930,8 @@ function shopBuy(id) {
 }
 function shopWear(id) {
   const it = SHOP.find(x => x.id === id); if (!it || !owns(id)) return;
-  if (it.k === "pet") { if (st.pet) st.pet.k = it.v; else st.pet = { k: it.v, hat: "none", sc: "none", ex: "none", n: Math.floor(Math.random() * PET_NM.length), o: st.okn || 0 }; }
+  if (it.k === "car") { const n = homeOf(st.home); n.car = it.v; st.home = n; }
+  else if (it.k === "pet") { if (st.pet) st.pet.k = it.v; else st.pet = { k: it.v, hat: "none", sc: "none", ex: "none", n: Math.floor(Math.random() * PET_NM.length), o: st.okn || 0 }; }
   else if (it.k === "hat" || it.k === "sc") { if (st.pet) st.pet[it.k] = it.v; }
   else { const n = avOf(st.av); n[it.k] = it.v; if (it.k === "tp" || it.k === "br") n.ow = 1; st.av = n; }
   save();
@@ -1051,7 +1070,7 @@ function profileScreen(id) {
       <div class="pframes">${FRAMES.slice(1).map((F, i) => `<svg viewBox="0 0 44 44" class="${xp >= F.xp ? "" : "off"}"><title>${F.n} · ${F.xp} XP</title>${frameSVG(i + 1, 22, 22, 16, 4)}</svg>`).join("")}</div>${Object.keys(u.bdg || {}).length ? `<div class="sec" style="align-self:stretch;text-align:left">Trophies · ${Object.keys(u.bdg).length} of ${BADGES.length}</div>${trophyHtml(u.bdg, false)}` : ""}`
       + (rows.length ? `<div class="sec" style="align-self:stretch;text-align:left">Records</div><ol class="rank" style="align-self:stretch">${rows.map(r => `<li><span class="nm">${r[0]}</span><span class="vl">${r[2](r[1])}</span></li>`).join("")}</ol>` : `<p class="note center">No records yet.</p>`);
   }
-  shell("Profile", `<div class="prof"><div class="avstage">${av}</div>${u.pet && PETS[u.pet.k] ? `<div class="ppet">${petSVG(u.pet, petStage(u.pet, parseJ(u.sJ).okn))}</div>` : ""}<div class="pname">${esc(u.name)}${mine ? " <small>(you)</small>" : ""}</div>${body}</div>
+  shell("Profile", `<div class="prof"><div class="avstage">${av}</div>${u.pet && PETS[u.pet.k] ? `<div class="ppet">${petSVG(u.pet, petStage(u.pet, parseJ(u.sJ).okn))}</div>` : ""}${u.home && !(u.calm && !mine && !teacher) ? `<div class="phome">${homeSVG(u.home, lv, u.av, u.pet, u.pet ? petStage(u.pet, parseJ(u.sJ).okn) : 0)}</div>` : ""}<div class="pname">${esc(u.name)}${mine ? " <small>(you)</small>" : ""}</div>${body}</div>
     <div class="row"><button class="btn go" type="button" id="pBack">Back to ranking</button>${teacher && u.bio && (u.bio.t || u.bioOff) ? `<button class="btn no" type="button" id="pBio">${u.bioOff ? "Allow own text again" : "Remove own text"}</button>` : ""}</div>`);
   $("back").replaceWith($("back").cloneNode(true)); $("back").addEventListener("click", rankScreen);
   $("pBack").addEventListener("click", rankScreen);
@@ -1504,7 +1523,7 @@ function getDb() {
 }
 function payload() {
   const wk = weekKey();
-  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, t: Date.now() };
+  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, t: Date.now() };
 }
 function scheduleSync() {
   if (!me) return;
@@ -1583,6 +1602,7 @@ function merge(a, b) {
   Object.entries(b.games || {}).forEach(([k, v]) => { const g = GAMES.find(x => x.id === k); if (!g || !v) return; const c = out.games[k]; out.games[k] = !c ? v : g.low ? Math.min(c, v) : Math.max(c, v); });
   if (!a.av && b.av) out.av = b.av;
   if (!a.pet && b.pet) out.pet = b.pet;
+  if (!a.home && b.home) out.home = b.home;
   out.spent = Math.max(a.spent || 0, b.spent || 0); out.own = Object.assign({}, b.own || {}, a.own || {});
   if (!a.bio && b.bio) out.bio = b.bio;
   if (b.bioOff) { out.bioOff = 1; if (out.bio) out.bio = Object.assign({}, out.bio, { t: "" }); } else delete out.bioOff;
@@ -2799,14 +2819,14 @@ function kingBar() {
   return `<div class="kingbar${mine ? " me" : ""}">${CROWNI}<span>${mine ? "<b>You are King of the hill today.</b> +5 % XP on everything until midnight." : `<b>King of the hill: ${esc(KINGN)}</b> Most XP yesterday, so +5 % XP today. Who is next?`}</span></div>`;
 }
 function homeExtras() {
-  return hwCard() + testCard() + diffBox() + petCard() + shopTile() + godBar() + kingBar() + `<button class="tile wide" type="button" data-go="me"><span class="ic" style="background:var(--violet)">${svg("trophy")}</span><span class="txt"><b>My progress</b><span>Strengths, typical mistakes and ${Object.keys(st.bdg || {}).length} of ${BADGES.length} trophies</span></span></button>` + holToggle();
+  return hwCard() + testCard() + diffBox() + petCard() + homeCard() + shopTile() + godBar() + kingBar() + `<button class="tile wide" type="button" data-go="me"><span class="ic" style="background:var(--violet)">${svg("trophy")}</span><span class="txt"><b>My progress</b><span>Strengths, typical mistakes and ${Object.keys(st.bdg || {}).length} of ${BADGES.length} trophies</span></span></button>` + holToggle();
 }
 document.addEventListener("click", e => { const t = e.target && e.target.closest ? e.target : null; if (!t) return;
   const keepY = f => { const y = window.scrollY; f(); window.scrollTo(0, y); };
   const df = t.closest("[data-diff]"); if (df) { st.diff = df.dataset.diff; save(); keepY(home); return; }
   const sp = t.closest("[data-shop]"); if (sp) { shopScreen(sp.dataset.shop); return; }
   const b = t.closest("[data-go]"); if (!b) return;
-  const f = { me: () => meScreen(), sets: () => setScreen(), grow: () => growScreen(), god: () => godIntro(), test: () => testScreen(), pet: () => petScreen(), shop: () => shopScreen(), hol: () => { st.hol = holOn() ? 0 : 1; save(); holApply(); keepY(home); }, snow: () => { st.snow = st.snow === 0 ? 1 : 0; save(); holApply(); keepY(home); } }[b.dataset.go]; if (f) f(); });
+  const f = { me: () => meScreen(), sets: () => setScreen(), grow: () => growScreen(), god: () => godIntro(), test: () => testScreen(), pet: () => petScreen(), home: () => homeScreen(), shop: () => shopScreen(), hol: () => { st.hol = holOn() ? 0 : 1; save(); holApply(); hdrTree(); keepY(home); }, snow: () => { st.snow = st.snow === 0 ? 1 : 0; save(); holApply(); keepY(home); } }[b.dataset.go]; if (f) f(); });
 
 // ---------- word sets: every topic can be switched on or off, all topics are on by default ----------
 function setScreen() {
@@ -3336,7 +3356,155 @@ function petScreen() {
   $("petDone").addEventListener("click", home);
 }
 
-try { holApply(); } catch (e) {}
+// ---------- my home: house, garden, decorated tree, garage and car ----------
+const HOME_LV = 3;                                   // own house from level 4 (Pioneer)
+const HOMEDEF = { pl: "forest", sn: 1, hs: 0, wc: 0, rc: 0, dc: 0, li: 3, wr: 1, fi: 1, sm: 1, sw: 1, la: 0, tr: 1, to: 0, tt: 0, tl: 1, tg: 1, car: -1, cc: 0, cp: 0 };
+const homeOf = h => Object.assign({}, HOMEDEF, h || {});
+const PLACES = [["forest", "Forest"], ["country", "Countryside"], ["city", "Big city"]];
+const HSTYLES = ["Cottage", "Modern house", "Brick house", "Log cabin"];
+const WALLC = ["#F3E9D8", "#C8453A", "#3D7EC2", "#4F8A3A", "#E8C268", "#9AA3AD", "#7D5BC4", "#8A5A3B"];
+const ROOFC = ["#7A3B2E", "#2B3440", "#4F6B3A", "#8A5A3B", "#5B3FA8", "#3D5A80"];
+const DOORC = ["#C8453A", "#2E9E63", "#3D7EC2", "#1F1E1D", "#F2C14E", "#E07BA6"];
+const ORNS = [["Red and gold", "#E5484D", "#F2C14E"], ["Ice blue", "#4AA3E0", "#FFFFFF"], ["Pink and purple", "#E07BA6", "#B49BFF"], ["All gold", "#F2C14E", "#E2B33C"]];
+const TOPPERS = ["Star", "Angel", "Bow", "Snowflake"];
+const LIGHTS = ["No lights", "Warm white", "Colourful", "Blinking"];
+const CARS = [["City car", 300], ["Pickup", 1500], ["SUV", 2500], ["Electric car", 3500], ["Camper van", 4500], ["Sports car", 7000], ["Race car", 12000]];
+const CARC = ["#C8453A", "#3D7EC2", "#F2C14E", "#4F8A3A", "#1F1E1D", "#F4F1EA", "#7D5BC4", "#E07BA6", "#9AA3AD", "#E8792B"];
+const CARP = ["Plain", "Racing stripes", "Two colours", "Flames", "Checkered", "Stars"];
+function carSVG(m, col, pat, x = 0, y = 0, sc = 1) {
+  const C = CARC[col] || CARC[0], Cd = shade(C, -0.3), Cl = shade(C, 0.35), id = "cb" + m + "_" + col + "_" + pat + "_" + Math.round(x);
+  const B = [
+    "M4 30 L6 20 Q8 16 14 15 L22 6 Q24 4 28 4 L46 4 Q50 4 53 8 L60 15 L66 17 Q70 18 70 23 L70 30 Z",
+    "M2 30 L2 20 Q2 16 6 16 L24 16 L28 6 Q29 4 32 4 L44 4 Q47 4 48 7 L50 16 L72 16 Q74 16 74 19 L74 30 Z",
+    "M3 31 L3 17 Q3 13 7 12 L14 11 L20 3 Q22 1 26 1 L58 1 Q62 1 64 4 L68 11 L70 12 Q74 13 74 18 L74 31 Z",
+    "M4 30 L5 21 Q6 17 12 16 L20 8 Q24 5 30 5 L46 5 Q52 5 56 9 L63 16 Q70 17 71 22 L71 30 Z",
+    "M2 31 L2 8 Q2 2 8 2 L60 2 Q66 2 69 8 L73 18 Q74 20 74 23 L74 31 Z",
+    "M2 29 L3 22 Q4 18 10 17 L24 13 L32 7 Q35 6 40 6 L50 6 Q54 6 58 10 L64 15 L72 17 Q76 18 76 23 L76 29 Z",
+    "M0 28 L2 22 L14 20 L26 16 L30 10 L40 9 L44 15 L66 17 L74 17 L78 13 L80 13 L80 28 Z"][m] || "";
+  const W = [
+    `<path d="M23 8 Q25 7 28 7 L36 7 L36 15 L17 15 Z M39 7 L46 7 Q49 7 51 10 L56 15 L39 15 Z" fill="#BFE0F5"/>`,
+    `<path d="M30 7 L36 7 L36 15 L27 15 Z M39 7 L44 7 Q46 7 46 9 L47 15 L39 15 Z" fill="#BFE0F5"/>`,
+    `<path d="M22 4 L36 4 L36 11 L16 11 Z M39 4 L56 4 Q60 4 62 7 L65 11 L39 11 Z" fill="#BFE0F5"/>`,
+    `<path d="M22 10 Q26 8 30 8 L37 8 L37 15 L17 15 Z M40 8 L46 8 Q50 8 53 11 L57 15 L40 15 Z" fill="#BFE0F5"/><path d="M8 24 h8" stroke="#4FE08A" stroke-width="2"/>`,
+    `<path d="M8 6 L26 6 L26 14 L8 14 Z M30 6 L48 6 L48 14 L30 14 Z M52 6 L62 6 Q65 6 67 10 L69 16 L52 16 Z" fill="#BFE0F5"/>`,
+    `<path d="M34 9 Q37 9 40 9 L44 9 L44 14 L28 14 Z M47 9 L50 9 Q53 9 56 12 L58 14 L47 14 Z" fill="#BFE0F5"/>`,
+    `<path d="M31 12 L39 12 L41 16 L29 16 Z" fill="#BFE0F5"/><path d="M74 13 L80 13 L80 10 L72 10 Z" fill="${Cd}"/><text x="50" y="25" font-family="Arial, sans-serif" font-weight="900" font-size="8" fill="#FFFFFF">7</text>`][m] || "";
+  const wx = [[17, 56], [16, 60], [17, 60], [17, 58], [15, 59], [16, 62], [14, 64]][m] || [16, 58], len = m === 6 ? 80 : m === 5 ? 76 : 74;
+  const P = [
+    "",
+    `<rect x="0" y="19" width="90" height="3" fill="#FFFFFF"/><rect x="0" y="23.5" width="90" height="1.6" fill="#FFFFFF"/>`,
+    `<rect x="0" y="22" width="90" height="12" fill="${Cl}"/>`,
+    `<path d="M${len} 17 L${len - 14} 19 L${len - 20} 17 L${len - 26} 21 L${len - 32} 18 L${len - 24} 25 L${len - 34} 27 L${len - 22} 29 L${len} 29 Z" fill="#F2A33A"/><path d="M${len} 20 L${len - 10} 21 L${len - 16} 24 L${len - 8} 27 L${len} 27 Z" fill="#F2C14E"/>`,
+    Array.from({ length: 22 }, (_, k) => `<rect x="${k * 4}" y="${20 + (k % 2) * 3}" width="4" height="3" fill="#FFFFFF"/><rect x="${k * 4}" y="${23 - (k % 2) * 3}" width="4" height="3" fill="#1F1E1D"/>`).join(""),
+    [10, 22, 34, 46, 58].map((sx, k) => `<path d="M${sx} ${21 + (k % 2) * 3} l1.2 2.4 2.6 .4 -1.9 1.8 .5 2.6 -2.4 -1.3 -2.4 1.3 .5 -2.6 -1.9 -1.8 2.6 -.4 z" fill="#FFFFFF"/>`).join("")][pat] || "";
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><defs><clipPath id="${id}"><path d="${B}"/></clipPath></defs><ellipse cx="${len / 2}" cy="33" rx="${len / 2}" ry="2.5" fill="rgba(0,0,0,.25)"/>
+    <path d="${B}" fill="${C}"/><g clip-path="url(#${id})">${P}</g>${W}<path d="${B}" fill="none" stroke="${Cd}" stroke-width="1"/>
+    <circle cx="${len - 3}" cy="22" r="2" fill="#FFF3C4"/><rect x="1" y="24" width="3" height="2.5" rx="1" fill="#E5484D"/>
+    ${wx.map(cx => `<circle cx="${cx}" cy="30" r="6.5" fill="#1F1E1D"/><circle cx="${cx}" cy="30" r="3" fill="#C9CED6"/>`).join("")}</g>`;
+}
+const STAR5 = (cx, cy, r, f) => `<path d="${Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 5, q = k % 2 ? r * 0.45 : r; return (k ? "L" : "M") + (cx + q * Math.cos(a)).toFixed(1) + " " + (cy + q * Math.sin(a)).toFixed(1); }).join(" ")} Z" fill="${f}"/>`;
+function treeSVG(h, x, y, s = 1) {
+  const O = ORNS[h.tt] || ORNS[0], o = [];
+  o.push(`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="-6" width="8" height="10" fill="#6B4A2F"/>`);
+  [[-26, -6, 26, -6, 0, -40], [-21, -26, 21, -26, 0, -56], [-15, -44, 15, -44, 0, -70]].forEach(([a, b, c, d, e, f]) => o.push(`<path d="M${a} ${b} L${c} ${d} L${e} ${f} Z" fill="#2E7D4F"/><path d="M${a} ${b} L${e} ${f} L${e} ${b} Z" fill="#256B43"/>`));
+  if (h.sn) o.push(`<path d="M-15 -44 Q0 -40 15 -44 L12 -47 Q0 -44 -12 -47 Z M-21 -26 Q0 -22 21 -26 L18 -29 Q0 -26 -18 -29 Z M-26 -6 Q0 -2 26 -6 L23 -9 Q0 -6 -23 -9 Z" fill="#FFFFFF" opacity=".9"/>`);
+  if (h.tl) o.push(`<path d="M-20 -14 Q0 -8 20 -18 M-15 -34 Q0 -28 16 -36 M-10 -52 Q0 -48 10 -55" fill="none" stroke="#2A2220" stroke-width=".6"/>` + [[-16, -13], [-8, -11], [0, -11], [8, -13], [16, -16], [-12, -32], [-4, -30], [5, -31], [12, -34], [-7, -50], [1, -49], [8, -53]].map(([a, b], i) => `<circle cx="${a}" cy="${b}" r="1.6" fill="${["#F2C14E", "#E5484D", "#4AA3E0", "#4FE08A"][i % 4]}" class="hbl" style="animation-delay:${(i % 4) * 0.4}s"/>`).join(""));
+  o.push([[-12, -20, 0], [10, -22, 1], [-3, -38, 1], [9, -42, 0], [-9, -46, 1], [3, -60, 0], [16, -9, 1], [-18, -8, 0]].map(([a, b, c]) => `<circle cx="${a}" cy="${b}" r="3.2" fill="${O[c + 1]}"/><circle cx="${a - 1}" cy="${b - 1}" r="1" fill="#FFFFFF" opacity=".7"/>`).join(""));
+  const top = h.to | 0;
+  if (top === 0) o.push(STAR5(0, -72, 7, "#F2C14E"));
+  if (top === 1) o.push(`<path d="M0 -80 L-6 -66 L6 -66 Z" fill="#FFFFFF"/><circle cx="0" cy="-81" r="3" fill="#F7D7C1"/><path d="M-3 -74 Q-11 -78 -9 -70 Z M3 -74 Q11 -78 9 -70 Z" fill="#FFF3C4"/><circle cx="0" cy="-86" r="3" fill="none" stroke="#F2C14E" stroke-width="1"/>`);
+  if (top === 2) o.push(`<path d="M0 -72 L-9 -78 L-9 -66 Z M0 -72 L9 -78 L9 -66 Z" fill="#E5484D"/><circle cx="0" cy="-72" r="2.4" fill="#A82219"/>`);
+  if (top === 3) o.push(`<path d="M0 -80 L0 -64 M-7 -76 L7 -68 M-7 -68 L7 -76" stroke="#DDEBFA" stroke-width="2.2" stroke-linecap="round"/>`);
+  if (h.tg) o.push(`<rect x="-24" y="-4" width="12" height="9" rx="1" fill="#C8453A"/><path d="M-18 -4 v9 M-24 0 h12" stroke="#F2C14E" stroke-width="1.4"/><rect x="10" y="-6" width="13" height="11" rx="1" fill="#3D7EC2"/><path d="M16.5 -6 v11 M10 -1 h13" stroke="#FFFFFF" stroke-width="1.4"/><rect x="-6" y="-1" width="9" height="6" rx="1" fill="#7D5BC4"/><path d="M-1.5 -1 v6" stroke="#F2C14E" stroke-width="1.2"/>`);
+  o.push(`</g>`);
+  return o.join("");
+}
+function homeSVG(hh, lv, av, pet, petStg) {
+  const h = homeOf(hh), has = lv >= HOME_LV, sn = !!h.sn, o = [];
+  const sky = { forest: ["#101A33", "#3B4F7A"], country: ["#1A2B55", "#6F8FC4"], city: ["#1B1633", "#5B4A7A"] }[h.pl] || ["#101A33", "#3B4F7A"];
+  o.push(`<defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><radialGradient id="hglow"><stop offset="0" stop-color="#FFB347" stop-opacity=".55"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient></defs>`);
+  o.push(`<rect width="320" height="210" fill="url(#hsky)"/><circle cx="270" cy="30" r="13" fill="#FFF3C4"/><circle cx="276" cy="26" r="12" fill="${sky[0]}" opacity=".85"/>`);
+  o.push([[20, 20], [60, 12], [96, 30], [140, 14], [180, 24], [220, 10], [300, 52], [40, 48], [118, 50]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 0.9 : 1.4}" fill="#FFFFFF" opacity=".8"/>`).join(""));
+  const G = sn ? "#E9F1F8" : "#3F6B3A", Gd = sn ? "#C9D9E8" : "#335A30";
+  if (h.pl === "forest") o.push([[-4, 150, 34], [24, 148, 42], [52, 150, 30], [258, 148, 40], [286, 150, 46], [314, 150, 34], [96, 146, 26], [226, 147, 28]].map(([x, y, hgt]) => `<path d="M${x - hgt * 0.4} ${y} L${x} ${y - hgt * 1.6} L${x + hgt * 0.4} ${y} Z" fill="${sn ? "#2B4A44" : "#1E3B2C"}"/>${sn ? `<path d="M${x - hgt * 0.13} ${y - hgt * 1.15} L${x} ${y - hgt * 1.6} L${x + hgt * 0.13} ${y - hgt * 1.15} Z" fill="#FFFFFF" opacity=".85"/>` : ""}`).join(""));
+  if (h.pl === "city") o.push([[0, 70, 34], [36, 50, 30], [68, 82, 26], [96, 40, 34], [232, 56, 30], [264, 36, 28], [292, 66, 30]].map(([x, y, w], k) => `<rect x="${x}" y="${y}" width="${w}" height="${160 - y}" fill="${k % 2 ? "#2A2540" : "#332D4D"}"/>` + Array.from({ length: Math.floor((150 - y) / 12) }, (_, r) => [0, 1, 2].map(c => (r * 3 + c + k) % 4 ? `<rect x="${x + 5 + c * 9}" y="${y + 8 + r * 12}" width="5" height="6" fill="#F2C14E" opacity="${0.45 + ((r + c + k) % 3) * 0.2}"/>` : "").join("")).join("")).join(""));
+  if (h.pl === "country") o.push(`<path d="M0 150 Q60 118 130 140 Q200 120 260 138 Q295 128 320 136 L320 160 L0 160 Z" fill="${sn ? "#D5E3EF" : "#4E7D44"}"/><path d="M20 150 L20 140 L36 132 L52 140 L52 150 Z" fill="#6B4A2F"/><rect x="30" y="141" width="6" height="5" fill="#F2C14E"/><path d="M262 150 L262 142 L274 136 L286 142 L286 150 Z" fill="#6B4A2F"/><rect x="270" y="143" width="5" height="4" fill="#F2C14E"/>`);
+  o.push(`<rect x="0" y="158" width="320" height="52" fill="${G}"/><path d="M0 158 Q160 152 320 158" fill="none" stroke="${Gd}" stroke-width="2"/>`);
+  if (has) {
+    o.push(`<path d="M168 210 L176 172 L190 172 L198 210 Z" fill="${sn ? "#D2DEEA" : "#8A7A5A"}"/>`);
+    // garage
+    o.push(`<rect x="234" y="128" width="72" height="46" fill="${shade(WALLC[h.wc] || WALLC[0], -0.08)}"/><path d="M230 130 L270 112 L310 130 Z" fill="${ROOFC[h.rc] || ROOFC[0]}"/><rect x="242" y="140" width="56" height="34" rx="2" fill="${h.car >= 0 ? "#2A2E33" : "#B8BDC4"}"/>${h.car >= 0 ? "" : [146, 152, 158, 164, 170].map(y => `<path d="M242 ${y} h56" stroke="#9AA3AD" stroke-width="1"/>`).join("")}`);
+    if (sn) o.push(`<path d="M230 130 L270 112 L310 130 L306 131 L270 116 L234 131 Z" fill="#FFFFFF"/>`);
+    // house
+    const W = WALLC[h.wc] || WALLC[0], Rf = ROOFC[h.rc] || ROOFC[0], Dr = DOORC[h.dc] || DOORC[0], hs = h.hs | 0, win = (x, y) => `<rect x="${x}" y="${y}" width="18" height="16" rx="1.5" fill="#F7D98A"/><path d="M${x + 9} ${y} v16 M${x} ${y + 8} h18" stroke="${shade(W, -0.4)}" stroke-width="1.6"/><rect x="${x}" y="${y}" width="18" height="16" rx="1.5" fill="none" stroke="${shade(W, -0.4)}" stroke-width="1.6"/>`;
+    let roofPts;
+    if (hs === 1) { roofPts = [[120, 98], [234, 98]];
+      o.push(`<rect x="200" y="78" width="7" height="22" fill="#5A6068"/><rect x="124" y="98" width="106" height="76" fill="${W}"/><rect x="118" y="92" width="118" height="8" fill="${Rf}"/><rect x="134" y="112" width="34" height="30" fill="#F7D98A"/><path d="M151 112 v30" stroke="${shade(W, -0.4)}" stroke-width="2"/><rect x="198" y="112" width="24" height="22" fill="#F7D98A"/>`); }
+    else {
+      const top = hs === 2 ? 60 : hs === 3 ? 82 : 72, eave = hs === 3 ? 112 : 110; roofPts = [[118, eave + 2], [177, top], [236, eave + 2]];
+      o.push(`<rect x="200" y="${top + 6}" width="12" height="${eave - top - 4}" fill="${hs === 2 ? "#9C4A3A" : "#7A6A5A"}"/><rect x="198" y="${top + 4}" width="16" height="5" fill="#5A4A3A"/>`);
+      o.push(`<rect x="128" y="${eave}" width="98" height="${174 - eave}" fill="${W}"/>`);
+      if (hs === 2) o.push(Array.from({ length: 8 }, (_, r) => `<path d="M128 ${eave + 8 + r * 8} h98" stroke="${shade(W, -0.25)}" stroke-width=".8"/>` + Array.from({ length: 7 }, (_, c) => `<path d="M${132 + c * 14 + (r % 2) * 7} ${eave + r * 8} v8" stroke="${shade(W, -0.25)}" stroke-width=".8"/>`).join("")).join(""));
+      if (hs === 3) o.push(Array.from({ length: 8 }, (_, r) => `<rect x="126" y="${eave + 2 + r * 8}" width="102" height="7" rx="3.5" fill="${shade(W, r % 2 ? -0.12 : -0.04)}"/>`).join(""));
+      o.push(`<path d="M${roofPts[0][0]} ${roofPts[0][1]} L${roofPts[1][0]} ${roofPts[1][1]} L${roofPts[2][0]} ${roofPts[2][1]} Z" fill="${Rf}"/><path d="M${roofPts[0][0]} ${roofPts[0][1]} L${roofPts[1][0]} ${roofPts[1][1]} L${roofPts[2][0]} ${roofPts[2][1]}" fill="none" stroke="${shade(Rf, -0.3)}" stroke-width="2"/>`);
+      if (hs !== 3) o.push(`<circle cx="177" cy="${top + 22}" r="7" fill="#F7D98A" stroke="${shade(W, -0.4)}" stroke-width="1.6"/>`);
+      o.push(win(138, 128) + win(198, 128));
+    }
+    if (sn) o.push(hs === 1 ? `<rect x="118" y="88" width="118" height="5" rx="2.5" fill="#FFFFFF"/>` : `<path d="M${roofPts[0][0]} ${roofPts[0][1]} L${roofPts[1][0]} ${roofPts[1][1]} L${roofPts[2][0]} ${roofPts[2][1]} L${roofPts[2][0] - 6} ${roofPts[2][1] - 1} L${roofPts[1][0]} ${roofPts[1][1] + 6} L${roofPts[0][0] + 6} ${roofPts[0][1] - 1} Z" fill="#FFFFFF"/>`);
+    o.push(`<rect x="170" y="146" width="16" height="28" rx="1.5" fill="${Dr}"/><circle cx="182" cy="161" r="1.3" fill="#F2C14E"/>`);
+    if (h.wr) o.push(`<circle cx="178" cy="153" r="5.5" fill="none" stroke="#2E7D4F" stroke-width="3"/><path d="M178 158 l-3 4 M178 158 l3 4" stroke="#E5484D" stroke-width="1.6"/><circle cx="178" cy="158" r="1.5" fill="#E5484D"/>`);
+    if (h.li) { const pts = []; for (let k = 0; k < roofPts.length - 1; k++) { const [a, b] = roofPts[k], [c, d] = roofPts[k + 1]; for (let t = 0; t < 1; t += 0.1) pts.push([a + (c - a) * t, b + (d - b) * t]); } pts.push(roofPts[roofPts.length - 1]);
+      pts.push(...[0, 1, 2, 3, 4, 5, 6].map(k => [236 + k * 10, 130 - k * 2.6]));
+      o.push(`<path d="${pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + (p[1] + 2).toFixed(1)).join(" ")}" fill="none" stroke="#2A2220" stroke-width=".6"/>` + pts.map(([px, py], i) => `<circle cx="${px.toFixed(1)}" cy="${(py + 3).toFixed(1)}" r="2" fill="${h.li === 1 ? "#FFE7A3" : ["#E5484D", "#F2C14E", "#4FE08A", "#4AA3E0"][i % 4]}"${h.li === 3 ? ` class="hbl" style="animation-delay:${(i % 4) * 0.35}s"` : ""}/>`).join("")); }
+    if (h.sm) { const cx = hs === 1 ? 203 : 206, cy = hs === 1 ? 74 : (hs === 2 ? 60 : hs === 3 ? 82 : 72); o.push([0, 1, 2].map(k => `<circle cx="${cx}" cy="${cy}" r="${4 + k}" fill="#D9DEE5" class="hsm" style="animation-delay:${k * 1.1}s"/>`).join("")); }
+    if (h.la) o.push([[168, 196], [196, 196], [172, 182], [192, 182]].map(([x, y]) => `<rect x="${x - 2}" y="${y - 10}" width="4" height="10" fill="#3A3F4A"/><rect x="${x - 3.5}" y="${y - 16}" width="7" height="7" rx="1.5" fill="#FFE7A3" stroke="#3A3F4A" stroke-width="1"/>`).join(""));
+    if (h.car >= 0) o.push(carSVG(h.car, h.cc, h.cp, 236, 150, 0.95));
+  } else {
+    o.push(`<path d="M150 176 L182 122 L214 176 Z" fill="#E8792B"/><path d="M182 122 L172 176 L192 176 Z" fill="#2A2220" opacity=".8"/><path d="M182 122 L182 112" stroke="#6B4A2F" stroke-width="2"/><path d="M182 112 l10 4 -10 4 z" fill="#E5484D"/>`);
+    if (sn) o.push(`<path d="M166 149 L182 122 L198 149 L194 146 L182 128 L170 146 Z" fill="#FFFFFF" opacity=".9"/>`);
+  }
+  if (h.tr) o.push(treeSVG(h, 56, 178, 1));
+  if (h.fi) o.push(`<ellipse cx="108" cy="186" rx="26" ry="16" fill="url(#hglow)"/><path d="M96 190 L120 182 M96 182 L120 190" stroke="#6B4A2F" stroke-width="4.5" stroke-linecap="round"/><path d="M108 186 C100 178 104 170 106 166 C108 172 110 170 110 164 C116 170 116 180 108 186 Z" fill="#E8792B" class="hfl"/><path d="M108 186 C104 182 106 176 108 173 C110 177 112 182 108 186 Z" fill="#F2C14E" class="hfl" style="animation-delay:.3s"/>${[90, 98, 118, 126].map((x, i) => `<circle cx="${x}" cy="${191 + (i % 2) * 2}" r="3" fill="#8A939B"/>`).join("")}`);
+  if (h.sw) o.push(`<circle cx="18" cy="190" r="11" fill="#FFFFFF" stroke="#C9D9E8"/><circle cx="18" cy="172" r="8" fill="#FFFFFF" stroke="#C9D9E8"/><circle cx="15.5" cy="170.5" r="1" fill="#1F1E1D"/><circle cx="20.5" cy="170.5" r="1" fill="#1F1E1D"/><path d="M18 173 l5 1.5 -5 1 z" fill="#E8792B"/><path d="M11 178 Q18 182 25 178 L25 181 Q18 185 11 181 Z" fill="#C8453A"/><path d="M12 164 h12 v-2 h-2 v-6 h-8 v6 h-2 z" fill="#1F1E1D"/>`);
+  if (av) o.push(avatarSVG(av, lv, { full: true, noBg: true, cls: "hav" }).replace("<svg ", `<svg x="${has ? 128 : 132}" y="${has ? 128 : 124}" width="${has ? 32 : 34}" height="${has ? 61 : 64}" `));
+  if (pet && PETS[pet.k]) o.push(petSVG(pet, petStg | 0, "hpet").replace("<svg ", `<svg x="${has ? 150 : 210}" y="${has ? 166 : 162}" width="26" height="26" `));
+  if (sn) o.push(Array.from({ length: 22 }, (_, i) => `<circle cx="${(i * 37 + 11) % 320}" cy="-4" r="${1 + (i % 3) * 0.5}" fill="#FFFFFF" class="hsf" style="animation-duration:${6 + (i % 5)}s;animation-delay:-${(i * 0.7) % 9}s"/>`).join(""));
+  return `<svg viewBox="0 0 320 210" class="homesvg" role="img" aria-label="House and garden">${o.join("")}</svg>`;
+}
+function homeCard() {
+  if (calmOn()) return "";
+  const lv = avLevel(), has = lv >= HOME_LV;
+  return `<button class="homecard" type="button" data-go="home">${homeSVG(st.home, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0)}<span class="txt"><b>${has ? "My home" : "My camp"}</b><span>${has ? "Decorate your house, your tree and your garage" : `Decorate your tree. Your own house comes at level ${LEVELS[HOME_LV]}.`}</span></span></button>`;
+}
+function homeScreen() {
+  if (ltBlock("home2")) return;
+  mode = "home2"; stopSpeed(); stopAuto(); offRank();
+  const h = homeOf(st.home), lv = avLevel(), has = lv >= HOME_LV;
+  const b = (k, v, label, cls = "") => `<button type="button" class="avopt txt${cls}${h[k] === v ? " on" : ""}" data-hk="${k}" data-hv="${v}">${esc(label)}</button>`;
+  const swh = (k, arr) => arr.map((c, i) => `<button type="button" class="avopt${h[k] === i ? " on" : ""}" data-hk="${k}" data-hv="${i}" aria-label="Colour ${i + 1}"><span class="sw" style="background:${c}"></span></button>`).join("");
+  const onoff = (k, label) => `<button type="button" class="avopt txt${h[k] ? " on" : ""}" data-hk="${k}" data-hv="${h[k] ? 0 : 1}">${esc(label)}: ${h[k] ? "on" : "off"}</button>`;
+  const cars = SHOP.filter(it => it.k === "car");
+  shell(has ? "My home" : "My camp", `<div class="homestage">${homeSVG(h, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0)}</div>
+    ${has ? "" : `<p class="note">Your own house with a garage comes at level ${LEVELS[HOME_LV]} (${LVXP[HOME_LV]} XP). Until then you live in a tent. Your tree is ready now.</p>`}
+    <div class="avsec">Where do you live?</div><div class="avrow">${PLACES.map(([k, n]) => b("pl", k, n)).join("")}${onoff("sn", "Snow")}</div>
+    ${has ? `<div class="avsec">House</div><div class="avrow">${HSTYLES.map((n, i) => b("hs", i, n)).join("")}</div>
+    <div class="avsec">Walls</div><div class="avrow">${swh("wc", WALLC)}</div><div class="avsec">Roof</div><div class="avrow">${swh("rc", ROOFC)}</div><div class="avsec">Door</div><div class="avrow">${swh("dc", DOORC)}</div>
+    <div class="avsec">Lights on the roof</div><div class="avrow">${LIGHTS.map((n, i) => b("li", i, n)).join("")}</div>
+    <div class="avsec">Decoration</div><div class="avrow">${onoff("wr", "Wreath")}${onoff("sm", "Smoke from the chimney")}${onoff("la", "Lanterns")}</div>` : ""}
+    <div class="avsec">Garden</div><div class="avrow">${onoff("fi", "Campfire")}${onoff("sw", "Snowman")}${onoff("tr", "Christmas tree")}</div>
+    ${h.tr ? `<div class="avsec">Your tree</div><div class="avrow">${ORNS.map((o, i) => b("tt", i, o[0])).join("")}</div><div class="avrow">${TOPPERS.map((n, i) => b("to", i, n)).join("")}</div><div class="avrow">${onoff("tl", "Fairy lights")}${onoff("tg", "Presents")}</div>` : ""}
+    ${has ? `<div class="avsec">Garage</div>${cars.some(it => owns(it.id)) ? `<div class="avrow">${b("car", -1, "No car")}${cars.filter(it => owns(it.id)).map(it => b("car", it.v, CARS[it.v][0])).join("")}</div>
+      ${h.car >= 0 ? `<div class="avsec">Car colour</div><div class="avrow">${CARC.map((c, i) => `<button type="button" class="avopt${h.cc === i ? " on" : ""}" data-hk="cc" data-hv="${i}"><span class="sw" style="background:${c}"></span></button>`).join("")}</div>
+      <div class="avsec">Car design</div><div class="avrow">${CARP.map((n, i) => `<button type="button" class="avopt cl2${h.cp === i ? " on" : ""}" data-hk="cp" data-hv="${i}"><svg viewBox="-2 0 84 38" class="cl">${carSVG(h.car, h.cc, i)}</svg><small>${n}</small></button>`).join("")}</div>` : ""}` : `<p class="note">Your garage is empty. Cars are in the XP shop.</p>`}
+      <div class="row"><button class="btn" type="button" data-go="shop">Cars in the XP shop</button></div>` : ""}
+    <div class="row"><button class="btn go" type="button" id="hmDone">Done</button></div>`);
+  document.querySelectorAll("[data-hk]").forEach(x => x.addEventListener("click", () => { const k = x.dataset.hk, v = x.dataset.hv; const n = homeOf(st.home); n[k] = k === "pl" ? v : +v; st.home = n; save(); const y = window.scrollY; homeScreen(); window.scrollTo(0, y); }));
+  hdrTree(); $("hmDone").addEventListener("click", home);
+}
+SHOP.push(...CARS.map((c, i) => ({ id: "car" + i, k: "car", v: i, n: c[0], p: c[1] })));
+function hdrTree() { let t = $("htree"); if (!holOn() || calmOn()) { if (t) t.remove(); return; } if (!t) { t = document.createElement("span"); t.id = "htree"; t.setAttribute("aria-hidden", "true"); const bc = $("boostChip"); if (!bc) return; bc.before(t); }
+  t.innerHTML = `<svg viewBox="-30 -92 60 100">${treeSVG(Object.assign(homeOf(st.home), { tg: 0, sn: 0 }), 0, 4, 1)}</svg>`; }
+try { holApply(); hdrTree(); } catch (e) {}
 $("liveBar").addEventListener("click", () => lessonScreen());
 drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startScreen();
 window.addEventListener("load", () => { watchReset(); watchHw(); watchTest(); watchGod(); liveWatch(); uolWatch(); loadCrowns(); });
