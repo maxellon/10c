@@ -591,6 +591,48 @@ body.wide .foot { display: none; }
 .tile.lsoff:hover { transform: none; }
 .livebar .lb-rot { background: #FFFFFF; color: #1F1E1D; border-radius: 8px; padding: 2px 8px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .livebar .lb-rot.soon { background: #E4664A; color: #FFFFFF; }
+.pvisit { align-items: stretch; text-align: left; gap: 12px; }
+.phead { display: flex; align-items: center; gap: 12px; }
+.phead .avmini { width: 64px; height: 64px; flex: none; }
+.phead .avmini.ph { font-size: 28px; }
+.prof.pvisit .pname { font-size: 26px; }
+.plv { color: var(--soft); font-size: 14px; font-weight: 600; }
+.pfr { padding: 9px 9px 0; border-radius: 28px; box-shadow: 0 8px 22px rgba(0, 0, 0, .16), inset 0 0 0 1.5px rgba(255, 255, 255, .45), inset 0 0 0 3px rgba(0, 0, 0, .12); }
+.pfr.plain { background: var(--bg2); box-shadow: inset 0 0 0 1px var(--line); }
+.pfr .phome { position: relative; border-radius: 20px; overflow: hidden; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .25); background: #FFFFFF; }
+.pfr .phome .homesvg { border-radius: 20px; }
+.pfr .homesvg .hit, .troom .ti { cursor: pointer; }
+.pplate { display: flex; align-items: baseline; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 6px 10px 8px; color: #1F1E1D; text-shadow: 0 1px 0 rgba(255, 255, 255, .55); }
+.pplate b { font-family: var(--display); font-size: 17px; }
+.pplate span { font-size: 12.5px; font-weight: 700; opacity: .8; }
+.pfr.plain .pplate { color: var(--ink); text-shadow: none; }
+.ptroph { position: absolute; right: 8px; top: 8px; display: flex; align-items: center; gap: 4px; background: #1F1E1D; color: #F2C14E; border: 0; border-radius: 99px; padding: 5px 10px 5px 8px; font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, .3); }
+.ptroph svg { width: 18px; height: 18px; }
+.ptroph b { color: #FFFFFF; }
+.pviews { flex-wrap: wrap; justify-content: center; }
+.pcap { text-align: center; margin: 0; }
+.pleft { align-self: stretch; text-align: left; }
+.pach { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 10px; }
+.pat { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px; text-align: left; color: var(--ink); font: inherit; min-width: 0; }
+button.pat { cursor: pointer; }
+.pat .pai { width: 34px; height: 34px; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; margin-bottom: 4px; }
+.pat .pai svg { width: 20px; height: 20px; }
+.pat b { font-family: var(--display); font-size: 24px; line-height: 1.05; overflow-wrap: anywhere; }
+.pat small { font-size: 13px; color: var(--soft); font-weight: 600; }
+.pat em { font-style: normal; font-size: 12px; color: var(--soft); }
+.pat .pbar { align-self: stretch; height: 7px; border-radius: 99px; background: var(--bg2); overflow: hidden; margin: 5px 0 2px; }
+.pat .pbar i { display: block; height: 100%; border-radius: 99px; }
+.plook { display: flex; align-items: flex-end; justify-content: center; gap: 10px 18px; flex-wrap: wrap; }
+.plook .pbio { flex-basis: 100%; text-align: center; margin: 0 auto; }
+.precs { background: var(--bg2); border-radius: 16px; padding: 10px 14px; }
+.precs summary { font-weight: 700; cursor: pointer; }
+.precs .rank { margin-top: 8px; }
+.rank.onl li[data-prof] { cursor: pointer; }
+.rank.onl li[data-prof] .nm::after { content: "Profile ›"; margin-left: 8px; font-size: 12px; font-weight: 700; color: var(--soft); }
+.homestage.pfr { padding: 9px; }
+.homestage .ptroph { top: 17px; right: 17px; }
+.homestage.pfr { position: relative; }
+.tabs.hviews { flex-wrap: wrap; justify-content: center; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -1305,7 +1347,7 @@ function bindAv() { document.querySelectorAll("[data-av]").forEach(b => b.addEve
 function avMini(av, xp, name, id) {
   return av ? avatarSVG(av, lvOf(xp), { head: true, cls: "avmini", xp: xp || 0, crown: CROWN[id] }) : `<span class="avmini ph">${esc(String(name || "?").charAt(0).toUpperCase())}</span>`;
 }
-function profileScreen(id, bk) {
+function profileScreenOld(id, bk) {
   const u = rankData[id]; if (!u) return;
   if (ltBlock("profile")) return;
   mode = "profile"; offRank(); stopSpeed();
@@ -3999,7 +4041,7 @@ function teamHtml() {
   }
   const canInv = !T || (T.st === "inv" && T.host === me.id) || T.st === "won" || T.st === "end";
   h += `<div class="sec">Online now</div>` + (on.length ? `<ol class="rank onl">${on.map(u => { const mine = T && T.m && T.m[u.id], busy = u.tm && (!T || u.tm !== T.id);
-    return `<li>${avMini(u.av, u.xp, u.n, u.id)}<span class="nm"><i class="ondot"></i>${nmH(u.n, u.nc)}${tagH(u.tag)}</span><span class="tt">${mine && T.st === "inv" ? `<small>${mine.j ? "in your team" : "invited"}</small>` : busy ? "<small>in a team</small>" : canInv ? `<button class="btn small go" type="button" data-tm="inv" data-id="${esc(u.id)}">Invite</button>` : ""}</span></li>`; }).join("")}</ol>`
+    return `<li data-prof="${esc(u.id)}">${avMini(u.av, u.xp, u.n, u.id)}<span class="nm"><i class="ondot"></i>${nmH(u.n, u.nc)}${tagH(u.tag)}</span><span class="tt">${mine && T.st === "inv" ? `<small>${mine.j ? "in your team" : "invited"}</small>` : busy ? "<small>in a team</small>" : canInv ? `<button class="btn small go" type="button" data-tm="inv" data-id="${esc(u.id)}">Invite</button>` : ""}</span></li>`; }).join("")}</ol>`
     : `<p class="note">Nobody else is online right now. Online means: the app is open and “Just practise” is off.</p>`);
   return h;
 }
@@ -4330,11 +4372,11 @@ function profLife(u) {
     if (mode !== "profile" || !P) { clearInterval(lifeT); lifeT = null; return; }
     if (document.hidden) return;
     if (partyOn(u) && Math.random() < 0.45) confetti();
-    const acts = [], av = P.querySelector(".avstage svg"), pet = P.querySelector(".ppet svg"), scene = P.querySelector(".phome svg");
+    const acts = [], av = P.querySelector(".avstage svg"), pet = P.querySelector(".ppet svg"), scene = P.querySelector(".phome svg.homesvg:not(.troom)");
     if (av) acts.push(() => lifeAnim(av, pick1(["l-hop", "l-wig", "l-nod"]), 950), () => lifeAnim(av, "l-hop", 950));
     if (pet) acts.push(() => lifeAnim(pet, pick1(["l-jump", "l-roll", "l-wig"]), 1050), () => lifeAnim(pet, "l-jump", 1050));
-    const tr = [...P.querySelectorAll(".trophy.on svg, .pframes svg:not(.off)")]; if (tr.length) acts.push(() => lifeAnim(pick1(tr), "l-wob", 850));
-    const chips = [...P.querySelectorAll(".chip, .utag")]; if (chips.length) acts.push(() => lifeAnim(pick1(chips), "l-pop", 650));
+    const tr = [...P.querySelectorAll(".trophy.on svg, .pframes svg:not(.off), .ptroph svg")]; if (tr.length) acts.push(() => lifeAnim(pick1(tr), "l-wob", 850));
+    const chips = [...P.querySelectorAll(".chip, .utag, .pat .pai")]; if (chips.length) acts.push(() => lifeAnim(pick1(chips), "l-pop", 650));
     if (scene) { acts.push(() => sceneStar(scene)); const tg = scene.querySelector(".htreei"); if (tg) acts.push(() => treeShake(tg), () => treeShake(tg)); }
     if (acts.length) pick1(acts)();
   };
@@ -4361,12 +4403,12 @@ function homeScreen() {
   if (ltBlock("home2")) return;
   mode = "home2"; stopSpeed(); stopAuto(); offRank();
   const h = homeOf(st.home), lv = avLevel(), has = lv >= HOME_LV || !!h.key;
-  let v = hView; if (v === "garage" && !has) v = "house"; if (!["house", "tree", "garden", "garage", "me"].includes(v)) v = "all";
+  let v = hView; if (v === "garage" && !has) v = "house"; if (!["house", "tree", "garden", "garage", "me", "troph"].includes(v)) v = "all";
   const b = (k, val, label, cls = "") => `<button type="button" class="avopt txt${cls}${h[k] === val ? " on" : ""}" data-hk="${k}" data-hv="${val}">${esc(label)}</button>`;
   const swh = (k, arr) => arr.map((c, i) => `<button type="button" class="avopt${h[k] === i ? " on" : ""}" data-hk="${k}" data-hv="${i}" aria-label="Colour ${i + 1}"><span class="sw" style="background:${c}"></span></button>`).join("");
   const onoff = (k, label) => `<button type="button" class="avopt txt${h[k] ? " on" : ""}" data-hk="${k}" data-hv="${h[k] ? 0 : 1}">${esc(label)}: ${h[k] ? "on" : "off"}</button>`;
   const cars = SHOP.filter(it => it.k === "car"), ts = treeStage(st.okn), nx = TREE_ST[ts + 1];
-  const tabs = [["all", "Everything"], ["house", has ? "House" : "Tent"], ["tree", "Tree"], ["garden", "Garden"]].concat(has ? [["garage", "Garage"]] : [], [["me", "Me"]]);
+  const tabs = [["all", "Everything"], ["house", has ? "House" : "Tent"], ["tree", "Tree"], ["garden", "Garden"]].concat(has ? [["garage", "Garage"]] : [], [["me", "Me"], ["troph", "Trophies"]]);
   const views = `<div class="tabs hviews">${tabs.map(([k, n]) => `<button type="button" class="tab${k === v ? " on" : ""}" data-hview="${k}">${n}</button>`).join("")}</div>`;
   const P = {
     all: `<p class="note">Tap something in the picture to change it: your ${has ? "house, the garage" : "tent"}, the tree, the garden or yourself.</p>
@@ -4387,9 +4429,10 @@ function homeScreen() {
       ${h.car >= 0 ? `<div class="avsec">Car colour</div><div class="avrow">${CARC.map((c, i) => `<button type="button" class="avopt${h.cc === i ? " on" : ""}" data-hk="cc" data-hv="${i}"><span class="sw" style="background:${c}"></span></button>`).join("")}</div>
       <div class="avsec">Car design</div><div class="avrow">${CARP.map((n, i) => `<button type="button" class="avopt cl2${h.cp === i ? " on" : ""}" data-hk="cp" data-hv="${i}"><svg viewBox="-2 0 84 38" class="cl">${carSVG(h.car, h.cc, i)}</svg><small>${n}</small></button>`).join("")}</div>` : ""}` : `<p class="note">Your garage is empty. Cars are in the XP shop.</p>`}
       <div class="row"><button class="btn" type="button" data-go="shop">Cars in the XP shop</button></div>`,
+    troph: troomCap(myU(), pSel, true),
     me: `<p class="note">This is you and your pet in front of your ${has ? "house" : "tent"}.</p><div class="row"><button class="btn small" type="button" data-x="av">Change my look</button><button class="btn small" type="button" data-go="pet">${st.pet ? "Dress my pet" : "Choose a pet"}</button></div>`
   };
-  shell(has ? "My home" : "My camp", `<div class="homestage">${homeSVG(h, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0, { vb: sceneVB(v, has), hit: 1 })}</div>${views}
+  shell(has ? "My home" : "My camp", `<div class="homestage pfr${FRC[frameUse(myU())] ? "" : " plain"}" style="${frameCss(frameUse(myU()))}">${v === "troph" ? troomSVG(myU(), pSel) : homeSVG(h, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0, { vb: sceneVB(v, has), hit: 1 }) + `<button type="button" class="ptroph" data-hview="troph" aria-label="Trophy room">${pi("cup")}<b>${Object.keys(st.bdg || {}).length}</b></button>`}</div>${views}
     ${P[v]}
     <div class="row">${v === "all" ? "" : `<button class="btn" type="button" data-hview="all">Show everything</button>`}<button class="btn go" type="button" id="hmDone">Done</button></div>`);
   document.querySelectorAll("[data-hk]").forEach(x => x.addEventListener("click", () => { const k = x.dataset.hk, val = x.dataset.hv; const n = homeOf(st.home); n[k] = k === "pl" ? val : +val; st.home = n; save(); const y = window.scrollY; homeScreen(); window.scrollTo(0, y); }));
@@ -4840,6 +4883,148 @@ function lsTeacherBind() {
 }
 const lsStartData = () => { lsClean(); const n = liveSet.length; return n > 1 ? { mode: "set", set: liveSet.slice(), rot: liveRot || null } : { mode: n ? liveSet[0] : "free", set: null, rot: null }; };
 const lsLabel = c => c.mode === "set" ? " · " + lsItems().length + " exercises" + (lsRot() ? " · switch after " + c.rot + " min" : "") : c.mode && c.mode !== "free" ? " · " + esc(ltName(c.mode) || lsName(c.mode)) : "";
+
+// ====================================================================================================
+// v49 · Visit a profile: the home of the other person with frame, trophy room and a picture overview
+// ====================================================================================================
+var pView = "all", pSel = "", pCtx = null;
+// colours of the picture frame, one entry per FRAMES index
+const FRC = [null, ["#B87333", "#8A5526", "#D9A066"], ["#AEB6BF", "#E8ECEF", "#7C858D"], ["#E2B33C", "#FFF3C4", "#B88A12"], ["#D97757", "#F2C14E", "#D97757"], ["#E5484D", "#F2C14E", "#4F8A3A", "#3D7EC2", "#7D5BC4"], ["#E2B33C", "#FFF3C4", "#E2B33C", "#B88A12"],
+  ["#2FA36B", "#A8EBC9", "#17603D"], ["#2F6FD0", "#B5D0F7", "#173F80"], ["#D0344A", "#F7B5BE", "#801726"], ["#8A4FD0", "#D9C4F7", "#4A2380"], ["#FFFFFF", "#7FD0F5", "#E8F8FF", "#7FD0F5"], ["#2B2F3A", "#E2B33C", "#2B2F3A"], ["#3B1E78", "#D0348A", "#F2C14E"],
+  ["#35D0A0", "#3D7EC2", "#B45BD0"], ["#F2C14E", "#F07A2A", "#C8203A"], ["#5B6B7D", "#DCE6F0", "#5B6B7D", "#9FD4FF"], ["#101433", "#E5484D", "#F2C14E", "#35D0A0", "#3D7EC2", "#B45BD0", "#101433"], ["#FFFFFF", "#F2C14E", "#FFF6D6", "#F2C14E", "#FFFFFF"]];
+const frameBest = xp => { let f = 0; FRAMES.forEach((F, i) => { if ((xp || 0) >= F.xp) f = i; }); return f; };
+// the frame around the picture: the one chosen for the avatar (if unlocked), otherwise the best one reached
+function frameUse(u) { const a = u.av || {}, xp = u.xp || 0, f = a.f | 0; return f > 0 && FRAMES[f] && (xp >= FRAMES[f].xp || (((a.fu | 0) >> f) & 1)) ? f : frameBest(xp); }
+const frameHas = (u, i) => (u.xp || 0) >= FRAMES[i].xp || !!((((u.av || {}).fu | 0) >> i) & 1);
+const frameCss = f => FRC[f] ? `background:linear-gradient(135deg,${FRC[f].join(",")})` : "";
+const PI = {
+  star: '<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/>',
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5zM8.5 8h7M8.5 12h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+  check: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  clock: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5.5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+  flame: '<path d="M12 2.5c.6 3.6 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2 .9-3.4 2-4.4.2 1.6 1 2.5 1.9 2.7-.4-3.3 0-6.8 1.6-9.3z" fill="currentColor"/>',
+  cup: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3.3 3.4M17 6h3a3 3 0 0 1-3.3 3.4M12 14v4M8.5 20h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  frame: '<rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="8" y="8" width="8" height="8" rx="1.5" fill="currentColor"/>',
+  tree: '<path d="M12 3l6 8h-3.2l4.2 6H5l4.2-6H6z" fill="currentColor"/><path d="M12 17v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+  paw: '<circle cx="6.5" cy="10" r="2" fill="currentColor"/><circle cx="10" cy="6.5" r="2" fill="currentColor"/><circle cx="14" cy="6.5" r="2" fill="currentColor"/><circle cx="17.5" cy="10" r="2" fill="currentColor"/><path d="M12 11c3 0 5.5 3 5.5 5.5 0 2-1.8 2.5-3 2.5-1 0-1.5-.5-2.5-.5s-1.5.5-2.5.5c-1.2 0-3-.5-3-2.5C6.5 14 9 11 12 11z" fill="currentColor"/>',
+  car: '<path d="M4 16v-3l2-5a2 2 0 0 1 1.9-1.3h8.2A2 2 0 0 1 18 8l2 5v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M3 13h18v4H3z" fill="currentColor"/><circle cx="7.5" cy="17.5" r="2" fill="currentColor"/><circle cx="16.5" cy="17.5" r="2" fill="currentColor"/>'
+};
+const pi = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${PI[k]}</svg>`;
+const num = n => String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+// ---- the trophy room: frames hang on the wall, trophies stand on the shelves ----
+function troomSVG(u, sel) {
+  const bdg = u.bdg || {}, o = [], W = 320, H = 300;
+  o.push(`<rect width="${W}" height="${H}" fill="#F1E3CC"/><rect y="0" width="${W}" height="100" fill="#E9D7BA"/>`);
+  for (let x = 0; x < W; x += 20) o.push(`<path d="M${x} 0V100" stroke="#DFCBA8" stroke-width="1"/>`);
+  o.push(`<rect y="268" width="${W}" height="32" fill="#B98A5B"/><path d="M0 268H${W}" stroke="#8A6238" stroke-width="2"/>` + [40, 110, 190, 260].map(x => `<path d="M${x} 269v31" stroke="#A47848" stroke-width="1"/>`).join(""));
+  o.push(`<rect x="96" y="6" width="128" height="18" rx="9" fill="#1F1E1D"/><text x="160" y="19" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF" letter-spacing="1.5" font-family="inherit">TROPHY ROOM</text>`);
+  // frames on the wall
+  FRAMES.slice(1).forEach((F, k) => { const i = k + 1, cx = 32 + (k % 9) * 32, cy = 46 + Math.floor(k / 9) * 31, on = frameHas(u, i), s = sel === "f" + i;
+    o.push(`<g class="ti${on ? " ton" : ""}" data-ti="f${i}"><title>${F.n} frame · ${num(F.xp)} XP</title><path d="M${cx} ${cy - 16}v4" stroke="#8A6238" stroke-width="1"/><circle cx="${cx}" cy="${cy - 16}" r="1.2" fill="#5A3F22"/>
+      ${s ? `<rect x="${cx - 15}" y="${cy - 14}" width="30" height="29" rx="5" fill="#FFFFFF" stroke="#1F1E1D" stroke-width="1.6"/>` : ""}<g opacity="${on ? 1 : 0.22}"><circle cx="${cx}" cy="${cy}" r="8" fill="${on ? "#FFFFFF" : "#CDBB9B"}"/>${frameSVG(i, cx, cy, 9.5, 2.8)}</g><rect x="${cx - 15}" y="${cy - 15}" width="30" height="30" fill="transparent"/></g>`); });
+  // trophies on the shelves
+  const per = 10, rows = Math.ceil(BADGES.length / per);
+  for (let r = 0; r < rows; r++) { const y = 106 + r * 40; o.push(`<rect x="8" y="${y + 29}" width="304" height="5" rx="2" fill="#9A6F42"/><rect x="8" y="${y + 33}" width="304" height="2" fill="#7A5530"/>`); }
+  BADGES.forEach((b, k) => { const x = 13 + (k % per) * 30, y = 106 + Math.floor(k / per) * 40, on = !!bdg[b[0]], s = sel === "b" + b[0];
+    o.push(`<g class="ti${on ? " ton" : ""}" data-ti="b${b[0]}"><title>${esc(b[1])} · ${esc(b[2])}</title>${s ? `<rect x="${x - 2}" y="${y - 2}" width="28" height="32" rx="5" fill="#FFFFFF" stroke="#1F1E1D" stroke-width="1.6"/>` : ""}
+      <g opacity="${on ? 1 : 0.2}">${badgeSVG(b[4], true).replace("<svg ", `<svg x="${x}" y="${y}" width="24" height="28" `)}</g><rect x="${x - 3}" y="${y - 3}" width="30" height="36" fill="transparent"/></g>`); });
+  return `<svg viewBox="0 0 ${W} ${H}" class="homesvg troom" role="img" aria-label="Trophy room">${o.join("")}</svg>`;
+}
+function troomCap(u, sel, mine) {
+  const nb = Object.keys(u.bdg || {}).filter(k => BADGES.some(b => b[0] === k)).length, nf = FRAMES.slice(1).filter((F, k) => frameHas(u, k + 1)).length;
+  let line = `Tap a trophy or a frame to see what it is.`;
+  if (/^b/.test(sel)) { const b = BADGES.find(x => x[0] === sel.slice(1)); if (b) line = `<b>${esc(b[1])}</b> · ${esc(b[2])} · ${(u.bdg || {})[b[0]] ? "on the shelf" : "not yet"}`; }
+  if (/^f/.test(sel)) { const i = +sel.slice(1), F = FRAMES[i]; if (F) line = `<b>${F.n} frame</b> · from ${num(F.xp)} XP · ${frameHas(u, i) ? "on the wall" : "not yet"}`; }
+  return `<p class="note pcap"><b>${nb} of ${BADGES.length} trophies</b> · <b>${nf} of ${FRAMES.length - 1} frames</b><br>${line}${mine ? `<br>You choose your frame in the avatar editor.` : ""}</p>`;
+}
+// ---- picture overview: what has been reached ----
+function profTiles(u, lv) {
+  const xp = u.xp || 0, L = lj(u), okn = L.okn || 0, nxt = LVXP[lv + 1];
+  let known = 0; try { known = Object.values(JSON.parse(u.lvlJ || "{}")).filter(v => v >= 3).length; } catch (e) {}
+  const nb = Object.keys(u.bdg || {}).filter(k => BADGES.some(b => b[0] === k)).length, nf = FRAMES.slice(1).filter((F, k) => frameHas(u, k + 1)).length, sn = streakNow(u);
+  const at = Math.round((L.at || 0) / 60), wk = wkMin(u), ts = treeStage(okn), h = homeOf(u.home), has = lv >= HOME_LV || !!h.key;
+  const t = (ic, col, val, label, sub, pct, go) => `<${go ? `button type="button" data-pv="${go}"` : "div"} class="pat"><span class="pai" style="background:${col}">${pi(ic)}</span><b>${val}</b><small>${label}</small>${pct != null ? `<span class="pbar"><i style="width:${Math.max(3, Math.min(100, pct))}%;background:${col}"></i></span>` : ""}${sub ? `<em>${sub}</em>` : ""}</${go ? "button" : "div"}>`;
+  const o = [];
+  o.push(t("star", "var(--coral)", num(xp), "XP in total", nxt ? `${num(nxt - xp)} XP to level ${lv + 2}` : "highest level", nxt ? (xp - LVXP[lv]) / (nxt - LVXP[lv]) * 100 : 100));
+  o.push(t("book", "var(--sky)", num(known), "words learned", `of ${ALLW.length} words`, known / Math.max(1, ALLW.length) * 100));
+  o.push(t("check", "var(--lime)", num(okn), "right answers", "", null));
+  o.push(t("clock", "var(--violet)", fmtMin(at), "learning time", wk ? `${fmtMin(wk)} in the last 7 days` : "", null));
+  o.push(t("flame", "var(--sun)", sn, sn === 1 ? "day in a row" : "days in a row", "", null));
+  o.push(t("cup", "var(--coral)", nb, `of ${BADGES.length} trophies`, "in the trophy room", nb / BADGES.length * 100, "troph"));
+  o.push(t("frame", "var(--sky)", nf, `of ${FRAMES.length - 1} frames`, FRAMES[frameUse(u)].n === "None" ? "" : FRAMES[frameUse(u)].n + " frame", nf / (FRAMES.length - 1) * 100, "troph"));
+  o.push(t("tree", "var(--lime)", TREE_ST[ts][1], "the tree", "", (ts + 1) / TREE_ST.length * 100, "tree"));
+  if (u.pet && PETS[u.pet.k]) { const ps = petStage(u.pet, okn); o.push(t("paw", "var(--violet)", esc(PET_NM[u.pet.n] || PETS[u.pet.k][0]), PETS[u.pet.k][0].toLowerCase() + " · " + PET_ST[ps][1].toLowerCase(), "", (ps + 1) / PET_ST.length * 100, "me")); }
+  if (has && h.car >= 0 && CARS[h.car]) o.push(t("car", "var(--sun)", esc(CARS[h.car][0]), "in the garage", "", null, "garage"));
+  return `<div class="pach">${o.join("")}</div>`;
+}
+function profCap(u, v, lv, has, mine) {
+  const h = homeOf(u.home), okn = lj(u).okn || 0, who = mine ? "You" : esc(u.name);
+  if (v === "house") return has ? `${HSTYLES[h.hs] || "House"} in the ${(PLACES.find(p => p[0] === h.pl) || ["", "countryside"])[1].toLowerCase()}.` : `${who} still ${mine ? "live" : "lives"} in a tent. The house comes at level ${LEVELS[HOME_LV]}.`;
+  if (v === "tree") return `${TREE_ST[treeStage(okn)][1]}. It has grown with ${num(okn)} right answers.`;
+  if (v === "garden") { const n = ["fi", "sw", "gn", "fl", "ufo", "bike", "bal", "fw", "hel", "rkt"].filter(k => h[k]).length; return n ? `${n} ${n === 1 ? "thing" : "things"} in the garden.` : "The garden is still empty."; }
+  if (v === "garage") return h.car >= 0 && CARS[h.car] ? `${CARS[h.car][0]} in the garage.` : "The garage is empty.";
+  if (v === "me") return `${who} in front of the ${has ? "house" : "tent"}${u.pet && PETS[u.pet.k] ? " with " + esc(PET_NM[u.pet.n] || "the " + PETS[u.pet.k][0].toLowerCase()) : ""}.`;
+  return `Tap the ${has ? "house, the garage" : "tent"}, the tree or the garden to look closer.`;
+}
+function profileScreen(id, bk, keep) {
+  const u = rankData[id]; if (!u) return;
+  if (ltBlock("profile")) return;
+  if (!keep) { pView = "all"; pSel = ""; }
+  mode = "profile"; offRank(); stopSpeed(); pCtx = { id, bk: bk || null };
+  const xp = u.xp || 0, lv = lvOf(xp), mine = !!(me && id === me.id), okn = lj(u).okn || 0;
+  const av = u.av ? avatarSVG(u.av, lv, { xp, crown: CROWN[id], full: true }) : `<span class="avmini ph big">${esc(String(u.name || "?").charAt(0).toUpperCase())}</span>`;
+  const backTxt = bk === home ? "Back to start" : bk === teamScreen ? "Back to the team page" : bk ? "Back" : "Back to ranking";
+  const head = `<div class="phead">${avMini(u.av, xp, u.name, id)}<div class="pwho"><div class="pname">${nmH(u.name, u.nc)}${mine ? " <small>(you)</small>" : ""}</div><div class="plv">Level ${lv + 1} · ${lvName(lv, (u.av || {}).th)}${tagName(u.tag) ? tagH(u.tag) : ""}</div>
+    ${CROWN[id] || KING[id] ? `<div class="plv">${CROWN[id] ? ["1st", "2nd", "3rd"][CROWN[id] - 1] + " this week" : ""}${CROWN[id] && KING[id] ? " · " : ""}${KING[id] ? "King of the hill today" : ""}</div>` : ""}</div></div>`;
+  let body;
+  if (u.calm && !mine && !teacher) body = head + `<p class="note center">${esc(u.name)} is practising without ranking right now.</p>`;
+  else {
+    const h = homeOf(u.home), has = lv >= HOME_LV || !!h.key, pstg = u.pet ? petStage(u.pet, okn) : 0, f = frameUse(u);
+    let v = pView; if (v === "garage" && !has) v = "house"; if (!["house", "tree", "garden", "garage", "me", "troph"].includes(v)) v = "all";
+    const nb = Object.keys(u.bdg || {}).filter(k => BADGES.some(b => b[0] === k)).length;
+    let pic;
+    if (v === "troph") pic = troomSVG(u, pSel);
+    else pic = homeSVG(u.home || null, lv, u.av, u.pet, pstg, { okn, vb: sceneVB(v, has) }).replace(/<\/svg>$/, homeHits(h, has).replace(/data-hview/g, "data-pv") + "</svg>");
+    const tabs = [["all", "Everything"], ["house", has ? "House" : "Tent"], ["tree", "Tree"], ["garden", "Garden"]].concat(has ? [["garage", "Garage"]] : [], [["me", mine ? "Me" : esc(u.name)], ["troph", "Trophy room"]]);
+    const scene = `<div class="pfr${FRC[f] ? "" : " plain"}" style="${frameCss(f)}"><div class="phome">${pic}${v !== "troph" ? `<button type="button" class="ptroph" data-pv="troph" aria-label="Trophy room">${pi("cup")}<b>${nb}</b></button>` : ""}</div>
+      <div class="pplate"><b>${v === "troph" ? "Trophy room" : mine ? (has ? "My home" : "My camp") : esc(u.name) + (has ? "’s home" : "’s camp")}</b>${FRC[f] ? `<span>${FRAMES[f].n} frame</span>` : ""}</div></div>
+      <div class="tabs pviews">${tabs.map(([k, n]) => `<button type="button" class="tab${k === v ? " on" : ""}" data-pv="${k}">${n}</button>`).join("")}</div>
+      ${v === "troph" ? troomCap(u, pSel, mine) : `<p class="note pcap">${profCap(u, v, lv, has, mine)}</p>`}`;
+    const rows = [...TABS.slice(1), ...UTABS, ...GTABS].map(t => [t.name, t.val(u), t.fmt]).filter(r => r[1] > 0);
+    const b = u.bio || {}, bl = [];
+    if (BIO_H[b.h]) bl.push("I love " + BIO_H[b.h] + "."); if (BIO_M[b.m]) bl.push("“" + BIO_M[b.m] + "”"); if (b.t && !u.bioOff && !badText(b.t)) bl.push(esc(b.t));
+    body = head + scene + `<div class="sec pleft">Reached so far</div>` + profTiles(u, lv)
+      + `<div class="plook"><div class="avstage">${av}</div>${u.pet && PETS[u.pet.k] ? `<div class="ppet">${petSVG(u.pet, pstg)}</div>` : ""}${bl.length ? `<p class="pbio">${bl.join("<br>")}</p>` : ""}</div>`
+      + (rows.length ? `<details class="precs"><summary>Records · ${rows.length}</summary><ol class="rank">${rows.map(r => `<li><span class="nm">${r[0]}</span><span class="vl">${r[2](r[1])}</span></li>`).join("")}</ol></details>` : "");
+  }
+  shell("Profile", `<div class="prof pvisit">${body}</div>
+    ${mine ? myLinks() : ""}<div class="row"><button class="btn go" type="button" id="pBack">${backTxt}</button>${teacher && u.bio && (u.bio.t || u.bioOff) ? `<button class="btn no" type="button" id="pBio">${u.bioOff ? "Allow own text again" : "Remove own text"}</button>` : ""}</div>`);
+  $("back").replaceWith($("back").cloneNode(true)); $("back").addEventListener("click", bk || rankScreen);
+  $("pBack").addEventListener("click", bk || rankScreen);
+  if ($("pBio")) $("pBio").addEventListener("click", () => { const off = u.bioOff ? null : 1; getDb().ref(ROOT + "/users/" + id + "/bioOff").set(off).then(() => { rankData[id].bioOff = off; profileScreen(id, bk, true); }).catch(() => {}); });
+  if (!keep) { window.scrollTo(0, 0); profLife(u); }
+}
+// open the profile of somebody from the online list: fresh data from the ranking, the online entry as fallback
+async function profOpen(id, bk) {
+  if (!id || ltBlock("profile")) return;
+  const d = getDb(); let u = null;
+  try { if (d) u = (await d.ref(ROOT + "/users/" + id).get()).val(); } catch (e) {}
+  if (!u) { const o = onlNow().find(x => x.id === id); u = rankData[id] || (o ? { name: o.n, xp: o.xp || 0, av: o.av || null, tag: o.tag || null, nc: o.nc || null } : null); }
+  if (!u || !u.name) { toast(`<span><b>Not reachable.</b><span>This profile cannot be loaded right now.</span></span>`); return; }
+  rankData = Object.assign({}, rankData, { [id]: u }); profileScreen(id, bk || teamScreen);
+}
+document.addEventListener("click", e => {
+  const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+  const pv = t.closest("[data-pv]");
+  if (pv && pCtx && mode === "profile") { pView = pv.dataset.pv; pSel = ""; const y = window.scrollY; profileScreen(pCtx.id, pCtx.bk, true); window.scrollTo(0, y); return; }
+  const ti = t.closest("[data-ti]");
+  if (ti) { pSel = pSel === ti.dataset.ti ? "" : ti.dataset.ti; const y = window.scrollY; if (mode === "profile" && pCtx) profileScreen(pCtx.id, pCtx.bk, true); else if (mode === "home2") homeScreen(); window.scrollTo(0, y); return; }
+  const pr = t.closest("[data-prof]");
+  if (pr && !t.closest("button")) profOpen(pr.dataset.prof, teamScreen);
+});
+// my own data in the shape of a ranking entry (for the trophy room in "My home")
+const myU = () => Object.assign({}, me ? payload() : { xp: st.xp, av: st.av, bdg: st.bdg });
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
