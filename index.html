@@ -354,6 +354,38 @@ html.nofx .blk, html.nofx .blk2, html.nofx .prop, html.nofx .glo, html.nofx .ncx
 body.hasbar { padding-bottom: 80px; }
 body.hasbar #toasts { bottom: 86px; }
 .teampop { position: fixed; left: 50%; transform: translateX(-50%); top: calc(10px + env(safe-area-inset-top)); z-index: 75; width: min(440px, calc(100vw - 24px)); border-radius: 18px; background: var(--bg); color: var(--ink); border: 2px solid var(--sun); padding: 12px 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); display: flex; flex-direction: column; gap: 8px; }
+.toprow { align-items: center; justify-content: space-between; }
+.myprof { display: inline-flex; align-items: center; gap: 6px; }
+.myprof svg { width: 18px; height: 18px; }
+.tgls { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.tgl { display: inline-flex; align-items: center; gap: 5px; background: var(--bg2); border: 1.5px solid transparent; border-radius: 99px; padding: 6px 10px; font: inherit; font-size: 13px; font-weight: 700; color: var(--soft); cursor: pointer; box-shadow: none; }
+.tgl svg { width: 16px; height: 16px; }
+.tgl.on { background: var(--card); border-color: var(--line); color: var(--ink); }
+.tgl:not(.on) span { text-decoration: line-through; }
+.htabs .tab { font-size: 15px; padding: 11px 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.htabs .ondot { margin: 0; box-shadow: none; }
+.qgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 10px; }
+.qbtn { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px 6px 10px; color: var(--ink); font: inherit; cursor: pointer; box-shadow: var(--shadow); min-width: 0; }
+.qbtn .ic { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; }
+.qbtn .ic svg { width: 24px; height: 24px; }
+.qbtn b { font-family: var(--display); font-size: 14px; line-height: 1.15; }
+.qbtn small { font-size: 12px; color: var(--soft); line-height: 1.2; }
+.hviews .tab { font-size: 13px; }
+.homestage.hv-tree .homesvg { width: auto; max-width: 100%; height: min(48vh, 360px); margin: 0 auto; }
+.avopt svg.cl.tpic { width: 62px; height: 84px; }
+.avopt svg.cl.tpic.top { height: 62px; }
+.qbtn .tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.qgrid.q2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.qgrid.q2 .qbtn { flex-direction: row; text-align: left; padding: 10px 12px; gap: 10px; }
+.qgrid.q2 .qbtn .ic { flex: none; }
+@media (min-width: 620px) { .qgrid.q2 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.grid.cmp .tile { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; row-gap: 6px; min-height: 0; padding: 12px 14px; }
+.grid.cmp .tile .ic { width: 38px; height: 38px; border-radius: 12px; }
+.grid.cmp .tile .ic svg { width: 22px; height: 22px; }
+.grid.cmp .tile > b { font-size: 16px; line-height: 1.15; }
+.grid.cmp .tile > span:last-child { grid-column: 1 / -1; font-size: 13px; }
+.avopt svg.cl.bpic { width: 56px; height: 34px; }
+@media (max-width: 520px) { .tgl span { display: none; } .tgl { padding: 8px 10px; position: relative; } .tgl svg { width: 18px; height: 18px; } .tgl:not(.on)::after { content: ""; position: absolute; left: 7px; right: 7px; top: 50%; height: 2px; background: currentColor; transform: rotate(-35deg); border-radius: 2px; } }
 .rank.stat .nm { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .stbar { display: block; height: 6px; border-radius: 99px; background: var(--bg2); overflow: hidden; }
 .stbar i { display: block; height: 100%; background: var(--brand2); border-radius: 99px; }
@@ -1359,54 +1391,6 @@ function speak(text) {
 }
 
 // ---------- home ----------
-function home() {
-  if (ltBlock("home")) return;
-  FOCUS = null;
-  if (st.area === "gram") return gramHome();
-  mode = "home"; stopSpeed(); offRank(); stopGame(); document.body.classList.remove("wide");
-  const lv = lvOf(st.xp), inLv = st.xp - LVXP[lv];
-  const known = WORDS.filter(w => level(w) === 3).length;
-  const goal = Math.min(1, st.done / DAILY_GOAL), C = 2 * Math.PI * 40;
-  $("app").innerHTML = `${topToggles()}${avCalm()}
-    <section class="hero pz" aria-label="Your progress">
-      ${avHero()}
-      <div class="lvl" data-x="prof" role="button" title="My profile"><div class="meta">Level ${lv + 1} · <span class="myp">My profile</span></div><div class="name">${lvName(lv, (st.av || {}).th)}</div>
-        <div class="xpbar" aria-label="XP"><i style="width:${lv === LEVELS.length - 1 ? 100 : inLv / (LVXP[lv + 1] - LVXP[lv]) * 100}%"></i></div>
-        <div class="stats"><span class="chip">${Math.min(st.done, DAILY_GOAL)}/${DAILY_GOAL} today</span><span class="chip">${st.xp} XP</span><span class="chip">${known}/${WORDS.length} words</span><span class="chip">Best speed: ${st.best}</span></div></div>
-    </section>
-    ${homeExtras()}
-    <button class="tile wide pz" type="button" id="goBoost"><span class="ic" style="background:var(--sun)">${svg("speed")}</span><span class="txt"><b>Booster test</b><span>${boostTxt()}</span></span></button>
-    <button class="tile wide pz" type="button" id="goSpeed"><span class="ic" style="background:var(--coral)">${svg("speed")}</span><span class="txt"><b>Speed round</b><span>60 seconds · 2 XP per answer · record +10 XP</span></span></button>
-    <button class="tile wide" type="button" id="goLessonH"><span class="ic" style="background:var(--brand2)">${svg("live")}</span><span class="txt"><b>Lesson</b><span>Live challenge in class</span></span></button>
-    <button class="tile wide pz" type="button" id="goRank"><span class="ic" style="background:var(--sun)">${svg("trophy")}</span><span class="txt"><b>Ranking</b><span>${me ? "See where you are in the 10c" : "Sign in and compete with the 10c"}</span></span></button>
-    <button class="tile wide" type="button" id="goGrow"><span class="ic" style="background:var(--lime)">${SPROUT}</span><span class="txt"><b>Growing words</b><span>${growList().growing.length ? growList().growing.length + " words are growing right now" : "Your personal word garden"}</span></span></button>
-    ${topicsOpen() ? `<div class="setbox"><div><b>Your words: ${esc(setName())}</b><span class="note">${WORDS.length} words from ${setsOn().length} of ${SETIDS().length} topics</span></div><button class="btn small" type="button" data-go="sets">Choose topics</button></div>` : ""}
-    <div class="sec">Practise</div>
-    <p class="note pz" style="margin-top:-6px">Typing gives the most XP. 10 right answers in a row: ×1.5 XP. Difficult words come back more often.</p>
-    <div class="grid" id="tiles"></div>
-    <div class="sec">B Teil: Use of language</div>
-    <div class="grid" id="utiles"></div>
-    <div class="sec">Games</div>
-    <div class="grid" id="gtiles"></div>
-    ${calmToggle()}`;
-  GAMES.forEach(g => {
-    const b = document.createElement("button"); b.type = "button"; b.className = "tile";
-    const best = (st.games || {})[g.id];
-    b.innerHTML = `<span class="ic" style="background:${g.color}">${gsvg(g.id)}</span><b>${g.name}</b><span>${best && !calmOn() ? "Your best: " + g.fmt(best) : g.sub}</span>`;
-    b.addEventListener("click", () => openGame(g.id)); $("gtiles").appendChild(b);
-  });
-  uolVocTiles();
-  MODES.forEach(m => {
-    const b = document.createElement("button"); b.type = "button"; b.className = "tile";
-    b.innerHTML = `<span class="ic" style="background:${m.color}">${svg(m.id)}</span><b>${m.name}</b><span>${subTxt(m.sub)}</span>`;
-    b.addEventListener("click", () => start(m.id)); $("tiles").appendChild(b);
-  });
-  $("goSpeed").addEventListener("click", () => start("speed")); $("goBoost").addEventListener("click", boostStart); bindCalm(home); bindAv();
-  $("goGrow").addEventListener("click", growScreen);
-  $("goRank").addEventListener("click", rankScreen);
-  $("goLessonH").addEventListener("click", () => lessonScreen());
-  window.scrollTo(0, 0);
-}
 function start(id) { if (ltBlock(id)) return; mode = id; combo = 0; if (id === "speed") startSpeed(); else RENDER[id](); window.scrollTo(0, 0); }
 function shell(title, body) {
   $("app").innerHTML = `<section class="play pop"><div class="playtop"><button class="back" type="button" id="back" aria-label="Back to start">${svg("back")}</button>
@@ -1647,7 +1631,7 @@ function boostChip() {
   el.hidden = false; el.title = left ? "XP booster" : b > 1 ? "Happy hour until 19:00" : "King of the hill: +5 % XP until midnight"; el.textContent = "×" + m + (left ? " · " + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") : " XP");
 }
 setInterval(boostChip, 1000);
-function addXP(n) { if (calmOn()) return; n = Math.round(n * xpMult() * kingX() * diffX() * teamX()); dxAdd(n); const wk = weekKey(); if (st.wk !== wk) { st.wk = wk; st.wxp = 0; } st.xp += n; st.wxp += n; liveAddXP(n, true); }
+function addXP(n) { if (calmOn()) return; n = Math.round(n * xpMult() * kingX() * diffX() * teamX()); dxAdd(n); const wk = weekKey(); if (st.wk !== wk) { st.wk = wk; st.wxp = 0; } const l0 = lvOf(st.xp); st.xp += n; st.wxp += n; liveAddXP(n, true); if (lvOf(st.xp) > l0) { try { lvUp(lvOf(st.xp)); } catch (e) {} } }
 const BOOST_WAIT = 7200000; let bt = null;
 const boostWait = () => Math.max(0, (st.boostAt || 0) + BOOST_WAIT - Date.now());
 function boostTxt() {
@@ -1686,7 +1670,7 @@ function getDb() {
 }
 function payload() {
   const wk = weekKey();
-  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, t: Date.now() };
+  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, tgu: st.tgu || null, t: Date.now() };
 }
 function scheduleSync() {
   if (!me) return;
@@ -1766,7 +1750,7 @@ function merge(a, b) {
   if (!a.av && b.av) out.av = b.av;
   if (!a.pet && b.pet) out.pet = b.pet;
   if (!a.home && b.home) out.home = b.home;
-  if (a.nc == null && b.nc != null) out.nc = b.nc; if (a.tag == null && b.tag != null) out.tag = b.tag; if ((b.tmn || 0) > (a.tmn || 0)) out.tmn = b.tmn;
+  if (a.nc == null && b.nc != null) out.nc = b.nc; if (a.tag == null && b.tag != null) out.tag = b.tag; if ((b.tmn || 0) > (a.tmn || 0)) out.tmn = b.tmn; if (b.tgu) out.tgu = Object.assign({}, b.tgu, a.tgu || {});
   out.spent = Math.max(a.spent || 0, b.spent || 0); out.own = Object.assign({}, b.own || {}, a.own || {});
   if (!a.bio && b.bio) out.bio = b.bio;
   if (b.bioOff) { out.bioOff = 1; if (out.bio) out.bio = Object.assign({}, out.bio, { t: "" }); } else delete out.bioOff;
@@ -2513,27 +2497,6 @@ function uolTile(m) {
   b.innerHTML = `<span class="ic" style="background:${m.color}">${svg(m.kinds.length > 1 ? "quiz" : m.kinds[0] === "voc" ? "synant" : m.kinds[0] === "para" ? "type" : "gaps")}</span><b>${m.name}</b><span>${subTxt(m.sub)}</span>`;
   b.addEventListener("click", () => uolStart(m.id)); return b;
 }
-function gramHome() {
-  if (ltBlock("home")) return;
-  mode = "home"; stopSpeed(); offRank(); stopGame(); document.body.classList.remove("wide");
-  const lv = lvOf(st.xp), inLv = st.xp - LVXP[lv];
-  $("app").innerHTML = `${topToggles()}${avCalm()}<section class="hero pz" aria-label="Your progress">${avHero()}
-      <div class="lvl" data-x="prof" role="button" title="My profile"><div class="meta">Level ${lv + 1} · <span class="myp">My profile</span></div><div class="name">${lvName(lv, (st.av || {}).th)}</div>
-        <div class="xpbar" aria-label="XP"><i style="width:${lv === LEVELS.length - 1 ? 100 : inLv / (LVXP[lv + 1] - LVXP[lv]) * 100}%"></i></div>
-        <div class="stats"><span class="chip">Grammar ${(st.uol || {}).gram || 0} pts</span><span class="chip">Paraphrasing ${(st.uol || {}).para || 0} pts</span><span class="chip">Use of language ${(st.uol || {}).voc || 0} pts</span></div></div></section>
-    ${homeExtras()}
-    <button class="tile wide" type="button" id="goLessonH"><span class="ic" style="background:var(--brand2)">${svg("live")}</span><span class="txt"><b>Lesson</b><span>Live challenge in class</span></span></button>
-    <button class="tile wide pz" type="button" id="goRank"><span class="ic" style="background:var(--sun)">${svg("trophy")}</span><span class="txt"><b>Ranking</b><span>${me ? "See where you are in the 10c" : "Sign in and compete with the 10c"}</span></span></button>
-    <div class="sec">Use of language</div><div class="grid" id="gtiles2"></div>
-    <button class="btn" type="button" id="toVoc">Switch to lexis</button>
-    ${calmToggle()}`;
-  UMODES.filter(m => m.area !== "voc").forEach(m => $("gtiles2").appendChild(uolTile(m)));
-  $("goRank").addEventListener("click", rankScreen);
-  $("goLessonH").addEventListener("click", () => lessonScreen());
-  bindCalm(home); bindAv();
-  $("toVoc").addEventListener("click", () => { st.area = "voc"; save(); drawTop(); home(); });
-  window.scrollTo(0, 0);
-}
 function uolVocTiles() {
   const box = $("utiles"); if (!box) return;
   UMODES.filter(m => m.area !== "gram").forEach(m => box.appendChild(uolTile(m)));
@@ -2674,7 +2637,7 @@ function liveAddXP(n, done) {
 }
 function liveWatch() {
   const d = getDb(); if (!d || live.refs.length) return;
-  const r1 = d.ref(LIVE + "/current"), r2 = d.ref(LIVE + "/players");
+  const r1 = d.ref(LIVE + "/current"), r2 = d.ref(LIVE + "/players"); live.refs = [r1, r2];
   r1.on("value", s => { live.cur = s.val();
     // a new game in the same session: everybody starts at 0 again
     if (live.cur && live.joinedId === live.cur.id && (live.cur.round || 0) !== (live.round || 0)) { clearTimeout(live.saveT); live.round = live.cur.round || 0; live.xp = 0; liveStore(); }
@@ -2933,7 +2896,7 @@ function learnTick(cat, ok) {
   const sec = (actLast && now - actLast < 60000 ? Math.min(45000, now - actLast) : 8000) / 1000; actLast = now;
   st.act = st.act || {}; st.act[day] = Math.round((st.act[day] || 0) + sec); keepDays(st.act, 14);
   st.at = Math.round((st.at || 0) + sec);
-  hwTick(sec); try { xTick(ok); } catch (e) {}
+  hwTick(sec); try { xTick(ok, cat); } catch (e) {}
   if (cat) { st.sk = st.sk || {}; const r = st.sk[cat] || (st.sk[cat] = [0, 0]); r[ok ? 0 : 1]++; }
   if (ok) { st.okn = (st.okn || 0) + 1; st.mc = Math.max(st.mc || 0, combo); }
   checkBadges();
@@ -3438,9 +3401,6 @@ function holApply() {
   if (st.snow === 0 || st.fx === 0) { if (s) s.remove(); } else if (!s) { s = document.createElement("div"); s.id = "snow"; s.setAttribute("aria-hidden", "true");
     s.innerHTML = Array.from({ length: 26 }, () => { const z = 4 + Math.random() * 6; return `<i style="left:${Math.random() * 100}%;width:${z}px;height:${z}px;--dx:${Math.round(Math.random() * 80 - 40)}px;animation-duration:${9 + Math.random() * 10}s;animation-delay:-${Math.random() * 18}s;opacity:${0.45 + Math.random() * 0.5}"></i>`; }).join(""); document.body.appendChild(s); }
 }
-function topToggles() {
-  return `<div class="toprow">${holSeason() ? `<button class="btn small holbtn" type="button" data-go="hol">Holiday mode: ${holOn() ? "on" : "off"}</button>` : ""}${holOn() ? `<button class="btn small holbtn" type="button" data-go="snow">Snow: ${st.snow === 0 || st.fx === 0 ? "off" : "on"}</button>` : ""}<button class="btn small holbtn" type="button" data-go="fx">Visual effects: ${st.fx === 0 ? "off" : "on"}</button></div>`;
-}
 function holToggle() { return holSeason() ? `<div class="row"><button class="btn small holbtn" type="button" data-go="hol">Holiday mode: ${holOn() ? "on" : "off"}</button>${holOn() ? `<button class="btn small holbtn" type="button" data-go="snow">Snow: ${st.snow === 0 ? "off" : "on"}</button>` : ""}</div>` : ""; }
 
 // ---------- pets: choose one, it grows with every right answer, dress it up ----------
@@ -3593,7 +3553,7 @@ function treeSVG(h, x, y, s = 1) {
   o.push(`</g>`);
   return o.join("");
 }
-function homeSVG(hh, lv, av, pet, petStg) {
+function homeSVG(hh, lv, av, pet, petStg, vb) {
   const h = homeOf(hh), has = lv >= HOME_LV || !!h.key, sn = !!h.sn, o = [];
   const sky = { forest: ["#101A33", "#3B4F7A"], country: ["#1A2B55", "#6F8FC4"], city: ["#1B1633", "#5B4A7A"] }[h.pl] || ["#101A33", "#3B4F7A"];
   o.push(`<defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><radialGradient id="hglow"><stop offset="0" stop-color="#FFB347" stop-opacity=".55"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient></defs>`);
@@ -3643,37 +3603,12 @@ function homeSVG(hh, lv, av, pet, petStg) {
   if (av) o.push(avatarSVG(av, lv, { full: true, noBg: true, cls: "hav" }).replace("<svg ", `<svg x="${has ? 128 : 132}" y="${has ? 128 : 124}" width="${has ? 32 : 34}" height="${has ? 61 : 64}" `));
   if (pet && PETS[pet.k]) o.push(petSVG(pet, petStg | 0, "hpet").replace("<svg ", `<svg x="${has ? 150 : 210}" y="${has ? 166 : 162}" width="26" height="26" `));
   if (sn) o.push(Array.from({ length: 22 }, (_, i) => `<circle cx="${(i * 37 + 11) % 320}" cy="-4" r="${1 + (i % 3) * 0.5}" fill="#FFFFFF" class="hsf" style="animation-duration:${6 + (i % 5)}s;animation-delay:-${(i * 0.7) % 9}s"/>`).join(""));
-  return `<svg viewBox="0 0 320 210" class="homesvg" role="img" aria-label="House and garden">${o.join("")}</svg>`;
+  return `<svg viewBox="${vb || "0 0 320 210"}" class="homesvg" role="img" aria-label="House and garden">${o.join("")}</svg>`;
 }
 function homeCard() {
   if (calmOn()) return "";
   const lv = avLevel(), has = lv >= HOME_LV || !!(st.home && st.home.key);
   return `<button class="homecard" type="button" data-go="home">${homeSVG(st.home, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0)}<span class="txt"><b>${has ? "My home" : "My camp"}</b><span>${has ? "Decorate your house, your tree and your garage" : `Decorate your tree. Your own house comes at level ${LEVELS[HOME_LV]}.`}</span></span></button>`;
-}
-function homeScreen() {
-  if (ltBlock("home2")) return;
-  mode = "home2"; stopSpeed(); stopAuto(); offRank();
-  const h = homeOf(st.home), lv = avLevel(), has = lv >= HOME_LV || !!h.key;
-  const b = (k, v, label, cls = "") => `<button type="button" class="avopt txt${cls}${h[k] === v ? " on" : ""}" data-hk="${k}" data-hv="${v}">${esc(label)}</button>`;
-  const swh = (k, arr) => arr.map((c, i) => `<button type="button" class="avopt${h[k] === i ? " on" : ""}" data-hk="${k}" data-hv="${i}" aria-label="Colour ${i + 1}"><span class="sw" style="background:${c}"></span></button>`).join("");
-  const onoff = (k, label) => `<button type="button" class="avopt txt${h[k] ? " on" : ""}" data-hk="${k}" data-hv="${h[k] ? 0 : 1}">${esc(label)}: ${h[k] ? "on" : "off"}</button>`;
-  const cars = SHOP.filter(it => it.k === "car");
-  shell(has ? "My home" : "My camp", `<div class="homestage">${homeSVG(h, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0)}</div>
-    ${has ? "" : `<p class="note">Your own house with a garage comes at level ${LEVELS[HOME_LV]} (${LVXP[HOME_LV]} XP). Until then you live in a tent. Your tree is ready now.</p><div class="row"><button class="btn small" type="button" data-shop="u_house">Move in now: house key in the XP shop</button></div>`}
-    <div class="avsec">Where do you live?</div><div class="avrow">${PLACES.map(([k, n]) => b("pl", k, n)).join("")}${onoff("sn", "Snow")}</div>
-    ${has ? `<div class="avsec">House</div><div class="avrow">${HSTYLES.map((n, i) => b("hs", i, n)).join("")}</div>
-    <div class="avsec">Walls</div><div class="avrow">${swh("wc", WALLC)}</div><div class="avsec">Roof</div><div class="avrow">${swh("rc", ROOFC)}</div><div class="avsec">Door</div><div class="avrow">${swh("dc", DOORC)}</div>
-    <div class="avsec">Lights on the roof</div><div class="avrow">${LIGHTS.map((n, i) => b("li", i, n)).join("")}</div>
-    <div class="avsec">Decoration</div><div class="avrow">${onoff("wr", "Wreath")}${onoff("sm", "Smoke from the chimney")}${onoff("la", "Lanterns")}</div>` : ""}
-    <div class="avsec">Garden</div><div class="avrow">${onoff("fi", "Campfire")}${onoff("sw", "Snowman")}${onoff("tr", "Christmas tree")}</div>
-    ${h.tr ? `<div class="avsec">Your tree</div><div class="avrow">${ORNS.map((o, i) => b("tt", i, o[0])).join("")}</div><div class="avrow">${TOPPERS.map((n, i) => b("to", i, n)).join("")}</div><div class="avrow">${onoff("tl", "Fairy lights")}${onoff("tg", "Presents")}</div>` : ""}
-    ${has ? `<div class="avsec">Garage</div>${cars.some(it => owns(it.id)) ? `<div class="avrow">${b("car", -1, "No car")}${cars.filter(it => owns(it.id)).map(it => b("car", it.v, CARS[it.v][0])).join("")}</div>
-      ${h.car >= 0 ? `<div class="avsec">Car colour</div><div class="avrow">${CARC.map((c, i) => `<button type="button" class="avopt${h.cc === i ? " on" : ""}" data-hk="cc" data-hv="${i}"><span class="sw" style="background:${c}"></span></button>`).join("")}</div>
-      <div class="avsec">Car design</div><div class="avrow">${CARP.map((n, i) => `<button type="button" class="avopt cl2${h.cp === i ? " on" : ""}" data-hk="cp" data-hv="${i}"><svg viewBox="-2 0 84 38" class="cl">${carSVG(h.car, h.cc, i)}</svg><small>${n}</small></button>`).join("")}</div>` : ""}` : `<p class="note">Your garage is empty. Cars are in the XP shop.</p>`}
-      <div class="row"><button class="btn" type="button" data-go="shop">Cars in the XP shop</button></div>` : ""}
-    <div class="row"><button class="btn go" type="button" id="hmDone">Done</button></div>`);
-  document.querySelectorAll("[data-hk]").forEach(x => x.addEventListener("click", () => { const k = x.dataset.hk, v = x.dataset.hv; const n = homeOf(st.home); n[k] = k === "pl" ? v : +v; st.home = n; save(); const y = window.scrollY; homeScreen(); window.scrollTo(0, y); }));
-  hdrTree(); $("hmDone").addEventListener("click", home);
 }
 SHOP.push(...CARS.map((c, i) => ({ id: "car" + i, k: "car", v: i, n: c[0], p: c[1] })));
 function hdrTree() { let t = $("htree"); if (!holOn() || calmOn()) { if (t) t.remove(); return; } if (!t) { t = document.createElement("span"); t.id = "htree"; t.setAttribute("aria-hidden", "true"); const bc = $("boostChip"); if (!bc) return; bc.before(t); }
@@ -3909,7 +3844,9 @@ function watchOnline() {
   onlBeat(); setInterval(onlBeat, 60000); document.addEventListener("visibilitychange", onlBeat);
 }
 function onlDraw() {
+  const sig = onlNow().map(u => u.id + (u.tm || "")).sort().join("|"); if (sig === onlSig) return; onlSig = sig;
   if ($("onlCard")) $("onlCard").outerHTML = teamCard();
+  if ($("clsDot")) $("clsDot").hidden = !othersOn() || calmOn();
   if (mode === "team") teamLive();
   if (mode === "rank") drawRank();
 }
@@ -3925,7 +3862,7 @@ function myTeam() {
 function teamInvites() { if (!me) return []; const n = Date.now(); return Object.entries(TEAMS).filter(([, t]) => t && t.st === "inv" && t.m && t.m[me.id] && t.m[me.id].j === 0 && n - (t.t || 0) < 600000).map(([id, t]) => Object.assign({ id }, t)); }
 const teamSum = t => Object.values(t.m || {}).filter(x => x && x.j === 1).reduce((s, x) => s + (x.c || 0), 0);
 const teamRun = () => { const t = myTeam(); return t && t.st === "run" && Date.now() < (t.ends || 0) ? t : null; };
-const teamX = () => { try { return teamRun() && !calmOn() ? 1.2 : 1; } catch (e) { return 1; } };
+const teamX = () => { try { return teamRun() && !calmOn() && !inLive() ? 1.2 : 1; } catch (e) { return 1; } };
 const keepN = (o, n) => { const k = Object.keys(o).sort((a, b) => o[a] - o[b]); k.slice(0, Math.max(0, k.length - n)).forEach(x => delete o[x]); };
 function watchTeams() { const d = getDb(); if (!d || teamRef) return; teamRef = d.ref(ROOT + "/teams"); teamRef.on("value", s => { TEAMS = s.val() || {}; teamSync(); }, () => {}); setInterval(teamSync, 1000); }
 function teamSync() {
@@ -3933,18 +3870,19 @@ function teamSync() {
   if (T && T.st === "won" && !(st.tmw || {})[T.id]) { st.tmw = Object.assign({}, st.tmw || {}, { [T.id]: now }); keepN(st.tmw, 30); st.tmn = (st.tmn || 0) + 1; if (!calmOn()) addXP(TEAM_BONUS); save(); drawTop(); confetti(); toast(`<b>Team challenge won!</b><span>+${TEAM_BONUS} XP for everybody in the team.</span>`); bdgT = 0; checkBadges(); }
   if (T && T.st === "run" && d) { if (teamSum(T) >= (T.goal || 1)) d.ref(ROOT + "/teams/" + T.id).update({ st: "won", wt: now }).catch(() => {}); else if (now > (T.ends || 0) + 1500) d.ref(ROOT + "/teams/" + T.id + "/st").set("end").catch(() => {}); }
   if (d && Math.random() < 0.02) Object.entries(TEAMS).forEach(([id, t]) => { if (!t || now - (t.t || 0) > 3 * 3600000) d.ref(ROOT + "/teams/" + id).remove().catch(() => {}); });
+  const ts = T ? T.id + T.st + teamSum(T) + "." + Object.keys(T.m || {}).length : ""; if (ts !== teamSig) { teamSig = ts; if ($("onlCard")) $("onlCard").outerHTML = teamCard(); }
   teamBarDraw(T); teamPopDraw();
   if (mode === "team") teamLive();
 }
 function teamTick(ok) {
-  const T = teamRun(); if (!ok || !T || calmOn() || !me) return; const d = getDb(), m = T.m[me.id]; if (!m) return;
+  const T = teamRun(); if (!ok || !T || calmOn() || !me || inLive()) return; const d = getDb(), m = T.m[me.id]; if (!m) return;
   TEAMC[T.id] = Math.max(TEAMC[T.id] || 0, m.c || 0) + 1; m.c = TEAMC[T.id];
   if (d) d.ref(ROOT + "/teams/" + T.id + "/m/" + me.id + "/c").set(TEAMC[T.id]).catch(() => {});
   teamBarDraw(T);
 }
-function xTick(ok) {
+function xTick(ok, cat) {
   if (ok) { const h = new Date().getHours(), n = Date.now(); if (h >= 21) st.owl = 1; if (h >= 4 && h < 7) st.bird = 1; if (n <= HOL_END && n >= new Date(2026, 11, 1).getTime()) st.hxo = (st.hxo || 0) + 1; }
-  teamTick(ok);
+  teamTick(ok && cat != null);
 }
 function teamLine(T) {
   const sum = teamSum(T), j = Object.values(T.m || {}).filter(x => x && x.j === 1).length;
@@ -4061,7 +3999,7 @@ function myProfile() {
   profileScreen(me.id, home);
 }
 function myLinks() {
-  return `<div class="mylinks"><button class="btn small" type="button" data-x="av">Change my look</button><button class="btn small" type="button" data-go="home">My home and tree</button><button class="btn small" type="button" data-go="pet">My pet</button><button class="btn small" type="button" data-go="me">Progress, tags, name colour</button><button class="btn small" type="button" data-go="shop">XP shop</button>${calmOn() ? "" : `<button class="btn small" type="button" data-x="team">Team challenge</button>`}</div>`;
+  return `<div class="mylinks"><button class="btn small" type="button" data-x="av">Change my look</button><button class="btn small" type="button" data-go="home">My home</button><button class="btn small" type="button" data-go="home" data-hv2="tree">Decorate my tree</button><button class="btn small" type="button" data-go="pet">My pet</button><button class="btn small" type="button" data-go="me">Progress, tags, name colour</button><button class="btn small" type="button" data-go="shop">XP shop</button>${calmOn() ? "" : `<button class="btn small" type="button" data-x="team">Team challenge</button>`}</div>`;
 }
 
 document.addEventListener("click", e => {
@@ -4072,9 +4010,144 @@ document.addEventListener("click", e => {
   const tg = t.closest("[data-tag]"); if (tg) { st.tag = tg.dataset.tag || null; save(); onlBeat(); const y = window.scrollY; meScreen(); window.scrollTo(0, y); return; }
   const nc = t.closest("[data-nc]"); if (nc) { st.nc = +nc.dataset.nc || null; save(); onlBeat(); const y = window.scrollY; meScreen(); window.scrollTo(0, y); return; }
   const x = t.closest("[data-x]"); if (!x) return;
-  const f = { team: teamScreen, stats: statsScreen, home: () => home(), av: () => avScreen(), prof: myProfile, tGod: godTeacher }[x.dataset.x]; if (f) f();
+  const f = { team: teamScreen, stats: statsScreen, home: () => home(), av: () => avScreen(), prof: myProfile, tGod: godTeacher, rank: rankScreen, lesson: () => lessonScreen(), speed: () => start("speed"), boost: boostStart }[x.dataset.x]; if (f) f();
 });
 BADGES.push(["team1", "Team spirit", "won a team challenge", s => s.tmn >= 1, 1], ["team10", "Dream team", "10 team challenges won", s => s.tmn >= 10, 3]);
+
+// ---------- v40: start page with three tabs (Learn, Me, Class), profile button on top, zoom views for home and tree ----------
+var hTab = "learn", hView = "all", onlSig = "\u0000", teamSig = "";
+function lvUp(lv) {
+  const r = LVREW.find(x => x[0] === lv), free = SHOP.filter(it => it.lv === lv && !(st.own || {})[it.id]).map(it => it.n.replace(/ \(.*\)$/, "")), bits = [];
+  if (r) bits.push("New: " + r[1] + "."); if (free.length) bits.push("Free now: " + free.join(", ") + "."); if (lv === HOME_LV) bits.push("You have your own house now.");
+  if (mode !== "god") confetti();
+  toast(`<span><b>Level ${lv + 1}: ${esc(lvName(lv, (st.av || {}).th))}</b><span>${esc(bits.join(" ") || "Keep going!")}</span></span>`);
+}
+const QI = {
+  person: '<circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="currentColor"/>',
+  snow: '<path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 6l-2.5-2.5M12 6l2.5-2.5M12 18l-2.5 2.5M12 18l2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  fx: '<path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="currentColor"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" fill="currentColor"/>',
+  tree: '<path d="M12 2l5 7h-3l4 6h-4l3 4H7l3-4H6l4-6H7z" fill="currentColor"/><rect x="10.5" y="19" width="3" height="3" fill="currentColor"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+  look: '<path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z" fill="currentColor"/>',
+  bolt: '<path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor"/>'
+};
+const qi = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${QI[k]}</svg>`;
+const qbtn = (attr, bg, icon, title, sub, cls = "") => `<button class="qbtn${cls}" type="button" ${attr}><span class="ic" style="background:${bg}">${icon}</span><span class="tx"><b>${title}</b>${sub ? `<small>${sub}</small>` : ""}</span></button>`;
+function topToggles() {
+  const t = (go, on, label, ic) => `<button class="tgl${on ? " on" : ""}" type="button" data-go="${go}" aria-pressed="${on}" aria-label="${label}: ${on ? "on" : "off"}" title="${label}: ${on ? "on" : "off"}">${qi(ic)}<span>${label}</span></button>`;
+  return `<div class="toprow"><button class="btn small myprof" type="button" data-x="prof">${qi("person")}My profile</button><span class="tgls">${holSeason() ? t("hol", holOn(), "Holiday", "tree") : ""}${holOn() ? t("snow", !(st.snow === 0 || st.fx === 0), "Snow", "snow") : ""}${t("fx", st.fx !== 0, "Effects", "fx")}</span></div>`;
+}
+const othersOn = () => { try { return onlNow().filter(u => !me || u.id !== me.id).length; } catch (e) { return 0; } };
+function homeTabs() {
+  const n = calmOn() ? 0 : othersOn();
+  return `<div class="tabs htabs" role="tablist">${[["learn", "Learn"], ["me", "Me"], ["class", "Class"]].map(([k, nm]) => `<button type="button" role="tab" class="tab${k === hTab ? " on" : ""}" data-htab="${k}" aria-selected="${k === hTab}">${nm}${k === "class" ? `<i class="ondot" id="clsDot" ${n ? "" : "hidden"}></i>` : ""}</button>`).join("")}</div>`;
+}
+function heroHtml(chips) {
+  const lv = lvOf(st.xp), inLv = st.xp - LVXP[lv];
+  return `${avCalm()}<section class="hero pz" aria-label="Your progress">${avHero()}
+      <div class="lvl" data-x="prof" role="button" title="My profile"><div class="meta">Level ${lv + 1}</div><div class="name">${lvName(lv, (st.av || {}).th)}</div>
+        <div class="xpbar" aria-label="XP"><i style="width:${lv === LEVELS.length - 1 ? 100 : inLv / (LVXP[lv + 1] - LVXP[lv]) * 100}%"></i></div>
+        <div class="stats">${chips}</div></div></section>`;
+}
+function tabLearnVoc() {
+  const gl = growList().growing.length;
+  return `${hwCard()}${testCard()}
+    ${topicsOpen() ? `<div class="setbox"><div><b>Your words: ${esc(setName())}</b><span class="note">${WORDS.length} words from ${setsOn().length} of ${SETIDS().length} topics</span></div><button class="btn small" type="button" data-go="sets">Choose topics</button></div>` : ""}
+    <div class="sec">Practise</div>
+    <div class="grid cmp" id="tiles"></div>
+    <div class="qgrid">${qbtn('id="goSpeed" data-x="speed"', "var(--coral)", svg("speed"), "Speed round", "60 seconds", " pz")}${qbtn('id="goBoost" data-x="boost"', "var(--sun)", qi("bolt"), "Booster test", esc(boostTxt()), " pz")}${qbtn('id="goGrow" data-go="grow"', "var(--lime)", SPROUT, "Growing words", gl ? gl + " growing" : "Your word garden")}</div>
+    ${diffBox()}
+    <p class="note pz">Typing gives the most XP. 10 right answers in a row: ×1.5 XP. Difficult words come back more often.</p>
+    <div class="sec">B Teil: Use of language</div>
+    <div class="grid cmp" id="utiles"></div>
+    <div class="sec">Games</div>
+    <div class="qgrid q2" id="gtiles"></div>`;
+}
+function fillLearnVoc() {
+  GAMES.forEach(g => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "qbtn";
+    const best = (st.games || {})[g.id];
+    b.innerHTML = `<span class="ic" style="background:${g.color}">${gsvg(g.id)}</span><span class="tx"><b>${g.name}</b><small>${best && !calmOn() ? "Your best: " + g.fmt(best) : g.sub}</small></span>`;
+    b.addEventListener("click", () => openGame(g.id)); $("gtiles").appendChild(b);
+  });
+  uolVocTiles();
+  MODES.forEach(m => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "tile";
+    b.innerHTML = `<span class="ic" style="background:${m.color}">${svg(m.id)}</span><b>${m.name}</b><span>${subTxt(m.sub)}</span>`;
+    b.addEventListener("click", () => start(m.id)); $("tiles").appendChild(b);
+  });
+}
+function tabLearnGram() {
+  return `${hwCard()}${testCard()}<div class="sec">Use of language</div><div class="grid cmp" id="gtiles2"></div>${diffBox()}<button class="btn" type="button" id="toVoc">Switch to lexis</button>`;
+}
+function fillLearnGram() {
+  UMODES.filter(m => m.area !== "voc").forEach(m => $("gtiles2").appendChild(uolTile(m)));
+  $("toVoc").addEventListener("click", () => { st.area = "voc"; save(); drawTop(); home(); });
+}
+function sceneVB(v, has) { return v === "tree" ? "16 80 80 108" : v === "me" ? (has ? "112 96 112 100" : "100 104 144 92") : "0 0 320 210"; }
+function tabMe() {
+  const lv = avLevel(), has = lv >= HOME_LV || !!(st.home && st.home.key), nb = Object.keys(st.bdg || {}).length;
+  const scene = calmOn() ? "" : `<button class="homecard" type="button" data-go="home">${homeSVG(st.home, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0, sceneVB("me", has))}<span class="txt"><b>${has ? "My home" : "My camp"}</b><span>${has ? "Decorate your house, your tree and your garage" : `Decorate your tree. Your own house comes at level ${LEVELS[HOME_LV]}.`}</span></span></button>`;
+  return `${scene}${petCard()}
+    <div class="qgrid q2">${qbtn('data-x="av"', "var(--coral)", qi("look"), "My look", "Avatar and clothes")}${calmOn() ? "" : qbtn('data-go="shop"', "var(--sun)", svg("shop"), "XP shop", wallet() + " XP to spend")}${qbtn('data-go="me"', "var(--violet)", svg("trophy"), "My progress", nb + " of " + BADGES.length + " trophies")}${calmOn() ? "" : qbtn('data-go="home" data-hv2="tree"', "var(--lime)", qi("tree"), "My tree", "Decorate it")}</div>`;
+}
+function tabClass() {
+  return `${teamCard()}
+    <div class="qgrid">${qbtn('id="goLessonH" data-x="lesson"', "var(--brand2)", svg("live"), "Lesson", "Live in class")}${qbtn('id="goRank" data-x="rank"', "var(--sun)", svg("trophy"), "Ranking", me ? "The 10c" : "Sign in", " pz")}${qbtn('data-x="stats"', "var(--sky)", qi("chart"), "Statistics", "Learning time", " pz")}</div>
+    ${godBar()}${kingBar()}`;
+}
+function home() {
+  if (ltBlock("home")) return;
+  FOCUS = null;
+  mode = "home"; stopSpeed(); offRank(); stopGame(); document.body.classList.remove("wide");
+  const gram = st.area === "gram", u = st.uol || {};
+  const chips = gram ? `<span class="chip">${st.xp} XP</span><span class="chip">Grammar ${u.gram || 0} pts</span><span class="chip">Paraphrasing ${u.para || 0} pts</span>`
+    : `<span class="chip">${Math.min(st.done, DAILY_GOAL)}/${DAILY_GOAL} today</span><span class="chip">${st.xp} XP</span><span class="chip">${WORDS.filter(w => level(w) === 3).length}/${WORDS.length} words</span>`;
+  $("app").innerHTML = topToggles() + heroHtml(chips) + homeTabs() + (hTab === "me" ? tabMe() : hTab === "class" ? tabClass() : gram ? tabLearnGram() : tabLearnVoc()) + calmToggle();
+  if (hTab !== "me" && hTab !== "class") (gram ? fillLearnGram : fillLearnVoc)();
+  bindCalm(home); bindAv();
+  window.scrollTo(0, 0);
+}
+function gramHome() { return home(); }
+function homeScreen() {
+  if (ltBlock("home2")) return;
+  mode = "home2"; stopSpeed(); stopAuto(); offRank();
+  const h = homeOf(st.home), lv = avLevel(), has = lv >= HOME_LV || !!h.key, v = hView;
+  const b = (k, val, label, cls = "") => `<button type="button" class="avopt txt${cls}${h[k] === val ? " on" : ""}" data-hk="${k}" data-hv="${val}">${esc(label)}</button>`;
+  const swh = (k, arr) => arr.map((c, i) => `<button type="button" class="avopt${h[k] === i ? " on" : ""}" data-hk="${k}" data-hv="${i}" aria-label="Colour ${i + 1}"><span class="sw" style="background:${c}"></span></button>`).join("");
+  const onoff = (k, label) => `<button type="button" class="avopt txt${h[k] ? " on" : ""}" data-hk="${k}" data-hv="${h[k] ? 0 : 1}">${esc(label)}: ${h[k] ? "on" : "off"}</button>`;
+  const cars = SHOP.filter(it => it.k === "car");
+  const tpic = p => `<svg viewBox="-30 -92 60 100" class="cl tpic">${treeSVG(Object.assign({}, h, { sn: 0, tl: 0, tg: 0 }, p), 0, 4, 1)}</svg>`;
+  const views = `<div class="tabs hviews">${[["all", "Everything"], ["me", "Me and my pet"], ["tree", "My tree"]].map(([k, n]) => `<button type="button" class="tab${k === v ? " on" : ""}" data-hview="${k}">${n}</button>`).join("")}</div>`;
+  const tree = `<div class="avsec">Your tree</div><div class="avrow">${onoff("tr", "Christmas tree")}</div>
+    ${h.tr ? `<div class="avsec">Baubles</div><div class="avrow">${ORNS.map((o, i) => `<button type="button" class="avopt cl2${h.tt === i ? " on" : ""}" data-hk="tt" data-hv="${i}"><svg viewBox="0 0 40 24" class="cl bpic"><circle cx="12" cy="12" r="8" fill="${o[1]}"/><circle cx="9.5" cy="9.5" r="2.2" fill="#FFFFFF" opacity=".7"/><circle cx="28" cy="12" r="8" fill="${o[2]}"/><circle cx="25.5" cy="9.5" r="2.2" fill="#FFFFFF" opacity=".7"/></svg><small>${esc(o[0])}</small></button>`).join("")}</div>
+    <div class="avsec">Tree top</div><div class="avrow">${TOPPERS.map((n, i) => `<button type="button" class="avopt cl2${h.to === i ? " on" : ""}" data-hk="to" data-hv="${i}"><svg viewBox="-16 -94 32 34" class="cl tpic top">${treeSVG(Object.assign({}, h, { sn: 0, tl: 0, tg: 0, to: i }), 0, 4, 1)}</svg><small>${esc(n)}</small></button>`).join("")}</div>
+    <div class="avsec">More</div><div class="avrow">${onoff("tl", "Fairy lights")}${onoff("tg", "Presents")}${onoff("sn", "Snow")}</div>` : ""}`;
+  const mine = `<p class="note">This is you and your pet in front of your ${has ? "house" : "tent"}.</p><div class="row"><button class="btn small" type="button" data-x="av">Change my look</button><button class="btn small" type="button" data-go="pet">${st.pet ? "Dress my pet" : "Choose a pet"}</button></div>
+    <div class="avsec">Around you</div><div class="avrow">${onoff("fi", "Campfire")}${has ? onoff("wr", "Wreath") + onoff("la", "Lanterns") : ""}${onoff("sn", "Snow")}</div>`;
+  const all = `${has ? "" : `<p class="note">Your own house with a garage comes at level ${LEVELS[HOME_LV]} (${LVXP[HOME_LV]} XP). Until then you live in a tent. Your tree is ready now.</p><div class="row"><button class="btn small" type="button" data-shop="u_house">Move in now: house key in the XP shop</button></div>`}
+    <div class="avsec">Where do you live?</div><div class="avrow">${PLACES.map(([k, n]) => b("pl", k, n)).join("")}${onoff("sn", "Snow")}</div>
+    ${has ? `<div class="avsec">House</div><div class="avrow">${HSTYLES.map((n, i) => b("hs", i, n)).join("")}</div>
+    <div class="avsec">Walls</div><div class="avrow">${swh("wc", WALLC)}</div><div class="avsec">Roof</div><div class="avrow">${swh("rc", ROOFC)}</div><div class="avsec">Door</div><div class="avrow">${swh("dc", DOORC)}</div>
+    <div class="avsec">Lights on the roof</div><div class="avrow">${LIGHTS.map((n, i) => b("li", i, n)).join("")}</div>
+    <div class="avsec">Decoration</div><div class="avrow">${onoff("wr", "Wreath")}${onoff("sm", "Smoke from the chimney")}${onoff("la", "Lanterns")}</div>` : ""}
+    <div class="avsec">Garden</div><div class="avrow">${onoff("fi", "Campfire")}${onoff("sw", "Snowman")}${onoff("tr", "Christmas tree")}<button type="button" class="avopt txt" data-hview="tree">Decorate my tree</button></div>
+    ${has ? `<div class="avsec">Garage</div>${cars.some(it => owns(it.id)) ? `<div class="avrow">${b("car", -1, "No car")}${cars.filter(it => owns(it.id)).map(it => b("car", it.v, CARS[it.v][0])).join("")}</div>
+      ${h.car >= 0 ? `<div class="avsec">Car colour</div><div class="avrow">${CARC.map((c, i) => `<button type="button" class="avopt${h.cc === i ? " on" : ""}" data-hk="cc" data-hv="${i}"><span class="sw" style="background:${c}"></span></button>`).join("")}</div>
+      <div class="avsec">Car design</div><div class="avrow">${CARP.map((n, i) => `<button type="button" class="avopt cl2${h.cp === i ? " on" : ""}" data-hk="cp" data-hv="${i}"><svg viewBox="-2 0 84 38" class="cl">${carSVG(h.car, h.cc, i)}</svg><small>${n}</small></button>`).join("")}</div>` : ""}` : `<p class="note">Your garage is empty. Cars are in the XP shop.</p>`}
+      <div class="row"><button class="btn" type="button" data-go="shop">Cars in the XP shop</button></div>` : ""}`;
+  shell(has ? "My home" : "My camp", `<div class="homestage hv-${v}">${homeSVG(h, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0, sceneVB(v, has))}</div>${views}
+    ${v === "tree" ? tree : v === "me" ? mine : all}
+    <div class="row"><button class="btn go" type="button" id="hmDone">Done</button></div>`);
+  document.querySelectorAll("[data-hk]").forEach(x => x.addEventListener("click", () => { const k = x.dataset.hk, val = x.dataset.hv; const n = homeOf(st.home); n[k] = k === "pl" ? val : +val; st.home = n; save(); const y = window.scrollY; homeScreen(); window.scrollTo(0, y); }));
+  hdrTree(); $("hmDone").addEventListener("click", () => { hView = "all"; hTab = "me"; home(); });
+}
+document.addEventListener("click", e => {
+  const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+  const gh = t.closest('[data-go="home"]'); if (gh) hView = gh.dataset.hv2 || "all";          // capture phase: the view is set before the screen opens
+  const ht = t.closest("[data-htab]"); if (ht) { hTab = ht.dataset.htab; home(); return; }
+  const hv = t.closest("[data-hview]"); if (hv) { hView = hv.dataset.hview; homeScreen(); window.scrollTo(0, 0); return; }
+}, true);
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
