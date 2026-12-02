@@ -807,6 +807,13 @@ html.nofx .tvme { animation: none; }
 .rank.dlonl .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rank.dlonl .btn.small { padding-left: 11px; padding-right: 11px; }
 #duelPop .note { display: block; margin: 2px 0 8px; }
+/* v65: cards that can be closed for today */
+.xwrap { position: relative; }
+.xwrap > .tile { padding-right: 46px; }
+.xhide { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%; border: 0; padding: 0; background: var(--bg2); color: var(--soft); font-size: 20px; line-height: 1; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.xhide:hover, .xhide:focus-visible { color: var(--ink); }
+.xwrap > span:first-child + .xhide { display: none; }
+.xshow { background: none; border: 0; padding: 6px 10px; font: inherit; color: var(--soft); text-decoration: underline; cursor: pointer; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -4439,7 +4446,7 @@ function home() {
   const gram = st.area === "gram", u = st.uol || {};
   const chips = gram ? `<span class="chip">${st.xp} XP</span>${walChip()}<span class="chip">Grammar ${u.gram || 0} pts</span><span class="chip">Paraphrasing ${u.para || 0} pts</span>`
     : `<span class="chip">${Math.min(st.done, DAILY_GOAL)}/${DAILY_GOAL} today</span><span class="chip">${st.xp} XP</span>${walChip()}<span class="chip">${WORDS.filter(w => level(w) === 3).length}/${WORDS.length} words</span>`;
-  $("app").innerHTML = topToggles() + nameBanner() + heroHtml(chips) + ccCard() + dcCard() + homeTabs() + (hTab === "me" ? tabMe() : hTab === "class" ? tabClass() : gram ? tabLearnGram() : tabLearnVoc()) + calmToggle();
+  $("app").innerHTML = topToggles() + nameBanner() + heroHtml(chips) + hidWrap("cc", ccCard(), "the class challenge") + hidWrap("dc", dcCard(), "the daily challenge") + homeTabs() + (hTab === "me" ? tabMe() : hTab === "class" ? tabClass() : gram ? tabLearnGram() : tabLearnVoc()) + hidNote() + calmToggle();
   if (hTab !== "me" && hTab !== "class") { (gram ? fillLearnGram : fillLearnVoc)(); balDecor(); mlDecor(); }
   bindCalm(home); bindAv();
   window.scrollTo(0, 0);
@@ -6596,7 +6603,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 64, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 65, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -6833,6 +6840,27 @@ function tmStartJump() {
   } catch (e) {}
 }
 setInterval(tmStartJump, 400);
+
+
+// ====================================================================================================
+// v65 · Cards on the start page (class challenge, daily challenge) can be closed for today with an ×
+// ====================================================================================================
+function hidOn(k) { const h = st.hid; return !!(h && h.d === dayStr() && h.k && h.k[k]); }
+function hidWrap(k, html, name) {
+  if (!html || /^<span/.test(html)) return html || ""; if (hidOn(k)) return "";
+  return `<div class="xwrap">${html}<button class="xhide" type="button" data-hide="${k}" aria-label="Hide ${name} for today" title="Hide for today">×</button></div>`;
+}
+function hidNote() {
+  try { const n = (hidOn("cc") && !/^<span/.test(ccCard()) ? 1 : 0) + (hidOn("dc") && dcCard() ? 1 : 0);
+    return n ? `<p class="note center"><button class="xshow" type="button" data-hide="show">Show hidden ${n === 1 ? "card" : "cards"} again</button></p>` : ""; } catch (e) { return ""; }
+}
+document.addEventListener("click", e => {
+  const t = e.target && e.target.closest ? e.target.closest("[data-hide]") : null; if (!t) return; e.stopPropagation(); e.preventDefault();
+  const k = t.dataset.hide, d = dayStr();
+  if (k === "show") st.hid = null; else { const h = st.hid && st.hid.d === d ? st.hid : { d, k: {} }; h.k = Object.assign({}, h.k || {}, { [k]: 1 }); st.hid = h; }
+  save(); if (mode === "home") { const y = window.scrollY; home(); window.scrollTo(0, y); }
+  if (k !== "show") toast(`<span><b>Hidden for today.</b><span>Tomorrow it is back. At the bottom of the start page you can show it again.</span></span>`);
+}, true);
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
