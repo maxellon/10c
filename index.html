@@ -404,6 +404,18 @@ body.hasbar #toasts { bottom: 86px; }
 .l-drop { animation: l-drop 1.1s ease-in forwards; }
 .l-star { animation: l-star 1s linear forwards; }
 .shopit .ltd.hob { background: var(--violet); }
+.hwcard.wallet { flex-direction: row; align-items: center; gap: 12px; border-color: var(--sun); }
+.wallet .wic { width: 44px; height: 44px; border-radius: 14px; background: var(--sun); color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none; }
+.wallet .wic svg { width: 26px; height: 26px; }
+.wallet .wmain { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.wallet .wmain small { color: var(--soft); font-weight: 700; }
+.wallet .wmain b { font-family: var(--display); font-size: 26px; line-height: 1.1; }
+.wallet .wsum { display: flex; flex-direction: column; align-items: flex-end; font-size: 12px; color: var(--soft); white-space: nowrap; }
+.shophelp { background: var(--bg2); border-radius: 14px; padding: 8px 12px; font-size: 14px; color: var(--soft); }
+.shophelp summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.shophelp ul { margin: 8px 0 2px; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.chip.wal { cursor: pointer; border-color: var(--sun); gap: 5px; }
+.chip.wal svg { width: 16px; height: 16px; color: var(--sun); }
 .nopic { color: var(--soft); font-family: var(--display); font-size: 34px; border: 2px dashed var(--soft); border-radius: 14px; min-width: 72px; }
 .rank.stat .nm { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .stbar { display: block; height: 6px; border-radius: 99px; background: var(--bg2); overflow: hidden; }
@@ -1035,12 +1047,15 @@ function shopPic(it) {
   if (it.k === "gd") return avatarSVG(Object.assign({}, a, { gd: it.v }), lv, { noBg: true, cls: "cl", vb: "14 34 92 118" });
   return avatarSVG(Object.assign({}, a, { ow: 1, gd: 0 }, it.k === "br" ? { br: it.v, tp: a.ow === 1 && (a.tp | 0) < 10 ? a.tp : 0 } : { tp: it.v }), lv, { noBg: true, cls: "cl", vb: "14 40 92 112" });
 }
+const WALI = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor"/><path d="M5 8h13" stroke="#FFFFFF" stroke-width="1.4" opacity=".6"/><circle cx="17" cy="14" r="1.7" fill="#FFFFFF"/></svg>`;
+const walChip = () => `<span class="chip wal" data-x="wallet" role="button" title="Your wallet: XP you can spend in the shop">${WALI}${wallet()} XP</span>`;
 function shopScreen(focus) {
   if (ltBlock("shop")) return;
   mode = "shop"; stopSpeed(); stopAuto(); offRank();
   const items = SHOP.filter(it => (shopLive(it) || owns(it.id)) && !(it.hide && it.hide())).sort((a, b) => a.p - b.p || a.n.localeCompare(b.n));
-  shell("XP shop", `<div class="hwcard"><div class="hwtop"><b>You can spend ${wallet()} XP</b><span>${st.spent ? st.spent + " XP spent so far" : ""}</span></div>
-    <span class="note">Your ranking stays the same when you buy something. You can spend every XP only once. Limited items are only in the shop for a short time, but what you buy stays yours.</span><span class="note">Cheapest first. Many things are free when you reach a higher level. Locked clothes, frames and pet things can also be unlocked early: look for the price on them.</span><span class="note">${hobTxt()}</span></div>
+  shell("XP shop", `<div class="hwcard wallet"><span class="wic">${WALI}</span><div class="wmain"><small>Your wallet</small><b>${wallet()} XP</b></div><div class="wsum"><span>Collected: ${st.xp} XP</span><span>Spent: ${st.spent || 0} XP</span></div></div>
+    <p class="note">Shopping costs XP from your wallet. Your ranking and your level keep all your XP.</p>
+    <details class="shophelp"><summary>More about the shop</summary><ul><li>The cheapest things come first.</li><li>Limited items are only here for a short time. What you buy stays yours.</li><li>Many things are free when you reach a higher level.</li><li>Locked clothes, frames and pet things can be unlocked early: look for the price on them.</li><li>${hobTxt()}</li></ul></details>
     <div class="shopgrid">${items.map(it => { const own = owns(it.id), can = wallet() >= it.p;
       return `<div class="shopit${own ? " own" : ""}${focus === it.id ? " focus" : ""}" id="si_${it.id}">${shopPic(it)}<b>${esc(it.n)}</b>${it.until ? `<span class="ltd">Limited · until ${dueTxt(it.until)}</span>` : ""}${it.lv != null && !own ? `<span class="ltd free">Free from level ${it.lv + 1}</span>` : ""}${it.th && it.th.includes(myTh()) ? `<span class="ltd hob">For ${esc(hobNm())} fans</span>` : ""}
         ${own ? `<button class="btn small" type="button" data-wear="${it.id}">${it.k === "key" ? "Open my house" : it.k === "nc" ? "Use it" : it.k === "car" ? "Park it" : it.k === "hm" ? "Put it out" : it.k === "joke" ? "Admire it" : "Wear it"}</button>` : `<button class="btn small${can ? " go" : ""}" type="button" data-buy="${it.id}" ${can ? "" : "disabled"}>${buyAsk === it.id ? "Sure? Buy for " : ""}${it.p} XP</button>`}</div>`; }).join("")}</div>`);
@@ -4037,7 +4052,7 @@ document.addEventListener("click", e => {
   const tg = t.closest("[data-tag]"); if (tg) { st.tag = tg.dataset.tag || null; save(); onlBeat(); const y = window.scrollY; meScreen(); window.scrollTo(0, y); return; }
   const nc = t.closest("[data-nc]"); if (nc) { st.nc = +nc.dataset.nc || null; save(); onlBeat(); const y = window.scrollY; meScreen(); window.scrollTo(0, y); return; }
   const x = t.closest("[data-x]"); if (!x) return;
-  const f = { team: teamScreen, stats: statsScreen, home: () => home(), av: () => avScreen(), prof: myProfile, tGod: godTeacher, rank: rankScreen, lesson: () => lessonScreen(), speed: () => start("speed"), boost: boostStart }[x.dataset.x]; if (f) f();
+  const f = { team: teamScreen, stats: statsScreen, home: () => home(), av: () => avScreen(), prof: myProfile, tGod: godTeacher, rank: rankScreen, lesson: () => lessonScreen(), speed: () => start("speed"), boost: boostStart, wallet: () => shopScreen() }[x.dataset.x]; if (f) f();
 });
 BADGES.push(["team1", "Team spirit", "won a team challenge", s => s.tmn >= 1, 1], ["team10", "Dream team", "10 team challenges won", s => s.tmn >= 10, 3]);
 
@@ -4115,7 +4130,7 @@ function tabMe() {
   const lv = avLevel(), has = lv >= HOME_LV || !!(st.home && st.home.key), nb = Object.keys(st.bdg || {}).length;
   const scene = calmOn() ? "" : `<button class="homecard" type="button" data-go="home">${homeSVG(st.home, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0, sceneVB("me", has))}<span class="txt"><b>${has ? "My home" : "My camp"}</b><span>${has ? "Decorate your house, your tree and your garage" : `Decorate your tree. Your own house comes at level ${LEVELS[HOME_LV]}.`}</span></span></button>`;
   return `${scene}${petCard()}
-    <div class="qgrid q2">${qbtn('data-x="av"', "var(--coral)", qi("look"), "My look", "Avatar and clothes")}${calmOn() ? "" : qbtn('data-go="shop"', "var(--sun)", svg("shop"), "XP shop", wallet() + " XP to spend")}${qbtn('data-go="me"', "var(--violet)", svg("trophy"), "My progress", nb + " of " + BADGES.length + " trophies")}${calmOn() ? "" : qbtn('data-go="home" data-hv2="tree"', "var(--lime)", qi("tree"), "My tree", "Decorate it")}</div>`;
+    <div class="qgrid q2">${qbtn('data-x="av"', "var(--coral)", qi("look"), "My look", "Avatar and clothes")}${calmOn() ? "" : qbtn('data-go="shop"', "var(--sun)", svg("shop"), "XP shop", "Wallet: " + wallet() + " XP")}${qbtn('data-go="me"', "var(--violet)", svg("trophy"), "My progress", nb + " of " + BADGES.length + " trophies")}${calmOn() ? "" : qbtn('data-go="home" data-hv2="tree"', "var(--lime)", qi("tree"), "My tree", "Decorate it")}</div>`;
 }
 function tabClass() {
   return `${teamCard()}
@@ -4127,8 +4142,8 @@ function home() {
   FOCUS = null;
   mode = "home"; stopSpeed(); offRank(); stopGame(); document.body.classList.remove("wide");
   const gram = st.area === "gram", u = st.uol || {};
-  const chips = gram ? `<span class="chip">${st.xp} XP</span><span class="chip">Grammar ${u.gram || 0} pts</span><span class="chip">Paraphrasing ${u.para || 0} pts</span>`
-    : `<span class="chip">${Math.min(st.done, DAILY_GOAL)}/${DAILY_GOAL} today</span><span class="chip">${st.xp} XP</span><span class="chip">${WORDS.filter(w => level(w) === 3).length}/${WORDS.length} words</span>`;
+  const chips = gram ? `<span class="chip">${st.xp} XP</span>${walChip()}<span class="chip">Grammar ${u.gram || 0} pts</span><span class="chip">Paraphrasing ${u.para || 0} pts</span>`
+    : `<span class="chip">${Math.min(st.done, DAILY_GOAL)}/${DAILY_GOAL} today</span><span class="chip">${st.xp} XP</span>${walChip()}<span class="chip">${WORDS.filter(w => level(w) === 3).length}/${WORDS.length} words</span>`;
   $("app").innerHTML = topToggles() + heroHtml(chips) + homeTabs() + (hTab === "me" ? tabMe() : hTab === "class" ? tabClass() : gram ? tabLearnGram() : tabLearnVoc()) + calmToggle();
   if (hTab !== "me" && hTab !== "class") (gram ? fillLearnGram : fillLearnVoc)();
   bindCalm(home); bindAv();
