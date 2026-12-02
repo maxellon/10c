@@ -579,6 +579,18 @@ html.calm .pz, html.calm .fb .xp { display: none !important; }
 .lscore b { font-family: var(--display); font-size: 36px; line-height: 1.1; font-variant-numeric: tabular-nums; }
 body.wide .wrap { max-width: 1500px; }
 body.wide .foot { display: none; }
+.lsbox { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.lshead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.lshead b { font-family: var(--display); font-size: 20px; }
+.lshead .btn { margin-left: auto; }
+.lsgrp, .lsrot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lsall { background: var(--bg2); color: var(--ink); border: 0; border-radius: 10px; padding: 6px 10px; font-weight: 800; font-size: 14px; min-width: 132px; text-align: left; cursor: pointer; }
+.lschip { background: transparent; color: var(--ink); border: 2px solid var(--line); border-radius: 99px; padding: 6px 14px; font-weight: 600; font-size: 15px; cursor: pointer; }
+.lschip.on { background: var(--coral); border-color: var(--coral); color: var(--coral-ink); }
+.tile.lsoff { opacity: .45; box-shadow: none; cursor: default; }
+.tile.lsoff:hover { transform: none; }
+.livebar .lb-rot { background: #FFFFFF; color: #1F1E1D; border-radius: 8px; padding: 2px 8px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.livebar .lb-rot.soon { background: #E4664A; color: #FFFFFF; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -2663,6 +2675,7 @@ function ltOk(lock, m, g) {
   if (lock === "games") return m === "games" || m === "game";
   if (/^g_/.test(lock)) return m === "game" && g === lock.slice(2);
   if (/^m_/.test(lock)) return m === lock.slice(2);
+  if (lock === "set") return lsItems().some(id => !lsDone(id) && ltOk(id, m, g));
   return m === lock;
 }
 // true = this screen is closed right now. "Back" inside a group task goes to its list, everything else to the lesson screen.
@@ -2728,7 +2741,8 @@ function liveBar() { calmSync();
   bar.hidden = false;
   const state = live.cur.state === "running" ? `<span class="lb-time" id="lbTime">${leftStr()}</span>` : live.cur.state === "lobby" ? "<span>Wait for the start</span>" : "<span>Finished</span>";
   bar.innerHTML = `<span class="lb-live">LIVE</span>${tm ? `<span class="lb-team" style="background:${tm.color}">${tm.short}</span>` : ""}
-    <span class="lb-score"><b style="color:${TM().A.color}">${t.A.xp}</b> : <b style="color:${TM().B.color}">${t.B.xp}</b></span><span>You ${live.xp} XP · #${rank}</span>${state}`;
+    <span class="lb-score"><b style="color:${TM().A.color}">${t.A.xp}</b> : <b style="color:${TM().B.color}">${t.B.xp}</b></span><span>You ${live.xp} XP · #${rank}</span><span class="lb-rot" id="lbRot" hidden></span>${state}`;
+  lsChip();
 }
 setInterval(() => {
   if ($("lbTime")) $("lbTime").textContent = leftStr();
@@ -2757,7 +2771,7 @@ function lessonScreen(refresh) {
     const score = tm ? `<div class="lscore"><div><small>${TM().A.name}</small><b style="color:${TM().A.color}">${t.A.xp}</b></div><div><small>${TM().B.name}</small><b style="color:${TM().B.color}">${t.B.xp}</b></div></div>` : "";
     if (c.state === "lobby") body = teamCard + (tm ? `<p class="note center">Wait for the start. Then collect as many XP as you can for your team.</p>` : "");
     else if (c.state === "running") body = teamCard + `<div class="big" id="lsTime">${leftStr()}</div>` + score +
-      `<p class="note center">You: <b>${live.xp} XP</b> · place ${rank} of ${all.length}${all.length && all[0].xp ? " · Leader: " + esc(all[0].name) + " (" + all[0].xp + " XP)" : ""}</p>${c.mode && c.mode !== "free" ? `<button class="btn go" type="button" id="lGo">Start: ${esc(ltName(c.mode))}</button><p class="note center">${UMODES.some(m => m.id === c.mode) ? "Right without tip = full points, with tip = fewer points." : "Every right answer gives XP for your team."} Only this task is open during the challenge.</p>` : `<button class="btn go" type="button" id="lGo">Go and collect XP!</button><p class="note center">All exercises and games count. Flashcards give no XP.</p>`}`;
+      `<p class="note center">You: <b>${live.xp} XP</b> · place ${rank} of ${all.length}${all.length && all[0].xp ? " · Leader: " + esc(all[0].name) + " (" + all[0].xp + " XP)" : ""}</p>${c.mode === "set" ? lsTiles() : c.mode && c.mode !== "free" ? `<button class="btn go" type="button" id="lGo">Start: ${esc(ltName(c.mode))}</button><p class="note center">${UMODES.some(m => m.id === c.mode) ? "Right without tip = full points, with tip = fewer points." : "Every right answer gives XP for your team."} Only this task is open during the challenge.</p>` : `<button class="btn go" type="button" id="lGo">Go and collect XP!</button><p class="note center">All exercises and games count. Flashcards give no XP.</p>`}`;
     else { const win = t.A.xp === t.B.xp ? "It's a draw!" : (t.A.xp > t.B.xp ? TM().A.name : TM().B.name) + " win!";
       body = `<div class="lwait"><b>${win}</b></div>` + score + `<p class="note center">You: <b>${live.xp} XP</b> · place ${rank} of ${all.length}</p>`; }
   }
@@ -2765,6 +2779,7 @@ function lessonScreen(refresh) {
   shell("Lesson", body);
   if ($("lCode")) { $("lCode").value = keep; $("lJoin").addEventListener("click", liveJoin); $("lCode").addEventListener("keydown", e => { if (e.key === "Enter") liveJoin(); }); if (!refresh) $("lCode").focus(); }
   if ($("lGo")) $("lGo").addEventListener("click", () => { ltGo(c && c.mode || "free"); });
+  lsBind();
 }
 async function liveJoin() {
   const v = $("lCode").value.trim(), c = live.cur, d = getDb();
@@ -2842,7 +2857,8 @@ async function liveRematch() {
 }
 async function liveStart() {
   const d = getDb(); if (!live.cur.drawn) await liveDraw();
-  await d.ref(LIVE + "/current").update({ state: "running", ends: liveDur ? Date.now() + liveDur * 60000 : null, started: Date.now(), mode: liveMode, k: liveMode !== "free" && examKey ? examKey : null });
+  const z = lsStartData(); liveMode = z.mode;
+  await d.ref(LIVE + "/current").update({ state: "running", ends: liveDur ? Date.now() + liveDur * 60000 : null, started: Date.now(), mode: z.mode, set: z.set, rot: z.rot, k: liveMode !== "free" && examKey ? examKey : null });
 }
 let dutyBusy = false;
 function liveDuties() {
@@ -2897,14 +2913,14 @@ function liveTeacher(refresh) {
     body = `<div class="tcode"><small>Lesson → code</small><b>${c.code}</b><span>${all.length} joined</span></div>
       <div class="lnames">${names}</div>
       <div class="row"><button class="btn" type="button" id="tNames">New team names</button><button class="btn" type="button" id="tDraw">${c.drawn ? "Draw teams again" : "Draw teams"}</button>
-      <label class="note">Task <select id="tMode" class="btn small">${LTASKS().map(([grp, l]) => `<optgroup label="${grp}">${l.map(([id, nm]) => `<option value="${id}" ${id === liveMode ? "selected" : ""}>${nm}</option>`).join("")}</optgroup>`).join("")}</select></label>
-      <label class="note">Time <select id="tDur" class="btn small">${[5, 10, 15, 20, 30, 0].map(m => `<option value="${m}" ${m === liveDur ? "selected" : ""}>${m ? m + " min" : "no limit"}</option>`).join("")}</select></label>
+      <label class="note">Time <select id="tDur" class="btn small">${[3, 5, 6, 8, 10, 15, 20, 30, 45, 0].map(m => `<option value="${m}" ${m === liveDur ? "selected" : ""}>${m ? m + " min" : "no limit"}</option>`).join("")}</select></label>
       <button class="btn go" type="button" id="tStart">Start challenge</button>${endBtn()}</div>
+      ${lsTeacher()}
       ${c.drawn ? `<div class="tgrid">${teamCol("A")}${teamCol("B")}</div>` : ""}`;
   } else {
     const win = c.state === "ended" ? (t.A.xp === t.B.xp ? "It's a draw!" : (t.A.xp > t.B.xp ? TM().A.name : TM().B.name) + " win!") : "";
     body = `<div class="ttop">${c.state === "running" ? `<div class="tclock" id="ltTime">${c.ends ? leftStr() : "LIVE"}</div>` : `<div class="twin">${win}</div>`}
-      <span class="chip">Code ${c.code} · ${all.length} players${c.mode && c.mode !== "free" ? " · " + esc(ltName(c.mode)) : ""}</span>${all.length && all[0].xp ? `<span class="chip" style="background:var(--sun);color:#1F1E1D">Leader: ${esc(all[0].name)} · ${all[0].xp} XP</span>` : ""}
+      <span class="chip">Code ${c.code} · ${all.length} players${lsLabel(c)}</span>${all.length && all[0].xp ? `<span class="chip" style="background:var(--sun);color:#1F1E1D">Leader: ${esc(all[0].name)} · ${all[0].xp} XP</span>` : ""}
       ${c.state === "running" ? `<button class="btn small" type="button" id="tPlus">+2 min</button><button class="btn small no" type="button" id="tStop">Stop</button>` : `<button class="btn small go" type="button" id="tRe">New game</button><button class="btn small" type="button" id="tAgain">Continue</button><button class="btn small" type="button" id="tNew">New session</button>`}${endBtn()}</div>
       <div class="tgrid three">${teamCol("A")}${teamCol("B")}${indiv}</div>`;
   }
@@ -2916,7 +2932,8 @@ function liveTeacher(refresh) {
   if ($("tNew")) $("tNew").addEventListener("click", liveNew);
   if ($("tDraw")) $("tDraw").addEventListener("click", liveDraw);
   if ($("tNames")) $("tNames").addEventListener("click", () => d.ref(LIVE + "/current/teams").set(pickTeams()));
-  if ($("tDur")) $("tDur").addEventListener("change", e => { liveDur = +e.target.value; });
+  if ($("tDur")) $("tDur").addEventListener("change", e => { liveDur = +e.target.value; lsSave(); });
+  lsTeacherBind();
   if ($("tStart")) $("tStart").addEventListener("click", liveStart);
   if ($("tPlus")) $("tPlus").addEventListener("click", () => d.ref(LIVE + "/current/ends").set((c.ends && c.ends > Date.now() ? c.ends : Date.now()) + 120000));
   if ($("tStop")) $("tStop").addEventListener("click", () => d.ref(LIVE + "/current").update({ state: "ended", k: null }));
@@ -4737,6 +4754,92 @@ function buildRound(m) {
   if (m.id === "uolvoc") return Array.from({ length: 10 }, genVoc);
   return shuffle([c4(), c4(), c4(), c4(), nextVoc(), nextVoc(), nextVoc(), c5(), c5(), c5()]);
 }
+
+// ====================================================================================================
+// v48 · Live lesson: several chosen exercises, forced switch after a set time
+// ====================================================================================================
+// current.mode === "set": only the exercises in current.set are open. current.rot (minutes): after this active time
+// in one exercise the student is thrown back to the lesson screen and has to choose another one.
+let liveSet = [], liveRot = 2;
+try { const j = JSON.parse(localStorage.getItem("app-10c-lset")); if (j) { liveSet = Array.isArray(j.s) ? j.s : []; liveRot = +j.r || 0; if (j.d != null) liveDur = +j.d; } } catch (e) {}
+const lsSave = () => { try { localStorage.setItem("app-10c-lset", JSON.stringify({ s: liveSet, r: liveRot, d: liveDur })); } catch (e) {} };
+const LSGROUPS = () => [
+  ["Vocabulary", [["m_speed", "Speed round"], ...MODES.filter(m => m.id !== "cards" && m.id !== "list").map(m => ["m_" + m.id, m.name])]],
+  ["Games", GAMES.map(g => ["g_" + g.id, g.name])],
+  ["Grammar", UMODES.filter(m => m.area === "gram").map(m => [m.id, m.name])],
+  ["Use of language", UMODES.filter(m => m.area !== "gram").map(m => [m.id, m.name])]
+].filter(g => g[1].length);
+const lsAll = () => LSGROUPS().reduce((a, g) => a.concat(g[1].map(x => x[0])), []);
+const lsClean = () => { const all = lsAll(); liveSet = all.filter(id => liveSet.includes(id)); };
+const lsItems = () => { const c = live.cur, all = lsAll(); return c && c.mode === "set" && Array.isArray(c.set) ? c.set.filter(id => all.includes(id)) : []; };
+const lsRot = () => { const c = live.cur; return c && c.mode === "set" && c.rot > 0 && lsItems().length > 1 ? c.rot * 60000 : 0; };
+// time used per exercise in this game (kept on the device, so a reload does not give new time)
+const lsKey = () => live.cur ? live.cur.id + ":" + (live.cur.round || 0) + ":" + (live.cur.started || 0) : "";
+let lsU = null;
+function lsUse() {
+  const k = lsKey();
+  if (!lsU || lsU.k !== k) { lsU = null; try { const j = JSON.parse(localStorage.getItem("app-10c-ls")); if (j && j.k === k) lsU = j; } catch (e) {} if (!lsU) lsU = { k, u: {} }; }
+  return lsU.u;
+}
+const lsStore = () => { try { localStorage.setItem("app-10c-ls", JSON.stringify(lsU)); } catch (e) {} };
+const lsDone = id => { const r = lsRot(); return !!r && (lsUse()[id] || 0) >= r; };
+// the chosen exercise the student is in right now ("" = none)
+const lsCur = () => mode === "lesson" || mode === "join" || mode === "tLogin" ? "" : lsItems().find(id => ltOk(id, mode, curGame)) || "";
+const lsMS = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+function lsInfo(id) {
+  if (/^m_/.test(id)) { const x = id.slice(2), m = MODES.find(y => y.id === x); return { ic: svg(x), col: m ? m.color : "var(--coral)" }; }
+  if (/^g_/.test(id)) { const g = GAMES.find(y => y.id === id.slice(2)); return { ic: gsvg(id.slice(2)), col: g ? g.color : "var(--sky)" }; }
+  const m = UMODES.find(y => y.id === id) || { kinds: ["gap"], color: "var(--sky)" };
+  return { ic: svg(m.kinds.length > 1 ? "quiz" : m.kinds[0] === "voc" ? "synant" : m.kinds[0] === "para" ? "type" : "gaps"), col: m.color };
+}
+const lsName = id => { for (const [, l] of LSGROUPS()) { const x = l.find(y => y[0] === id); if (x) return x[1]; } return ""; };
+function lsTiles() {
+  const rot = lsRot(), u = lsUse(), it = lsItems();
+  return `<p class="note center">${rot ? `<b>Stay in one exercise for ${lsMS(rot)} min at most.</b> Then you have to switch to another one.` : "Only these exercises are open during the challenge."} Every right answer gives XP for your team.</p>
+    <div class="grid lsgrid">${it.map(id => { const z = lsInfo(id), done = lsDone(id);
+      return `<button type="button" class="tile${done ? " lsoff" : ""}" data-ls="${id}"${done ? " disabled" : ""}><span class="ic" style="background:${z.col}">${z.ic}</span><b>${esc(lsName(id))}</b><span>${done ? "Time is up · do another one first" : rot ? lsMS(rot - (u[id] || 0)) + " min left" : "open"}</span></button>`; }).join("")}</div>`;
+}
+function lsBind() { document.querySelectorAll("[data-ls]").forEach(b => b.addEventListener("click", () => { if (!lsDone(b.dataset.ls)) ltGo(b.dataset.ls); })); }
+function lsChip() {
+  const el = $("lbRot"); if (!el) return; const rot = lsRot(), id = rot && liveRunning() ? lsCur() : "";
+  if (!id) { el.hidden = true; return; }
+  el.hidden = false; const left = rot - (lsUse()[id] || 0); el.textContent = "Switch in " + lsMS(left); el.classList.toggle("soon", left <= 15000);
+}
+let lsLast = 0;
+function lsTick() {
+  const now = Date.now(), dt = lsLast ? Math.min(now - lsLast, 3000) : 0; lsLast = now;
+  if (teacher || !liveRunning() || !live.cur || live.cur.mode !== "set") { lsChip(); return; }
+  const rot = lsRot(), id = rot ? lsCur() : "";
+  if (!id) { lsChip(); return; }
+  const u = lsUse(); u[id] = (u[id] || 0) + dt; lsStore();
+  if (u[id] >= rot) lsOut(id); else lsChip();
+}
+// time is up in this exercise: back to the lesson screen. When every exercise is used up, all the others open again.
+function lsOut(id) {
+  const u = lsUse(), it = lsItems(), rot = lsRot();
+  if (it.every(x => (u[x] || 0) >= rot)) { it.forEach(x => { u[x] = x === id ? rot : 0; }); lsStore(); }
+  stopAuto(); lessonScreen(); lsChip();
+  toast(`<span><b>Time is up.</b><span>Choose another exercise now.</span></span>`);
+}
+setInterval(lsTick, 1000);
+// ---- teacher: choose the exercises in the lobby ----
+function lsTeacher() {
+  lsClean(); const n = liveSet.length;
+  return `<div class="lsbox"><div class="lshead"><b>Exercises for this challenge</b><span class="note">${n ? n + " chosen. Only " + (n === 1 ? "this one is" : "these are") + " open, everything else is closed." : "Nothing chosen: all exercises and games are open."}</span>
+    <button type="button" class="btn small" id="lsNone"${n ? "" : " disabled"}>Clear</button></div>
+    ${LSGROUPS().map(([g, l], i) => `<div class="lsgrp"><button type="button" class="lsall" data-lsg="${i}">${g}</button>${l.map(([id, nm]) => `<button type="button" class="lschip${liveSet.includes(id) ? " on" : ""}" data-lsi="${id}">${esc(nm)}</button>`).join("")}</div>`).join("")}
+    <div class="lsrot"><label class="note">Switch exercise after <select id="tRot" class="btn small">${[0, 1, 2, 3, 4, 5, 10].map(m => `<option value="${m}" ${m === liveRot ? "selected" : ""}>${m ? m + " min" : "no switch"}</option>`).join("")}</select></label>
+    <span class="note">${n > 1 && liveRot ? `Every student may stay in one exercise for ${liveRot} min. Then the app throws them out and they have to choose another one.` : n > 1 ? "The students choose freely between the chosen exercises." : "Switching needs at least two chosen exercises."}</span></div></div>`;
+}
+function lsTeacherBind() {
+  document.querySelectorAll("[data-lsi]").forEach(b => b.addEventListener("click", () => { const id = b.dataset.lsi; liveSet = liveSet.includes(id) ? liveSet.filter(x => x !== id) : liveSet.concat(id); lsSave(); liveTeacher(true); }));
+  document.querySelectorAll("[data-lsg]").forEach(b => b.addEventListener("click", () => { const ids = LSGROUPS()[+b.dataset.lsg][1].map(x => x[0]), all = ids.every(x => liveSet.includes(x));
+    liveSet = all ? liveSet.filter(x => !ids.includes(x)) : liveSet.concat(ids.filter(x => !liveSet.includes(x))); lsSave(); liveTeacher(true); }));
+  if ($("lsNone")) $("lsNone").addEventListener("click", () => { liveSet = []; lsSave(); liveTeacher(true); });
+  if ($("tRot")) $("tRot").addEventListener("change", e => { liveRot = +e.target.value; lsSave(); liveTeacher(true); });
+}
+const lsStartData = () => { lsClean(); const n = liveSet.length; return n > 1 ? { mode: "set", set: liveSet.slice(), rot: liveRot || null } : { mode: n ? liveSet[0] : "free", set: null, rot: null }; };
+const lsLabel = c => c.mode === "set" ? " · " + lsItems().length + " exercises" + (lsRot() ? " · switch after " + c.rot + " min" : "") : c.mode && c.mode !== "free" ? " · " + esc(ltName(c.mode) || lsName(c.mode)) : "";
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
