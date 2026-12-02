@@ -763,6 +763,15 @@ html.nofx .tvme { animation: none; }
 .ccpopin p { margin: 0; font-size: 15.5px; line-height: 1.4; }
 .ccpopin .ccrw { background: var(--bg2); border-radius: 14px; padding: 8px 12px; }
 .ccside .xpbar { background: var(--card); }
+.fld textarea { font: inherit; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); resize: vertical; }
+.xabig { font-family: var(--display); font-size: 40px; line-height: 1.1; color: var(--coral); }
+.xabig.plus { color: var(--lime); }
+.rank.xal li { flex-wrap: wrap; gap: 8px; }
+.rank.xal .nm { flex: 1 1 100%; display: flex; flex-direction: column; }
+.rank.xal .nm small { font-weight: 600; color: var(--soft); font-size: 12.5px; }
+.rank.xal .tt { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.xacut { font: inherit; width: 104px; padding: 8px 10px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
+.fld input:not(.inp) { font: inherit; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -1921,7 +1930,7 @@ function getDb() {
 }
 function payload() {
   const wk = weekKey();
-  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, tgu: st.tgu || null, bal: st.bal || null, mt: st.mt || null, party: st.party || null, gq: st.gq || null, gf: st.gf || null, gd: st.gd || null, nch: st.nch || null, hx0: st.hx0 == null ? null : st.hx0, cc: st.cc || null, pet2: st.pet2 || null, tu: st.tu || null, tmd: st.tmd || null, setD: st.setD || null, t: Date.now() };
+  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, tgu: st.tgu || null, bal: st.bal || null, mt: st.mt || null, party: st.party || null, gq: st.gq || null, gf: st.gf || null, gd: st.gd || null, nch: st.nch || null, hx0: st.hx0 == null ? null : st.hx0, cc: st.cc || null, xa: st.xa || null, xpn: st.xp || 0, pet2: st.pet2 || null, tu: st.tu || null, tmd: st.tmd || null, setD: st.setD || null, t: Date.now() };
 }
 function scheduleSync() {
   if (!me) return;
@@ -2008,7 +2017,7 @@ function merge(a, b) {
   if ((b.party || 0) > (a.party || 0)) out.party = b.party;
   if (b.gf) out.gf = Object.assign({}, b.gf, a.gf || {});
   if ((b.nch || 0) > (a.nch || 0)) out.nch = b.nch;
-  hsMerge(out, a, b); ccMerge(out, a, b);
+  hsMerge(out, a, b); ccMerge(out, a, b); xaMerge(out, a, b);
   if (!a.pet2 && b.pet2) out.pet2 = b.pet2;
   if (b.tu) out.tu = Object.assign({}, b.tu, a.tu || {});
   if (b.tmd && (!a.tmd || (a.tmd.d === b.tmd.d && (b.tmd.n || 0) > (a.tmd.n || 0)))) out.tmd = b.tmd;
@@ -3032,6 +3041,7 @@ function teacherHome() {
     <button class="tile wide big" type="button" id="tGodB"><span class="ic" style="background:#1F1E1D">${GODI}</span><span class="txt"><b>God mode: time limit</b><span>Now: ${godLim() ? godLim() + " seconds per task" : "no limit"}</span></span></button>
     <button class="tile wide big" type="button" id="tBalB"><span class="ic" style="background:var(--brand2)">${svg("gaps")}</span><span class="txt"><b>Lexis and grammar</b><span>Now: ${balOn() ? minTxt(balV()) + " of words, then " + minTxt(balG()) + " of grammar" : "off"}</span></span></button>
     <button class="tile wide big" type="button" id="tMlB"><span class="ic" style="background:var(--coral)">${svg("speed")}</span><span class="txt"><b>Time limit per exercise</b><span>Now: ${mlOn() ? minTxt(mlMin()) + ", then " + (mlCd() / 3600000) + " h pause" : "off"}</span></span></button>
+    <button class="tile wide big" type="button" data-xatch="open"><span class="ic" style="background:var(--coral)">${qi("chart")}</span><span class="txt"><b>XP correction</b><span>Take XP away with a message, for example after too many Word families</span></span></button>
     <button class="tile wide big" type="button" data-cctch="open"><span class="ic" style="background:var(--sky)">${qi("tree")}</span><span class="txt"><b>Class challenge</b><span>${ccCfg() ? Math.floor(ccPct()) + " % · " + num(ccSum()) + " of " + num(ccCfg().goal) + " XP" : "Switched off"}</span></span></button>
     <button class="tile wide big" type="button" data-names="1"><span class="ic" style="background:var(--sun)">${qi("person")}</span><span class="txt"><b>Names</b><span>${namePend().length ? namePend().length + " waiting for your OK" : "Approve new names, delete and block names"}</span></span></button>
     <button class="tile wide big" type="button" data-gcfg="1"><span class="ic" style="background:var(--lime)">${svg("ok")}</span><span class="txt"><b>XP gifts between students</b><span>Now: ${giftOn() ? "on · at most " + GIFT_DAY + " XP a day, for the shop only" : "off"} · tap to switch</span></span></button>`);
@@ -5855,7 +5865,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // ---- the home grows with the XP collected since the restart (hx0 = the XP somebody had at the restart) ----
 var HS_XP = [0, 600, 5000, 25000, 80000, 200000];
-function hxpOf(u) { return !u || u.hx0 == null ? 0 : Math.max(0, (u.xp || 0) - Math.max(0, +u.hx0 || 0)); }
+function hxpOf(u) { return !u || u.hx0 == null ? 0 : Math.max(0, (u.xp || 0) + xaSum(u) - Math.max(0, +u.hx0 || 0)); }
 function homeU(u) { return Object.assign(homeOf(u && u.home), { hxp: hxpOf(u) }); }
 function homeMe() { return Object.assign(homeOf(st.home), { hxp: hxpOf(st) }); }
 function hsStage(lv, h) { const x = (h && h.hxp) || 0; let s = 0; HS_XP.forEach((X, i) => { if (x >= X) s = i; }); return s; }
@@ -6302,6 +6312,82 @@ LVXP.push(300000, 360000, 430000, 510000, 600000, 700000, 820000, 960000, 112000
 LEVELS.push("Legendary", "Mythical", "Galactic", "Stellar", "Supernova", "Timeless", "Limitless", "Transcendent", "Ultimate", "One of a kind");
 Object.assign(HRANK, { 35: "legendary star", 36: "mythical star", 37: "galactic star", 38: "stellar star", 39: "supernova", 40: "timeless legend", 41: "limitless legend", 42: "transcendent", 43: "ultimate legend", 44: "one of a kind" });
 setTimeout(() => { try { if (st.xpN === 59 || !(me || (st.xp || 0) > 0)) return; st.xpN = 59; localStorage.setItem(KEY, JSON.stringify(st)); if (!calmOn() && (st.xp || 0) > 0) toast(`<span><b>New XP rules</b><span>Every task gives full XP twice a day, then less. So practise many different words. All bonuses together count ×${XP_CAP} at most. There are ten new levels.</span></span>`); } catch (e) {} }, 6000);
+
+
+// ====================================================================================================
+// v60 · XP correction by the teacher: takes XP away (or gives them back) with a message for the student
+// ====================================================================================================
+// st.xa = { id: { c: XP taken away, w: week } } is synced. The merge works with the XP before all corrections, so the higher old value on another phone cannot bring the XP back.
+var XADJ = {}, xaRef = null, xaFor = "", xaAsk = "", xaAll = false, xaData = null;
+function xaC(v) { return +(v && typeof v === "object" ? v.c : v) || 0; }
+function xaSum(o, wk) { let s = 0; try { Object.values((o && o.xa) || {}).forEach(v => { if (!wk || (v && v.w === wk)) s += xaC(v); }); } catch (e) {} return s; }
+function xaMerge(out, a, b) {
+  if (!a.xa && !b.xa) return;
+  const xa = Object.assign({}, b.xa || {}, a.xa || {}), bNet = b.xpn != null && b.xpn === b.xp, U = { xa }, wk = weekKey();
+  out.xa = xa;
+  out.xp = Math.max(0, Math.max((a.xp || 0) + xaSum(a), (b.xp || 0) + (bNet ? xaSum(b) : 0)) - xaSum(U));
+  const aw = a.wk === wk ? (a.wxp || 0) : 0, bw = b.wk === wk ? (b.wxp || 0) : 0;
+  out.wxp = Math.max(0, Math.max(aw + xaSum(a, wk), bw + (bNet ? xaSum(b, wk) : 0)) - xaSum(U, wk));
+}
+function xaWatch() {
+  const d = getDb(); if (!d || !me || teacher) return; if (xaRef && xaFor === me.id) return;
+  if (xaRef) { try { xaRef.off(); } catch (e) {} }
+  xaFor = me.id; XADJ = {}; xaRef = d.ref(ROOT + "/adj/" + me.id); xaRef.on("value", s => { XADJ = s.val() || {}; xaTick(); }, () => {});
+}
+function xaTick() {
+  try { if (!me || teacher) return; let ch = false;
+    Object.entries(XADJ || {}).sort((a, b) => ((a[1] || {}).t || 0) - ((b[1] || {}).t || 0)).forEach(([e, r]) => { const cut = Math.round(+(r && r.cut) || 0); if (!cut || (st.xa || {})[e]) return;
+      st.xa = Object.assign({}, st.xa || {}, { [e]: { c: cut, w: weekKey() } }); st.xp = Math.max(0, (st.xp || 0) - cut); if (st.wk === weekKey()) st.wxp = Math.max(0, (st.wxp || 0) - cut); ch = true; });
+    if (ch) { save(); drawTop(); if (mode === "home") home(); }
+    if ($("ccPop") || liveBusy() || !["home", "home2", "team", "shop", "town", "profile", "rank", "avatar", "pet"].includes(mode)) return;
+    const nx = Object.entries(XADJ || {}).sort((a, b) => ((a[1] || {}).t || 0) - ((b[1] || {}).t || 0)).find(([e, r]) => r && +r.cut && !(st.xaS || {})[e]); if (!nx) return;
+    st.xaS = Object.assign({}, st.xaS || {}, { [nx[0]]: 1 }); localStorage.setItem(KEY, JSON.stringify(st));
+    const cut = Math.round(+nx[1].cut), el = document.createElement("div"); el.id = "ccPop"; el.className = "ccpop"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+    el.innerHTML = `<div class="ccpopin"><h3>${cut > 0 ? "XP correction" : "XP are back"}</h3><div class="xabig${cut > 0 ? "" : " plus"}">${cut > 0 ? "−" : "+"}${num(Math.abs(cut))} XP</div>${nx[1].msg ? `<p>${esc(String(nx[1].msg))}</p>` : ""}
+      <p class="ccrw">${cut > 0 ? "Your things from the shop and your home stay yours." : "Your teacher gave these XP back to you."}</p><div class="row"><button class="btn go" type="button" data-ccpop="ok">OK</button></div></div>`;
+    document.body.appendChild(el);
+  } catch (e) {}
+}
+setInterval(() => { try { xaWatch(); xaTick(); } catch (e) {} }, 5000);
+// ---- teacher screen ----
+var XA_MSG = "You practised almost only Word families, again and again. That gave too many XP. Tip: practise many different words.";
+async function xaTeacher(act, id) {
+  if (!teacher) return; const d = getDb();
+  if (act === "back") return teacherHome();
+  if (act === "all") { xaAll = !xaAll; xaAsk = ""; }
+  if (act === "cut" || act === "give") {
+    const u = (xaData || {})[id]; if (!d || !u) return;
+    const inp = document.querySelector(`.xacut[data-id="${CSS.escape(id)}"]`), prev = xaSum(u), cut = act === "give" ? -prev : Math.min(u.xp || 0, Math.max(0, Math.round(+(inp && inp.value) || 0)));
+    if (!cut) { toast(`<b>Nothing to do.</b><span>Please enter how many XP you want to take away.</span>`); return; }
+    const key = act + ":" + id + ":" + cut, pv = { p: $("xaP") ? $("xaP").value : 50, m: $("xaM") ? $("xaM").value : XA_MSG };
+    if (xaAsk !== key) { xaAsk = key; return xaDraw(pv); }
+    xaAsk = ""; const e = "x" + Date.now(), wk = weekKey(), net = Math.max(0, (u.xp || 0) - cut), msg = act === "give" ? "" : String(pv.m || "").slice(0, 300), up = {};
+    up[ROOT + "/adj/" + id + "/" + e] = { cut, msg: msg || null, t: Date.now() };
+    up[ROOT + "/users/" + id + "/xp"] = net; up[ROOT + "/users/" + id + "/xpn"] = net; up[ROOT + "/users/" + id + "/xa/" + e] = { c: cut, w: wk };
+    if (u.wk === wk) up[ROOT + "/users/" + id + "/wxp"] = Math.max(0, (u.wxp || 0) - cut);
+    try { await d.ref().update(up); toast(`<b>${cut > 0 ? "−" : "+"}${num(Math.abs(cut))} XP for ${esc(u.name || id)}</b><span>${cut > 0 ? "The student sees your message when the app is opened." : "The XP are back."}</span>`); } catch (x) { toast(`<b>Saving did not work.</b><span>Try again.</span>`); return; }
+    xaData = null;
+  }
+  if (!xaData || act === "open") { mode = "xaT"; shell("XP correction", `<p class="note center">Loading …</p>`); try { xaData = d ? (await d.ref(ROOT + "/users").get()).val() || {} : {}; } catch (x) { xaData = {}; } if (mode !== "xaT") return; }
+  xaDraw(act === "recalc" || act === "all" ? { p: $("xaP") ? $("xaP").value : 50, m: $("xaM") ? $("xaM").value : XA_MSG } : null);
+}
+function xaDraw(pv) {
+  mode = "xaT"; const P = Math.max(5, Math.min(100, Math.round(+(pv && pv.p) || 50))), M = pv && pv.m != null ? String(pv.m) : XA_MSG, y = window.scrollY;
+  const rows = Object.entries(xaData || {}).filter(([id, u]) => u && u.name && id !== "hees").map(([id, u]) => { const sk = parseJ(u.sJ).sk || {}, ok = Object.values(sk).reduce((s, v) => s + ((v && v[0]) || 0), 0), fam = (sk.fam || [0])[0] || 0, sh = ok ? fam / ok : 0;
+    return { id, u, ok, fam, sh, sug: Math.min(u.xp || 0, Math.round((u.xp || 0) * sh * P / 100 / 100) * 100), done: xaSum(u) }; })
+    .filter(r => xaAll || r.done || (r.fam >= 50 && r.sh >= 0.4)).sort((a, b) => (b.u.xp || 0) - (a.u.xp || 0));
+  shell("XP correction", `<p class="note">These accounts practised mostly Word families. Suggestion: XP × share of Word families × your percentage. You can change every number. Nothing happens before you tap “Take away” twice.</p>
+    <label class="fld"><span>Percentage of the Word-families share</span><input id="xaP" type="number" inputmode="numeric" min="5" max="100" step="5" value="${P}"></label>
+    <label class="fld"><span>Message for the student</span><textarea id="xaM" rows="4" maxlength="300">${esc(M)}</textarea></label>
+    <div class="row"><button class="btn small" type="button" data-xatch="recalc">Work out again</button><button class="btn small" type="button" data-xatch="all">${xaAll ? "Only Word-families accounts" : "Show all accounts"}</button></div>
+    ${rows.length ? `<ol class="rank xal">${rows.map(r => { const kc = "cut:" + r.id + ":", kg = "give:" + r.id + ":" + (-r.done);
+      return `<li><span class="nm">${esc(r.u.name)}<small>${num(r.u.xp || 0)} XP · ${r.ok ? num(r.fam) + " of " + num(r.ok) + " right answers in Word families (" + Math.round(r.sh * 100) + " %)" : "no answers counted"}${r.done ? " · already corrected: " + (r.done > 0 ? "−" : "+") + num(Math.abs(r.done)) + " XP" : ""}</small></span>
+        <span class="tt"><input class="xacut" type="number" inputmode="numeric" min="0" step="100" data-id="${esc(r.id)}" value="${xaAsk.startsWith(kc) ? +xaAsk.slice(kc.length) : r.done > 0 ? 0 : r.sug}" aria-label="XP to take away"><button class="btn small go" type="button" data-xatch="cut" data-id="${esc(r.id)}">${xaAsk.startsWith(kc) ? "Sure? −" + num(+xaAsk.slice(kc.length)) + " XP" : "Take away"}</button>${r.done > 0 ? `<button class="btn small" type="button" data-xatch="give" data-id="${esc(r.id)}">${xaAsk === kg ? "Sure? +" + num(r.done) + " XP" : "Give back"}</button>` : ""}</span></li>`; }).join("")}</ol>` : `<p class="note">No account fits right now.</p>`}
+    <p class="note">The student keeps the things from the shop and the home. XP, level and ranking go down. The ranking shows the new XP at once, the student sees your message when the app is opened.</p>
+    <div class="row"><button class="btn go" type="button" data-xatch="back">Back</button></div>`);
+  window.scrollTo(0, pv ? y : 0);
+}
+document.addEventListener("click", e => { const t = e.target && e.target.closest ? e.target.closest("[data-xatch]") : null; if (!t) return; e.stopPropagation(); xaTeacher(t.dataset.xatch, t.dataset.id); }, true);
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
