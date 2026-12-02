@@ -1613,6 +1613,7 @@ function pickWord(list = FOCUS || WORDS) { LASTBAG = "w:" + mode + ":" + list.le
 // a word that was wrong comes back once in the same round, after 8 other words
 function requeue(w) { const bag = BAGS[LASTBAG]; if (!w || !bag || bag.last[bag.last.length - 1] !== w.en) return; if (bag.q.includes(w)) return; if (bag.q.length >= 8) bag.q.splice(8, 0, w); else if (bag.q.length) bag.q.push(w); }
 function award(en, ok, xp, rank = true) {
+  XFADE = null;
   const w = ALLW.find(x => x.en === en);
   if (w) trackWord(en, ok);
   if (w && ok && rank) { try { topicUse(en); } catch (e) {} }
@@ -1620,7 +1621,7 @@ function award(en, ok, xp, rank = true) {
   if (ok) {
     combo++;
     const t = dayStr();
-    if (rank) addXP(Math.round(xp * streakX()));
+    if (rank) addXP(Math.round(xpFade(en, xp) * streakX()));
     if (rank && st.last !== t) { const y = new Date(); y.setDate(y.getDate() - 1); st.days = st.last === dayStr(y) ? st.days + 1 : 1; st.last = t; }
     if (combo % 5 === 0) confetti();
   } else { combo = 0; requeue(w); }
@@ -1643,6 +1644,7 @@ function shell(title, body) {
 
 // ---------- question types ----------
 function choice({ title, prompt, note, options, answer, en, explain, xp = 10, after }) {
+  XKEY = String(title) + "|" + String(prompt);
   shell(title, `${topicChip(en)}<p class="prompt">${esc(prompt)}</p>${note ? `<p class="note">${esc(note)}</p>` : ""}<div class="answers" id="ch"></div><div id="fb"></div><div class="spacer"></div><div class="row" id="nx"></div>`);
   // easy: one wrong option less · hard: 8 seconds, then the task counts as wrong
   if (diffK() === "easy" && options.length > 3) options = [answer, ...shuffle(options.filter(o => o !== answer)).slice(0, options.length - 2)];
@@ -1662,6 +1664,7 @@ function choice({ title, prompt, note, options, answer, en, explain, xp = 10, af
   });
 }
 function typed({ title, prompt, note, answers, en, explain, hint, xp = 30, hintLabel }) {
+  XKEY = String(title) + "|" + String(prompt);
   shell(title, `${topicChip(en)}<p class="prompt">${esc(prompt)}</p>${note ? `<p class="note">${esc(note)}</p>` : ""}${diffK() === "easy" ? `<p class="godhint">${esc(letters(answers[0]))}</p>` : ""}
     <form class="row" id="f"><input class="inp" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Type here">
     <button class="btn go" type="submit">Check</button><button class="btn" type="button" id="hint">${hintLabel || "Hint"}</button></form>
@@ -1696,7 +1699,7 @@ function autoNext(sec) {
 }
 function feedback(ok, answer, explain, xp, kind, dg) {
   $("fb").innerHTML = `<div class="fb ${ok ? "ok" : "no"} pop">${svg(ok ? "ok" : "no")}<div><b>${ok ? rnd(["Nice!", "Great!", "Yes!", "Correct!", "Well done!"]) : "Not quite."}</b>
-    ${ok ? `<span class="xp">+${calmOn() ? xp : Math.round(Math.round(xp * streakX()) * xpMult() * kingX() * diffX())} XP${!calmOn() && streakX() > 1 ? " (streak ×1.5)" : ""}${kingX() > 1 ? " (King +5 %)" : ""}${!calmOn() && diffX() !== 1 ? " (" + DIFF[diffK()][1] + " ×" + diffX() + ")" : ""}${!calmOn() && xpMult() > 1 ? " (×" + xpMult() + ")" : ""}</span>` : ` Answer: <b>${esc(answer)}</b>`}${explain ? `<div class="note">${esc(explain)}</div>` : ""}${dg ? diagHtml(dg) : ""}</div></div>`;
+    ${ok ? `<span class="xp">+${calmOn() ? xp : xpShown(xp)} XP${xpNote(xp)}${!calmOn() && streakX() > 1 ? " (streak ×1.5)" : ""}${kingX() > 1 ? " (King +5 %)" : ""}${!calmOn() && diffX() !== 1 ? " (" + DIFF[diffK()][1] + " ×" + diffX() + ")" : ""}${!calmOn() && xpMult() > 1 ? " (×" + xpMult() + ")" : ""}</span>` : ` Answer: <b>${esc(answer)}</b>`}${explain ? `<div class="note">${esc(explain)}</div>` : ""}${dg ? diagHtml(dg) : ""}</div></div>`;
   fbAt = Date.now(); $("nx").innerHTML = `<button class="btn go" type="button" id="go">Next</button>`;
   $("go").addEventListener("click", () => { stopAuto(); RENDER[mode](); }); setTimeout(() => $("go") && $("go").focus(), 40);
   autoNext(ok ? 3 : kind === "choice" ? 5 : 0);
@@ -1878,7 +1881,7 @@ function boostChip() {
   el.hidden = false; el.title = left ? "XP booster" : b > 1 ? "Happy hour until 19:00" : "King of the hill: +5 % XP until midnight"; el.textContent = "×" + m + (left ? " · " + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") : " XP");
 }
 setInterval(boostChip, 1000);
-function addXP(n) { if (calmOn()) return; n = Math.round(n * xpMult() * kingX() * diffX() * teamX()); dxAdd(n); const wk = weekKey(); if (st.wk !== wk) { st.wk = wk; st.wxp = 0; } const l0 = lvOf(st.xp), hs0 = hsStage(0, homeMe()); st.xp += n; hsUp(hs0); ccAdd(n); st.wxp += n; liveAddXP(n, true); if (lvOf(st.xp) > l0) { try { lvUp(lvOf(st.xp)); } catch (e) {} } }
+function addXP(n) { if (calmOn()) return; n = Math.round(n * xpMulAll()); dxAdd(n); const wk = weekKey(); if (st.wk !== wk) { st.wk = wk; st.wxp = 0; } const l0 = lvOf(st.xp), hs0 = hsStage(0, homeMe()); st.xp += n; hsUp(hs0); ccAdd(n); st.wxp += n; liveAddXP(n, true); if (lvOf(st.xp) > l0) { try { lvUp(lvOf(st.xp)); } catch (e) {} } }
 const BOOST_WAIT = 7200000; let bt = null;
 const boostWait = () => Math.max(0, (st.boostAt || 0) + BOOST_WAIT - Date.now());
 function boostTxt() {
@@ -3906,7 +3909,7 @@ var HRANK = { 5: "talent", 6: "rising star", 7: "pro", 8: "expert", 9: "ace", 10
 const ordEn = n => n + (n % 10 === 1 && n !== 11 ? "st" : n % 10 === 2 && n !== 12 ? "nd" : n % 10 === 3 && n !== 13 ? "rd" : "th");
 function hobbyRank(i, th) {
   if (+th === 2 && i <= 13) return "Black belt, " + ordEn(i - 3) + " dan";
-  return (HPRE[th] || "") + " " + (HRANK[Math.min(i, 34)] || "legend");
+  return (HPRE[th] || "") + " " + (HRANK[Math.min(i, 44)] || "legend");
 }
 // rewards that come with the level (no XP needed)
 var LVREW = [[5, "a gold trim"], [7, "a star on your outfit"], [10, "a cape"], [12, "a second star"], [14, "a gold edge on your cape"], [15, "a third star"], [16, "sparkles around you"], [18, "a golden glow"], [20, "a laurel wreath"], [22, "a galaxy glow"], [24, "a golden laurel wreath"], [25, "wings"], [29, "a halo"], [32, "a rainbow glow"]];
@@ -4346,7 +4349,7 @@ function tabLearnVoc() {
     <div class="grid cmp" id="tiles"></div>
     <div class="qgrid">${qbtn('id="goSpeed" data-x="speed"', "var(--coral)", svg("speed"), "Speed round", "60 seconds", " pz")}${qbtn('id="goBoost" data-x="boost"', "var(--sun)", qi("bolt"), "Booster test", esc(boostTxt()), " pz")}${qbtn('id="goGrow" data-go="grow"', "var(--lime)", SPROUT, "Growing words", gl ? gl + " growing" : "Your word garden")}</div>
     ${diffBox()}
-    <p class="note pz">Typing gives the most XP. 10 right answers in a row: ×1.5 XP. Difficult words come back more often.</p>
+    <p class="note pz">Typing gives the most XP. 10 right answers in a row: ×1.5 XP. Difficult words come back more often. Every task gives full XP twice a day, then less.</p>
     <div class="sec">B Teil: Use of language</div>
     <div class="grid cmp" id="utiles"></div>
     <div class="sec">Games</div>
@@ -6156,7 +6159,7 @@ function townMapFit() { const w = $("tvWrap"); if (!w) return; try { w.scrollLef
 // ====================================================================================================
 // Class challenge: the whole class collects XP together until a deadline. A snowman grows with the progress.
 // ====================================================================================================
-var CC_DEF = { id: "c1", t0: Date.UTC(2026, 11, 2, 19, 0), t1: Date.UTC(2026, 11, 9, 19, 0), goal: 600000, rw: "20 minutes of chill time at the end of a lesson" };
+var CC_DEF = { id: "c1", t0: Date.UTC(2026, 11, 2, 19, 0), t1: Date.UTC(2026, 11, 9, 19, 0), goal: 250000, rw: "20 minutes of chill time at the end of a lesson" };
 var CCFG, CCU = {}, ccRefU = null, ccRefId = "", ccPushed = -1, tmTab = "", ccSig = "";
 function ccCfg() { const c = CCFG && CCFG.id ? CCFG : CC_DEF; return !c || c.off || !(c.goal > 0) || !(c.t1 > c.t0) ? null : c; }
 function ccMine() { const c = ccCfg(); return c && st.cc && st.cc.id === c.id ? Math.round(st.cc.x || 0) : 0; }
@@ -6275,6 +6278,30 @@ function ccTeacher(act) {
     <p class="note">“Save changes” keeps the XP collected so far. “Start as a new challenge” begins at zero and shows the pop-up to everybody again.</p>`);
   window.scrollTo(0, 0);
 }
+
+
+// ====================================================================================================
+// v59 · Fair XP: a task gives full XP twice a day, then less · all bonuses together ×2.5 at most · ten more levels
+// ====================================================================================================
+var XP_CAP = 2.5, XKEY = "", XFADE = null;
+function xpMulAll() { try { return Math.min(xpMult() * kingX() * diffX() * teamX(), XP_CAP / streakX()); } catch (e) { return 1; } }
+function xpFade(en, xp) {
+  try { const d = dayStr(); if (!st.xr || st.xr.d !== d) st.xr = { d, c: {} };
+    const key = hsh((XKEY || mode) + "|" + (en || "")).toString(36), n = st.xr.c[key] || 0; st.xr.c[key] = n + 1;
+    const out = n < 2 ? xp : n < 4 ? Math.ceil(xp / 2) : Math.min(xp, 2);
+    XFADE = { raw: xp, out, n }; return out; } catch (e) { return xp; }
+}
+function xpShown(xp) { const f = XFADE && XFADE.raw === xp ? XFADE.out : xp; return Math.round(Math.round(f * streakX()) * xpMulAll()); }
+function xpNote(xp) {
+  if (calmOn()) return ""; let s = "";
+  if (XFADE && XFADE.raw === xp && XFADE.n >= 2) s += XFADE.n < 4 ? " (third or fourth time today: half XP)" : " (done many times today: try other words)";
+  if (xpMult() * kingX() * diffX() * teamX() * streakX() > XP_CAP + 0.001) s += " (all bonuses together: ×" + XP_CAP + " at most)";
+  return s;
+}
+LVXP.push(300000, 360000, 430000, 510000, 600000, 700000, 820000, 960000, 1120000, 1300000);
+LEVELS.push("Legendary", "Mythical", "Galactic", "Stellar", "Supernova", "Timeless", "Limitless", "Transcendent", "Ultimate", "One of a kind");
+Object.assign(HRANK, { 35: "legendary star", 36: "mythical star", 37: "galactic star", 38: "stellar star", 39: "supernova", 40: "timeless legend", 41: "limitless legend", 42: "transcendent", 43: "ultimate legend", 44: "one of a kind" });
+setTimeout(() => { try { if (st.xpN === 59 || !(me || (st.xp || 0) > 0)) return; st.xpN = 59; localStorage.setItem(KEY, JSON.stringify(st)); if (!calmOn() && (st.xp || 0) > 0) toast(`<span><b>New XP rules</b><span>Every task gives full XP twice a day, then less. So practise many different words. All bonuses together count ×${XP_CAP} at most. There are ten new levels.</span></span>`); } catch (e) {} }, 6000);
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
