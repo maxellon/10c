@@ -725,6 +725,44 @@ button.pat { cursor: pointer; }
 .adminrow { justify-content: flex-end; margin: -4px 0 0; }
 .rank.names li { flex-wrap: wrap; gap: 6px; }
 .rank.names .tt { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.hsbar { height: 9px; border-radius: 99px; background: var(--bg2); overflow: hidden; margin: 2px 0 10px; }
+.hsbar i { display: block; height: 100%; border-radius: 99px; background: var(--lime); }
+.avsec.sub { font-size: 12px; opacity: .8; margin-top: 2px; }
+.avopt svg.cl.stk { width: 40px; height: 40px; }
+.tabs.gslots { margin: 4px 0 8px; }
+.tvwrap { overflow-x: auto; border-radius: 20px; background: var(--bg2); -webkit-overflow-scrolling: touch; }
+.tvmap { display: block; max-width: none; }
+.tvh { cursor: pointer; }
+.tvh:hover polygon:first-child { fill: rgba(255, 255, 255, .4); }
+.tvme { animation: tvbob 1.6s ease-in-out infinite; }
+@keyframes tvbob { 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .tvme { animation: none; } }
+html.nofx .tvme { animation: none; }
+.tvhint { margin-top: -4px; }
+.ccstage { display: flex; align-items: center; gap: 14px; background: var(--bg2); border-radius: 20px; padding: 12px; }
+.ccstage.won { outline: 3px solid var(--sun); }
+.ccsnow { width: 46%; max-width: 190px; height: auto; flex: none; border-radius: 16px; display: block; }
+.ccsnow.small { width: 54px; border-radius: 12px; }
+.ccside { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.ccside span { font-weight: 700; font-size: 14px; }
+.ccside small { color: var(--soft); font-weight: 600; font-size: 13px; }
+.ccpct { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--coral); }
+.ccgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; }
+.cct { background: var(--bg2); border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 1px; }
+.cct b { font-size: 20px; line-height: 1.2; }
+.cct small { font-size: 12.5px; font-weight: 700; color: var(--soft); }
+.cct em { font-style: normal; font-size: 12px; color: var(--soft); }
+.tabs.cctabs { margin-bottom: 4px; }
+.cccard { align-items: center; gap: 12px; }
+.cccard .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.cccard .xpbar { display: block; height: 9px; }
+.ccpop { position: fixed; inset: 0; z-index: 9000; background: rgba(20, 22, 30, .62); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.ccpopin { background: var(--card); color: var(--ink); border-radius: 24px; padding: 18px; max-width: 380px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
+.ccpopin .ccsnow { width: 150px; }
+.ccpopin h3 { margin: 0; font-family: var(--display); font-size: 24px; color: var(--coral); }
+.ccpopin p { margin: 0; font-size: 15.5px; line-height: 1.4; }
+.ccpopin .ccrw { background: var(--bg2); border-radius: 14px; padding: 8px 12px; }
+.ccside .xpbar { background: var(--card); }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -1218,15 +1256,15 @@ function shopScreen(focus) {
   shell("XP shop", `<div class="hwcard wallet"><span class="wic">${WALI}</span><div class="wmain"><small>Your wallet</small><b>${wallet()} XP</b></div><div class="wsum"><span>Collected: ${st.xp} XP</span><span>Spent: ${st.spent || 0} XP</span>${giftIn() ? `<span>Gifts: +${giftIn()} XP</span>` : ""}</div></div>
     <p class="note">Shopping costs XP from your wallet. Your ranking and your level keep all your XP.</p>
     <details class="shophelp"><summary>More about the shop</summary><ul><li>The cheapest things come first.</li><li>Limited items are only here for a short time. What you buy stays yours.</li><li>Many things are free when you reach a higher level.</li><li>Locked clothes, frames and pet things can be unlocked early: look for the price on them.</li><li>${hobTxt()}</li></ul></details>
-    ${shopTabs()}<div class="shopgrid">${items.map(it => { const own = owns(it.id), can = wallet() >= it.p && !(it.need > lvOf(st.xp));
-      return `<div class="shopit${own ? " own" : ""}${focus === it.id ? " focus" : ""}" id="si_${it.id}">${shopPic(it)}<b>${esc(it.n)}</b>${it.until ? `<span class="ltd">Limited · until ${dueTxt(it.until)}</span>` : ""}${it.lv != null && !own ? `<span class="ltd free">Free from level ${it.lv + 1}</span>` : ""}${!own && it.need > lvOf(st.xp) ? `<span class="ltd need">From level ${it.need + 1}</span>` : ""}${it.rep && partyOn(st) ? `<span class="ltd free">Running until ${dueTxt(st.party)}, ${clockTxt(st.party)}</span>` : ""}${it.th && it.th.includes(myTh()) ? `<span class="ltd hob">For ${esc(hobNm())} fans</span>` : ""}
-        ${own ? `<button class="btn small" type="button" data-wear="${it.id}">${it.k === "tagx" ? "Show this tag" : it.k === "key" ? "Open my house" : it.k === "nc" ? "Use it" : it.k === "car" ? "Park it" : it.k === "hm" ? "Put it out" : it.k === "joke" ? "Admire it" : "Wear it"}</button>` : `<button class="btn small${can ? " go" : ""}" type="button" data-buy="${it.id}" ${can ? "" : "disabled"}>${buyAsk === it.id ? "Sure? Buy for " : ""}${it.p} XP</button>`}</div>`; }).join("")}</div>`);
+    ${shopTabs()}<div class="shopgrid">${items.map(it => { const own = owns(it.id), can = wallet() >= it.p && !(it.need > lvOf(st.xp)) && !shopLock(it);
+      return `<div class="shopit${own ? " own" : ""}${focus === it.id ? " focus" : ""}" id="si_${it.id}">${shopPic(it)}<b>${esc(it.n)}</b>${it.until ? `<span class="ltd">Limited · until ${dueTxt(it.until)}</span>` : ""}${it.lv != null && !own ? `<span class="ltd free">Free from level ${it.lv + 1}</span>` : ""}${!own && it.need > lvOf(st.xp) ? `<span class="ltd need">From level ${it.need + 1}</span>` : ""}${it.g ? `<span class="ltd">${it.g}</span>` : ""}${shopLock(it) ? `<span class="ltd need">${esc(shopLock(it))}</span>` : ""}${it.rep && partyOn(st) ? `<span class="ltd free">Running until ${dueTxt(st.party)}, ${clockTxt(st.party)}</span>` : ""}${it.th && it.th.includes(myTh()) ? `<span class="ltd hob">For ${esc(hobNm())} fans</span>` : ""}
+        ${own ? `<button class="btn small" type="button" data-wear="${it.id}">${it.k === "tagx" ? "Show this tag" : it.k === "key" ? "Open my house" : it.k === "nc" ? "Use it" : it.k === "car" ? "Park it" : it.k === "ck" ? "It is in your garage" : it.k === "hm" ? "Put it out" : it.k === "joke" ? "Admire it" : "Wear it"}</button>` : `<button class="btn small${can ? " go" : ""}" type="button" data-buy="${it.id}" ${can ? "" : "disabled"}>${buyAsk === it.id ? "Sure? Buy for " : ""}${it.p} XP</button>`}</div>`; }).join("")}</div>`);
   document.querySelectorAll("[data-buy]").forEach(b => b.addEventListener("click", () => shopBuy(b.dataset.buy)));
   document.querySelectorAll("[data-wear]").forEach(b => b.addEventListener("click", () => { shopWear(b.dataset.wear); toast(`<b>Done!</b><span>Look at it on your start page.</span>`); }));
   if (focus && $("si_" + focus)) $("si_" + focus).scrollIntoView({ block: "center" }); else window.scrollTo(0, 0);
 }
 function shopBuy(id) {
-  const it = SHOP.find(x => x.id === id), y = window.scrollY; if (!it || owns(id) || !shopLive(it) || wallet() < it.p || it.need > lvOf(st.xp)) return;
+  const it = SHOP.find(x => x.id === id), y = window.scrollY; if (!it || owns(id) || !shopLive(it) || wallet() < it.p || it.need > lvOf(st.xp) || shopLock(it)) return;
   if (buyAsk !== id) { buyAsk = id; shopScreen(); window.scrollTo(0, y); return; }
   buyAsk = null; st.spent = (st.spent || 0) + it.p; st.own = Object.assign({}, st.own || {}, { [id]: Date.now() }); if (it.rep) st.party = Math.max(Date.now(), st.party || 0) + 86400000; else shopWear(id); save();
   confetti(); toast(`<b>${esc(it.n)}</b><span>is yours now.</span>`); bdgT = 0; checkBadges(); shopScreen(); window.scrollTo(0, y);
@@ -1236,6 +1274,7 @@ function shopWear(id) {
   if (it.k === "tagx") { st.tgu = Object.assign({}, st.tgu || {}, { [it.v]: Date.now() }); st.tag = it.v; }
   else if (it.k === "hm") { const n = homeOf(st.home); n[it.v] = it.hv || 1; st.home = n; }
   else if (it.k === "joke") toast(`<b>You are now holding absolutely nothing.</b><span>It suits you. New tag: Proud owner of nothing.</span>`);
+  else if (it.k === "ck") { hView = "garage"; }
   else if (it.k === "nc") st.nc = it.v;
   else if (it.k === "key") { const n = homeOf(st.home); n.key = 1; st.home = n; }
   else if (it.ak) { const n = avOf(st.av); n[it.ak] = it.v; st.av = n; }
@@ -1461,7 +1500,7 @@ function profileScreenOld(id, bk) {
       <div class="pframes">${FRAMES.slice(1).map((F, i) => `<svg viewBox="0 0 44 44" class="${xp >= F.xp ? "" : "off"}"><title>${F.n} · ${F.xp} XP</title>${frameSVG(i + 1, 22, 22, 16, 4)}</svg>`).join("")}</div>${Object.keys(u.bdg || {}).length ? `<div class="sec" style="align-self:stretch;text-align:left">Trophies · ${Object.keys(u.bdg).length} of ${BADGES.length}</div>${trophyHtml(u.bdg, false)}` : ""}`
       + (rows.length ? `<div class="sec" style="align-self:stretch;text-align:left">Records</div><ol class="rank" style="align-self:stretch">${rows.map(r => `<li><span class="nm">${r[0]}</span><span class="vl">${r[2](r[1])}</span></li>`).join("")}</ol>` : `<p class="note center">No records yet.</p>`);
   }
-  shell("Profile", `<div class="prof"><div class="avstage">${av}</div>${u.pet && PETS[u.pet.k] ? `<div class="ppet">${petSVG(u.pet, petStage(u.pet, parseJ(u.sJ).okn))}</div>` : ""}${u.home && !(u.calm && !mine && !teacher) ? `<div class="phome">${homeSVG(u.home, lv, u.av, u.pet, u.pet ? petStage(u.pet, parseJ(u.sJ).okn) : 0, { okn: parseJ(u.sJ).okn || 0 })}</div>` : ""}<div class="pname">${nmH(u.name, u.nc)}${mine ? " <small>(you)</small>" : ""}${tagName(u.tag) ? "<br>" + tagH(u.tag) : ""}</div>${body}</div>
+  shell("Profile", `<div class="prof"><div class="avstage">${av}</div>${u.pet && PETS[u.pet.k] ? `<div class="ppet">${petSVG(u.pet, petStage(u.pet, parseJ(u.sJ).okn))}</div>` : ""}${u.home && !(u.calm && !mine && !teacher) ? `<div class="phome">${homeSVG(homeU(u), lv, u.av, u.pet, u.pet ? petStage(u.pet, parseJ(u.sJ).okn) : 0, { okn: parseJ(u.sJ).okn || 0 })}</div>` : ""}<div class="pname">${nmH(u.name, u.nc)}${mine ? " <small>(you)</small>" : ""}${tagName(u.tag) ? "<br>" + tagH(u.tag) : ""}</div>${body}</div>
     ${mine ? myLinks() : ""}<div class="row"><button class="btn go" type="button" id="pBack">${bk ? "Back to start" : "Back to ranking"}</button>${teacher && u.bio && (u.bio.t || u.bioOff) ? `<button class="btn no" type="button" id="pBio">${u.bioOff ? "Allow own text again" : "Remove own text"}</button>` : ""}</div>`);
   $("back").replaceWith($("back").cloneNode(true)); $("back").addEventListener("click", bk || rankScreen);
   $("pBack").addEventListener("click", bk || rankScreen);
@@ -1839,7 +1878,7 @@ function boostChip() {
   el.hidden = false; el.title = left ? "XP booster" : b > 1 ? "Happy hour until 19:00" : "King of the hill: +5 % XP until midnight"; el.textContent = "×" + m + (left ? " · " + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") : " XP");
 }
 setInterval(boostChip, 1000);
-function addXP(n) { if (calmOn()) return; n = Math.round(n * xpMult() * kingX() * diffX() * teamX()); dxAdd(n); const wk = weekKey(); if (st.wk !== wk) { st.wk = wk; st.wxp = 0; } const l0 = lvOf(st.xp); st.xp += n; st.wxp += n; liveAddXP(n, true); if (lvOf(st.xp) > l0) { try { lvUp(lvOf(st.xp)); } catch (e) {} } }
+function addXP(n) { if (calmOn()) return; n = Math.round(n * xpMult() * kingX() * diffX() * teamX()); dxAdd(n); const wk = weekKey(); if (st.wk !== wk) { st.wk = wk; st.wxp = 0; } const l0 = lvOf(st.xp), hs0 = hsStage(0, homeMe()); st.xp += n; hsUp(hs0); ccAdd(n); st.wxp += n; liveAddXP(n, true); if (lvOf(st.xp) > l0) { try { lvUp(lvOf(st.xp)); } catch (e) {} } }
 const BOOST_WAIT = 7200000; let bt = null;
 const boostWait = () => Math.max(0, (st.boostAt || 0) + BOOST_WAIT - Date.now());
 function boostTxt() {
@@ -1879,7 +1918,7 @@ function getDb() {
 }
 function payload() {
   const wk = weekKey();
-  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, tgu: st.tgu || null, bal: st.bal || null, mt: st.mt || null, party: st.party || null, gq: st.gq || null, gf: st.gf || null, gd: st.gd || null, nch: st.nch || null, pet2: st.pet2 || null, tu: st.tu || null, tmd: st.tmd || null, setD: st.setD || null, t: Date.now() };
+  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, tgu: st.tgu || null, bal: st.bal || null, mt: st.mt || null, party: st.party || null, gq: st.gq || null, gf: st.gf || null, gd: st.gd || null, nch: st.nch || null, hx0: st.hx0 == null ? null : st.hx0, cc: st.cc || null, pet2: st.pet2 || null, tu: st.tu || null, tmd: st.tmd || null, setD: st.setD || null, t: Date.now() };
 }
 function scheduleSync() {
   if (!me) return;
@@ -1890,7 +1929,7 @@ let resetChecked = false;
 function applyReset(r) {
   r = r || 0;
   if (r > (st.resetSeen || 0)) {
-    Object.assign(st, { xp: 0, wxp: 0, best: 0, days: 0, last: "", games: {}, uol: {}, spent: 0, resetSeen: r });
+    Object.assign(st, { xp: 0, wxp: 0, best: 0, days: 0, last: "", games: {}, uol: {}, spent: 0, hx0: 0, resetSeen: r });
     try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
     drawTop(); if (mode === "home") home();
   }
@@ -1921,7 +1960,8 @@ async function flushSync(now) {
     if (snap && srvFresh(snap)) { const x = st.xp; st = merge(st, snap); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} if (st.xp !== x) { drawTop(); if (mode === "home") home(); } }
   } catch (e) { return; }
   if (me !== who) return;
-  ref.update(payload()).catch(() => {});
+  hsFix();
+  ref.update(payload()).catch(() => {}); ccPush(d);
   histSave(d, who.id);
 }
 // Daily backup of every player: the best state of each day is kept for 30 days. The teacher can restore a day under Manage ranking.
@@ -1965,6 +2005,7 @@ function merge(a, b) {
   if ((b.party || 0) > (a.party || 0)) out.party = b.party;
   if (b.gf) out.gf = Object.assign({}, b.gf, a.gf || {});
   if ((b.nch || 0) > (a.nch || 0)) out.nch = b.nch;
+  hsMerge(out, a, b); ccMerge(out, a, b);
   if (!a.pet2 && b.pet2) out.pet2 = b.pet2;
   if (b.tu) out.tu = Object.assign({}, b.tu, a.tu || {});
   if (b.tmd && (!a.tmd || (a.tmd.d === b.tmd.d && (b.tmd.n || 0) > (a.tmd.n || 0)))) out.tmd = b.tmd;
@@ -2013,7 +2054,9 @@ async function doJoin() {
   try { snap = (await ref.get()).val(); } catch (e) { return fail("The ranking is not reachable right now. Try again later."); }
   if (snap && snap.pin && snap.pin !== ph) return fail(`The name “${name}” is already taken and the PIN does not match. If this is not you, add the first letter of your surname, e.g. “${name.split(" ")[0]} K.”`);
   await checkReset();
+  if (snap) delete st.hx0;
   if (snap && srvFresh(snap)) st = merge(st, snap);
+  hsFix();
   me = { id, name: snap && snap.name ? snap.name : name };
   try { localStorage.setItem(ME_KEY, JSON.stringify(me)); } catch (e) {}
   if (!snap) nameAsk(id, name);
@@ -2986,6 +3029,7 @@ function teacherHome() {
     <button class="tile wide big" type="button" id="tGodB"><span class="ic" style="background:#1F1E1D">${GODI}</span><span class="txt"><b>God mode: time limit</b><span>Now: ${godLim() ? godLim() + " seconds per task" : "no limit"}</span></span></button>
     <button class="tile wide big" type="button" id="tBalB"><span class="ic" style="background:var(--brand2)">${svg("gaps")}</span><span class="txt"><b>Lexis and grammar</b><span>Now: ${balOn() ? minTxt(balV()) + " of words, then " + minTxt(balG()) + " of grammar" : "off"}</span></span></button>
     <button class="tile wide big" type="button" id="tMlB"><span class="ic" style="background:var(--coral)">${svg("speed")}</span><span class="txt"><b>Time limit per exercise</b><span>Now: ${mlOn() ? minTxt(mlMin()) + ", then " + (mlCd() / 3600000) + " h pause" : "off"}</span></span></button>
+    <button class="tile wide big" type="button" data-cctch="open"><span class="ic" style="background:var(--sky)">${qi("tree")}</span><span class="txt"><b>Class challenge</b><span>${ccCfg() ? Math.floor(ccPct()) + " % · " + num(ccSum()) + " of " + num(ccCfg().goal) + " XP" : "Switched off"}</span></span></button>
     <button class="tile wide big" type="button" data-names="1"><span class="ic" style="background:var(--sun)">${qi("person")}</span><span class="txt"><b>Names</b><span>${namePend().length ? namePend().length + " waiting for your OK" : "Approve new names, delete and block names"}</span></span></button>
     <button class="tile wide big" type="button" data-gcfg="1"><span class="ic" style="background:var(--lime)">${svg("ok")}</span><span class="txt"><b>XP gifts between students</b><span>Now: ${giftOn() ? "on · at most " + GIFT_DAY + " XP a day, for the shop only" : "off"} · tap to switch</span></span></button>`);
   $("tTestB").addEventListener("click", () => testTeacher()); $("tStatB").addEventListener("click", statsScreen); $("tGodB").addEventListener("click", godTeacher); $("tBalB").addEventListener("click", balTeacher); $("tMlB").addEventListener("click", mlTeacher);
@@ -3740,7 +3784,7 @@ const LIGHTS = ["No lights", "Warm white", "Colourful", "Blinking"];
 const CARS = [["City car", 300], ["Pickup", 1500], ["SUV", 2500], ["Electric car", 3500], ["Camper van", 4500], ["Sports car", 7000], ["Race car", 12000]];
 const CARC = ["#C8453A", "#3D7EC2", "#F2C14E", "#4F8A3A", "#1F1E1D", "#F4F1EA", "#7D5BC4", "#E07BA6", "#9AA3AD", "#E8792B"];
 const CARP = ["Plain", "Racing stripes", "Two colours", "Flames", "Checkered", "Stars"];
-function carSVG(m, col, pat, x = 0, y = 0, sc = 1) {
+function carSVG0(m, col, pat, x = 0, y = 0, sc = 1) {
   const C = CARC[col] || CARC[0], Cd = shade(C, -0.3), Cl = shade(C, 0.35), id = "cb" + m + "_" + col + "_" + pat + "_" + Math.round(x);
   const B = [
     "M4 30 L6 20 Q8 16 14 15 L22 6 Q24 4 28 4 L46 4 Q50 4 53 8 L60 15 L66 17 Q70 18 70 23 L70 30 Z",
@@ -3790,7 +3834,7 @@ function treeSVG(h, x, y, s = 1) {
 }
 function homeSVG(hh, lv, av, pet, petStg, vb) {
   const O = typeof vb === "string" ? { vb } : (vb || {}), tsc = TREE_ST[treeStage(O.okn == null ? st.okn : O.okn)][2];
-  const h = homeOf(hh), has = lv >= HOME_LV || !!h.key, sn = !!h.sn, o = [], HS = hsStage(lv, h);
+  const h = homeOf(hh), HS = hsStage(lv, h), has = HS > 0, sn = !!h.sn, o = [];
   const SK = skyNow(h.pl, O.vb), sky = SK.c;
   o.push(`<defs><linearGradient id="hsky-${h.pl}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><radialGradient id="hglow"><stop offset="0" stop-color="#FFB347" stop-opacity=".55"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient></defs>`);
   o.push(`<rect width="320" height="210" fill="url(#hsky-${h.pl})"/>`);
@@ -3803,8 +3847,8 @@ function homeSVG(hh, lv, av, pet, petStg, vb) {
   if (has) {
     o.push(`<path d="M168 210 L176 172 L190 172 L198 210 Z" fill="${sn ? "#D2DEEA" : "#8A7A5A"}"/>`);
     // garage
-    o.push(`<rect x="234" y="128" width="72" height="46" fill="${shade(WALLC[h.wc] || WALLC[0], -0.08)}"/><path d="M230 130 L270 112 L310 130 Z" fill="${ROOFC[h.rc] || ROOFC[0]}"/><rect x="242" y="140" width="56" height="34" rx="2" fill="${h.car >= 0 ? "#2A2E33" : "#B8BDC4"}"/>${h.car >= 0 ? "" : [146, 152, 158, 164, 170].map(y => `<path d="M242 ${y} h56" stroke="#9AA3AD" stroke-width="1"/>`).join("")}`);
-    if (sn) o.push(`<path d="M230 130 L270 112 L310 130 L306 131 L270 116 L234 131 Z" fill="#FFFFFF"/>`);
+    o.push(garSVG(h, HS, sn)); if (0) o.push(`<rect x="234" y="128" width="72" height="46" fill="${shade(WALLC[h.wc] || WALLC[0], -0.08)}"/><path d="M230 130 L270 112 L310 130 Z" fill="${ROOFC[h.rc] || ROOFC[0]}"/><rect x="242" y="140" width="56" height="34" rx="2" fill="${h.car >= 0 ? "#2A2E33" : "#B8BDC4"}"/>${h.car >= 0 ? "" : [146, 152, 158, 164, 170].map(y => `<path d="M242 ${y} h56" stroke="#9AA3AD" stroke-width="1"/>`).join("")}`);
+    if (0) o.push(`<path d="M230 130 L270 112 L310 130 L306 131 L270 116 L234 131 Z" fill="#FFFFFF"/>`);
     // house
     o.push(hsExtra(h, HS, "back", sn) + `<g transform="${hsTf(HS)}">`);
     const W = WALLC[h.wc] || WALLC[0], Rf = ROOFC[h.rc] || ROOFC[0], Dr = DOORC[h.dc] || DOORC[0], hs = h.hs | 0, win = (x, y) => `<rect x="${x}" y="${y}" width="18" height="16" rx="1.5" fill="#F7D98A"/><path d="M${x + 9} ${y} v16 M${x} ${y + 8} h18" stroke="${shade(W, -0.4)}" stroke-width="1.6"/><rect x="${x}" y="${y}" width="18" height="16" rx="1.5" fill="none" stroke="${shade(W, -0.4)}" stroke-width="1.6"/>`;
@@ -3825,12 +3869,12 @@ function homeSVG(hh, lv, av, pet, petStg, vb) {
     o.push(`<rect x="170" y="146" width="16" height="28" rx="1.5" fill="${Dr}"/><circle cx="182" cy="161" r="1.3" fill="#F2C14E"/>`);
     if (h.wr) o.push(`<circle cx="178" cy="153" r="5.5" fill="none" stroke="#2E7D4F" stroke-width="3"/><path d="M178 158 l-3 4 M178 158 l3 4" stroke="#E5484D" stroke-width="1.6"/><circle cx="178" cy="158" r="1.5" fill="#E5484D"/>`);
     if (h.li) { const pts = []; for (let k = 0; k < roofPts.length - 1; k++) { const [a, b] = roofPts[k], [c, d] = roofPts[k + 1]; for (let t = 0; t < 1; t += 0.1) pts.push([a + (c - a) * t, b + (d - b) * t]); } pts.push(roofPts[roofPts.length - 1]);
-      pts.push(...[0, 1, 2, 3, 4, 5, 6].map(k => [236 + k * 10, 130 - k * 2.6]));
+      if (HS >= 3 && garLv(h, HS) === 1) pts.push(...[0, 1, 2, 3, 4, 5, 6].map(k => [236 + k * 10, 130 - k * 2.6]));
       o.push(`<path d="${pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + (p[1] + 2).toFixed(1)).join(" ")}" fill="none" stroke="#2A2220" stroke-width=".6"/>` + pts.map(([px, py], i) => `<circle cx="${px.toFixed(1)}" cy="${(py + 3).toFixed(1)}" r="2" fill="${h.li === 1 ? "#FFE7A3" : ["#E5484D", "#F2C14E", "#4FE08A", "#4AA3E0"][i % 4]}"${h.li === 3 ? ` class="hbl" style="animation-delay:${(i % 4) * 0.35}s"` : ""}/>`).join("")); }
     if (h.sm) { const cx = hs === 1 ? 203 : 206, cy = hs === 1 ? 74 : (hs === 2 ? 60 : hs === 3 ? 82 : 72); o.push([0, 1, 2].map(k => `<circle cx="${cx}" cy="${cy}" r="${4 + k}" fill="#D9DEE5" class="hsm" style="animation-delay:${k * 1.1}s"/>`).join("")); }
     if (h.la) o.push([[168, 196], [196, 196], [172, 182], [192, 182]].map(([x, y]) => `<rect x="${x - 2}" y="${y - 10}" width="4" height="10" fill="#3A3F4A"/><rect x="${x - 3.5}" y="${y - 16}" width="7" height="7" rx="1.5" fill="#FFE7A3" stroke="#3A3F4A" stroke-width="1"/>`).join(""));
     o.push("</g>" + hsExtra(h, HS, "front", sn));
-    if (h.car >= 0) o.push(carSVG(h.car, h.cc, h.cp, 236, 150, 0.95));
+    o.push(garCars(h, HS));
   } else {
     o.push(`<path d="M150 176 L182 122 L214 176 Z" fill="#E8792B"/><path d="M182 122 L172 176 L192 176 Z" fill="#2A2220" opacity=".8"/><path d="M182 122 L182 112" stroke="#6B4A2F" stroke-width="2"/><path d="M182 112 l10 4 -10 4 z" fill="#E5484D"/>`);
     if (sn) o.push(`<path d="M166 149 L182 122 L198 149 L194 146 L182 128 L170 146 Z" fill="#FFFFFF" opacity=".9"/>`);
@@ -3848,8 +3892,8 @@ function homeSVG(hh, lv, av, pet, petStg, vb) {
 }
 function homeCard() {
   if (calmOn()) return "";
-  const lv = avLevel(), has = lv >= HOME_LV || !!(st.home && st.home.key);
-  return `<button class="homecard" type="button" data-go="home">${homeSVG(st.home, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0)}<span class="txt"><b>${has ? "My home" : "My camp"}</b><span>${has ? "Decorate your house, your tree and your garage" : `Decorate your tree. Your own house comes at level ${LEVELS[HOME_LV]}.`}</span></span></button>`;
+  const lv = avLevel(), has = hsStage(lv, homeMe()) > 0;
+  return `<button class="homecard" type="button" data-go="home">${homeSVG(homeMe(), lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0)}<span class="txt"><b>${has ? "My home" : "My camp"}</b><span>${has ? "Decorate your house, your tree and your garage" : `Decorate your tree. ${hsNextTxt()}`}</span></span></button>`;
 }
 SHOP.push(...CARS.map((c, i) => ({ id: "car" + i, k: "car", v: i, n: c[0], p: c[1] })));
 function hdrTree() { let t = $("htree"); if (!holOn() || calmOn()) { if (t) t.remove(); return; } if (!t) { t = document.createElement("span"); t.id = "htree"; t.setAttribute("aria-hidden", "true"); const bc = $("boostChip"); if (!bc) return; bc.before(t); }
@@ -3974,7 +4018,7 @@ SHOP.push(
   { id: "x_led", k: "av", ak: "gl", v: 3, n: "LED party glasses (blink)", p: 250, pic: headPic({ gl: 3 }) }, { id: "x_star", k: "av", ak: "gl", v: 4, n: "Star glasses", p: 120, pic: headPic({ gl: 4 }) },
   { id: "g_disco", k: "gd", v: 7, n: "Disco ball (blinks)", p: 350 }, { id: "g_light", k: "gd", v: 8, n: "Light stick (glows)", p: 300, lv: 13 }, { id: "g_chick", k: "gd", v: 9, n: "Rubber chicken", p: 120 }, { id: "g_wand", k: "gd", v: 10, n: "Magic wand (sparkles)", p: 250 },
   { id: "s_boots", k: "sh", v: 10, n: "Football boots (free for football fans)", p: 120, free: () => avOf(st.av).th === 1 }, { id: "s_glit", k: "sh", v: 11, n: "Glitter shoes (free for dancers)", p: 150, free: () => avOf(st.av).th === 3 },
-  { id: "u_house", k: "key", v: 1, n: "House key: your own house now", p: 250, hide: () => lvOf(st.xp) >= HOME_LV && !(st.own || {}).u_house, pic: () => `<svg viewBox="0 0 40 40" class="cl"><path d="M6 20 L20 8 L34 20 L34 34 L6 34 Z" fill="#F3E9D8" stroke="#7A3B2E" stroke-width="2"/><path d="M3 21 L20 6 L37 21" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/><rect x="16" y="23" width="8" height="11" fill="#7A3B2E"/><circle cx="29" cy="12" r="4" fill="none" stroke="#F2C14E" stroke-width="2"/><path d="M29 16 v8 M29 21 h3" stroke="#F2C14E" stroke-width="2"/></svg>` }
+  { id: "u_house", k: "key", v: 1, n: "House key: your own house now", p: 250, hide: () => true, pic: () => `<svg viewBox="0 0 40 40" class="cl"><path d="M6 20 L20 8 L34 20 L34 34 L6 34 Z" fill="#F3E9D8" stroke="#7A3B2E" stroke-width="2"/><path d="M3 21 L20 6 L37 21" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/><rect x="16" y="23" width="8" height="11" fill="#7A3B2E"/><circle cx="29" cy="12" r="4" fill="none" stroke="#F2C14E" stroke-width="2"/><path d="M29 16 v8 M29 21 h3" stroke="#F2C14E" stroke-width="2"/></svg>` }
 );
 SHOP.forEach(it => { if (it.k === "nc") it.pic = () => `<span class="ncpic"><span class="ncx nc${it.v}">${esc(me ? me.name : "Your name")}</span></span>`; });
 // many shop items come free with higher levels
@@ -4143,8 +4187,8 @@ function teamCard() {
 function teamScreen() {
   if (ltBlock("team")) return; if (!me) return joinScreen();
   mode = "team"; stopSpeed(); stopAuto(); offRank();
-  if (calmOn()) { shell("Team challenge", `<p class="note">Team challenges need points. Switch off “Just practise” at the bottom of the start page.</p>`); return; }
-  shell("Team challenge", `<div id="tmBox"></div>`); tmHtml = ""; onlBeat(); teamLive(); window.scrollTo(0, 0);
+  if (calmOn() && !ccShow()) { shell("Team challenge", ccTabs() + `<p class="note">Team challenges need points. Switch off “Just practise” at the bottom of the start page.</p>`); return; }
+  shell(ccShow() ? "Class challenge" : "Team challenge", ccTabs() + (ccShow() ? ccHtml() : `<div id="tmBox"></div>`)); tmHtml = ""; onlBeat(); teamLive(); window.scrollTo(0, 0);
 }
 let tmHtml = "";
 function teamLive() { const box = $("tmBox"); if (!box) return; const h = teamHtml(); if (h !== tmHtml) { tmHtml = h; box.innerHTML = h; } teamBarDraw(myTeam()); }
@@ -4244,7 +4288,7 @@ function myProfile() {
   profileScreen(me.id, home);
 }
 function myLinks() {
-  return `<div class="mylinks"><button class="btn small" type="button" data-x="av">Change my look</button><button class="btn small" type="button" data-go="home">My home</button><button class="btn small" type="button" data-go="home" data-hv2="tree">Decorate my tree</button><button class="btn small" type="button" data-go="pet">My pet</button><button class="btn small" type="button" data-go="me">Progress, tags, name colour</button><button class="btn small" type="button" data-go="shop">XP shop</button><button class="btn small" type="button" data-x="town">Our town</button><button class="btn small" type="button" data-nmchg="1">Change my name</button>${calmOn() ? "" : `<button class="btn small" type="button" data-x="team">Team challenge</button>`}</div>`;
+  return `<div class="mylinks"><button class="btn small" type="button" data-x="av">Change my look</button><button class="btn small" type="button" data-go="home">My home</button><button class="btn small" type="button" data-go="home" data-hv2="tree">Decorate my tree</button><button class="btn small" type="button" data-go="pet">My pet</button><button class="btn small" type="button" data-go="me">Progress, tags, name colour</button><button class="btn small" type="button" data-go="shop">XP shop</button><button class="btn small" type="button" data-x="town">${TOWN_NAME}</button><button class="btn small" type="button" data-nmchg="1">Change my name</button>${calmOn() ? "" : `<button class="btn small" type="button" data-x="team">Team challenge</button>`}</div>`;
 }
 
 document.addEventListener("click", e => {
@@ -4263,7 +4307,7 @@ BADGES.push(["team1", "Team spirit", "won a team challenge", s => s.tmn >= 1, 1]
 var hTab = "learn", hView = "all", onlSig = "\u0000", teamSig = "";
 function lvUp(lv) {
   const r = LVREW.find(x => x[0] === lv), free = SHOP.filter(it => it.lv === lv && !(st.own || {})[it.id]).map(it => it.n.replace(/ \(.*\)$/, "")), bits = [];
-  if (r) bits.push("New: " + r[1] + "."); if (free.length) bits.push("Free now: " + free.join(", ") + "."); if (lv === HOME_LV) bits.push("You have your own house now.");
+  if (r) bits.push("New: " + r[1] + "."); if (free.length) bits.push("Free now: " + free.join(", ") + "."); 
   if (mode !== "god") confetti();
   toast(`<span><b>Level ${lv + 1}: ${esc(lvName(lv, (st.av || {}).th))}</b><span>${esc(bits.join(" ") || "Keep going!")}</span></span>`);
 }
@@ -4330,14 +4374,14 @@ function fillLearnGram() {
   $("toVoc").addEventListener("click", () => { st.area = "voc"; save(); drawTop(); home(); });
 }
 function tabMe() {
-  const lv = avLevel(), has = lv >= HOME_LV || !!(st.home && st.home.key), nb = Object.keys(st.bdg || {}).length;
-  const scene = calmOn() ? "" : `<button class="homecard" type="button" data-go="home">${homeSVG(st.home, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0, sceneVB("me", has))}<span class="txt"><b>${has ? "My home" : "My camp"}</b><span>${has ? "Decorate your house, your tree and your garage" : `Decorate your tree. Your own house comes at level ${LEVELS[HOME_LV]}.`}</span></span></button>`;
+  const lv = avLevel(), has = hsStage(lv, homeMe()) > 0, nb = Object.keys(st.bdg || {}).length;
+  const scene = calmOn() ? "" : `<button class="homecard" type="button" data-go="home">${homeSVG(homeMe(), lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0, sceneVB("me", has))}<span class="txt"><b>${has ? "My home" : "My camp"}</b><span>${has ? "Decorate your house, your tree and your garage" : `Decorate your tree. ${hsNextTxt()}`}</span></span></button>`;
   return `${scene}${petCard()}
     <div class="qgrid q2">${qbtn('data-x="av"', "var(--coral)", qi("look"), "My look", "Avatar and clothes")}${calmOn() ? "" : qbtn('data-go="shop"', "var(--sun)", svg("shop"), "XP shop", "Wallet: " + wallet() + " XP")}${qbtn('data-go="me"', "var(--violet)", svg("trophy"), "My progress", nb + " of " + BADGES.length + " trophies")}${calmOn() ? "" : qbtn('data-go="home" data-hv2="tree"', "var(--lime)", qi("tree"), "My tree", "Decorate it")}</div>`;
 }
 function tabClass() {
   return `${teamCard()}
-    <div class="qgrid">${qbtn('id="goLessonH" data-x="lesson"', "var(--brand2)", svg("live"), "Lesson", "Live in class")}${qbtn('id="goRank" data-x="rank"', "var(--sun)", svg("trophy"), "Ranking", me ? "The 10c" : "Sign in", " pz")}${qbtn('data-x="stats"', "var(--sky)", qi("chart"), "Statistics", "Learning time", " pz")}${qbtn('data-x="town"', "var(--lime)", svg("home"), "Our town", "Visit the homes", " pz")}</div>
+    <div class="qgrid">${qbtn('id="goLessonH" data-x="lesson"', "var(--brand2)", svg("live"), "Lesson", "Live in class")}${qbtn('id="goRank" data-x="rank"', "var(--sun)", svg("trophy"), "Ranking", me ? "The 10c" : "Sign in", " pz")}${qbtn('data-x="stats"', "var(--sky)", qi("chart"), "Statistics", "Learning time", " pz")}${qbtn('data-x="town"', "var(--lime)", svg("home"), TOWN_NAME, "The town from above", " pz")}</div>
     ${godBar()}${kingBar()}`;
 }
 function home() {
@@ -4347,7 +4391,7 @@ function home() {
   const gram = st.area === "gram", u = st.uol || {};
   const chips = gram ? `<span class="chip">${st.xp} XP</span>${walChip()}<span class="chip">Grammar ${u.gram || 0} pts</span><span class="chip">Paraphrasing ${u.para || 0} pts</span>`
     : `<span class="chip">${Math.min(st.done, DAILY_GOAL)}/${DAILY_GOAL} today</span><span class="chip">${st.xp} XP</span>${walChip()}<span class="chip">${WORDS.filter(w => level(w) === 3).length}/${WORDS.length} words</span>`;
-  $("app").innerHTML = topToggles() + nameBanner() + heroHtml(chips) + homeTabs() + (hTab === "me" ? tabMe() : hTab === "class" ? tabClass() : gram ? tabLearnGram() : tabLearnVoc()) + calmToggle();
+  $("app").innerHTML = topToggles() + nameBanner() + heroHtml(chips) + ccCard() + homeTabs() + (hTab === "me" ? tabMe() : hTab === "class" ? tabClass() : gram ? tabLearnGram() : tabLearnVoc()) + calmToggle();
   if (hTab !== "me" && hTab !== "class") { (gram ? fillLearnGram : fillLearnVoc)(); balDecor(); mlDecor(); }
   bindCalm(home); bindAv();
   window.scrollTo(0, 0);
@@ -4512,7 +4556,7 @@ function sceneVB(v, has) {
 function homeHits(h, has) {
   const r = (v, x, y, w, hh) => `<rect class="hit" data-hview="${v}" x="${x}" y="${y}" width="${w}" height="${hh}" fill="transparent"/>`, o = [];
   o.push(has ? r("house", 118, 56, 118, 120) : r("house", 150, 108, 64, 70));
-  if (has) o.push(r("garage", 232, 108, 80, 68));
+  if (garLv(h) > 0) o.push(r("garage", garLv(h) > 1 ? 220 : 232, 106, garLv(h) > 1 ? 100 : 80, 72));
   if (h.tr) o.push(r("tree", 20, 58, 72, 130));
   if (h.sw) o.push(r("garden", 4, 150, 28, 54)); if (h.fi) o.push(r("garden", 84, 162, 48, 40));
   if (h.gn) o.push(r("garden", 214, 170, 24, 36)); if (h.fl) o.push(r("garden", 288, 164, 28, 42)); if (h.bike) o.push(r("garden", 238, 172, 50, 32)); if (h.ufo) o.push(r("garden", 126, 20, 48, 30));
@@ -4522,7 +4566,7 @@ function homeHits(h, has) {
 function homeScreen() {
   if (ltBlock("home2")) return;
   mode = "home2"; stopSpeed(); stopAuto(); offRank();
-  const h = homeOf(st.home), lv = avLevel(), has = lv >= HOME_LV || !!h.key;
+  const h = homeMe(), lv = avLevel(), has = hsStage(lv, h) > 0; hsNews();
   let v = hView; if (v === "garage" && !has) v = "house"; if (!["house", "tree", "garden", "garage", "me", "troph"].includes(v)) v = "all";
   const b = (k, val, label, cls = "") => `<button type="button" class="avopt txt${cls}${h[k] === val ? " on" : ""}" data-hk="${k}" data-hv="${val}">${esc(label)}</button>`;
   const swh = (k, arr) => arr.map((c, i) => `<button type="button" class="avopt${h[k] === i ? " on" : ""}" data-hk="${k}" data-hv="${i}" aria-label="Colour ${i + 1}"><span class="sw" style="background:${c}"></span></button>`).join("");
@@ -4538,7 +4582,7 @@ function homeScreen() {
       <div class="avsec">Lights on the roof</div><div class="avrow">${LIGHTS.map((n, i) => b("li", i, n)).join("")}</div>
       <div class="avsec">Decoration</div><div class="avrow">${onoff("wr", "Wreath")}${onoff("sm", "Smoke from the chimney")}${onoff("la", "Lanterns")}${homeXtra3(h, onoff)}</div>
       <p class="note">More for your house is in the XP shop: disco lights, a golden door, a tower room.</p>`
-      : `<p class="note">Your own house with a garage comes at level ${LEVELS[HOME_LV]} (${LVXP[HOME_LV]} XP). Until then you live in a tent.</p><div class="row"><button class="btn small" type="button" data-shop="u_house">Move in now: house key in the XP shop</button></div>`,
+      : hsTentNote(h),
     tree: `<p class="note"><b>${TREE_ST[ts][1]}.</b> Your tree grows with every right answer. ${nx ? `${nx[0] - (st.okn || 0)} more and it is a ${nx[1].toLowerCase()}.` : "It is fully grown."}</p>
       <div class="avrow">${onoff("tr", "Christmas tree")}</div>
       ${h.tr ? `<div class="avsec">Baubles</div><div class="avrow">${ORNS.map((o, i) => `<button type="button" class="avopt cl2${h.tt === i ? " on" : ""}" data-hk="tt" data-hv="${i}"><svg viewBox="0 0 40 24" class="cl bpic"><circle cx="12" cy="12" r="8" fill="${o[1]}"/><circle cx="9.5" cy="9.5" r="2.2" fill="#FFFFFF" opacity=".7"/><circle cx="28" cy="12" r="8" fill="${o[2]}"/><circle cx="25.5" cy="9.5" r="2.2" fill="#FFFFFF" opacity=".7"/></svg><small>${esc(o[0])}</small></button>`).join("")}</div>
@@ -4546,7 +4590,7 @@ function homeScreen() {
       <div class="avsec">More</div><div class="avrow">${onoff("tl", "Fairy lights")}${onoff("tg", "Presents")}${onoff("sn", "Snow")}</div>` : ""}`,
     garden: `<div class="avsec">Garden</div><div class="avrow">${onoff("fi", "Campfire")}${onoff("sw", "Snowman")}${onoff("tr", "Christmas tree")}${homeXtra(h, onoff, b)}${homeXtra2(h, onoff)}</div>${homeXtra4(h, onoff, swh)}
       <p class="note">More things for your garden are in the XP shop, for example a garden gnome or a UFO.</p><div class="row"><button class="btn small" type="button" data-go="shop">XP shop</button></div>`,
-    garage: `<div class="avsec">Garage</div>${cars.some(it => owns(it.id)) ? `<div class="avrow">${b("car", -1, "No car")}${cars.filter(it => owns(it.id)).map(it => b("car", it.v, CARS[it.v][0])).join("")}</div>
+    garage: garTab(h), garage0: `<div class="avsec">Garage</div>${cars.some(it => owns(it.id)) ? `<div class="avrow">${b("car", -1, "No car")}${cars.filter(it => owns(it.id)).map(it => b("car", it.v, CARS[it.v][0])).join("")}</div>
       ${h.car >= 0 ? `<div class="avsec">Car colour</div><div class="avrow">${CARC.map((c, i) => `<button type="button" class="avopt${h.cc === i ? " on" : ""}" data-hk="cc" data-hv="${i}"><span class="sw" style="background:${c}"></span></button>`).join("")}</div>
       <div class="avsec">Car design</div><div class="avrow">${CARP.map((n, i) => `<button type="button" class="avopt cl2${h.cp === i ? " on" : ""}" data-hk="cp" data-hv="${i}"><svg viewBox="-2 0 84 38" class="cl">${carSVG(h.car, h.cc, i)}</svg><small>${n}</small></button>`).join("")}</div>` : ""}` : `<p class="note">Your garage is empty. Cars are in the XP shop.</p>`}
       <div class="row"><button class="btn" type="button" data-go="shop">Cars in the XP shop</button></div>`,
@@ -4556,7 +4600,7 @@ function homeScreen() {
   shell(has ? "My home" : "My camp", `<div class="homestage pfr${FRC[frameUse(myU())] ? "" : " plain"}" style="${frameCss(frameUse(myU()))}">${v === "troph" ? troomSVG(myU(), pSel) : homeSVG(h, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0, { vb: sceneVB(v, has), hit: 1 }) + `<button type="button" class="ptroph" data-hview="troph" aria-label="Trophy room">${pi("cup")}<b>${Object.keys(st.bdg || {}).length}</b></button>`}</div>${views}
     ${P[v]}
     <div class="row">${v === "all" ? "" : `<button class="btn" type="button" data-hview="all">Show everything</button>`}<button class="btn go" type="button" id="hmDone">Done</button></div>`);
-  document.querySelectorAll("[data-hk]").forEach(x => x.addEventListener("click", () => { const k = x.dataset.hk, val = x.dataset.hv; const n = homeOf(st.home); n[k] = k === "pl" ? val : +val; st.home = n; save(); const y = window.scrollY; homeScreen(); seeChange(y, ".homestage"); }));
+  document.querySelectorAll("[data-hk]").forEach(x => x.addEventListener("click", () => { const k = x.dataset.hk, val = x.dataset.hv; const n = homeOf(st.home); n[k] = k === "pl" ? val : +val; st.home = n; save(); const y = window.scrollY; homeScreen(); seeChange(y, ".homestage"); })); garBind();
   hdrTree(); $("hmDone").addEventListener("click", () => { hView = "all"; hTab = "me"; home(); });
 }
 function treeGrow(ok) {
@@ -5064,7 +5108,7 @@ function profTiles(u, lv) {
   const xp = u.xp || 0, L = lj(u), okn = L.okn || 0, nxt = LVXP[lv + 1];
   let known = 0; try { known = Object.values(JSON.parse(u.lvlJ || "{}")).filter(v => v >= 3).length; } catch (e) {}
   const nb = Object.keys(u.bdg || {}).filter(k => BADGES.some(b => b[0] === k)).length, nf = FRAMES.slice(1).filter((F, k) => frameHas(u, k + 1)).length, sn = streakNow(u);
-  const at = Math.round((L.at || 0) / 60), wk = wkMin(u), ts = treeStage(okn), h = homeOf(u.home), has = lv >= HOME_LV || !!h.key;
+  const at = Math.round((L.at || 0) / 60), wk = wkMin(u), ts = treeStage(okn), h = homeU(u), has = hsStage(lv, h) > 0;
   const t = (ic, col, val, label, sub, pct, go) => `<${go ? `button type="button" data-pv="${go}"` : "div"} class="pat"><span class="pai" style="background:${col}">${pi(ic)}</span><b>${val}</b><small>${label}</small>${pct != null ? `<span class="pbar"><i style="width:${Math.max(3, Math.min(100, pct))}%;background:${col}"></i></span>` : ""}${sub ? `<em>${sub}</em>` : ""}</${go ? "button" : "div"}>`;
   const o = [];
   o.push(t("star", "var(--coral)", num(xp), "XP in total", nxt ? `${num(nxt - xp)} XP to level ${lv + 2}` : "highest level", nxt ? (xp - LVXP[lv]) / (nxt - LVXP[lv]) * 100 : 100));
@@ -5076,15 +5120,16 @@ function profTiles(u, lv) {
   o.push(t("frame", "var(--sky)", nf, `of ${FRAMES.length - 1} frames`, FRAMES[frameUse(u)].n === "None" ? "" : FRAMES[frameUse(u)].n + " frame", nf / (FRAMES.length - 1) * 100, "troph"));
   o.push(t("tree", "var(--lime)", TREE_ST[ts][1], "the tree", "", (ts + 1) / TREE_ST.length * 100, "tree"));
   if (u.pet && PETS[u.pet.k]) { const ps = petStage(u.pet, okn); o.push(t("paw", "var(--violet)", esc(PET_NM[u.pet.n] || PETS[u.pet.k][0]), esc(petFormName(u.pet, ps)) + " · " + PET_ST[ps][1].toLowerCase(), "", (ps + 1) / PET_ST.length * 100, "me")); }
-  if (has && h.car >= 0 && CARS[h.car]) o.push(t("car", "var(--sun)", esc(CARS[h.car][0]), "in the garage", "", null, "garage"));
+  if (garLv(h) > 0 && h.car >= 0 && CARS[h.car]) o.push(t("car", "var(--sun)", esc(CARS[h.car][0]), "in the garage", "", null, "garage"));
+  if (garLv(h) > 1 && h.car2 >= 0 && CARS[h.car2]) o.push(t("car", "var(--sky)", esc(CARS[h.car2][0]), "second car", "", null, "garage"));
   return `<div class="pach">${o.join("")}</div>`;
 }
 function profCap(u, v, lv, has, mine) {
-  const h = homeOf(u.home), okn = lj(u).okn || 0, who = mine ? "You" : esc(u.name);
-  if (v === "house") return has ? `${HS_NM[hsStage(lv, h)]}: ${(HSTYLES[h.hs] || "House").toLowerCase()} in the ${(PLACES.find(p => p[0] === h.pl) || ["", "countryside"])[1].toLowerCase()}.` : `${who} still ${mine ? "live" : "lives"} in a tent. The house comes at level ${LEVELS[HOME_LV]}.`;
+  const h = homeU(u), okn = lj(u).okn || 0, who = mine ? "You" : esc(u.name);
+  if (v === "house") return has ? `${HS_NM[hsStage(lv, h)]}: ${(HSTYLES[h.hs] || "House").toLowerCase()} in the ${(PLACES.find(p => p[0] === h.pl) || ["", "countryside"])[1].toLowerCase()}.` : `${who} still ${mine ? "live" : "lives"} in a tent. A hut comes after ${num(Math.max(0, HS_XP[1] - (h.hxp || 0)))} more XP.`;
   if (v === "tree") return `${TREE_ST[treeStage(okn)][1]}. It has grown with ${num(okn)} right answers.`;
   if (v === "garden") { const n = ["fi", "sw", "gn", "fl", "ufo", "bike", "bal", "fw", "hel", "rkt"].filter(k => h[k]).length; return n ? `${n} ${n === 1 ? "thing" : "things"} in the garden.` : "The garden is still empty."; }
-  if (v === "garage") return h.car >= 0 && CARS[h.car] ? `${CARS[h.car][0]} in the garage.` : "The garage is empty.";
+  if (v === "garage") return garCap(h);
   if (v === "me") return `${who} in front of the ${has ? "house" : "tent"}${u.pet && PETS[u.pet.k] ? " with " + esc(PET_NM[u.pet.n] || "the " + PETS[u.pet.k][0].toLowerCase()) : ""}.`;
   return `Tap the ${has ? "house, the garage" : "tent"}, the tree or the garden to look closer.`;
 }
@@ -5095,19 +5140,19 @@ function profileScreen(id, bk, keep) {
   mode = "profile"; offRank(); stopSpeed(); pCtx = { id, bk: bk || null };
   const xp = u.xp || 0, lv = lvOf(xp), mine = !!(me && id === me.id), okn = lj(u).okn || 0;
   const av = u.av ? avatarSVG(u.av, lv, { xp, crown: CROWN[id], full: true }) : `<span class="avmini ph big">${esc(String(u.name || "?").charAt(0).toUpperCase())}</span>`;
-  const backTxt = bk === home ? "Back to start" : bk === townScreen ? "Back to the town" : bk === teamScreen ? "Back to the team page" : bk ? "Back" : "Back to ranking";
+  const backTxt = bk === home ? "Back to start" : bk === townScreen ? "Back to " + TOWN_NAME : bk === teamScreen ? "Back to the team page" : bk ? "Back" : "Back to ranking";
   const head = `<div class="phead">${avMini(u.av, xp, u.name, id)}<div class="pwho"><div class="pname">${nmH(u.name, u.nc)}${mine ? " <small>(you)</small>" : ""}</div><div class="plv">Level ${lv + 1} · ${lvName(lv, (u.av || {}).th)}${tagName(u.tag) ? tagH(u.tag) : ""}</div>
     ${CROWN[id] || KING[id] ? `<div class="plv">${CROWN[id] ? ["1st", "2nd", "3rd"][CROWN[id] - 1] + " this week" : ""}${CROWN[id] && KING[id] ? " · " : ""}${KING[id] ? "King of the hill today" : ""}</div>` : ""}</div></div>`;
   let body;
   if (u.calm && !mine && !teacher) body = head + `<p class="note center">${esc(u.name)} is practising without ranking right now.</p>`;
   else {
-    const h = homeOf(u.home), has = lv >= HOME_LV || !!h.key, pstg = u.pet ? petStage(u.pet, okn) : 0, f = frameUse(u);
-    let v = pView; if (v === "garage" && !has) v = "house"; if (!["house", "tree", "garden", "garage", "me", "troph"].includes(v)) v = "all";
+    const h = homeU(u), has = hsStage(lv, h) > 0, pstg = u.pet ? petStage(u.pet, okn) : 0, f = frameUse(u);
+    let v = pView; if (v === "garage" && garLv(h) < 1) v = "house"; if (!["house", "tree", "garden", "garage", "me", "troph"].includes(v)) v = "all";
     const nb = Object.keys(u.bdg || {}).filter(k => BADGES.some(b => b[0] === k)).length;
     let pic;
     if (v === "troph") pic = troomSVG(u, pSel);
-    else pic = homeSVG(u.home || null, lv, u.av, u.pet, pstg, { okn, vb: sceneVB(v, has) }).replace(/<\/svg>$/, homeHits(h, has).replace(/data-hview/g, "data-pv") + "</svg>");
-    const tabs = [["all", "Everything"], ["house", has ? "House" : "Tent"], ["tree", "Tree"], ["garden", "Garden"]].concat(has ? [["garage", "Garage"]] : [], [["me", mine ? "Me" : esc(u.name)], ["troph", "Trophy room"]]);
+    else pic = homeSVG(h, lv, u.av, u.pet, pstg, { okn, vb: sceneVB(v, has) }).replace(/<\/svg>$/, homeHits(h, has).replace(/data-hview/g, "data-pv") + "</svg>");
+    const tabs = [["all", "Everything"], ["house", has ? "House" : "Tent"], ["tree", "Tree"], ["garden", "Garden"]].concat(garLv(h) > 0 ? [["garage", "Garage"]] : [], [["me", mine ? "Me" : esc(u.name)], ["troph", "Trophy room"]]);
     const scene = `<div class="pfr${FRC[f] ? "" : " plain"}" style="${frameCss(f)}"><div class="phome">${pic}${v !== "troph" ? `<button type="button" class="ptroph" data-pv="troph" aria-label="Trophy room">${pi("cup")}<b>${nb}</b></button>` : ""}</div>
       <div class="pplate"><b>${v === "troph" ? "Trophy room" : mine ? (has ? "My home" : "My camp") : esc(u.name) + (has ? "’s home" : "’s camp")}</b>${FRC[f] ? `<span>${FRAMES[f].n} frame</span>` : ""}</div></div>
       <div class="tabs pviews">${tabs.map(([k, n]) => `<button type="button" class="tab${k === v ? " on" : ""}" data-pv="${k}">${n}</button>`).join("")}</div>
@@ -5145,7 +5190,7 @@ document.addEventListener("click", e => {
   if (pr && !t.closest("button")) profOpen(pr.dataset.prof, teamScreen);
 });
 // my own data in the shape of a ranking entry (for the trophy room in "My home")
-const myU = () => Object.assign({}, me ? payload() : { xp: st.xp, av: st.av, bdg: st.bdg });
+const myU = () => Object.assign({}, me ? payload() : { xp: st.xp, hx0: st.hx0, home: st.home, av: st.av, bdg: st.bdg });
 
 // ====================================================================================================
 // v50 · a small symbol for the topic at every word task
@@ -5194,7 +5239,7 @@ function townGroups() {
   return TOWN_PL.map(([k]) => [k, ok.filter(([, u]) => townPl(u) === k).sort((a, b) => String(a[1].name).localeCompare(String(b[1].name)) || (a[0] < b[0] ? -1 : 1)).map(x => x[0])]);
 }
 const townU = id => me && id === me.id ? Object.assign({}, (townData || {})[id] || {}, payload()) : (townData || {})[id];
-const townPic = u => { const xp = u.xp || 0, lv = lvOf(xp), h = homeOf(u.home), has = lv >= HOME_LV || !!h.key, okn = lj(u).okn || 0; return homeSVG(u.home || null, lv, u.av, u.pet, u.pet ? petStage(u.pet, okn) : 0, { okn, vb: sceneVB("house", has) }); };
+const townPic = u => { const xp = u.xp || 0, lv = lvOf(xp), h = homeU(u), has = hsStage(lv, h) > 0, okn = lj(u).okn || 0; return homeSVG(h, lv, u.av, u.pet, u.pet ? petStage(u.pet, okn) : 0, { okn, vb: sceneVB("house", has) }); };
 function townAddr(id) { for (const [k, ids] of townGroups()) { const i = ids.indexOf(id); if (i >= 0) return { k, n: i + 1, street: TOWN_PL.find(x => x[0] === k)[2] }; } return null; }
 async function townLoad(force) {
   const d = getDb(); if (!d) return !!townData;
@@ -5204,11 +5249,11 @@ async function townLoad(force) {
 async function townScreen() {
   if (ltBlock("town")) return; if (!me && !teacher) return joinScreen();
   mode = "town"; stopSpeed(); stopAuto(); offRank(); document.body.classList.remove("wide");
-  if (!townData) shell("Our town", `<p class="note center">The town is loading …</p>`);
+  if (!townData) shell(TOWN_NAME, `<p class="note center">The town is loading …</p>`);
   const ok = await townLoad(); if (mode !== "town") return;
-  if (!ok) { shell("Our town", `<p class="note center">The town is not reachable right now. It needs internet.</p>`); return; }
+  if (!ok) { shell(TOWN_NAME, `<p class="note center">The town is not reachable right now. It needs internet.</p>`); return; }
   const G = townGroups(), n = G.reduce((s, g) => s + g[1].length, 0);
-  shell("Our town", `${townSkyHtml()}<p class="note">${n} homes in three parts of the town. Where you live depends on the place you chose for your home. Tap a house to visit it, then walk on from door to door.</p>
+  shell(TOWN_NAME, `${townSkyHtml()}${townMap(G)}<p class="note">${n} homes in three parts of the town. Where you live depends on the place you chose for your home. Tap a house to visit it, then walk on from door to door.</p>
     ${G.map(([k, ids]) => { const P = TOWN_PL.find(x => x[0] === k);
       return `<div class="tdist td-${k}"><div class="thead2"><span class="tdi" style="background:${P[4]}"><svg viewBox="0 0 24 24" aria-hidden="true">${P[3]}</svg></span><b>${P[1]}</b><small>${P[2]} · ${ids.length} ${ids.length === 1 ? "home" : "homes"}</small></div>
         ${ids.length ? `<div class="tstreet"><div class="trow">${ids.map((id, i) => { const u = townU(id), mine = me && id === me.id;
@@ -5223,7 +5268,7 @@ async function townScreen() {
   if ("IntersectionObserver" in window) { townIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fill(e.target); townIO.unobserve(e.target); } }), { rootMargin: "200px" }); pics.forEach(p => townIO.observe(p)); }
   else pics.forEach(fill);
   const my = document.querySelector(".thouse.mine"); if (my && my.scrollIntoView) { try { my.parentNode.scrollLeft = Math.max(0, my.offsetLeft - 40); } catch (e) {} }
-  window.scrollTo(0, 0);
+  window.scrollTo(0, 0); townMapFit();
 }
 function townVisit(id) { const u = townU(id); if (!u) return; rankData = Object.assign({}, rankData, { [id]: u }); profileScreen(id, townScreen); }
 // the row "previous house · address · next house" on a profile that was opened from the town
@@ -5468,7 +5513,7 @@ function avTabs() {
 // ====================================================================================================
 // ---- home stages: tent → hut → cottage → family house → villa → mansion with pool ----
 const HS_LV = [0, 3, 8, 14, 21, 27], HS_NM = ["Tent", "Hut", "Cottage", "Family house", "Villa", "Mansion"];
-function hsStage(lv, h) { let s = 0; HS_LV.forEach((L, i) => { if (lv >= L) s = i; }); if (!s && h && h.key) s = 1; return s; }
+function hsStage0(lv, h) { let s = 0; HS_LV.forEach((L, i) => { if (lv >= L) s = i; }); if (!s && h && h.key) s = 1; return s; }
 const hsTf = s => { const k = [1, 0.7, 0.85, 1, 1, 1][s] || 1; return k === 1 ? "" : `translate(177 174) scale(${k}) translate(-177 -174)`; };
 function hsExtra(h, HS, where, sn) {
   const W = WALLC[h.wc] || WALLC[0], Rf = ROOFC[h.rc] || ROOFC[0], ln = shade(W, -0.4), o = [], tf = hsTf(HS);
@@ -5488,8 +5533,8 @@ function hsExtra(h, HS, where, sn) {
   }
   return o.join("");
 }
-function hsInfo(lv, h) {
-  const s = hsStage(lv, h), nx = HS_LV[s + 1];
+function hsInfo0(lv, h) {
+  const s = hsStage0(lv, h), nx = HS_LV[s + 1];
   return `<p class="note"><b>${HS_NM[s]}</b> · stage ${s + 1} of ${HS_NM.length}. ${nx != null ? `Next: ${HS_NM[s + 1].toLowerCase()} at level ${nx + 1} (${num(LVXP[nx])} XP).` : "You live in the biggest home there is."} Your home grows with your level.</p>
     <div class="hsline">${HS_NM.map((n, i) => `<span class="${i <= s ? "on" : ""}${i === s ? " now" : ""}">${n}</span>`).join("<i>›</i>")}</div>`;
 }
@@ -5521,7 +5566,7 @@ function petTwoRow() {
 // ---- shop groups ----
 var shopTab = "all";
 const SHOP_CAT = [["all", "Everything"], ["look", "Look"], ["gadget", "Gadgets"], ["pet", "Pets"], ["home", "Home"], ["car", "Cars"], ["fun", "Fun"]];
-const shopCat = it => ({ tp: "look", sh: "look", bg: "look", br: "look", av: "look", nc: "look", tagx: "look", gd: "gadget", pet: "pet", hat: "pet", sc: "pet", p2: "pet", hm: "home", key: "home", car: "car", joke: "fun", party: "fun" })[it.k] || "fun";
+const shopCat = it => ({ tp: "look", sh: "look", bg: "look", br: "look", av: "look", nc: "look", tagx: "look", gd: "gadget", pet: "pet", hat: "pet", sc: "pet", p2: "pet", hm: "home", key: "home", car: "car", ck: "car", joke: "fun", party: "fun" })[it.k] || "fun";
 const shopCatOk = it => shopTab === "all" || shopCat(it) === shopTab;
 function shopTabs() {
   const live = SHOP.filter(it => (shopLive(it) || owns(it.id)) && !(it.hide && it.hide()));
@@ -5800,6 +5845,436 @@ async function nameChangeGo() {
   nameSync(); toast(`<span><b>Sent to your teacher.</b><span>Until the OK you are ${esc(playerNo(me.id))}.</span></span>`); myProfile();
 }
 document.addEventListener("click", e => { const t = e.target && e.target.closest ? e.target.closest("[data-nmchg]") : null; if (t) nameChangeScreen(); });
+
+
+// ====================================================================================================
+// v58 · All homes start again as a tent · the garage must be earned · double garage · more cars, stickers, funny extras
+// ====================================================================================================
+// ---- the home grows with the XP collected since the restart (hx0 = the XP somebody had at the restart) ----
+var HS_XP = [0, 600, 5000, 25000, 80000, 200000];
+function hxpOf(u) { return !u || u.hx0 == null ? 0 : Math.max(0, (u.xp || 0) - Math.max(0, +u.hx0 || 0)); }
+function homeU(u) { return Object.assign(homeOf(u && u.home), { hxp: hxpOf(u) }); }
+function homeMe() { return Object.assign(homeOf(st.home), { hxp: hxpOf(st) }); }
+function hsStage(lv, h) { const x = (h && h.hxp) || 0; let s = 0; HS_XP.forEach((X, i) => { if (x >= X) s = i; }); return s; }
+function hsMerge(out, a, b) {
+  if (a.hx0 == null) out.hx0 = b.hx0 != null ? (+b.hx0 || 0) : (out.xp || 0);
+  else if (b.hx0 != null) out.hx0 = Math.min(+a.hx0 || 0, +b.hx0 || 0);
+}
+function hsRefund() { if ((st.own || {}).u_house && !(st.gf || {}).rfk) st.gf = Object.assign({}, st.gf || {}, { rfk: 250 }); }   // the old house key is paid back into the wallet
+function hsFix() {
+  try { const a = st.hx0, g = (st.gf || {}).rfk; if (st.hx0 == null) st.hx0 = st.xp || 0; hsRefund();
+    if (a !== st.hx0 || g !== (st.gf || {}).rfk) localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+}
+function hsNews() {
+  if (st.hsS === 1) return; const had = lvOf(st.xp || 0) >= HOME_LV || !!(st.home && st.home.key), key = !!(st.gf || {}).rfk;
+  st.hsS = 1; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  if (had && !calmOn()) toast(`<span><b>New start for every home</b><span>Everybody begins in a tent now. Collect XP and your home grows again. Your things stay yours.${key ? " Your house key is paid back: +250 XP in your wallet." : ""}</span></span>`);
+}
+function hsUp(s0) {
+  const h = homeMe(), s = hsStage(0, h); if (!(s > s0) || calmOn()) return;
+  const more = ["", "", " A garage comes with it.", "", " A double garage comes with it.", " With a pool."][s] || "";
+  setTimeout(() => { try { toast(`<span><b>Your home grew: ${HS_NM[s]}!</b><span>Look at it under My home.${more}</span></span>`); confetti(); } catch (e) {} }, 1400);
+}
+function hsNextTxt() { const h = homeMe(); return `Your first house comes after ${num(Math.max(0, HS_XP[1] - h.hxp))} more XP.`; }
+function hsBar(h) {
+  const s = hsStage(0, h), x = h.hxp || 0, nx = HS_XP[s + 1], pc = nx == null ? 100 : Math.max(2, Math.min(100, (x - HS_XP[s]) / (nx - HS_XP[s]) * 100));
+  return `<div class="hsbar"><i style="width:${pc.toFixed(1)}%"></i></div><div class="hsline">${HS_NM.map((n, i) => `<span class="${i <= s ? "on" : ""}${i === s ? " now" : ""}">${n}</span>`).join("<i>›</i>")}</div>`;
+}
+function hsInfo(lv, h) {
+  const s = hsStage(lv, h), x = h.hxp || 0, nx = HS_XP[s + 1];
+  return `<p class="note"><b>${HS_NM[s]}</b> · stage ${s + 1} of ${HS_NM.length}. ${nx != null ? `Next: ${HS_NM[s + 1].toLowerCase()} after ${num(nx - x)} more XP.` : "You live in the biggest home there is."} Your home grows with every XP you collect.</p>${hsBar(h)}`;
+}
+function hsTentNote(h) {
+  return `<p class="note"><b>Tent</b> · stage 1 of ${HS_NM.length}. Every home starts as a tent. Your first house, a hut, comes after ${num(Math.max(0, HS_XP[1] - (h.hxp || 0)))} more XP. Then it grows: cottage, family house, villa and a mansion with a pool.</p>${hsBar(h)}`;
+}
+HOMEDEF.car2 = -1;
+if (st.hx0 == null && !me) hsFix(); else hsRefund();
+setTimeout(() => { try { if (me || (st.xp || 0) > 0) hsNews(); } catch (e) {} }, 2500);
+
+// ---- garage: none in the tent, a carport can be bought for the hut, garage from the cottage, double garage from the villa ----
+function garLv(h, HS) { const s = HS == null ? hsStage(0, h) : HS; return s < 1 ? 0 : (s >= 4 || (h.g2 && s >= 3)) ? 2 : (s >= 2 || h.g1) ? 1 : 0; }
+function garSVG(h, HS, sn) {
+  const g = garLv(h, HS); if (!g) return "";
+  const W = shade(WALLC[h.wc] || WALLC[0], -0.08), Rf = ROOFC[h.rc] || ROOFC[0], c1 = h.car >= 0 && !!CARS[h.car], c2 = h.car2 >= 0 && !!CARS[h.car2];
+  const door = (x, w, open) => `<rect x="${x}" y="140" width="${w}" height="34" rx="2" fill="${open ? "#2A2E33" : "#B8BDC4"}"/>` + (open ? "" : [146, 152, 158, 164, 170].map(y => `<path d="M${x} ${y} h${w}" stroke="#9AA3AD" stroke-width="1"/>`).join(""));
+  if (g === 1 && HS < 2) return `<path d="M241 176 V139 M301 176 V132" stroke="#6B4A2F" stroke-width="4" stroke-linecap="round"/><path d="M232 141 L310 131 L310 136 L232 146 Z" fill="${Rf}"/><path d="M241 150 L252 144 M301 144 L290 138" stroke="#6B4A2F" stroke-width="2.4"/>${sn ? `<path d="M232 141 L310 131 L310 133 L232 143 Z" fill="#FFFFFF"/>` : ""}`;
+  if (g === 1) return `<rect x="234" y="128" width="72" height="46" fill="${W}"/><path d="M230 130 L270 112 L310 130 Z" fill="${Rf}"/>${door(242, 56, c1)}${sn ? `<path d="M230 130 L270 112 L310 130 L306 131 L270 116 L234 131 Z" fill="#FFFFFF"/>` : ""}`;
+  return `<rect x="222" y="128" width="98" height="46" fill="${W}"/><path d="M218 130 L271 108 L324 130 Z" fill="${Rf}"/>${door(226, 44, c1)}${door(273, 44, c2)}<path d="M271.5 140 v34" stroke="${shade(W, -0.3)}" stroke-width="1.5"/>${sn ? `<path d="M218 130 L271 108 L324 130 L319 131 L271 113 L223 131 Z" fill="#FFFFFF"/>` : ""}`;
+}
+function carOpt(h, s) { const x = s === 2 ? "2" : ""; return { w: h["cw" + x] | 0, t: h["ct" + x] | 0, s: h["cs" + x] | 0, r: h["cr" + x] | 0, x: h["cx" + x] | 0 }; }
+function garCars(h, HS) {
+  const g = garLv(h, HS); if (!g) return "";
+  if (g === 1) return h.car >= 0 && CARS[h.car] ? carSVG(h.car, h.cc, h.cp, 236, 150, 0.95, carOpt(h, 1)) : "";
+  const k = 0.62, y = 184.7 - 36.5 * k;
+  return (h.car >= 0 && CARS[h.car] ? carSVG(h.car, h.cc, h.cp, 224, y, k, carOpt(h, 1)) : "") + (h.car2 >= 0 && CARS[h.car2] ? carSVG(h.car2, h.cc2 | 0, h.cp2 | 0, 272, y, k, carOpt(h, 2)) : "");
+}
+function garCap(h) {
+  const g = garLv(h), a = h.car >= 0 && CARS[h.car] ? CARS[h.car][0] : "", b = g > 1 && h.car2 >= 0 && CARS[h.car2] ? CARS[h.car2][0] : "";
+  if (!g) return "No garage yet.";
+  if (a && b) return `${a} and ${b.toLowerCase()} in the double garage.`;
+  return a || b ? `${a || b} in the ${g > 1 ? "double garage" : hsStage(0, h) < 2 ? "carport" : "garage"}.` : `The ${g > 1 ? "double garage" : "garage"} is empty.`;
+}
+
+// ---- cars: more models, more colours and designs, stickers, rims, windows, things on the roof, funny extras ----
+CARS.push(["Estate car", 1800], ["Family van", 2200], ["Off-roader", 4000], ["Convertible", 5000], ["Muscle car", 6000], ["Vintage car", 8000], ["Limousine", 9000], ["Monster truck", 10000], ["Supercar", 16000]);
+CARC.push("#2EC4B6", "#9BE15D", "#E2B33C", "#FF4FA3", "#6B4A2F", "#14213D");
+CARP.push("Side stripe", "Zebra", "Dots", "Rainbow", "Lightning");
+var CARGN = ["Everyday cars", "Family cars", "Cool cars"], CARG1 = ["Everyday car", "Family car", "Cool car"];
+function carGrp(i) { return [0, 0, 1, 0, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2][i] || 0; }
+var CARSTK = ["No sticker", "Star", "Heart", "Lightning", "Smiley", "Number 10", "Flower", "Paw", "Rainbow", "10c"];
+var CARW = ["Standard", "Sport", "Gold", "Black", "White-wall", "Car colour"];
+var CART = [["Clear", "#BFE0F5"], ["Tinted", "#86A9C4"], ["Black", "#39424D"], ["Gold", "#E8C268"]];
+var CARR = [["Nothing", ""], ["Roof box", ""], ["Surfboard", ""], ["Rubber duck", "y_cfun"], ["Christmas tree", "y_cfun"], ["Pizza sign", "y_cfun"], ["Shark fin", "y_cfun"]];
+var CARX = [[1, "Spoiler", "y_tune"], [2, "Neon lights", "y_tune"], [4, "Rocket booster", "y_tune"], [8, "Antlers and red nose", "y_cfun"], [16, "Eyelashes", "y_cfun"], [32, "Moustache", "y_cfun"], [64, "Flag", "y_cfun"]];
+function carMeta(m) {
+  if (!carMeta.T) { const G = "#BFE0F5", D = "#1F1E1D"; carMeta.T = [
+    { b: "M4 30 L6 20 Q8 16 14 15 L22 6 Q24 4 28 4 L46 4 Q50 4 53 8 L60 15 L66 17 Q70 18 70 23 L70 30 Z", w: () => `<path d="M23 8 Q25 7 28 7 L36 7 L36 15 L17 15 Z M39 7 L46 7 Q49 7 51 10 L56 15 L39 15 Z" fill="${G}"/>`, wx: [17, 56], len: 74, roof: [27, 47, 4], tail: [8, 17], door: [38, 23] },
+    { b: "M2 30 L2 20 Q2 16 6 16 L24 16 L28 6 Q29 4 32 4 L44 4 Q47 4 48 7 L50 16 L72 16 Q74 16 74 19 L74 30 Z", w: () => `<path d="M30 7 L36 7 L36 15 L27 15 Z M39 7 L44 7 Q46 7 46 9 L47 15 L39 15 Z" fill="${G}"/>`, wx: [16, 60], len: 74, roof: [31, 45, 4], tail: [5, 16], door: [38, 23] },
+    { b: "M3 31 L3 17 Q3 13 7 12 L14 11 L20 3 Q22 1 26 1 L58 1 Q62 1 64 4 L68 11 L70 12 Q74 13 74 18 L74 31 Z", w: () => `<path d="M22 4 L36 4 L36 11 L16 11 Z M39 4 L56 4 Q60 4 62 7 L65 11 L39 11 Z" fill="${G}"/>`, wx: [17, 60], len: 74, roof: [26, 58, 1], tail: [6, 12.5], door: [38, 20] },
+    { b: "M4 30 L5 21 Q6 17 12 16 L20 8 Q24 5 30 5 L46 5 Q52 5 56 9 L63 16 Q70 17 71 22 L71 30 Z", w: () => `<path d="M22 10 Q26 8 30 8 L37 8 L37 15 L17 15 Z M40 8 L46 8 Q50 8 53 11 L57 15 L40 15 Z" fill="${G}"/><path d="M8 24 h8" stroke="#4FE08A" stroke-width="2"/>`, wx: [17, 58], len: 74, roof: [28, 48, 5], tail: [7, 17.5], door: [38, 22] },
+    { b: "M2 31 L2 8 Q2 2 8 2 L60 2 Q66 2 69 8 L73 18 Q74 20 74 23 L74 31 Z", w: () => `<path d="M8 6 L26 6 L26 14 L8 14 Z M30 6 L48 6 L48 14 L30 14 Z M52 6 L62 6 Q65 6 67 10 L69 16 L52 16 Z" fill="${G}"/>`, wx: [15, 59], len: 74, roof: [14, 56, 2], tail: [6, 2.4], door: [39, 23] },
+    { b: "M2 29 L3 22 Q4 18 10 17 L24 13 L32 7 Q35 6 40 6 L50 6 Q54 6 58 10 L64 15 L72 17 Q76 18 76 23 L76 29 Z", w: () => `<path d="M34 9 Q37 9 40 9 L44 9 L44 14 L28 14 Z M47 9 L50 9 Q53 9 56 12 L58 14 L47 14 Z" fill="${G}"/>`, wx: [16, 62], len: 76, roof: [36, 51, 6], tail: [5, 18.6], door: [40, 21] },
+    { b: "M0 28 L2 22 L14 20 L26 16 L30 10 L40 9 L44 15 L66 17 L74 17 L78 13 L80 13 L80 28 Z", w: Cd => `<path d="M31 12 L39 12 L41 16 L29 16 Z" fill="${G}"/><path d="M74 13 L80 13 L80 10 L72 10 Z" fill="${Cd}"/><text x="50" y="25" font-family="Arial, sans-serif" font-weight="900" font-size="8" fill="#FFFFFF">7</text>`, wx: [14, 64], len: 80, roof: null, tail: null, ant: [35, 9.6], door: [26, 23] },
+    // 7 estate car
+    { b: "M3 30 L3 16 Q3 10 9 9 L42 8 Q48 8 52 11 L60 17 L68 18 Q73 19 73 23 L73 30 Z", w: Cd => `<path d="M8 11.5 L22 11.2 L22 17 L8 17 Z M25 11.1 L38 10.8 L38 17 L25 17 Z M41 10.8 L44 10.8 Q47 10.8 50 13 L55 17 L41 17 Z" fill="${G}"/><path d="M10 7.8 H43" stroke="${Cd}" stroke-width="1.2" stroke-linecap="round"/>`, wx: [16, 59], len: 76, roof: [12, 42, 8], tail: [5, 9.2], door: [32, 23.5] },
+    // 8 family van
+    { b: "M3 31 L3 12 Q3 5 10 5 L48 5 Q54 5 58 9 L66 17 L71 19 Q75 20 75 24 L75 31 Z", w: Cd => `<path d="M8 9 L24 9 L24 17 L8 17 Z M27 9 L43 9 L43 17 L27 17 Z M46 9 L49 9 Q52 9 55 12 L60 17 L46 17 Z" fill="${G}"/><path d="M25.5 19 v10 M44.5 19 v10" stroke="${Cd}" stroke-width=".8"/><rect x="29" y="20" width="6" height="1.6" rx=".8" fill="${Cd}"/>`, wx: [16, 60], len: 78, roof: [12, 48, 5], tail: [6, 5.4], door: [36, 25] },
+    // 9 off-roader
+    { b: "M6 29 L6 14 L8 14 L8 4 Q8 2 10 2 L44 2 Q46 2 46.5 4 L49 14 L68 15 Q72 15 72 19 L72 29 Z", w: Cd => `<path d="M12 5 L26 5 L26 13 L12 13 Z M29 5 L43 5 L45.5 13 L29 13 Z" fill="${G}"/><circle cx="3.5" cy="17" r="5.5" fill="${D}"/><circle cx="3.5" cy="17" r="2" fill="#C9CED6"/><rect x="66" y="25" width="8" height="3" rx="1" fill="#5A6068"/><path d="M51 3 v11" stroke="${D}" stroke-width="1.6" stroke-linecap="round"/>`, wx: [19, 58], r: 7.5, wy: 29, len: 75, tx: 6, roof: [12, 42, 2], tail: null, door: [36, 21] },
+    // 10 convertible
+    { b: "M2 29 L3 21 Q4 17 10 17 L44 16 L66 17 Q76 18 76 23 L76 29 Z", w: () => `<path d="M48 16 L42 8 L44 7.6 L51 16 Z" fill="${G}"/><rect x="29" y="10.5" width="5" height="7" rx="2" fill="#3A2A22"/><rect x="21" y="11.5" width="5" height="6" rx="2" fill="#3A2A22"/><path d="M6 17.5 Q10 12.5 18 14 L20 17 Z" fill="#2A2E33"/>`, wx: [16, 61], len: 78, roof: null, tail: [5, 17.6], ant: [44, 8], door: [38, 23] },
+    // 11 muscle car
+    { b: "M2 29 L2 20 Q2 17 6 16 L16 15 L26 8 Q28 7 32 7 L42 7 Q45 7 47 9 L53 15 L70 16 Q77 17 77 22 L77 29 Z", w: Cd => `<path d="M27 10 Q29 9 32 9 L36 9 L36 15 L20 15 Z M39 9 L42 9 Q44 9 45 10.5 L49 15 L39 15 Z" fill="${G}"/><path d="M56 16 L58 13 L66 13 L67 16 Z" fill="${Cd}"/>`, wx: [15, 62], r: 7, wy: 29.5, len: 79, roof: [29, 43, 7], tail: [4, 16.4], door: [34, 22] },
+    // 12 vintage car
+    { b: "M4 29 L4 21 Q4 17 9 16 L20 15 L22 7 Q22.5 5 25 5 L42 5 Q44.5 5 45 7 L47 15 L60 15 Q64 15 65 18 L72 19 Q75 20 75 24 L75 29 Z", w: Cd => `<path d="M25 8 L33 8 L33 15 L23.5 15 Z M36 8 L42.5 8 L44 15 L36 15 Z" fill="${G}"/><path d="M6 30 Q7 19.5 16 19.5 Q25 19.5 26 30 M50 30 Q51 19.5 60 19.5 Q69 19.5 70 30" fill="none" stroke="${Cd}" stroke-width="2.4"/><rect x="26" y="27" width="24" height="2" fill="${D}"/><rect x="71.5" y="19" width="3" height="8" rx="1" fill="#C9CED6"/>`, wx: [16, 60], len: 78, roof: [25, 42, 5], tail: [6, 16.2], door: [38, 21] },
+    // 13 limousine
+    { b: "M1 29 L1 19 Q1 16 5 16 L12 15 L17 9 Q18 8 21 8 L58 8 Q61 8 63 10 L67 15 L75 16 Q79 17 79 21 L79 29 Z", w: () => `<path d="M19 10 L26 10 L26 15 L15.5 15 Z M28 10 L36 10 L36 15 L28 15 Z M38 10 L46 10 L46 15 L38 15 Z M48 10 L56 10 L56 15 L48 15 Z M58 10 Q60 10 61 11 L64.5 15 L58 15 Z" fill="${G}"/><path d="M1 22.5 H79" stroke="#E6E9EE" stroke-width=".9"/>`, wx: [13, 67], len: 81, tx: 0, roof: [22, 58, 8], tail: [3, 16.2], door: [40, 26] },
+    // 14 monster truck
+    { b: "M4 20 L4 11 Q4 8 8 8 L24 8 L28 1.5 Q29 0 32 0 L44 0 Q47 0 48 2 L50 8 L70 8 Q74 8 74 11 L74 20 Z", w: () => `<path d="M30 2.5 L36 2.5 L36 8 L27.5 8 Z M39 2.5 L44 2.5 Q46 2.5 46 4 L47 8 L39 8 Z" fill="${G}"/><path d="M17 20 V26 M61 20 V26 M9 20 L24 26 M69 20 L54 26" stroke="#5A6068" stroke-width="1.8" stroke-linecap="round"/>`, wx: [17, 61], r: 10, wy: 26.5, hy: 13, tx: 3, ty: 13, py: -9, len: 77, roof: [31, 45, 0], tail: [6, 8], door: [38, 14] },
+    // 15 supercar
+    { b: "M0 29 L1 23 Q2 20 8 19 L22 17 L34 9 Q36 8 40 8 L48 8 Q52 8 55 11 L62 17 L74 20 Q80 21 80 25 L80 29 Z", w: () => `<path d="M35 10.5 Q37 10 40 10 L47 10 Q50 10 52.5 12.5 L57 17 L27 17 Z" fill="${G}"/><path d="M21 21.5 L30 19.5 L30 25.5 L23 25.5 Z" fill="${D}"/><path d="M44 10 V17" stroke="${D}" stroke-width=".7" opacity=".5"/>`, wx: [14, 65], len: 82, hy: 23, tx: 0, roof: [37, 48, 8], tail: [3, 20.4], door: [44, 23] }
+  ]; }
+  return carMeta.T[m];
+}
+function carPat(pat, len, Cl) {
+  return [
+    "",
+    `<rect x="0" y="19" width="90" height="3" fill="#FFFFFF"/><rect x="0" y="23.5" width="90" height="1.6" fill="#FFFFFF"/>`,
+    `<rect x="0" y="22" width="90" height="12" fill="${Cl}"/>`,
+    `<path d="M${len} 17 L${len - 14} 19 L${len - 20} 17 L${len - 26} 21 L${len - 32} 18 L${len - 24} 25 L${len - 34} 27 L${len - 22} 29 L${len} 29 Z" fill="#F2A33A"/><path d="M${len} 20 L${len - 10} 21 L${len - 16} 24 L${len - 8} 27 L${len} 27 Z" fill="#F2C14E"/>`,
+    Array.from({ length: 22 }, (_, k) => `<rect x="${k * 4}" y="${20 + (k % 2) * 3}" width="4" height="3" fill="#FFFFFF"/><rect x="${k * 4}" y="${23 - (k % 2) * 3}" width="4" height="3" fill="#1F1E1D"/>`).join(""),
+    [10, 22, 34, 46, 58].map((sx, k) => `<path d="M${sx} ${21 + (k % 2) * 3} l1.2 2.4 2.6 .4 -1.9 1.8 .5 2.6 -2.4 -1.3 -2.4 1.3 .5 -2.6 -1.9 -1.8 2.6 -.4 z" fill="#FFFFFF"/>`).join(""),
+    `<rect x="0" y="19.5" width="90" height="4.6" fill="${Cl}"/><rect x="0" y="25" width="90" height="1.3" fill="#1F1E1D" opacity=".75"/>`,
+    Array.from({ length: 14 }, (_, k) => `<path d="M${k * 7 - 8} 36 l9 -26 h3.2 l-9 26 z" fill="#1F1E1D"/>`).join(""),
+    Array.from({ length: 36 }, (_, k) => `<circle cx="${(k % 12) * 7 + 3 + (Math.floor(k / 12) % 2) * 3.5}" cy="${18.5 + Math.floor(k / 12) * 5}" r="1.5" fill="#FFFFFF"/>`).join(""),
+    ["#E5484D", "#F2A33A", "#F2C14E", "#4FE08A", "#4AA3E0", "#7D5BC4"].map((c, k) => `<rect x="0" y="${17.5 + k * 1.7}" width="90" height="1.7" fill="${c}"/>`).join(""),
+    `<path d="M8 26 L28 19 L25 23 L48 18 L44 23 L${len - 8} 19.5 L46 27 L49 23.5 L24 28.5 L28 24.5 Z" fill="#FFD23A" stroke="#1F1E1D" stroke-width=".5"/>`
+  ][pat] || "";
+}
+function carStk(i) {
+  const D = "#1F1E1D";
+  return ["",
+    `<path d="M0 -4.2 L1.2 -1.4 L4.2 -1.2 L1.9 .7 L2.6 3.7 L0 2 L-2.6 3.7 L-1.9 .7 L-4.2 -1.2 L-1.2 -1.4 Z" fill="#F2C14E" stroke="#8A6508" stroke-width=".5"/>`,
+    `<path d="M0 3.7 C-5.2 0 -4.2 -4.2 -1.9 -3.8 C-.8 -3.6 0 -2.7 0 -2 C0 -2.7 .8 -3.6 1.9 -3.8 C4.2 -4.2 5.2 0 0 3.7 Z" fill="#E5484D" stroke="#FFFFFF" stroke-width=".6"/>`,
+    `<path d="M1.2 -4.6 L-3 .5 L-.4 .5 L-1.3 4.6 L3 -1 L.4 -1 Z" fill="#FFD23A" stroke="${D}" stroke-width=".5"/>`,
+    `<circle r="3.9" fill="#FFD23A" stroke="${D}" stroke-width=".5"/><circle cx="-1.4" cy="-1" r=".6" fill="${D}"/><circle cx="1.4" cy="-1" r=".6" fill="${D}"/><path d="M-2 .9 Q0 3 2 .9" fill="none" stroke="${D}" stroke-width=".6" stroke-linecap="round"/>`,
+    `<circle r="4.1" fill="#FFFFFF" stroke="${D}" stroke-width=".6"/><text y="1.9" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="5.2" fill="${D}">10</text>`,
+    [0, 1, 2, 3, 4].map(k => `<circle cx="${(Math.sin(k * 1.2566) * 2.5).toFixed(2)}" cy="${(-Math.cos(k * 1.2566) * 2.5).toFixed(2)}" r="1.7" fill="#FF8FC0" stroke="#FFFFFF" stroke-width=".3"/>`).join("") + `<circle r="1.4" fill="#F2C14E"/>`,
+    `<ellipse cy="1.4" rx="2.4" ry="2" fill="#FFFFFF" stroke="${D}" stroke-width=".5"/>` + [[-2.8, -1], [-1, -2.8], [1, -2.8], [2.8, -1]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1" fill="#FFFFFF" stroke="${D}" stroke-width=".5"/>`).join(""),
+    `<path d="M-4.2 2.5 A4.2 4.2 0 0 1 4.2 2.5" fill="none" stroke="#E5484D" stroke-width="1.2"/><path d="M-3 2.5 A3 3 0 0 1 3 2.5" fill="none" stroke="#F2C14E" stroke-width="1.2"/><path d="M-1.8 2.5 A1.8 1.8 0 0 1 1.8 2.5" fill="none" stroke="#4AA3E0" stroke-width="1.2"/>`,
+    `<rect x="-5.2" y="-2.8" width="10.4" height="5.6" rx="1.4" fill="#FFFFFF" stroke="${D}" stroke-width=".5"/><text y="1.6" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="4.4" fill="#C8453A">10c</text>`
+  ][i] || "";
+}
+function carWheel(cx, cy, r, w, Cl, Cd) {
+  const D = "#1F1E1D", sp = (c, n = 5) => Array.from({ length: n }, (_, k) => { const a = k * 6.2832 / n - 1.5708; return `<path d="M${cx} ${cy} L${(cx + Math.cos(a) * r * 0.58).toFixed(2)} ${(cy + Math.sin(a) * r * 0.58).toFixed(2)}" stroke="${c}" stroke-width="${(r * 0.17).toFixed(2)}" stroke-linecap="round"/>`; }).join("");
+  const t = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${D}"/>`, rim = (k, c) => `<circle cx="${cx}" cy="${cy}" r="${(r * k).toFixed(2)}" fill="${c}"/>`, hub = c => `<circle cx="${cx}" cy="${cy}" r="${(r * 0.16).toFixed(2)}" fill="${c}"/>`;
+  if (w === 1) return t + rim(0.62, "#E6E9EE") + sp("#5A6068") + hub("#5A6068");
+  if (w === 2) return t + rim(0.62, "#E2B33C") + sp("#8A6508") + hub("#FFF3C4");
+  if (w === 3) return t + `<circle cx="${cx}" cy="${cy}" r="${(r * 0.6).toFixed(2)}" fill="#3A3F4A" stroke="#8A939B" stroke-width=".7"/>` + sp("#8A939B", 6) + hub("#E5484D");
+  if (w === 4) return t + rim(0.8, "#FFFFFF") + rim(0.6, D) + rim(0.4, "#C9CED6");
+  if (w === 5) return t + rim(0.62, Cl) + sp(Cd) + hub("#FFFFFF");
+  return t + rim(0.46, "#C9CED6");
+}
+function carRoof(i, M, Cd) {
+  if (!M.roof || !i) return ""; const c = (M.roof[0] + M.roof[1]) / 2, y = M.roof[2], bar = `<path d="M${c - 7} ${y - 1.4} v1.6 M${c + 7} ${y - 1.4} v1.6" stroke="#3A3F4A" stroke-width="1.3"/>`;
+  if (i === 1) return bar + `<rect x="${c - 11}" y="${y - 6.2}" width="22" height="4.8" rx="2.4" fill="#2A2E33"/><path d="M${c - 8} ${y - 4.6} h16" stroke="#5A6068" stroke-width=".7"/>`;
+  if (i === 2) return bar + `<ellipse cx="${c - 1}" cy="${y - 3}" rx="15" ry="1.9" fill="#F2C14E" stroke="#B88A12" stroke-width=".4"/><path d="M${c - 13} ${y - 3} h24" stroke="#E5484D" stroke-width=".9"/><path d="M${c - 14} ${y - 1.4} l-2 2.2 l3.4 -.9 z" fill="#3A3F4A"/>`;
+  if (i === 3) return `<ellipse cx="${c}" cy="${y - 3.4}" rx="5.6" ry="3.6" fill="#FFD23A"/><path d="M${c - 5} ${y - 4.5} l-3 -2.5 l3.6 .3 z" fill="#FFD23A"/><circle cx="${c + 4}" cy="${y - 8.4}" r="3" fill="#FFD23A"/><path d="M${c + 6.4} ${y - 8.8} l3.2 .9 l-3.2 .9 z" fill="#E8792B"/><circle cx="${c + 4.8}" cy="${y - 9.1}" r=".6" fill="#1F1E1D"/><path d="M${c - 2.5} ${y - 3.6} q2.5 2 5 0" fill="none" stroke="#E2B33C" stroke-width=".8"/>`;
+  if (i === 4) return bar + `<path d="M${c + 14} ${y - 4} L${c - 11} ${y - 8.6} L${c - 8} ${y - 4} L${c - 11} ${y + .4} Z" fill="#2E7D4F"/><path d="M${c + 6} ${y - 5.5} L${c - 4} ${y - 4} L${c + 6} ${y - 2.6}" fill="none" stroke="#1E5B38" stroke-width=".8"/><rect x="${c + 13}" y="${y - 4.8}" width="4.2" height="1.6" fill="#6B4A2F"/><path d="M${c - 5} ${y - 7.6} V${y} M${c + 5} ${y - 5.8} V${y}" stroke="#E5484D" stroke-width=".7"/>`;
+  if (i === 5) return `<path d="M${c - 6} ${y} L${c - 4.5} ${y - 7.5} L${c + 4.5} ${y - 7.5} L${c + 6} ${y} Z" fill="#C8453A"/><path d="M${c - 3.2} ${y - 1.4} L${c} ${y - 6.4} L${c + 3.2} ${y - 1.4} Z" fill="#F2C14E"/><circle cx="${c - .8}" cy="${y - 3}" r=".7" fill="#C8453A"/><circle cx="${c + 1}" cy="${y - 2.2}" r=".6" fill="#C8453A"/>`;
+  if (i === 6) return `<path d="M${c - 6} ${y + .3} L${c + 1} ${y - 9.5} Q${c + 4} ${y - 4} ${c + 6.5} ${y + .3} Z" fill="#7C8A96" stroke="#5A6672" stroke-width=".5"/>`;
+  return "";
+}
+function carSVG(m, col, pat, x = 0, y = 0, sc = 1, O) {
+  const M = carMeta(m); if (!M) return ""; O = O || {};
+  const C = CARC[col] || CARC[0], Cd = shade(C, -0.3), Cl = shade(C, 0.35), len = M.len, r = M.r || 6.5, wy = M.wy || 30, hy = M.hy || 22, tx = M.tx == null ? 1 : M.tx, ty = M.ty || 24, gy = wy + r, X = O.x | 0;
+  const id = "cb" + [m, col, pat, Math.round(x), Math.round(y), O.t | 0].join("_"), B = M.b, hx = len - (m < 7 ? 3 : 4);
+  const P = carPat(pat | 0, len, Cl), W = M.w(Cd).replace(/#BFE0F5/g, (CART[O.t | 0] || CART[0])[1]), o = [];
+  if (X & 2) o.push(`<ellipse cx="${len / 2}" cy="${gy - 1}" rx="${len / 2 - 2}" ry="3" fill="${["#35D0FF", "#FF4FA3", "#B4FF3A"][(col | 0) % 3]}" opacity=".9" class="hbl"/>`);
+  else o.push(`<ellipse cx="${len / 2}" cy="${gy - 3.5}" rx="${len / 2}" ry="2.5" fill="rgba(0,0,0,.25)"/>`);
+  if (X & 4) o.push(`<path d="M${tx + 1} ${ty - 5.5} L${tx - 13} ${ty - 3} L${tx + 1} ${ty - .5} Z" fill="#F2A33A" class="hfl"/><path d="M${tx + 1} ${ty - 4.4} L${tx - 7} ${ty - 3} L${tx + 1} ${ty - 1.6} Z" fill="#FFE08A" class="hfl" style="animation-delay:.2s"/><rect x="${tx - 2}" y="${ty - 6.4}" width="7" height="6.8" rx="1.6" fill="#8A939B" stroke="#5A6068" stroke-width=".5"/>`);
+  if ((X & 64) && (M.tail || M.roof || M.ant)) { const a = M.tail || (M.roof ? [M.roof[0] + 2, M.roof[2]] : M.ant); o.push(`<path d="M${a[0] + 3} ${a[1]} L${a[0] + 1} ${a[1] - 14}" stroke="#3A3F4A" stroke-width=".8" stroke-linecap="round"/><path d="M${a[0] + 1} ${a[1] - 14} l-8 1.6 l6.6 2.6 z" fill="#E5484D" stroke="#FFFFFF" stroke-width=".3"/>`); }
+  o.push(`<path d="${B}" fill="${C}"/><g clip-path="url(#${id})"><g${M.py ? ` transform="translate(0 ${M.py})"` : ""}>${P}</g></g>${W}<path d="${B}" fill="none" stroke="${Cd}" stroke-width="1"/>`);
+  if (O.s) o.push(`<g transform="translate(${M.door[0]} ${M.door[1]})">${carStk(O.s)}</g>`);
+  o.push(`<circle cx="${hx}" cy="${hy}" r="2" fill="#FFF3C4"/><rect x="${tx}" y="${ty}" width="3" height="2.5" rx="1" fill="#E5484D"/>`);
+  if (X & 16) o.push(`<path d="M${hx - 1.8} ${hy - 1.6} l-1.4 -3 M${hx - .2} ${hy - 2.2} l0 -3.4 M${hx + 1.4} ${hy - 1.8} l1.5 -3" stroke="#1F1E1D" stroke-width=".9" stroke-linecap="round"/>`);
+  if (X & 32) o.push(`<path d="M${hx - 6} ${hy + 4.6} Q${hx - 4} ${hy + 1.6} ${hx - .5} ${hy + 3.4} Q${hx + 2.5} ${hy + 1.6} ${hx + 4.5} ${hy + 4.6} Q${hx + 2} ${hy + 6.4} ${hx - .5} ${hy + 5} Q${hx - 3.5} ${hy + 6.6} ${hx - 6} ${hy + 4.6} Z" fill="#3A2A22"/>`);
+  if (X & 8) { const a = M.roof ? [M.roof[1] - 4, M.roof[2]] : (M.ant || [len / 2, 12]); o.push(`<path d="M${a[0]} ${a[1]} l-1.5 -7 M${a[0] - .7} ${a[1] - 3.4} l-3.4 -2 M${a[0] - 1.2} ${a[1] - 5.6} l2.6 -2.2 M${a[0] + 5} ${a[1]} l1.5 -7 M${a[0] + 5.7} ${a[1] - 3.4} l3.4 -2 M${a[0] + 6.2} ${a[1] - 5.6} l-2.6 -2.2" fill="none" stroke="#8A5A3B" stroke-width="1.3" stroke-linecap="round"/><circle cx="${len - 1}" cy="${hy + 2.6}" r="2.6" fill="#E5484D" class="hbl"/><circle cx="${len - 1.8}" cy="${hy + 1.8}" r=".8" fill="#FFFFFF" opacity=".7"/>`); }
+  if ((X & 1) && M.tail) { const a = M.tail; o.push(`<path d="M${a[0] + .5} ${a[1] - 3.6} V${a[1]} M${a[0] + 6} ${a[1] - 3.6} V${a[1]}" stroke="${Cd}" stroke-width="1.3"/><path d="M${a[0] - 3} ${a[1] - 5.8} h12.5 l1 2.2 h-13.5 z" fill="${Cd}"/><path d="M${a[0] - 3} ${a[1] - 5.8} v-1.6 h1.6 v1.6 z" fill="${Cd}"/>`); }
+  o.push(carRoof(O.r | 0, M, Cd));
+  o.push(M.wx.map(cx => carWheel(cx, wy, r, O.w | 0, Cl, Cd)).join(""));
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><defs><clipPath id="${id}"><path d="${B}"/></clipPath></defs>${o.join("")}</g>`;
+}
+// shop: new cars, garages and two kits. Cars need a garage.
+SHOP.push(...CARS.map((c, i) => ({ id: "car" + i, k: "car", v: i, n: c[0], p: c[1] })).slice(7));
+SHOP.filter(it => it.k === "car").forEach(it => { it.g = CARG1[carGrp(it.v)]; it.lock = () => garLv(homeMe()) < 1 ? "You need a garage first" : ""; });
+SHOP.push(
+  { id: "y_gar1", k: "hm", v: "g1", n: "Carport for your hut: room for one car", p: 1200, hide: () => hsStage(0, homeMe()) >= 2 && !(st.own || {}).y_gar1, lock: () => hsStage(0, homeMe()) < 1 ? "You need a house first" : "",
+    pic: () => `<svg viewBox="222 122 96 66" class="cl"><rect x="222" y="174" width="96" height="14" fill="#3F6B3A"/>${garSVG({ g1: 1, car: -1, wc: 0, rc: 0 }, 1, 0)}${carSVG(0, 0, 0, 236, 150, 0.95)}</svg>` },
+  { id: "y_gar2", k: "hm", v: "g2", n: "Double garage: room for two cars", p: 5000, hide: () => hsStage(0, homeMe()) >= 4 && !(st.own || {}).y_gar2, lock: () => hsStage(0, homeMe()) < 3 ? "From the family house" : "",
+    pic: () => `<svg viewBox="214 104 108 84" class="cl"><rect x="214" y="174" width="108" height="14" fill="#3F6B3A"/>${garSVG({ car: 0, car2: 5, wc: 0, rc: 0 }, 4, 0)}${garCars({ car: 0, cc: 1, cp: 0, car2: 5, cc2: 0, cp2: 1 }, 4)}</svg>` },
+  { id: "y_tune", k: "ck", v: "tune", n: "Tuning kit for your cars: spoiler, neon lights, rocket booster", p: 1500, lock: () => garLv(homeMe()) < 1 ? "You need a garage first" : "",
+    pic: () => `<svg viewBox="-16 -4 100 46" class="cl">${carSVG(5, 0, 1, 0, 0, 1, { x: 7, w: 1 })}</svg>` },
+  { id: "y_cfun", k: "ck", v: "fun", n: "Fun kit for your cars: rubber duck, antlers, eyelashes, moustache, flag", p: 1200, lock: () => garLv(homeMe()) < 1 ? "You need a garage first" : "",
+    pic: () => `<svg viewBox="-6 -12 92 52" class="cl">${carSVG(0, 2, 0, 0, 0, 1, { r: 3, x: 56 })}</svg>` });
+function shopLock(it) { try { return (!owns(it.id) && it.lock && it.lock()) || ""; } catch (e) { return ""; } }
+
+// ---- the garage tab under My home ----
+var gSlot = 1;
+function garTab(h) {
+  const HS = hsStage(0, h), g = garLv(h, HS), x = h.hxp || 0;
+  if (!g) return `<p class="note"><b>No garage yet.</b> A garage comes with the cottage, after ${num(Math.max(0, HS_XP[2] - x))} more XP. You want room for a car sooner? Buy a carport for your hut.</p><div class="row"><button class="btn small" type="button" data-shop="y_gar1">Carport in the XP shop</button></div>`;
+  if (g < 2) gSlot = 1;
+  const sf = gSlot === 2 ? "2" : "", k = n => n + sf, cur = h[k("car")] == null ? -1 : h[k("car")], other = g > 1 ? h[gSlot === 2 ? "car" : "car2"] : -1;
+  const mine = SHOP.filter(it => it.k === "car" && owns(it.id) && CARS[it.v]), O = carOpt(h, gSlot), cc = h[k("cc")] | 0, cp = h[k("cp")] | 0, M = cur >= 0 ? carMeta(cur) : null;
+  const VB = "-15 -13 102 52", pre = (m, c, p, o) => `<svg viewBox="${VB}" class="cl">${carSVG(m, c, p, 0, 0, 1, o)}</svg>`;
+  const opt = (key, val, on, inner, small) => `<button type="button" class="avopt cl2${on ? " on" : ""}" data-hk="${k(key)}" data-hv="${val}">${inner}<small>${esc(small)}</small></button>`;
+  const txt = (key, val, on, label) => `<button type="button" class="avopt txt${on ? " on" : ""}" data-hk="${k(key)}" data-hv="${val}">${esc(label)}</button>`;
+  const kit = id => `<div class="row"><button class="btn small" type="button" data-shop="${id}">${id === "y_tune" ? "Tuning kit" : "Fun kit"} in the XP shop</button></div>`;
+  const o = [];
+  if (g > 1) o.push(`<div class="tabs gslots">${[1, 2].map(s => `<button type="button" class="tab${gSlot === s ? " on" : ""}" data-gslot="${s}">Parking space ${s}</button>`).join("")}</div>`);
+  else o.push(`<p class="note">${HS < 2 ? "Your carport has room for one car. A real garage comes with the cottage." : HS < 3 ? "Your garage has room for one car. A double garage comes with the villa." : "Your garage has room for one car. A double garage comes with the villa. You can also buy it now."}</p>${HS === 3 ? `<div class="row"><button class="btn small" type="button" data-shop="y_gar2">Double garage in the XP shop</button></div>` : ""}`);
+  if (!mine.length) o.push(`<p class="note">No car yet. Cars are in the XP shop.</p>`);
+  else {
+    o.push(`<div class="avsec">${g > 1 ? "Car on parking space " + gSlot : "Your car"}</div><div class="avrow">${txt("car", -1, cur < 0, "No car")}</div>`);
+    CARGN.forEach((gn, gi) => { const L = mine.filter(it => carGrp(it.v) === gi && it.v !== other); if (L.length) o.push(`<div class="avsec sub">${gn}</div><div class="avrow">${L.map(it => opt("car", it.v, cur === it.v, pre(it.v, cc, 0, null), CARS[it.v][0])).join("")}</div>`); });
+  }
+  if (M && owns("car" + cur)) {
+    o.push(`<div class="avsec">Colour</div><div class="avrow">${CARC.map((c, i) => `<button type="button" class="avopt${cc === i ? " on" : ""}" data-hk="${k("cc")}" data-hv="${i}" aria-label="Colour ${i + 1}"><span class="sw" style="background:${c}"></span></button>`).join("")}</div>`);
+    o.push(`<div class="avsec">Stripes and designs</div><div class="avrow">${CARP.map((n, i) => opt("cp", i, cp === i, pre(cur, cc, i, null), n)).join("")}</div>`);
+    o.push(`<div class="avsec">Sticker on the door</div><div class="avrow">${CARSTK.map((n, i) => opt("cs", i, O.s === i, `<svg viewBox="-7 -7 14 14" class="cl stk">${i ? carStk(i) : `<path d="M-3 -3 L3 3 M3 -3 L-3 3" stroke="#9AA3AD" stroke-width="1"/>`}</svg>`, n)).join("")}</div>`);
+    o.push(`<div class="avsec">Rims</div><div class="avrow">${CARW.map((n, i) => opt("cw", i, O.w === i, `<svg viewBox="-9 -9 18 18" class="cl stk">${carWheel(0, 0, 8, i, shade(CARC[cc] || CARC[0], 0.35), shade(CARC[cc] || CARC[0], -0.3))}</svg>`, n)).join("")}</div>`);
+    o.push(`<div class="avsec">Windows</div><div class="avrow">${CART.map((t, i) => txt("ct", i, O.t === i, t[0])).join("")}</div>`);
+    if (M.roof) { const fun = owns("y_cfun"); o.push(`<div class="avsec">On the roof</div><div class="avrow">${CARR.filter(r => !r[1] || fun).map(r => { const i = CARR.indexOf(r); return opt("cr", i, O.r === i, pre(cur, cc, cp, { r: i }), r[0]); }).join("")}</div>${fun ? "" : `<p class="note">A rubber duck, a Christmas tree, a pizza sign or a shark fin for the roof are in the fun kit.</p>`}`); }
+    [["y_tune", "Tuning"], ["y_cfun", "Funny extras"]].forEach(([id, name]) => { const L = CARX.filter(e => e[2] === id && (e[0] !== 1 || M.tail));
+      o.push(`<div class="avsec">${name}</div>` + (owns(id) ? `<div class="avrow">${L.map(e => opt("cx", O.x ^ e[0], !!(O.x & e[0]), pre(cur, cc, cp, { x: e[0], r: 0 }), e[1] + ((O.x & e[0]) ? ": on" : ": off"))).join("")}</div>` : `<p class="note">${id === "y_tune" ? "Spoiler, neon lights and a rocket booster" : "Antlers with a red nose, eyelashes, a moustache and a flag"} are in the ${id === "y_tune" ? "tuning" : "fun"} kit. One kit is for all your cars.</p>${kit(id)}`)); });
+  }
+  o.push(`<div class="row"><button class="btn" type="button" data-shop="car0">Cars in the XP shop</button></div>`);
+  return o.join("");
+}
+function garBind() {
+  document.querySelectorAll("[data-gslot]").forEach(b => b.addEventListener("click", () => { gSlot = +b.dataset.gslot === 2 ? 2 : 1; const y = window.scrollY; homeScreen(); window.scrollTo(0, y); }));
+}
+
+// ---- 10c Ville: the whole town from above, drawn at an angle, street by street ----
+var TOWN_NAME = "10c Ville";
+function townMap(G) {
+  try {
+    const SK = skyNow("country"), snow = holOn(), dm = c => SK.dim(c), night = !SK.day, TW = 80, TH = 40, K = 1.25, BP = 3.6;
+    let best = null;
+    for (let LM = 4; LM <= 8; LM++) { const B = [];
+      G.forEach(([k, ids]) => { const n = Math.max(1, Math.ceil(ids.length / (2 * LM))), per = Math.max(2, Math.ceil(ids.length / n / 2) * 2); for (let b = 0; b < n; b++) B.push([k, ids.slice(b * per, (b + 1) * per), b * per]); });
+      const L = Math.max(3, ...B.map(x => Math.ceil(x[1].length / 2))), sz = L + 3 + B.length * BP; if (!best || sz < best.sz) best = { B, L, sz }; }
+    const B = best.B, GX = best.L + 3, GY = B.length * BP, ox = GY * TW / 2 + 12, oy = 74, Wd = (GX + GY) * TW / 2 + 24, Hh = oy + (GX + GY) * TH / 2 + 24;
+    const P = (gx, gy, z = 0) => [ox + (gx - gy) * TW / 2, oy + (gx + gy) * TH / 2 - z * K];
+    const pts = a => a.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+    const poly = (a, fill, extra = "") => `<polygon points="${pts(a)}" fill="${fill}"${extra}/>`;
+    const quad = (x0, y0, x1, y1, fill, z = 0, extra = "") => poly([P(x0, y0, z), P(x1, y0, z), P(x1, y1, z), P(x0, y1, z)], fill, extra);
+    const box = (x0, y0, x1, y1, z0, z1, c, top) => poly([P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)], shade(c, -0.1)) + poly([P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)], shade(c, -0.26)) + quad(x0, y0, x1, y1, top || c, z1);
+    const GR = dm(snow ? "#E6EFF6" : "#9CCB7A"), DC = { city: dm(snow ? "#D5DCE5" : "#C6CCD6"), country: dm(snow ? "#F1F6FA" : "#BFDD8E"), forest: dm(snow ? "#D6E6DF" : "#84B783") }, RD = dm(snow ? "#8E96A1" : "#727A85");
+    const o = [], items = [], labs = [], win = night ? "#F7D98A" : "#CFE6F5"; let mx = Wd / 2, my = Hh / 2;
+    o.push(`<defs><linearGradient id="tvsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SK.c[0]}"/><stop offset="1" stop-color="${SK.c[1]}"/></linearGradient></defs><rect width="${Wd.toFixed(0)}" height="${Hh.toFixed(0)}" fill="url(#tvsky)"/>`);
+    o.push(poly([P(0, GY), P(GX, GY), P(GX, GY, -12), P(0, GY, -12)], dm("#8A6A4A")) + poly([P(GX, 0), P(GX, GY), P(GX, GY, -12), P(GX, 0, -12)], dm("#6E5238")) + quad(0, 0, GX, GY, GR));
+    B.forEach(([k], bi) => { o.push(quad(0, bi * BP, GX, bi * BP + 3, DC[k] || GR)); });
+    o.push(quad(1, 0, 2, GY - 0.6, RD));
+    B.forEach(([k, ids, off], bi) => { const b0 = bi * BP, nm = (TOWN_PL.find(x => x[0] === k) || [])[2] || "";
+      o.push(quad(2, b0 + 1, GX, b0 + 2, RD));
+      for (let x = 2.2; x < GX - 0.3; x += 0.5) { const a = P(x, b0 + 1.5), b = P(x + 0.25, b0 + 1.5); o.push(`<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="#FFFFFF" stroke-width="1.4" opacity=".75"/>`); }
+      const t = P(2.2, b0 + 1.9); o.push(`<text transform="matrix(.894 .447 -.894 .447 ${t[0].toFixed(1)} ${t[1].toFixed(1)})" font-family="Arial, sans-serif" font-weight="900" font-size="11.5" letter-spacing="1.4" fill="#FFFFFF" opacity=".9">${esc(nm.toUpperCase())}</text>`);
+      // trees and bushes in the green strip in front of the street and at the edge
+      for (let x = 0; x < GX - 0.5; x += 1) { const r = hsh(k + bi + "t" + x) % 5; if (r < 3) items.push({ d: x + 0.5 + b0 + 3.3, s: townTree(P(x + 0.3 + r * 0.15, b0 + 3.3), k === "forest" || r === 0, snow, dm) }); }
+      [0, 2].forEach(r => items.push({ d: 0.5 + b0 + r + 0.5, s: townTree(P(0.5, b0 + r + 0.5), k !== "city", snow, dm) }));
+      if (k === "city") [2.02, GX - 1.02].forEach(x => { const a = P(x, b0 + 0.98), c = P(x, b0 + 0.98, 15); items.push({ d: x + b0 + 0.99, s: `<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${c[0].toFixed(1)} ${c[1].toFixed(1)}" stroke="#3A3F4A" stroke-width="1.6"/><circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="2.6" fill="${night ? "#FFE7A3" : "#E6E9EE"}"/>${night ? `<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="8" fill="#FFE7A3" opacity=".25"/>` : ""}` }); });
+      ids.forEach((id, i) => { const u = townU(id); if (!u) return; const gx = 2 + (i >> 1), gy = b0 + (i % 2 ? 2 : 0), mine = !!(me && id === me.id), c = P(gx + 0.5, gy + 0.5);
+        if (mine) { mx = c[0]; my = c[1]; }
+        items.push({ d: gx + gy + 1, s: townHouse(u, id, gx, gy, mine, { P, poly, quad, box, dm, snow, win, labs }) }); });
+    });
+    for (let y = 0.2; y < GY - 0.9; y += 0.5) { const a = P(1.5, y), b = P(1.5, y + 0.25); o.push(`<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="#FFFFFF" stroke-width="1.4" opacity=".75"/>`); }
+    items.sort((a, b) => a.d - b.d); o.push(items.map(x => x.s).join("") + labs.join(""));
+    o.push(`<text x="14" y="28" font-family="inherit" font-weight="900" font-size="22" fill="#FFFFFF" stroke="rgba(0,0,0,.35)" stroke-width="3" paint-order="stroke">${TOWN_NAME}</text>`);
+    return `<div class="tvwrap" id="tvWrap" data-mx="${mx.toFixed(0)}" data-my="${my.toFixed(0)}"><svg class="tvmap" viewBox="0 0 ${Wd.toFixed(0)} ${Hh.toFixed(0)}" width="${Wd.toFixed(0)}" height="${Hh.toFixed(0)}" role="img" aria-label="Map of ${TOWN_NAME}">${o.join("")}</svg></div><p class="note tvhint">Swipe over the map to see the whole town. Tap a house to visit it.</p>`;
+  } catch (e) { return ""; }
+}
+function townTree(p, fir, snow, dm) {
+  const x = p[0].toFixed(1), y = p[1], g = dm(fir ? "#2E6B4A" : "#4F9A4A"), g2 = dm(fir ? "#245A3D" : "#3F8440");
+  if (fir) return `<ellipse cx="${x}" cy="${y.toFixed(1)}" rx="7" ry="3" fill="rgba(0,0,0,.15)"/><rect x="${(p[0] - 1.2).toFixed(1)}" y="${(y - 5).toFixed(1)}" width="2.4" height="5" fill="#6B4A2F"/><path d="M${(p[0] - 8).toFixed(1)} ${(y - 4).toFixed(1)} L${x} ${(y - 19).toFixed(1)} L${(p[0] + 8).toFixed(1)} ${(y - 4).toFixed(1)} Z" fill="${g2}"/><path d="M${(p[0] - 6).toFixed(1)} ${(y - 12).toFixed(1)} L${x} ${(y - 26).toFixed(1)} L${(p[0] + 6).toFixed(1)} ${(y - 12).toFixed(1)} Z" fill="${g}"/>${snow ? `<path d="M${(p[0] - 2.6).toFixed(1)} ${(y - 20).toFixed(1)} L${x} ${(y - 26).toFixed(1)} L${(p[0] + 2.6).toFixed(1)} ${(y - 20).toFixed(1)} Z" fill="#FFFFFF"/>` : ""}`;
+  return `<ellipse cx="${x}" cy="${y.toFixed(1)}" rx="7" ry="3" fill="rgba(0,0,0,.15)"/><rect x="${(p[0] - 1.2).toFixed(1)}" y="${(y - 8).toFixed(1)}" width="2.4" height="8" fill="#6B4A2F"/><circle cx="${x}" cy="${(y - 13).toFixed(1)}" r="8" fill="${g2}"/><circle cx="${(p[0] - 2).toFixed(1)}" cy="${(y - 15).toFixed(1)}" r="5.5" fill="${g}"/>${snow ? `<path d="M${(p[0] - 6).toFixed(1)} ${(y - 17).toFixed(1)} Q${x} ${(y - 25).toFixed(1)} ${(p[0] + 6).toFixed(1)} ${(y - 17).toFixed(1)} Q${x} ${(y - 20).toFixed(1)} ${(p[0] - 6).toFixed(1)} ${(y - 17).toFixed(1)} Z" fill="#FFFFFF"/>` : ""}`;
+}
+function townHouse(u, id, gx, gy, mine, T) {
+  const { P, poly, quad, box, dm, snow, win, labs } = T, L = [], h = homeU(u), s = hsStage(0, h), g = garLv(h, s), o = [];
+  const W = dm(WALLC[h.wc] || WALLC[0]), Rc = dm(ROOFC[h.rc] || ROOFC[0]), Rf = h.sn || snow ? dm("#F4F8FB") : Rc, Dr = DOORC[h.dc] || DOORC[0];
+  o.push(quad(gx + 0.03, gy + 0.03, gx + 0.97, gy + 0.97, mine ? "rgba(255,122,89,.28)" : "rgba(255,255,255,.14)", 0, mine ? ` stroke="#FF7A59" stroke-width="1.6"` : ""));
+  let top = 14;
+  if (s === 0) { const x0 = gx + 0.32, x1 = gx + 0.66, y0 = gy + 0.3, y1 = gy + 0.7, ym = gy + 0.5;
+    o.push(poly([P(x0, y0), P(x1, y0), P(x1, ym, 14), P(x0, ym, 14)], "#B85A1C") + poly([P(x1, y0), P(x1, y1), P(x1, ym, 14)], "#C96420") + poly([P(x1, ym - 0.07), P(x1, ym + 0.07), P(x1, ym, 9.5)], "#2A2220") + poly([P(x0, y1), P(x1, y1), P(x1, ym, 14), P(x0, ym, 14)], "#E8792B"));
+    if (h.sn || snow) o.push(poly([P(x0, ym + 0.07, 9), P(x1, ym + 0.07, 9), P(x1, ym, 14), P(x0, ym, 14)], "#FFFFFF", ` opacity=".85"`));
+    const f = P(gx + 0.8, gy + 0.8); o.push(`<circle cx="${f[0].toFixed(1)}" cy="${(f[1] - 1.5).toFixed(1)}" r="2.6" fill="#F2A33A" class="hfl"/><circle cx="${f[0].toFixed(1)}" cy="${(f[1] - 1.5).toFixed(1)}" r="1.2" fill="#FFE08A"/>`); }
+  else { const w = [0, 0.36, 0.44, 0.5, 0.5, 0.54][s], d = [0, 0.4, 0.46, 0.5, 0.54, 0.58][s], hh = [0, 9, 12, 20, 22, 25][s], r = [0, 7, 9, 10, 11, 12][s];
+    const x0 = gx + (s >= 4 ? 0.2 : 0.1), x1 = x0 + w, y0 = gy + 0.5 - d / 2, y1 = y0 + d, ym = (y0 + y1) / 2; top = hh + r;
+    const wl = (xa, xb, za, zb, c) => poly([P(xa, y1, za), P(xb, y1, za), P(xb, y1, zb), P(xa, y1, zb)], c), wr = (ya, yb, za, zb, c) => poly([P(x1, ya, za), P(x1, yb, za), P(x1, yb, zb), P(x1, ya, zb)], c);
+    if (s >= 4) o.push(box(gx + 0.04, ym - 0.1, x0, y1 - 0.02, 0, hh * 0.55, W, Rc) + poly([P(gx + 0.08, y1 - 0.02, hh * 0.2), P(x0 - 0.04, y1 - 0.02, hh * 0.2), P(x0 - 0.04, y1 - 0.02, hh * 0.42), P(gx + 0.08, y1 - 0.02, hh * 0.42)], win));
+    o.push(poly([P(x0, y0, hh), P(x1, y0, hh), P(x1, ym, hh + r), P(x0, ym, hh + r)], shade(Rc, -0.3)));
+    if (s >= 5) { const a = x0 + 0.04, b = x0 + 0.2, c = y0 + 0.02, e = y0 + 0.18, z = hh + r + 9; top = z + 9; o.push(box(a, c, b, e, hh, z, W) + poly([P(a, e, z), P(b, e, z), P((a + b) / 2, (c + e) / 2, z + 9)], Rf) + poly([P(b, c, z), P(b, e, z), P((a + b) / 2, (c + e) / 2, z + 9)], shade(Rf, -0.2)) + poly([P(a + 0.04, e, z - 7), P(b - 0.04, e, z - 7), P(b - 0.04, e, z - 2.5), P(a + 0.04, e, z - 2.5)], win)); }
+    o.push(wl(x0, x1, 0, hh, shade(W, -0.08)) + poly([P(x1, y0), P(x1, y1), P(x1, y1, hh), P(x1, ym, hh + r), P(x1, y0, hh)], shade(W, -0.24)));
+    const fl = hh >= 20 ? [[0.12, 0.42], [0.58, 0.9]] : [[0.3, 0.78]];
+    fl.forEach(([a, b], fi) => { [0.1, 0.66].forEach((q, qi) => { if (fi === 0 && qi === 0 && fl.length > 1) return; o.push(wl(x0 + w * q, x0 + w * (q + 0.24), hh * a, hh * b, win)); }); o.push(wr(y0 + d * 0.3, y0 + d * 0.7, hh * a, hh * b, win)); });
+    o.push(wl(x0 + w * (fl.length > 1 ? 0.12 : 0.4), x0 + w * (fl.length > 1 ? 0.34 : 0.6), 0, hh * (fl.length > 1 ? 0.4 : 0.62), h.gdr ? "#E2B33C" : Dr));
+    o.push(poly([P(x0 - 0.02, y1 + 0.03, hh - 1), P(x1 + 0.02, y1 + 0.03, hh - 1), P(x1 + 0.02, ym, hh + r), P(x0 - 0.02, ym, hh + r)], Rf, ` stroke="${shade(Rc, -0.3)}" stroke-width=".6"`));
+    if (g > 0 && s >= 2) { const a = gx + (g > 1 ? 0.66 : 0.72), b = gx + 0.95, c = gy + 0.28, e = gy + 0.6; o.push(box(a, c, b, e, 0, 8, shade(W, -0.05), Rc) + poly([P(a + 0.03, e), P(b - 0.03, e), P(b - 0.03, e, 6), P(a + 0.03, e, 6)], "#3A3F4A")); }
+    if (g > 0 && h.car >= 0 && CARS[h.car]) { const a = gx + 0.74, c = gy + 0.68, C = CARC[h.cc] || CARC[0]; o.push(box(a, c, a + 0.2, c + 0.1, 1, 4.5, dm(C)) + box(a + 0.04, c + 0.01, a + 0.14, c + 0.09, 4.5, 7, "#2A2E33")); }
+    if (g > 1 && h.car2 >= 0 && CARS[h.car2]) { const a = gx + 0.72, c = gy + 0.83, C = CARC[h.cc2 | 0] || CARC[0]; o.push(box(a, c, a + 0.2, c + 0.1, 1, 4.5, dm(C)) + box(a + 0.04, c + 0.01, a + 0.14, c + 0.09, 4.5, 7, "#2A2E33")); }
+    if (s >= 5) o.push(quad(gx + 0.08, gy + 0.76, gx + 0.46, gy + 0.95, "#DCEAF2") + quad(gx + 0.1, gy + 0.78, gx + 0.44, gy + 0.93, "#3FB8E8"));
+  }
+  const lb = P(gx + 0.5, gy + 1), nm = String(u.name || "").slice(0, 11), tp = P(gx + 0.42, gy + 0.5, top + 9);
+  L.push(`<text x="${lb[0].toFixed(1)}" y="${(lb[1] + 6).toFixed(1)}" text-anchor="middle" font-family="inherit" font-weight="800" font-size="11.5" fill="${mine ? "#D2452B" : "#1F1E1D"}" stroke="#FFFFFF" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">${esc(nm)}</text>`);
+  if (mine) L.push(`<g class="tvme"><path d="M${tp[0].toFixed(1)} ${(tp[1] + 8).toFixed(1)} l-5 -7 h10 z" fill="#FF7A59"/><rect x="${(tp[0] - 13).toFixed(1)}" y="${(tp[1] - 12).toFixed(1)}" width="26" height="14" rx="7" fill="#FF7A59"/><text x="${tp[0].toFixed(1)}" y="${(tp[1] - 1.8).toFixed(1)}" text-anchor="middle" font-family="inherit" font-weight="900" font-size="9.5" fill="#FFFFFF">You</text></g>`);
+  labs.push(`<g class="tvh" data-th="${esc(id)}">${L.join("")}</g>`);
+  return `<g class="tvh" data-th="${esc(id)}" role="button" aria-label="${esc(nm)}: ${HS_NM[s]}">${o.join("")}</g>`;
+}
+function townMapFit() { const w = $("tvWrap"); if (!w) return; try { w.scrollLeft = Math.max(0, +w.dataset.mx - w.clientWidth / 2); } catch (e) {} }
+
+// ====================================================================================================
+// Class challenge: the whole class collects XP together until a deadline. A snowman grows with the progress.
+// ====================================================================================================
+var CC_DEF = { id: "c1", t0: Date.UTC(2026, 11, 2, 19, 0), t1: Date.UTC(2026, 11, 9, 19, 0), goal: 600000, rw: "20 minutes of chill time at the end of a lesson" };
+var CCFG, CCU = {}, ccRefU = null, ccRefId = "", ccPushed = -1, tmTab = "", ccSig = "";
+function ccCfg() { const c = CCFG && CCFG.id ? CCFG : CC_DEF; return !c || c.off || !(c.goal > 0) || !(c.t1 > c.t0) ? null : c; }
+function ccMine() { const c = ccCfg(); return c && st.cc && st.cc.id === c.id ? Math.round(st.cc.x || 0) : 0; }
+function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if (!me || id !== me.id) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
+function ccState() { const c = ccCfg(); if (!c) return ""; const n = Date.now(); return n < c.t0 ? "soon" : ccSum() >= c.goal ? "won" : n < c.t1 ? "run" : "over"; }
+function ccPct() { const c = ccCfg(); return c ? Math.max(0, Math.min(100, ccSum() / c.goal * 100)) : 0; }
+function ccAdd(n) {
+  try { const c = ccCfg(), t = Date.now(); if (!c || !me || teacher || !(n > 0) || t < c.t0 || t >= c.t1 || me.id === "hees") return;
+    if (!st.cc || st.cc.id !== c.id) st.cc = { id: c.id, x: 0 }; st.cc.x = Math.round((st.cc.x || 0) + n); } catch (e) {}
+}
+function ccMerge(out, a, b) { const c = ccCfg(); if (b.cc && b.cc.id && (!a.cc || (a.cc.id === b.cc.id ? (b.cc.x || 0) > (a.cc.x || 0) : !!c && b.cc.id === c.id))) out.cc = b.cc; }
+function ccPush(d) { try { const c = ccCfg(); if (!c || !me || !d || !st.cc || st.cc.id !== c.id) return; const x = Math.round(st.cc.x || 0); if (x === ccPushed && (+(CCU || {})[me.id] || 0) >= x) return; ccPushed = x; d.ref(ROOT + "/cc/" + c.id + "/" + me.id).set(x).catch(() => {}); } catch (e) {} }
+function ccWatch() {
+  const d = getDb(); if (!d) return;
+  if (!ccWatch.on) { ccWatch.on = 1; d.ref(ROOT + "/config/cc").on("value", s => { CCFG = s.val(); ccWatch(); ccDraw(); }, () => {}); }
+  const c = ccCfg(), id = c ? c.id : "";
+  if (id !== ccRefId) { if (ccRefU) { try { ccRefU.off(); } catch (e) {} } ccRefU = null; ccRefId = id; CCU = {}; ccPushed = -1;
+    if (id) { ccRefU = d.ref(ROOT + "/cc/" + id); ccRefU.on("value", s => { CCU = s.val() || {}; ccDraw(); }, () => {}); } }
+}
+function ccEnd(c) { const dt = new Date(c.t1), p = n => String(n).padStart(2, "0"); return `${["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][dt.getDay()]}, ${dt.getDate()} ${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][dt.getMonth()]}, ${p(dt.getHours())}:${p(dt.getMinutes())}`; }
+function ccLeft(ms) { const m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60); return d > 0 ? `${d} ${d === 1 ? "day" : "days"} ${h} h` : h > 0 ? `${h} h ${m % 60} min` : `${m} min`; }
+var CC_STEPS = [[0, "a pile of snow"], [10, "the big snowball"], [25, "the body"], [40, "the head"], [50, "eyes and a smile"], [60, "the carrot nose"], [70, "the arms"], [80, "the scarf"], [90, "the hat"], [100, "lights and a party"]];
+function ccSnow(pct, small) {
+  const p = pct, D = "#1F1E1D", o = [], gh = `fill="none" stroke="#9AB4CC" stroke-width="1.6" stroke-dasharray="4 4"`;
+  o.push(`<rect width="160" height="190" rx="18" fill="#BFE3F7"/><rect y="150" width="160" height="40" fill="#F4F9FD"/><path d="M0 152 Q40 142 80 150 Q120 158 160 148 V160 H0 Z" fill="#F4F9FD"/>`);
+  o.push([[18, 26], [46, 50], [132, 34], [118, 70], [26, 86], [146, 104]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1.6 + (i % 2)}" fill="#FFFFFF"/>`).join(""));
+  if (p < 10) o.push(`<ellipse cx="80" cy="154" rx="${(16 + p * 1.6).toFixed(1)}" ry="${(6 + p * 0.6).toFixed(1)}" fill="#FFFFFF" stroke="#C9D9E8"/><path d="M118 156 L132 118" stroke="#8A5A3B" stroke-width="3" stroke-linecap="round"/><path d="M112 150 l12 6 l-3 8 l-13 -5 z" fill="#9AA3AD"/>`);
+  o.push(p >= 10 ? `<circle cx="80" cy="128" r="34" fill="#FFFFFF" stroke="#C9D9E8" stroke-width="1.5"/>` : `<circle cx="80" cy="128" r="34" ${gh}/>`);
+  o.push(p >= 25 ? `<circle cx="80" cy="84" r="25" fill="#FFFFFF" stroke="#C9D9E8" stroke-width="1.5"/><circle cx="80" cy="78" r="2.4" fill="${D}"/><circle cx="80" cy="90" r="2.4" fill="${D}"/><circle cx="80" cy="116" r="2.4" fill="${D}"/>` : `<circle cx="80" cy="84" r="25" ${gh}/>`);
+  o.push(p >= 40 ? `<circle cx="80" cy="46" r="18" fill="#FFFFFF" stroke="#C9D9E8" stroke-width="1.5"/>` : `<circle cx="80" cy="46" r="18" ${gh}/>`);
+  if (p >= 50) o.push(`<circle cx="73" cy="42" r="2.3" fill="${D}"/><circle cx="87" cy="42" r="2.3" fill="${D}"/>` + [[70, 52], [75, 55.5], [80, 56.6], [85, 55.5], [90, 52]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="${D}"/>`).join(""));
+  if (p >= 60) o.push(`<path d="M80 45 l16 4 l-16 3.5 z" fill="#E8792B"/>`);
+  if (p >= 70) o.push(`<path d="M56 80 L28 62 M36 67 l-4 -9 M34 66 l-10 1 M104 80 L132 62 M124 67 l4 -9 M126 66 l10 1" fill="none" stroke="#8A5A3B" stroke-width="3" stroke-linecap="round"/>`);
+  if (p >= 80) o.push(`<path d="M63 60 Q80 70 97 60 L98 67 Q80 77 62 67 Z" fill="#C8453A"/><path d="M90 66 l5 20 l-8 1 l-3 -19 z" fill="#C8453A"/><path d="M88 80 l7 -1 M89 84 l7 -1" stroke="#F2C14E" stroke-width="1.4"/>`);
+  if (p >= 90) o.push(`<path d="M60 31 h40 v-4 h-6 v-18 h-28 v18 h-6 z" fill="${D}"/><rect x="66" y="21" width="28" height="4" fill="#C8453A"/>`);
+  if (p >= 100) o.push([[30, 120, "#E5484D"], [42, 138, "#F2C14E"], [118, 138, "#4FE08A"], [130, 120, "#4AA3E0"], [24, 100, "#B45BFF"], [136, 100, "#FF4FA3"]].map(([x, y, c], i) => `<circle cx="${x}" cy="${y}" r="4" fill="${c}" class="hbl" style="animation-delay:${i * 0.2}s"/>`).join("") + `<path d="M22 22 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z M138 14 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" fill="#F2C14E" class="hbl"/>`);
+  return `<svg viewBox="0 0 160 190" class="ccsnow${small ? " small" : ""}" role="img" aria-label="Snowman, ${Math.floor(p)} percent built">${o.join("")}</svg>`;
+}
+function ccInner() {
+  const c = ccCfg(); if (!c) return `<p class="note">There is no class challenge right now.</p>`;
+  const s = ccState(), sum = ccSum(), pct = ccPct(), now = Date.now(), nx = CC_STEPS.find(x => x[0] > pct), helpers = Object.values(CCU || {}).filter(v => +v > 0).length + (me && ccMine() > 0 && !((CCU || {})[me.id] > 0) ? 1 : 0);
+  if (s === "soon") return `<div class="ccstage">${ccSnow(0)}<div class="ccside"><b class="ccpct">Soon</b><span>The class challenge starts in ${ccLeft(c.t0 - now)}.</span></div></div><p class="note"><b>The goal:</b> Together you collect ${num(c.goal)} XP until ${ccEnd(c)}.<br><b>The reward:</b> ${esc(c.rw || "")}</p>`;
+  const exp = c.goal * Math.min(1, (now - c.t0) / (c.t1 - c.t0)), diff = sum - exp, left = Math.max(0, c.goal - sum), days = Math.max(1 / 24, (c.t1 - now) / 86400000);
+  const t = (v, l, sub) => `<div class="cct"><b>${v}</b><small>${l}</small>${sub ? `<em>${sub}</em>` : ""}</div>`;
+  return `<div class="ccstage${s === "won" ? " won" : ""}">${ccSnow(pct)}<div class="ccside"><b class="ccpct">${Math.floor(pct)} %</b><div class="xpbar"><i style="width:${pct.toFixed(1)}%"></i></div><span>${num(sum)} of ${num(c.goal)} XP</span>${nx && s === "run" ? `<small>Next at ${nx[0]} %: ${nx[1]}</small>` : ""}</div></div>
+    ${s === "won" ? `<div class="tmcard won"><b>You did it! The snowman is finished.</b><span>The reward for the whole class: ${esc(c.rw || "")}</span></div>` : s === "over" ? `<div class="tmcard"><b>Time is up.</b><span>The class reached ${Math.floor(pct)} %. Next time you can do it!</span></div>` : ""}
+    <p class="note"><b>The goal:</b> Together the class collects ${num(c.goal)} XP until ${ccEnd(c)}. Every XP you earn in the app counts.<br><b>The reward:</b> ${esc(c.rw || "")}</p>
+    <div class="ccgrid">${s === "run" ? t(ccLeft(c.t1 - now), "time left") + t(num(Math.ceil(left / days)), "XP per day needed", "for the whole class") + t((diff >= 0 ? "+" : "−") + num(Math.abs(diff)), diff >= 0 ? "XP ahead of the plan" : "XP behind the plan") : ""}${t(num(ccMine()), "XP from you")}${t(helpers, helpers === 1 ? "classmate helps" : "classmates help")}</div>
+    ${s === "run" ? `<div class="row"><button class="btn go" type="button" data-x="home">Practise now</button></div>` : ""}
+    <details class="shophelp"><summary>How the snowman grows</summary><ul>${CC_STEPS.slice(1).map(x => `<li>${x[0]} %: ${x[1]}${pct >= x[0] ? " ✓" : ""}</li>`).join("")}</ul></details>`;
+}
+function ccShow() { return !!ccCfg() && tmTab !== "team"; }
+function ccTabs() { return ccCfg() ? `<div class="tabs cctabs"><button type="button" class="tab${ccShow() ? " on" : ""}" data-cc="class">Class challenge</button><button type="button" class="tab${ccShow() ? "" : " on"}" data-cc="team">Team challenge</button></div>` : ""; }
+function ccHtml() { return `<div id="ccBox">${ccInner()}</div>`; }
+function ccCard() {
+  const c = ccCfg(), s = ccState(); if (!c || !me || teacher || calmOn() || s === "soon") return `<span id="ccCard"></span>`;
+  const pct = ccPct();
+  return `<button class="tile wide cccard" type="button" id="ccCard" data-x="team" data-cc="class">${ccSnow(pct, true)}<span class="txt"><b>Class challenge: ${Math.floor(pct)} %</b><span class="xpbar"><i style="width:${pct.toFixed(1)}%"></i></span><span>${s === "won" ? "Done! " + esc(c.rw || "") : s === "over" ? "Time is up." : num(ccSum()) + " of " + num(c.goal) + " XP · " + ccLeft(c.t1 - Date.now()) + " left"}</span></span></button>`;
+}
+function ccDraw() {
+  try { const sig = ccState() + Math.floor(ccPct() * 10) + ccMine() + Object.keys(CCU || {}).length; if (sig === ccSig) return; ccSig = sig;
+    if ($("ccCard")) $("ccCard").outerHTML = ccCard();
+    if ($("ccBox")) $("ccBox").innerHTML = ccInner();
+    if ($("ccTBox")) $("ccTBox").innerHTML = ccInner(); } catch (e) {}
+}
+// pop-up: once when the challenge has started, once when the class has made it
+function ccPopTick() {
+  try { const c = ccCfg(), s = ccState(); if (!c || !me || teacher || calmOn() || $("ccPop")) return;
+    if (!["home", "home2", "team", "shop", "town", "profile", "rank", "avatar", "pet"].includes(mode) || liveBusy()) return;
+    const seen = st.ccS || {};
+    if (s === "run" && seen.i !== c.id) return ccPop("start", c);
+    if (s === "won" && seen.w !== c.id) return ccPop("won", c);
+  } catch (e) {}
+}
+function ccPop(kind, c) {
+  st.ccS = Object.assign({}, st.ccS || {}, kind === "won" ? { w: c.id, i: c.id } : { i: c.id }); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  const el = document.createElement("div"); el.id = "ccPop"; el.className = "ccpop"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+  el.innerHTML = `<div class="ccpopin">${ccSnow(kind === "won" ? 100 : 90)}<h3>${kind === "won" ? "You did it!" : "New: the class challenge"}</h3>
+    <p>${kind === "won" ? `The whole class collected ${num(c.goal)} XP together. The snowman is finished.` : `Together the whole class collects <b>${num(c.goal)} XP</b> until <b>${ccEnd(c)}</b>. Every XP you earn counts. The snowman grows with you.`}</p>
+    <p class="ccrw"><b>The reward:</b> ${esc(c.rw || "")}</p>
+    <div class="row"><button class="btn go" type="button" data-ccpop="show">Show me</button><button class="btn" type="button" data-ccpop="ok">OK</button></div></div>`;
+  document.body.appendChild(el); if (kind === "won") { try { confetti(); } catch (e) {} }
+}
+document.addEventListener("click", e => {
+  const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+  const pp = t.closest("[data-ccpop]"); if (pp) { const el = $("ccPop"); if (el) el.remove(); if (pp.dataset.ccpop === "show") { tmTab = "class"; teamScreen(); } e.stopPropagation(); return; }
+  const tb = t.closest("[data-cc]"); if (tb) { tmTab = tb.dataset.cc === "team" ? "team" : "class"; if (tb.classList.contains("tab")) { e.stopPropagation(); teamScreen(); } return; }
+  if (t.closest("#onlCard")) { tmTab = "team"; return; }
+  const tg = t.closest("[data-cctch]"); if (tg) { e.stopPropagation(); ccTeacher(tg.dataset.cctch); }
+}, true);
+setInterval(() => { ccPopTick(); ccDraw(); if (!ccWatch.on) ccWatch(); }, 5000);
+setTimeout(() => { try { ccWatch(); } catch (e) {} }, 800);
+// teacher: look at the challenge, change the goal, the times and the reward, switch it off or start a new one
+function ccTeacher(act) {
+  if (act === "back") { if (teacher) teacherHome(); return; }
+  if (!teacher) return;
+  const d = getDb(), c = (CCFG && CCFG.id ? CCFG : CC_DEF), loc = ms => { const x = new Date(ms - new Date(ms).getTimezoneOffset() * 60000); return x.toISOString().slice(0, 16); };
+  if (act === "save" || act === "new" || act === "off" || act === "on") {
+    if (!d || !teacher) return; let n;
+    if (act === "off") n = Object.assign({}, c, { off: 1 }); else if (act === "on") n = Object.assign({}, c, { off: null });
+    else { const g = Math.round(+$("ccG").value || 0), t0 = new Date($("ccT0").value).getTime(), t1 = new Date($("ccT1").value).getTime(), rw = String($("ccR").value || "").slice(0, 120);
+      if (!(g > 0) || !(t1 > t0)) { toast(`<b>Please check the numbers.</b><span>The goal must be more than 0 and the end must be after the start.</span>`); return; }
+      n = { id: act === "new" ? "c" + Date.now() : c.id, t0, t1, goal: g, rw, off: null }; }
+    d.ref(ROOT + "/config/cc").set(n).then(() => { toast(`<b>Saved</b><span>${act === "new" ? "A new class challenge starts. Everybody gets the pop-up again." : "The class challenge is updated."}</span>`); CCFG = n; ccWatch(); ccTeacher("open"); }).catch(() => toast(`<b>Saving did not work.</b><span>Try again.</span>`));
+    return;
+  }
+  mode = "ccT"; const off = !!c.off;
+  shell("Class challenge", `<div id="ccTBox">${off ? `<p class="note">The class challenge is switched off.</p>` : ccInner()}</div>
+    <div class="sec">Settings</div>
+    <label class="fld"><span>Goal for the whole class in XP</span><input id="ccG" type="number" inputmode="numeric" min="1" step="1000" value="${c.goal}"></label>
+    <label class="fld"><span>Start</span><input id="ccT0" type="datetime-local" value="${loc(c.t0)}"></label>
+    <label class="fld"><span>End</span><input id="ccT1" type="datetime-local" value="${loc(c.t1)}"></label>
+    <label class="fld"><span>Reward</span><input id="ccR" type="text" maxlength="120" value="${esc(c.rw || "")}"></label>
+    <div class="row"><button class="btn go" type="button" data-cctch="save">Save changes</button><button class="btn" type="button" data-cctch="new">Start as a new challenge</button></div>
+    <div class="row"><button class="btn" type="button" data-cctch="${off ? "on" : "off"}">${off ? "Switch on again" : "Switch off"}</button><button class="btn" type="button" data-cctch="back">Back</button></div>
+    <p class="note">“Save changes” keeps the XP collected so far. “Start as a new challenge” begins at zero and shows the pop-up to everybody again.</p>`);
+  window.scrollTo(0, 0);
+}
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
