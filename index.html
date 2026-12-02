@@ -404,6 +404,11 @@ body.hasbar #toasts { bottom: 86px; }
 .l-drop { animation: l-drop 1.1s ease-in forwards; }
 .l-star { animation: l-star 1s linear forwards; }
 .shopit .ltd.hob { background: var(--violet); }
+.nc9, .nc11 { -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; background-size: 200% 100%; animation: ncm 3s linear infinite; }
+.nc9 { background-image: linear-gradient(90deg, #7FD0F5, #FFFFFF, #B49BFF, #E8F8FF, #7FD0F5); }
+.nc11 { background-image: linear-gradient(90deg, #C8203A, #F07A2A, #F2C14E, #F07A2A, #C8203A); }
+.nc10 { color: #1FD67A; text-shadow: 0 0 6px rgba(57, 255, 136, .9), 0 0 14px rgba(57, 255, 136, .5); animation: glo 1.6s ease-in-out infinite; }
+.shopit .ltd.need { background: var(--soft); }
 .balcard { background: var(--bg2); border-radius: 16px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--soft); }
 .balcard b { color: var(--ink); }
 .balcard.lock { background: var(--card); border: 2px solid var(--brand2); font-size: 15px; color: var(--ink); gap: 8px; }
@@ -779,9 +784,9 @@ const MODES = [
   { id: "quiz", name: "Quiz", sub: "pick the right answer · 5 XP", color: "var(--sky)" },
   { id: "type", name: "Type it", sub: "spell the word · 30 XP", color: "var(--coral)" },
   { id: "synant", name: "Synonyms & opposites", sub: "same or different? · 8 XP", color: "var(--sun)" },
-  { id: "family", name: "Word families", sub: "noun, verb, adjective · 40 XP", color: "var(--lime)" },
+  { id: "family", name: "Word families", sub: "noun, verb, adjective · 20 XP", color: "var(--lime)" },
   { id: "coll", name: "Collocations", sub: "words that go together · 8 XP", color: "var(--violet)" },
-  { id: "gaps", name: "Sentences", sub: "fill the gap · 30 XP", color: "var(--sky)" },
+  { id: "gaps", name: "Sentences", sub: "fill the gap · 20 XP", color: "var(--sky)" },
   { id: "list", name: "Word list", sub: "all words and your status", color: "var(--soft)" }
 ];
 
@@ -1037,7 +1042,7 @@ const SHOP = [
   { id: "h_wizard", k: "hat", v: "wizard", n: "Wizard hat for your pet", p: 2000 }, { id: "c_royal", k: "sc", v: "royal", n: "Royal scarf for your pet", p: 1200 }
 ];
 const shopLive = it => (!it.until || Date.now() <= it.until) && (!it.th || it.th.includes(myTh()));
-const owns = id => { const it = SHOP.find(x => x.id === id); return !it || !!(st.own && st.own[id]) || (it.lv != null && lvOf(st.xp) >= it.lv) || !!(it.free && it.free()); };
+const owns = id => { const it = SHOP.find(x => x.id === id); if (it && it.rep) return false; return !it || !!(st.own && st.own[id]) || (it.lv != null && lvOf(st.xp) >= it.lv) || !!(it.free && it.free()); };
 const wallet = () => Math.max(0, (st.xp || 0) - (st.spent || 0));
 const petShop = k => SHOP.find(x => x.k === "pet" && x.v === k);
 const petOwned = k => { const it = petShop(k); return !it || owns(it.id); };
@@ -1064,22 +1069,23 @@ function shopScreen(focus) {
   shell("XP shop", `<div class="hwcard wallet"><span class="wic">${WALI}</span><div class="wmain"><small>Your wallet</small><b>${wallet()} XP</b></div><div class="wsum"><span>Collected: ${st.xp} XP</span><span>Spent: ${st.spent || 0} XP</span></div></div>
     <p class="note">Shopping costs XP from your wallet. Your ranking and your level keep all your XP.</p>
     <details class="shophelp"><summary>More about the shop</summary><ul><li>The cheapest things come first.</li><li>Limited items are only here for a short time. What you buy stays yours.</li><li>Many things are free when you reach a higher level.</li><li>Locked clothes, frames and pet things can be unlocked early: look for the price on them.</li><li>${hobTxt()}</li></ul></details>
-    <div class="shopgrid">${items.map(it => { const own = owns(it.id), can = wallet() >= it.p;
-      return `<div class="shopit${own ? " own" : ""}${focus === it.id ? " focus" : ""}" id="si_${it.id}">${shopPic(it)}<b>${esc(it.n)}</b>${it.until ? `<span class="ltd">Limited · until ${dueTxt(it.until)}</span>` : ""}${it.lv != null && !own ? `<span class="ltd free">Free from level ${it.lv + 1}</span>` : ""}${it.th && it.th.includes(myTh()) ? `<span class="ltd hob">For ${esc(hobNm())} fans</span>` : ""}
-        ${own ? `<button class="btn small" type="button" data-wear="${it.id}">${it.k === "key" ? "Open my house" : it.k === "nc" ? "Use it" : it.k === "car" ? "Park it" : it.k === "hm" ? "Put it out" : it.k === "joke" ? "Admire it" : "Wear it"}</button>` : `<button class="btn small${can ? " go" : ""}" type="button" data-buy="${it.id}" ${can ? "" : "disabled"}>${buyAsk === it.id ? "Sure? Buy for " : ""}${it.p} XP</button>`}</div>`; }).join("")}</div>`);
+    <div class="shopgrid">${items.map(it => { const own = owns(it.id), can = wallet() >= it.p && !(it.need > lvOf(st.xp));
+      return `<div class="shopit${own ? " own" : ""}${focus === it.id ? " focus" : ""}" id="si_${it.id}">${shopPic(it)}<b>${esc(it.n)}</b>${it.until ? `<span class="ltd">Limited · until ${dueTxt(it.until)}</span>` : ""}${it.lv != null && !own ? `<span class="ltd free">Free from level ${it.lv + 1}</span>` : ""}${!own && it.need > lvOf(st.xp) ? `<span class="ltd need">From level ${it.need + 1}</span>` : ""}${it.rep && partyOn(st) ? `<span class="ltd free">Running until ${dueTxt(st.party)}, ${clockTxt(st.party)}</span>` : ""}${it.th && it.th.includes(myTh()) ? `<span class="ltd hob">For ${esc(hobNm())} fans</span>` : ""}
+        ${own ? `<button class="btn small" type="button" data-wear="${it.id}">${it.k === "tagx" ? "Show this tag" : it.k === "key" ? "Open my house" : it.k === "nc" ? "Use it" : it.k === "car" ? "Park it" : it.k === "hm" ? "Put it out" : it.k === "joke" ? "Admire it" : "Wear it"}</button>` : `<button class="btn small${can ? " go" : ""}" type="button" data-buy="${it.id}" ${can ? "" : "disabled"}>${buyAsk === it.id ? "Sure? Buy for " : ""}${it.p} XP</button>`}</div>`; }).join("")}</div>`);
   document.querySelectorAll("[data-buy]").forEach(b => b.addEventListener("click", () => shopBuy(b.dataset.buy)));
   document.querySelectorAll("[data-wear]").forEach(b => b.addEventListener("click", () => { shopWear(b.dataset.wear); toast(`<b>Done!</b><span>Look at it on your start page.</span>`); }));
   if (focus && $("si_" + focus)) $("si_" + focus).scrollIntoView({ block: "center" }); else window.scrollTo(0, 0);
 }
 function shopBuy(id) {
-  const it = SHOP.find(x => x.id === id), y = window.scrollY; if (!it || owns(id) || !shopLive(it) || wallet() < it.p) return;
+  const it = SHOP.find(x => x.id === id), y = window.scrollY; if (!it || owns(id) || !shopLive(it) || wallet() < it.p || it.need > lvOf(st.xp)) return;
   if (buyAsk !== id) { buyAsk = id; shopScreen(); window.scrollTo(0, y); return; }
-  buyAsk = null; st.spent = (st.spent || 0) + it.p; st.own = Object.assign({}, st.own || {}, { [id]: Date.now() }); shopWear(id); save();
+  buyAsk = null; st.spent = (st.spent || 0) + it.p; st.own = Object.assign({}, st.own || {}, { [id]: Date.now() }); if (it.rep) st.party = Math.max(Date.now(), st.party || 0) + 86400000; else shopWear(id); save();
   confetti(); toast(`<b>${esc(it.n)}</b><span>is yours now.</span>`); bdgT = 0; checkBadges(); shopScreen(); window.scrollTo(0, y);
 }
 function shopWear(id) {
   const it = SHOP.find(x => x.id === id); if (!it || !owns(id)) return;
-  if (it.k === "hm") { const n = homeOf(st.home); n[it.v] = it.hv || 1; st.home = n; }
+  if (it.k === "tagx") { st.tgu = Object.assign({}, st.tgu || {}, { [it.v]: Date.now() }); st.tag = it.v; }
+  else if (it.k === "hm") { const n = homeOf(st.home); n[it.v] = it.hv || 1; st.home = n; }
   else if (it.k === "joke") toast(`<b>You are now holding absolutely nothing.</b><span>It suits you. New tag: Proud owner of nothing.</span>`);
   else if (it.k === "nc") st.nc = it.v;
   else if (it.k === "key") { const n = homeOf(st.home); n.key = 1; st.home = n; }
@@ -1188,7 +1194,7 @@ function avatarSVG(a, lv = 0, opt = {}) {
   // things behind the figure
   if (!own && lv === 5) o.push(`<path d="M34 104 C20 120 16 140 18 150 L102 150 C104 140 100 120 86 104 Z" fill="${Cd}"/>`);
   if (!own && lv === 1) o.push(`<rect x="27" y="100" width="66" height="44" rx="14" fill="#7A5A3C"/><rect x="33" y="96" width="54" height="14" rx="7" fill="#8E6B49"/>`);
-  o.push(prestB(a, hi, thm ? KC : C, !!thm, opt));
+  o.push(auraSVG(a, opt) + prestB(a, hi, thm ? KC : C, !!thm, opt));
   const bk = [], hd = [];
   if (girl) {
     if (a.h === 0) bk.push(`<path d="M27 54 C25 26 43 15 60 15 C77 15 95 26 93 54 L95 110 C82 116 38 116 25 110 Z" fill="${H}"/>`);
@@ -1310,7 +1316,7 @@ function profileScreen(id, bk) {
   $("back").replaceWith($("back").cloneNode(true)); $("back").addEventListener("click", bk || rankScreen);
   $("pBack").addEventListener("click", bk || rankScreen);
   if ($("pBio")) $("pBio").addEventListener("click", () => { const off = u.bioOff ? null : 1; getDb().ref(ROOT + "/users/" + id + "/bioOff").set(off).then(() => { rankData[id].bioOff = off; profileScreen(id); }).catch(() => {}); });
-  window.scrollTo(0, 0); profLife();
+  window.scrollTo(0, 0); profLife(u);
 }
 function avScreen() {
   if (ltBlock("avatar")) return;
@@ -1350,7 +1356,7 @@ function avScreen() {
     <div class="avsec">Background</div><div class="avrow">${AV.bg.map((c, i) => { const it = bgShop(i); return it && !owns(it.id) ? (shopLive(it) ? `<button type="button" class="avopt lock shop" data-shop="${it.id}" title="${esc(it.n)} · ${it.p} XP"><span class="sw" style="background:${BGCSS[i]}"></span></button>` : "") : opt("bg", i, `<span class="sw" style="background:${BGCSS[i]}"></span>`, "Background " + (i + 1)); }).join("")}</div>
     <div class="pz"><div class="avsec">Frame</div><div class="avrow" style="margin-top:12px">${FRAMES.map((F, i) => `<button type="button" class="avopt fr${a.f === i ? " on" : ""}${frL(F, i) ? " lock" : ""}${frE(F, i) ? " early" : ""}" ${frE(F, i) ? `data-early="u_f${i}" data-ep="${frP(F)}" data-ek="fu" data-ev="${i}"` : `data-k="f" data-v="${i}"`} ${frL(F, i) && !frE(F, i) ? "disabled" : ""} title="${F.n}"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">${i ? frameSVG(i, 22, 22, 16, 4) : `<circle cx="22" cy="22" r="16" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="3 4"/>`}</svg><small${frE(F, i) ? ' class="pr"' : ""}>${frE(F, i) ? frP(F) + " XP now" : F.xp ? (F.xp >= 10000 ? F.xp / 1000 + "k" : F.xp) + " XP" : "None"}</small></button>`).join("")}</div>
     <p class="note" style="margin-top:8px">${(nf => nf ? `Next frame: ${nf.n} at ${nf.xp} XP. You have ${st.xp} XP.` : "You have unlocked all frames.")(FRAMES.find(F => F.xp > st.xp))}</p></div>
-    ${hobbyLook(a, lv, opt)}
+    ${auraRow(a, opt)}${hobbyLook(a, lv, opt)}
     <div class="avsec">Your outfit grows with you</div>
     <p class="note">${TRK[a.th] ? `Your look follows what you love: ${esc(BIO_H[a.th])}. Change it under “About me”.` : "Choose what you love under “About me”, for example football, martial arts or music. Then your outfit and your level names follow it."}</p>
     <div class="avlv">${LEVELS.map((n, i) => i < lv - 2 || i > lv + 4 ? "" : `<div class="${i > lv ? "lock" : ""}" title="${esc(AV.outfit[Math.min(i, 5)])}">${avatarSVG(Object.assign({}, a, { ow: 0, gd: 0 }), i)}<b>${lvName(i, a.th)}</b><small>${i === lv ? "now" : i < lv ? "done" : LVXP[i] + " XP"}</small></div>`).join("")}</div>
@@ -1435,7 +1441,7 @@ function speak(text) {
 }
 
 // ---------- home ----------
-function start(id) { if (ltBlock(id)) return; if (id === "speed" && balLock()) return balScreen(); mode = id; combo = 0; if (id === "speed") startSpeed(); else RENDER[id](); window.scrollTo(0, 0); }
+function start(id) { if (ltBlock(id)) return; if (id === "speed" && balLock()) return balScreen(); if (id === "speed" && mlLock(id)) return mlScreen(id); mode = id; combo = 0; if (id === "speed") startSpeed(); else RENDER[id](); window.scrollTo(0, 0); }
 function shell(title, body) {
   $("app").innerHTML = `<section class="play pop"><div class="playtop"><button class="back" type="button" id="back" aria-label="Back to start">${svg("back")}</button>
     <span class="mode">${esc(title)}</span>${combo >= 2 ? `<span class="chip pz${combo >= 10 ? " boost" : ""}">${combo} in a row${combo >= 10 ? " · ×1.5" : ""}</span>` : ""}</div>${body}</section>`;
@@ -1539,7 +1545,7 @@ const RENDER = {
   },
   family() {
     const f = fromBag("fam", FAMILIES, x => x[0]), end = { noun: "Typical endings: -ion, -th, -ment, -ance", adjective: "Typical endings: -al, -ous, -ful, -able, -ive" }[f[1]] || "";
-    typed({ title: "Word families", xp: 40, prompt: `${f[0]} → ${f[1]}`, note: end, answers: f[2], en: f[3], hint: f[2][0].slice(0, 2) + "…", explain: `${f[0]} → ${f[2].join(" / ")}` });
+    typed({ title: "Word families", xp: 20, prompt: `${f[0]} → ${f[1]}`, note: end, answers: f[2], en: f[3], hint: f[2][0].slice(0, 2) + "…", explain: `${f[0]} → ${f[2].join(" / ")}` });
   },
   coll(after) {
     const c = fromBag("coll", COLLS, x => x[0] + "|" + x[1]), verb = c[0].startsWith("___");
@@ -1548,7 +1554,7 @@ const RENDER = {
   },
   gaps() {
     const s = fromBag("sent", SENTS, x => x[0]), w = WORDS.find(x => x.en === s[2]);
-    typed({ title: "Sentences", prompt: s[0].replace("___", "……"), note: w ? "German: " + w.de : "", answers: [s[1]], en: s[2], explain: s[0].replace("___", s[1]) });
+    typed({ title: "Sentences", xp: 20, prompt: s[0].replace("___", "……"), note: w ? "German: " + w.de : "", answers: [s[1]], en: s[2], explain: s[0].replace("___", s[1]) });
   },
   list() {
     const col = ["var(--line)", "var(--sun)", "var(--sun)", "var(--lime)"], txt = ["new", "learning", "learning", "known"];
@@ -1715,7 +1721,7 @@ function getDb() {
 }
 function payload() {
   const wk = weekKey();
-  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, tgu: st.tgu || null, bal: st.bal || null, t: Date.now() };
+  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, tgu: st.tgu || null, bal: st.bal || null, mt: st.mt || null, party: st.party || null, gq: st.gq || null, t: Date.now() };
 }
 function scheduleSync() {
   if (!me) return;
@@ -1796,6 +1802,9 @@ function merge(a, b) {
   if (!a.pet && b.pet) out.pet = b.pet;
   if (!a.home && b.home) out.home = b.home;
   if (a.nc == null && b.nc != null) out.nc = b.nc; if (a.tag == null && b.tag != null) out.tag = b.tag; if ((b.tmn || 0) > (a.tmn || 0)) out.tmn = b.tmn; if (b.tgu) out.tgu = Object.assign({}, b.tgu, a.tgu || {});
+  if (b.mt) { out.mt = Object.assign({}, a.mt || {}); Object.entries(b.mt).forEach(([k, y]) => { const x = out.mt[k]; if (!x || (y.u || 0) > (x.u || 0) || ((y.u || 0) === (x.u || 0) && (y.t || 0) > (x.t || 0) && (y.s || 0) > (x.s || 0))) out.mt[k] = y; }); }
+  if ((b.party || 0) > (a.party || 0)) out.party = b.party;
+  if (b.gq) { out.gq = Object.assign({}, a.gq || {}); Object.entries(b.gq).forEach(([k, v]) => { out.gq[k] = Math.max(out.gq[k] || 0, v || 0); }); }
   if (b.bal) { const x = Object.assign({ v: 0, g: 0, c: 0 }, a.bal || {}), y = Object.assign({ v: 0, g: 0, c: 0 }, b.bal); out.bal = y.c > x.c ? y : y.c < x.c ? x : { v: Math.max(x.v, y.v), g: Math.max(x.g, y.g), c: x.c }; }
   out.spent = Math.max(a.spent || 0, b.spent || 0); out.own = Object.assign({}, b.own || {}, a.own || {});
   if (!a.bio && b.bio) out.bio = b.bio;
@@ -2192,7 +2201,7 @@ const COMPGEN = [
 ];
 const asArr = x => Array.isArray(x) ? x : [x];
 const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
-const low1 = s => /^(A|An|The|Our|My|Your|Two|Many|It|We|They|People|Tourists|These|This|Everybody)\b/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+const low1 = s => /^(A|An|The|Our|My|Your|You|Two|Many|Most|Some|It|We|They|People|Tourists|These|This|Everybody|Nobody)\b/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s;
 
 // ---- text matching ----
 function unorm(s) {
@@ -2430,16 +2439,17 @@ function buildRound(m) {
 // ---- play ----
 function uolStart(id) {
   if (ltBlock(id)) return;
+  if (mlLock(id)) return mlScreen(id);
   if (balLock() && (UMODES.find(x => x.id === id) || {}).area === "voc") return balScreen();
   stopSpeed(); offRank(); stopGame(); document.body.classList.remove("wide");
   mode = id; combo = 0; uq = { m: UMODES.find(x => x.id === id), round: 0 }; if (id === "tenses") return tnsPick(); uolRound();
 }
-function uolRound() { uq.round++; uq.items = buildRound(uq.m); uq.i = 0; uq.pts = 0; uq.right = 0; uq.tips = 0; uolItem(); }
+function uolRound() { if (uq && uq.m && mlLock(uq.m.id)) return mlScreen(uq.m.id); uq.round++; uq.items = buildRound(uq.m); uq.i = 0; uq.pts = 0; uq.right = 0; uq.tips = 0; uolItem(); }
 const gapHtml = s => esc(s).replace("___", `<span class="ugap">……………</span>`);
 function uolItem() {
   const it = uq.items[uq.i]; if (!it) return uolSummary();
   uq.tip = false; uq.done = false;
-  const [full, tipx] = UXP[it.k];
+  const [full, tipx] = uxp(it);
   let q;
   if (it.k === "gap") q = `<div class="utitle">${esc(it.title)}</div><p class="usent">${gapHtml(it.s)} <b>(${esc(it.w)})</b></p>`;
   else if (it.k === "voc" || it.k === "tx") q = `<p class="note">${esc(it.q)}</p><p class="prompt">${esc(it.t)}</p>`;
@@ -2448,7 +2458,7 @@ function uolItem() {
   shell(uq.m.name, `<div class="row"><span class="chip">${uq.i + 1}/${uq.items.length}</span><span class="chip">${uq.pts} pts</span><span class="chip usrc">${esc(it.src || "Mr. H")}</span></div>
     ${q}
     <div id="uAns"><div class="row"><input class="inp" id="uIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer"><button class="btn go" type="button" id="uGo">Check</button></div>
-    <button class="btn small" type="button" id="uTip">Tip: choose from 3 (${tipx} instead of ${full} points)</button></div>
+    <button class="btn small" type="button" id="uTip">Tip: choose from 3 (${tipx} instead of ${full} XP)</button></div>
     <div id="uFb"></div>`);
   $("uGo").addEventListener("click", () => uolCheck($("uIn").value));
   $("uIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); uolCheck($("uIn").value); } });
@@ -2476,17 +2486,17 @@ function uolCheck(val) {
 }
 function uolResult(r, val) {
   uq.done = true; fbAt = Date.now();
-  const it = uq.items[uq.i], [full, tipx] = UXP[it.k], xp = r.ok ? Math.round((uq.tip ? tipx : full) * diffX()) : 0;
+  const it = uq.items[uq.i], [full, tipx] = uxp(it), xp = r.ok ? Math.round((uq.tip ? tipx : full) * diffX()) : 0;
   if (r.ok) { uq.right++; uq.pts += xp; }
   if (it.id && /^w_[sod]_/.test(it.id)) trackWord(it.id.slice(4), !!r.ok);
-  uolScore(it.k, !!r.ok, xp);
+  uolScore(it.k, !!r.ok, xp, r.ok ? (uq.tip ? tipx : full) : 0);
   const dg = r.ok ? null : diagGram(val, it); if (!r.ok) noteErr(dg, it.id); learnTick(skillOf(it), !!r.ok);
   let sol, also = "";
   if (it.k === "gap") sol = esc(it.s).replace("___", `<b>${esc(it.a[0])}</b>`) + (it.a.length > 1 ? `<div class="note">Also correct: ${it.a.slice(1).map(esc).join(" · ")}</div>` : "");
   else if (it.k === "voc" || it.k === "tx") sol = `<b>${esc(it.a[0])}</b>` + (it.a.length > 1 ? `<div class="note">Also correct: ${it.a.slice(1).map(esc).join(" · ")}</div>` : "");
   else { const V = paraVariants(it); sol = `${esc(it.pre)} <b>${esc(it.pre ? V[0] : cap1(V[0]) + ",")}</b> ${esc(it.post)}`;
     if (V.length > 1) also = `<div class="note">Also correct: ${V.slice(1, 7).map(v => esc(v)).join(" · ")}${V.length > 7 ? ` (+${V.length - 7} more)` : ""}</div>`; }
-  const head = r.ok ? `<b>Right!</b> <span class="xp">+${xp} points${uq.tip ? " (with tip)" : ""}</span>`
+  const head = r.ok ? `<b>Right!</b> <span class="xp">+${xp} XP${uq.tip ? " (with tip)" : ""}</span>`
     : r.unknown ? `<b>Not correct.</b> <span class="why">Your answer is not one of the accepted solutions.</span>`
     : r.rule ? `<b>Not accepted.</b> <span class="why">${esc(r.rule)}</span>` : `<b>Not quite.</b>`;
   const spell = r.spell && un(val) !== un(r.spell) ? `<div class="uspell">Watch your spelling: <b>${esc(r.spell)}</b> <span class="pz">(no XP lost)</span></div>` : "";
@@ -2497,10 +2507,10 @@ function uolResult(r, val) {
   setTimeout(() => $("go") && $("go").focus(), 40);
 }
 const UCAT = { gap: "gram", para: "para", voc: "voc", tx: "gram" };
-function uolScore(kind, ok, xp) {
+function uolScore(kind, ok, xp, b0) {
   const cat = UCAT[kind]; st.uol = st.uol || {};
   if (ok) {
-    combo++; if (!calmOn()) st.uol[cat] = (st.uol[cat] || 0) + xp; liveAddXP(Math.round(xp * streakX()));
+    combo++; if (!calmOn()) st.uol[cat] = (st.uol[cat] || 0) + xp; addXP(Math.round((b0 || 0) * streakX()));
     const t = dayStr();
     if (st.last !== t) { const y = new Date(); y.setDate(y.getDate() - 1); st.days = st.last === dayStr(y) ? st.days + 1 : 1; st.last = t; }
     if (combo % 5 === 0) confetti();
@@ -2542,7 +2552,7 @@ function bindCalm(redraw) { const b = $("calmSw"); if (b) b.addEventListener("cl
 function uolTile(m) {
   const b = document.createElement("button"); b.type = "button"; b.className = "tile";
   b.innerHTML = `<span class="ic" style="background:${m.color}">${svg(m.kinds.length > 1 ? "quiz" : m.kinds[0] === "voc" ? "synant" : m.kinds[0] === "para" ? "type" : "gaps")}</span><b>${m.name}</b><span>${subTxt(m.sub)}</span>`;
-  b.addEventListener("click", () => uolStart(m.id)); return b;
+  b.dataset.m = m.id; b.addEventListener("click", () => uolStart(m.id)); return b;
 }
 function uolVocTiles() {
   const box = $("utiles"); if (!box) return;
@@ -2802,8 +2812,9 @@ function teacherHome() {
     <button class="tile wide big" type="button" id="tTestB"><span class="ic" style="background:var(--coral)">${svg("list")}</span><span class="txt"><b>Class test</b><span>Write down what is in the next test</span></span></button>
     <button class="tile wide big" type="button" id="tStatB"><span class="ic" style="background:var(--sky)">${svg("list")}</span><span class="txt"><b>Learning statistics</b><span>Who has learned how much: today, 7 days, all time, accuracy</span></span></button>
     <button class="tile wide big" type="button" id="tGodB"><span class="ic" style="background:#1F1E1D">${GODI}</span><span class="txt"><b>God mode: time limit</b><span>Now: ${godLim() ? godLim() + " seconds per task" : "no limit"}</span></span></button>
-    <button class="tile wide big" type="button" id="tBalB"><span class="ic" style="background:var(--brand2)">${svg("gaps")}</span><span class="txt"><b>Lexis and grammar</b><span>Now: ${balOn() ? minTxt(balV()) + " of words, then " + minTxt(balG()) + " of grammar" : "off"}</span></span></button>`);
-  $("tTestB").addEventListener("click", () => testTeacher()); $("tStatB").addEventListener("click", statsScreen); $("tGodB").addEventListener("click", godTeacher); $("tBalB").addEventListener("click", balTeacher);
+    <button class="tile wide big" type="button" id="tBalB"><span class="ic" style="background:var(--brand2)">${svg("gaps")}</span><span class="txt"><b>Lexis and grammar</b><span>Now: ${balOn() ? minTxt(balV()) + " of words, then " + minTxt(balG()) + " of grammar" : "off"}</span></span></button>
+    <button class="tile wide big" type="button" id="tMlB"><span class="ic" style="background:var(--coral)">${svg("speed")}</span><span class="txt"><b>Time limit per exercise</b><span>Now: ${mlOn() ? minTxt(mlMin()) + ", then " + (mlCd() / 3600000) + " h pause" : "off"}</span></span></button>`);
+  $("tTestB").addEventListener("click", () => testTeacher()); $("tStatB").addEventListener("click", statsScreen); $("tGodB").addEventListener("click", godTeacher); $("tBalB").addEventListener("click", balTeacher); $("tMlB").addEventListener("click", mlTeacher);
   $("tHwB").addEventListener("click", () => hwTeacher()); $("tErrB").addEventListener("click", () => errScreen());
   $("tLive").addEventListener("click", () => liveTeacher());
   $("tRank").addEventListener("click", rankScreen);
@@ -2944,7 +2955,7 @@ function learnTick(cat, ok) {
   const sec = (actLast && now - actLast < 60000 ? Math.min(45000, now - actLast) : 8000) / 1000; actLast = now;
   st.act = st.act || {}; st.act[day] = Math.round((st.act[day] || 0) + sec); keepDays(st.act, 14);
   st.at = Math.round((st.at || 0) + sec);
-  hwTick(sec); try { xTick(ok, cat); } catch (e) {} try { balTick(cat, sec); } catch (e) {}
+  hwTick(sec); try { xTick(ok, cat); } catch (e) {} try { balTick(cat, sec); } catch (e) {} try { mlTick(sec); } catch (e) {}
   if (cat) { st.sk = st.sk || {}; const r = st.sk[cat] || (st.sk[cat] = [0, 0]); r[ok ? 0 : 1]++; }
   if (ok) { st.okn = (st.okn || 0) + 1; st.mc = Math.max(st.mc || 0, combo); }
   checkBadges();
@@ -3649,7 +3660,7 @@ function homeSVG(hh, lv, av, pet, petStg, vb) {
   if (h.tr) o.push(treeSVG(h, 56, 178, tsc));
   if (h.fi) o.push(`<ellipse cx="108" cy="186" rx="26" ry="16" fill="url(#hglow)"/><path d="M96 190 L120 182 M96 182 L120 190" stroke="#6B4A2F" stroke-width="4.5" stroke-linecap="round"/><path d="M108 186 C100 178 104 170 106 166 C108 172 110 170 110 164 C116 170 116 180 108 186 Z" fill="#E8792B" class="hfl"/><path d="M108 186 C104 182 106 176 108 173 C110 177 112 182 108 186 Z" fill="#F2C14E" class="hfl" style="animation-delay:.3s"/>${[90, 98, 118, 126].map((x, i) => `<circle cx="${x}" cy="${191 + (i % 2) * 2}" r="3" fill="#8A939B"/>`).join("")}`);
   if (h.sw) o.push(`<circle cx="18" cy="190" r="11" fill="#FFFFFF" stroke="#C9D9E8"/><circle cx="18" cy="172" r="8" fill="#FFFFFF" stroke="#C9D9E8"/><circle cx="15.5" cy="170.5" r="1" fill="#1F1E1D"/><circle cx="20.5" cy="170.5" r="1" fill="#1F1E1D"/><path d="M18 173 l5 1.5 -5 1 z" fill="#E8792B"/><path d="M11 178 Q18 182 25 178 L25 181 Q18 185 11 181 Z" fill="#C8453A"/><path d="M12 164 h12 v-2 h-2 v-6 h-8 v6 h-2 z" fill="#1F1E1D"/>`);
-  o.push(homeXSVG(h, has));
+  o.push(homeX2SVG(h) + homeXSVG(h, has));
   if (av) o.push(avatarSVG(av, lv, { full: true, noBg: true, cls: "hav" }).replace("<svg ", `<svg x="${has ? 128 : 132}" y="${has ? 128 : 124}" width="${has ? 32 : 34}" height="${has ? 61 : 64}" `));
   if (pet && PETS[pet.k]) o.push(petSVG(pet, petStg | 0, "hpet").replace("<svg ", `<svg x="${has ? 150 : 210}" y="${has ? 166 : 162}" width="26" height="26" `));
   if (sn) o.push(Array.from({ length: 22 }, (_, i) => `<circle cx="${(i * 37 + 11) % 320}" cy="-4" r="${1 + (i % 3) * 0.5}" fill="#FFFFFF" class="hsf" style="animation-duration:${6 + (i % 5)}s;animation-delay:-${(i * 0.7) % 9}s"/>`).join(""));
@@ -3793,11 +3804,11 @@ SHOP.forEach(it => { if (AUTO_LV[it.id] != null) it.lv = AUTO_LV[it.id]; });
 
 // ---------- early unlocks: clothes, frames, pet things before the level ----------
 const ownE = id => !!(st.own && st.own[id]);
-const earlyP = need => need <= 5 ? [0, 50, 100, 200, 300, 400][need] : need * 120;
+const earlyP = need => need <= 5 ? [0, 80, 200, 450, 800, 1200][need] : need * 300;
 const frL = (F, i) => st.xp < F.xp && !(((avOf(st.av).fu | 0) >> i) & 1);
 const frE = (F, i) => frL(F, i) && i >= 1 && i <= 8;
-const frP = F => Math.max(30, Math.round(F.xp * 0.35 / 10) * 10);
-const PETEP = [0, 60, 120, 200, 300];
+const frP = F => Math.max(50, Math.round(F.xp * 0.6 / 10) * 10);
+const PETEP = [0, 80, 200, 400, 700];
 function earlyBuy(b) {
   const id = b.dataset.early, p = +b.dataset.ep, k = b.dataset.ek, v = b.dataset.ev;
   if (!id || ownE(id)) return;
@@ -3861,7 +3872,7 @@ let stTab = "w", stData = null;
 function statsScreen() {
   if (ltBlock("stats")) return; if (!me && !teacher) return joinScreen();
   mode = "stats"; stopSpeed(); stopAuto(); offRank();
-  const T = teacher ? [...STT, ["q", "Accuracy", u => accOf(u), v => v + " %"]] : STT;
+  const T = teacher ? [...STT, ["q", "Accuracy", u => accOf(u), v => v + " %"], ["b", "Words : grammar", u => (u.bal || {}).v || 0, v => minTxt(v), balRow]] : STT;
   shell("Learning statistics", `<p class="note">Who has learned how much? Only active time counts: the time between two answers, at most 45 seconds each.</p>
     <div class="tabs" role="tablist">${T.map(t => `<button type="button" class="tab${t[0] === stTab ? " on" : ""}" data-st="${t[0]}">${t[1]}</button>`).join("")}</div><ol class="rank stat" id="stList"><li class="note">Loading …</li></ol>`);
   if (teacher) { $("back").replaceWith($("back").cloneNode(true)); $("back").addEventListener("click", teacherHome); }
@@ -3876,7 +3887,8 @@ function statsDraw(T) {
   const t = T.find(x => x[0] === stTab) || T[0];
   const rows = Object.entries(stData).filter(([, u]) => u && u.name && (teacher || (!badName(u.name) && !u.calm))).map(([id, u]) => ({ id, u, v: t[2](u) })).sort((a, b) => b.v - a.v || a.u.name.localeCompare(b.u.name));
   const max = Math.max(1, ...rows.map(r => r.v));
-  list.innerHTML = rows.map((r, i) => `<li class="${me && r.id === me.id ? "me" : ""}"><span class="pl">${i + 1}</span><span class="nm">${nmH(r.u.name, r.u.nc)}${teacher && stTab !== "q" ? ` <small>${accOf(r.u)} % right · ${lj(r.u).okn || 0} answers</small>` : ""}<span class="stbar"><i style="width:${Math.round(r.v / max * 100)}%"></i></span></span><span class="vl">${t[3](r.v)}</span></li>`).join("") || `<li class="note">No data yet.</li>`;
+  list.innerHTML = rows.map((r, i) => `<li class="${me && r.id === me.id ? "me" : ""}"><span class="pl">${i + 1}</span><span class="nm">${nmH(r.u.name, r.u.nc)}${teacher && stTab !== "q" ? ` <small>${accOf(r.u)} % right · ${lj(r.u).okn || 0} answers</small>` : ""}<span class="stbar"><i style="width:${Math.round(r.v / max * 100)}%"></i></span></span><span class="vl">${t[4] ? t[4](r.u) : t[3](r.v)}</span></li>`).join("") || `<li class="note">No data yet.</li>`;
+  if (t[0] === "b") list.insertAdjacentHTML("afterbegin", `<li class="note">${balOn() ? `Current round of every student: time with words (of ${minTxt(balV())}) : time with grammar (of ${minTxt(balG())}). “Grammar time” means Lexis is closed for this student right now.` : "The balance of lexis and grammar is switched off. The times are still shown."}</li>`);
 }
 
 // ---------- who is online ----------
@@ -4064,7 +4076,7 @@ document.addEventListener("click", e => {
   const tg = t.closest("[data-tag]"); if (tg) { st.tag = tg.dataset.tag || null; save(); onlBeat(); const y = window.scrollY; meScreen(); window.scrollTo(0, y); return; }
   const nc = t.closest("[data-nc]"); if (nc) { st.nc = +nc.dataset.nc || null; save(); onlBeat(); const y = window.scrollY; meScreen(); window.scrollTo(0, y); return; }
   const x = t.closest("[data-x]"); if (!x) return;
-  const f = { team: teamScreen, stats: statsScreen, home: () => home(), av: () => avScreen(), prof: myProfile, tGod: godTeacher, gram: toGrammar, rank: rankScreen, lesson: () => lessonScreen(), speed: () => start("speed"), boost: boostStart, wallet: () => shopScreen() }[x.dataset.x]; if (f) f();
+  const f = { team: teamScreen, stats: statsScreen, home: () => home(), av: () => avScreen(), prof: myProfile, tGod: godTeacher, gram: toGrammar, tMl: mlTeacher, rank: rankScreen, lesson: () => lessonScreen(), speed: () => start("speed"), boost: boostStart, wallet: () => shopScreen() }[x.dataset.x]; if (f) f();
 });
 BADGES.push(["team1", "Team spirit", "won a team challenge", s => s.tmn >= 1, 1], ["team10", "Dream team", "10 team challenges won", s => s.tmn >= 10, 3]);
 
@@ -4128,7 +4140,7 @@ function fillLearnVoc() {
   MODES.forEach(m => {
     const b = document.createElement("button"); b.type = "button"; b.className = "tile";
     b.innerHTML = `<span class="ic" style="background:${m.color}">${svg(m.id)}</span><b>${m.name}</b><span>${subTxt(m.sub)}</span>`;
-    b.addEventListener("click", () => start(m.id)); $("tiles").appendChild(b);
+    b.dataset.m = m.id; b.addEventListener("click", () => start(m.id)); $("tiles").appendChild(b);
   });
 }
 function tabLearnGram() {
@@ -4157,7 +4169,7 @@ function home() {
   const chips = gram ? `<span class="chip">${st.xp} XP</span>${walChip()}<span class="chip">Grammar ${u.gram || 0} pts</span><span class="chip">Paraphrasing ${u.para || 0} pts</span>`
     : `<span class="chip">${Math.min(st.done, DAILY_GOAL)}/${DAILY_GOAL} today</span><span class="chip">${st.xp} XP</span>${walChip()}<span class="chip">${WORDS.filter(w => level(w) === 3).length}/${WORDS.length} words</span>`;
   $("app").innerHTML = topToggles() + heroHtml(chips) + homeTabs() + (hTab === "me" ? tabMe() : hTab === "class" ? tabClass() : gram ? tabLearnGram() : tabLearnVoc()) + calmToggle();
-  if (hTab !== "me" && hTab !== "class") { (gram ? fillLearnGram : fillLearnVoc)(); balDecor(); }
+  if (hTab !== "me" && hTab !== "class") { (gram ? fillLearnGram : fillLearnVoc)(); balDecor(); mlDecor(); }
   bindCalm(home); bindAv();
   window.scrollTo(0, 0);
 }
@@ -4293,13 +4305,14 @@ function treeShake(tg) {
   pts.forEach(([x, y], i) => { const c = svgEl("circle", { cx: x, cy: y, r: snow ? 2 + (i % 3) : 3.2, fill: snow ? "#FFFFFF" : pick1(["#E5484D", "#F2C14E", "#4AA3E0"]), class: "l-drop" }); c.style.animationDelay = (i * 0.05) + "s"; box.appendChild(c); setTimeout(() => c.remove(), 1300); });
 }
 function sceneStar(scene) { const p = svgEl("path", { d: "M-12 14 l16 7", stroke: "#FFFFFF", "stroke-width": "1.6", "stroke-linecap": "round", class: "l-star" }); scene.appendChild(p); setTimeout(() => p.remove(), 1100); }
-function profLife() {
+function profLife(u) {
   clearInterval(lifeT); lifeT = null;
   try { if (st.fx === 0 || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return; } catch (e) {}
   const tick = () => {
     const P = document.querySelector(".prof");
     if (mode !== "profile" || !P) { clearInterval(lifeT); lifeT = null; return; }
     if (document.hidden) return;
+    if (partyOn(u) && Math.random() < 0.45) confetti();
     const acts = [], av = P.querySelector(".avstage svg"), pet = P.querySelector(".ppet svg"), scene = P.querySelector(".phome svg");
     if (av) acts.push(() => lifeAnim(av, pick1(["l-hop", "l-wig", "l-nod"]), 950), () => lifeAnim(av, "l-hop", 950));
     if (pet) acts.push(() => lifeAnim(pet, pick1(["l-jump", "l-roll", "l-wig"]), 1050), () => lifeAnim(pet, "l-jump", 1050));
@@ -4351,7 +4364,7 @@ function homeScreen() {
       ${h.tr ? `<div class="avsec">Baubles</div><div class="avrow">${ORNS.map((o, i) => `<button type="button" class="avopt cl2${h.tt === i ? " on" : ""}" data-hk="tt" data-hv="${i}"><svg viewBox="0 0 40 24" class="cl bpic"><circle cx="12" cy="12" r="8" fill="${o[1]}"/><circle cx="9.5" cy="9.5" r="2.2" fill="#FFFFFF" opacity=".7"/><circle cx="28" cy="12" r="8" fill="${o[2]}"/><circle cx="25.5" cy="9.5" r="2.2" fill="#FFFFFF" opacity=".7"/></svg><small>${esc(o[0])}</small></button>`).join("")}</div>
       <div class="avsec">Tree top</div><div class="avrow">${TOPPERS.map((n, i) => `<button type="button" class="avopt cl2${h.to === i ? " on" : ""}" data-hk="to" data-hv="${i}"><svg viewBox="-16 -94 32 34" class="cl tpic top">${treeSVG(Object.assign({}, h, { sn: 0, tl: 0, tg: 0, to: i }), 0, 4, 1)}</svg><small>${esc(n)}</small></button>`).join("")}</div>
       <div class="avsec">More</div><div class="avrow">${onoff("tl", "Fairy lights")}${onoff("tg", "Presents")}${onoff("sn", "Snow")}</div>` : ""}`,
-    garden: `<div class="avsec">Garden</div><div class="avrow">${onoff("fi", "Campfire")}${onoff("sw", "Snowman")}${onoff("tr", "Christmas tree")}${homeXtra(h, onoff, b)}</div>
+    garden: `<div class="avsec">Garden</div><div class="avrow">${onoff("fi", "Campfire")}${onoff("sw", "Snowman")}${onoff("tr", "Christmas tree")}${homeXtra(h, onoff, b)}${homeXtra2(h, onoff)}</div>
       <p class="note">More things for your garden are in the XP shop, for example a garden gnome or a UFO.</p><div class="row"><button class="btn small" type="button" data-go="shop">XP shop</button></div>`,
     garage: `<div class="avsec">Garage</div>${cars.some(it => owns(it.id)) ? `<div class="avrow">${b("car", -1, "No car")}${cars.filter(it => owns(it.id)).map(it => b("car", it.v, CARS[it.v][0])).join("")}</div>
       ${h.car >= 0 ? `<div class="avsec">Car colour</div><div class="avrow">${CARC.map((c, i) => `<button type="button" class="avopt${h.cc === i ? " on" : ""}" data-hk="cc" data-hv="${i}"><span class="sw" style="background:${c}"></span></button>`).join("")}</div>
@@ -4410,6 +4423,7 @@ function balDecor() {
 }
 // every word task asks first if it is grammar time (the word list stays open)
 Object.keys(RENDER).forEach(k => { if (k === "list") return; const f = RENDER[k]; RENDER[k] = function () { if (balLock()) return balScreen(); return f.apply(this, arguments); }; });
+function balRow(u) { const b = Object.assign({ v: 0, g: 0 }, u.bal || {}), lock = balOn() && b.v >= balV() && b.g < balG(); return `${minTxt(b.v)} : ${minTxt(b.g)}${lock ? ` <small class="kingtag">Grammar time</small>` : ""}`; }
 function balTeacher() {
   mode = "tBal"; const on = balOn(), v = balV() / 60, g = balG() / 60, opts = [[0, 0, "Off"], [60, 30, "1 h words → 30 min grammar"], [120, 60, "2 h words → 1 h grammar"], [180, 60, "3 h words → 1 h grammar"], [120, 30, "2 h words → 30 min grammar"]];
   shell("Lexis and grammar", `<p class="note">After a certain time of word practice, Lexis is closed until the student has practised grammar. Only active time counts. Live lessons are not counted and never blocked. Grammar that was done before counts too.</p>
@@ -4419,10 +4433,315 @@ function balTeacher() {
   document.querySelectorAll("[data-bal]").forEach(x => x.addEventListener("click", () => { const [a, b2] = x.dataset.bal.split(",").map(Number); BALCFG = a ? { on: 1, v: a, g: b2, t: Date.now() } : { on: 0, v: v, g: g, t: Date.now() }; const d = getDb(); if (d) d.ref(ROOT + "/config/bal").set(BALCFG).catch(() => {}); balTeacher(); }));
 }
 
+// ---------- v46: time limit per exercise with a pause, new XP values for grammar, a bigger and more expensive shop ----------
+// XP for use of language: tense drills give the least, exam-style grammar and paraphrasing the most
+function uxp(it) { const k = skillOf(it); return /^t_/.test(k) ? [3, 1] : k === "para" ? [35, 12] : k === "gram" ? [20, 8] : [12, 5]; }
+UMODES.forEach(m => { const x = { tenses: 3, tprog: 3, tperf: 3, twill: 3, tmix: 3, uolgram: 20, para: 35, uolvoc: 12 }[m.id]; m.sub = m.sub.replace(/ · \d+ pts.*$/, "") + (x ? " · " + x + " XP" : ""); });
+
+// time limit per exercise: after 30 active minutes the exercise takes a pause of 3 hours (for every student on their own)
+var MLCFG = null;
+const ML_DEF = { quiz: 1, type: 1, synant: 1, family: 1, coll: 1, gaps: 1, uolvoc: 1 };
+const ML_ALL = [["quiz", "Quiz"], ["type", "Type it"], ["synant", "Synonyms & opposites"], ["family", "Word families"], ["coll", "Collocations"], ["gaps", "Sentences"], ["speed", "Speed round"], ["uolvoc", "Use of language: vocabulary"],
+  ["tenses", "Tenses: present and past"], ["tprog", "Present progressive"], ["tperf", "Present perfect"], ["twill", "will future"], ["tmix", "Tenses mixed"], ["uolgram", "Grammar: fill in the text"], ["para", "Paraphrasing"], ["uolmix", "Use of language: all"]];
+const mlOn = () => !MLCFG || MLCFG.on !== 0;
+const mlMin = () => ((MLCFG && MLCFG.min) || 30) * 60, mlCd = () => ((MLCFG && MLCFG.cd) || 3) * 3600000;
+const mlHas = id => !!(MLCFG && MLCFG.modes ? MLCFG.modes[id] : ML_DEF[id]);
+const mlName = id => (ML_ALL.find(x => x[0] === id) || [0, "This exercise"])[1];
+function mlState(id) { const m = (st.mt || {})[id], now = Date.now(); if (!m || (m.u && now >= m.u) || (!m.u && m.t && now - m.t > mlCd())) return { s: 0, u: 0, t: 0 }; return m; }
+const mlLock = id => { try { if (!mlOn() || teacher || inLive() || !mlHas(id)) return 0; const m = mlState(id); return m.u && Date.now() < m.u ? m.u : 0; } catch (e) { return 0; } };
+const clockTxt = ms => new Date(ms).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+function mlTick(sec) {
+  const id = mode; if (!mlOn() || teacher || inLive() || !mlHas(id)) return;
+  const m = Object.assign({}, mlState(id)); if (m.u) return;
+  m.s = Math.round((m.s || 0) + sec); m.t = Date.now();
+  if (m.s >= mlMin()) { m.u = Date.now() + mlCd(); toast(`<span><b>${esc(mlName(id))}: time for a pause</b><span>${minTxt(mlMin())} are done. Finish this task. It opens again at ${clockTxt(m.u)}.</span></span>`); }
+  st.mt = Object.assign({}, st.mt || {}, { [id]: m });
+}
+function mlScreen(id) {
+  stopSpeed(); stopGame(); stopAuto(); const u = mlLock(id);
+  mode = "mlim"; shell("Pause", `<div class="spacer"></div><p class="prompt center" style="font-size:26px">${esc(mlName(id))} takes a pause.</p>
+    <p class="note center">You have practised it for ${minTxt(mlMin())}. It opens again at <b>${clockTxt(u)}</b>. Until then, try another exercise. Grammar gives good XP.</p><div class="spacer"></div>
+    <div class="row" style="justify-content:center"><button class="btn go" type="button" data-x="home">Choose another exercise</button><button class="btn" type="button" data-x="gram">Go to grammar</button></div>`);
+  window.scrollTo(0, 0);
+}
+function mlDecor() {
+  if (!mlOn() || teacher) return;
+  document.querySelectorAll("#app [data-m]").forEach(b => { const id = b.dataset.m; if (!mlHas(id)) return; const u = mlLock(id), m = mlState(id), sp = b.querySelector("span:last-child");
+    if (u) { b.classList.add("locked"); if (sp) sp.textContent = "Pause until " + clockTxt(u); }
+    else if (m.s >= 60 && sp) sp.textContent += " · " + Math.max(1, Math.ceil((mlMin() - m.s) / 60)) + " min left"; });
+}
+Object.keys(RENDER).forEach(k => { if (k === "list" || k === "cards") return; const f = RENDER[k]; RENDER[k] = function () { const id = mode === "speed" || mode === "boost" ? mode : k; if (mlLock(id)) return mlScreen(id); return f.apply(this, arguments); }; });
+function watchMl() { const d = getDb(); if (!d) return; d.ref(ROOT + "/config/mlim").on("value", s => { MLCFG = s.val(); if (mode === "tMl") mlTeacher(); if (mode === "home") home(); }, () => {}); }
+function mlTeacher() {
+  mode = "tMl"; const on = mlOn(), mn = mlMin() / 60, cd = mlCd() / 3600000, has = id => mlHas(id);
+  const put = c => { MLCFG = Object.assign({ on: on ? 1 : 0, min: mn, cd, modes: Object.fromEntries(ML_ALL.map(x => [x[0], has(x[0]) ? 1 : 0])) }, c, { t: Date.now() }); const d = getDb(); if (d) d.ref(ROOT + "/config/mlim").set(MLCFG).catch(() => {}); mlTeacher(); };
+  shell("Time limit per exercise", `<p class="note">A student can practise one exercise for a certain active time. Then this exercise takes a pause for this student, the others stay open. Live lessons are never limited.</p>
+    <div class="avrow"><button type="button" class="avopt txt${on ? " on" : ""}" data-mlo="1">On</button><button type="button" class="avopt txt${on ? "" : " on"}" data-mlo="0">Off</button></div>
+    <div class="avsec">Active time</div><div class="avrow">${[15, 20, 30, 45, 60].map(x => `<button type="button" class="avopt txt${mn === x ? " on" : ""}" data-mlm="${x}">${x} min</button>`).join("")}</div>
+    <div class="avsec">Pause</div><div class="avrow">${[1, 2, 3, 4, 6].map(x => `<button type="button" class="avopt txt${cd === x ? " on" : ""}" data-mlc="${x}">${x} h</button>`).join("")}</div>
+    <div class="avsec">Which exercises are limited?</div><div class="avrow">${ML_ALL.map(([id, n]) => `<button type="button" class="avopt txt${has(id) ? " on" : ""}" data-mlx="${id}">${esc(n)}</button>`).join("")}</div>
+    <div class="row"><button class="btn go" type="button" id="mlBack">Back</button></div>`);
+  $("back").replaceWith($("back").cloneNode(true)); $("back").addEventListener("click", teacherHome); $("mlBack").addEventListener("click", teacherHome);
+  document.querySelectorAll("[data-mlo]").forEach(x => x.addEventListener("click", () => put({ on: +x.dataset.mlo })));
+  document.querySelectorAll("[data-mlm]").forEach(x => x.addEventListener("click", () => put({ min: +x.dataset.mlm })));
+  document.querySelectorAll("[data-mlc]").forEach(x => x.addEventListener("click", () => put({ cd: +x.dataset.mlc })));
+  document.querySelectorAll("[data-mlx]").forEach(x => x.addEventListener("click", () => { const m = Object.fromEntries(ML_ALL.map(y => [y[0], has(y[0]) ? 1 : 0])); m[x.dataset.mlx] = m[x.dataset.mlx] ? 0 : 1; put({ modes: m }); }));
+}
+
+// ---------- shop: higher prices towards the top, new premium things ----------
+var NEWP = { n5: 800, n6: 1500, n7: 3000, b14: 2000, b_gal: 9000, x_crown: 1800, x_prop: 350, x_led: 500, g_disco: 900, g_light: 1200, g_wand: 600, g_game: 6000, g_guitar: 900, y_ufo: 1800, y_road: 1500, y_mtb: 1500, y_flam: 300, y_gnome: 200,
+  h_tiara: 600, g_bag: 600, g_pad: 500, a_dragon: 9000, a_unicorn: 16000, t_neon: 10000, t_gold: 28000, s_led: 7000, s_gold: 18000, p_flame: 3500, p_crown: 12000, h_wizard: 4500, c_royal: 2800, u_house: 400,
+  car0: 600, car1: 3000, car2: 6000, car3: 10000, car4: 15000, car5: 26000, car6: 45000 };
+SHOP.forEach(it => { if (NEWP[it.id]) it.p = NEWP[it.id]; });
+NCS.push("Diamond", "Neon", "Lava");                                 // name colours 9 to 11
+var AURA = [null, ["Blue aura", "#39A0FF"], ["Green aura", "#35D08A"], ["Fire aura (flickers)", "#FF7A2A"], ["Rainbow aura (moves)", "url(#auR)"]];
+function auraSVG(a, opt) {
+  const A = AURA[a.au | 0]; if (!A || opt.head || (opt.noBg && !opt.aura)) return "";
+  const cy = opt.full ? 116 : 96, ry = opt.full ? 106 : 62, an = (a.au | 0) >= 3 ? ` class="glo"` : "";
+  return `${(a.au | 0) === 4 ? `<defs><linearGradient id="auR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5484D"/><stop offset=".3" stop-color="#F2C14E"/><stop offset=".6" stop-color="#35D0A0"/><stop offset="1" stop-color="#7D5BC4"/></linearGradient></defs>` : ""}<g${an}><ellipse cx="60" cy="${cy}" rx="54" ry="${ry}" fill="${A[1]}" opacity=".2"/><ellipse cx="60" cy="${cy}" rx="46" ry="${ry - 10}" fill="none" stroke="${A[1]}" stroke-width="3" opacity=".75"/><ellipse cx="60" cy="${cy}" rx="52" ry="${ry - 3}" fill="none" stroke="${A[1]}" stroke-width="1.2" opacity=".5"/></g>`;
+}
+function auraRow(a, opt) {
+  const pic = i => avatarSVG(Object.assign({}, a, { au: i }), Math.min(avLevel(), 5), { noBg: true, aura: 1, cls: "cl", vb: "0 30 120 124" });
+  const cells = AURA.map((A, i) => i === 0 ? opt("au", 0, "No aura", "No aura", " txt") : xOpt((k, v, inner, label) => opt(k, v, inner + `<small>${esc(label.replace(/ \(.*\)$/, ""))}</small>`, label, " cl2"), "au", i, pic(i), A[0])).join("");
+  return `<div class="avsec">Aura</div><div class="avrow">${cells}</div>`;
+}
+function homeX2SVG(h) {
+  const o = [];
+  if (h.aur) o.push(`<path class="glo" d="M0 52 C50 22 90 62 140 34 C190 8 250 46 320 20 L320 40 C250 66 190 28 140 54 C90 82 50 42 0 72 Z" fill="#35D0A0" opacity=".4"/><path class="glo" d="M0 30 C60 10 110 40 170 18 C220 2 270 20 320 8 L320 20 C270 32 220 14 170 30 C110 52 60 22 0 42 Z" fill="#B49BFF" opacity=".35"/>`);
+  if (h.bal) o.push(`<g transform="translate(64 46)"><path d="M-6 16 L-4 24 M6 16 L4 24" stroke="#6B4A2F" stroke-width="1"/><rect x="-4" y="24" width="8" height="6" rx="1" fill="#8A5A3B"/><path d="M0 -18 C14 -18 16 2 6 16 L-6 16 C-16 2 -14 -18 0 -18 Z" fill="#E5484D"/><path d="M0 -18 C5 -10 5 8 2 16 L-2 16 C-5 8 -5 -10 0 -18 Z" fill="#F2C14E"/><path d="M-9 -12 C-6 -2 -6 8 -6 16 M9 -12 C6 -2 6 8 6 16" stroke="#FFFFFF" stroke-width="1" fill="none" opacity=".6"/></g>`);
+  if (h.fw) o.push([[100, 30, "#F2C14E", "blk"], [236, 44, "#FF5FA2", "blk2"], [180, 20, "#39E6FF", "blk"]].map(([x, y, c, k]) => `<g class="${k}" stroke="${c}" stroke-width="1.6" stroke-linecap="round">${[0, 45, 90, 135, 180, 225, 270, 315].map(d => { const r = d * Math.PI / 180; return `<path d="M${(x + 4 * Math.cos(r)).toFixed(1)} ${(y + 4 * Math.sin(r)).toFixed(1)} L${(x + 12 * Math.cos(r)).toFixed(1)} ${(y + 12 * Math.sin(r)).toFixed(1)}"/>`; }).join("")}<circle cx="${x}" cy="${y}" r="1.6" fill="#FFFFFF" stroke="none"/></g>`).join(""));
+  if (h.hel) o.push(`<g transform="translate(266 72)"><path class="prop" d="M-20 -9 H20" stroke="#DDE2E7" stroke-width="2" stroke-linecap="round"/><path d="M0 -9 V-5" stroke="#5E6872" stroke-width="1.6"/><ellipse cx="0" cy="0" rx="12" ry="6.5" fill="#E5484D"/><path d="M2 -4 Q10 -4 11 1 L2 1 Z" fill="#BFE0F5"/><path d="M-11 -1 L-26 -3 L-26 0 L-11 3 Z" fill="#C8453A"/><path d="M-27 -6 V4" stroke="#DDE2E7" stroke-width="1.6" stroke-linecap="round"/><path d="M-6 9 H8 M-3 6 V9 M5 6 V9" stroke="#5E6872" stroke-width="1.4" stroke-linecap="round"/><circle class="blk" cx="12" cy="1" r="1.4" fill="#F2C14E"/></g>`);
+  if (h.rkt) o.push(`<g transform="translate(34 96) rotate(-35)"><path class="blk" d="M-5 16 Q0 34 5 16 Z" fill="#F2A33A"/><path class="blk2" d="M-3 16 Q0 26 3 16 Z" fill="#FFF3C4"/><path d="M0 -22 C8 -12 8 6 6 16 L-6 16 C-8 6 -8 -12 0 -22 Z" fill="#F4F1EA" stroke="#9AA3AD" stroke-width="1"/><path d="M0 -22 C4 -17 5 -12 5.5 -8 L-5.5 -8 C-5 -12 -4 -17 0 -22 Z" fill="#E5484D"/><circle cx="0" cy="0" r="3.4" fill="#8FC6E8" stroke="#3D7EC2" stroke-width="1.2"/><path d="M-6 8 L-12 18 L-6 16 Z M6 8 L12 18 L6 16 Z" fill="#E5484D"/></g>`);
+  return o.join("");
+}
+function homeXtra2(h, onoff) { const own = id => !!(st.own || {})[id]; return [["y_bal", "bal", "Hot-air balloon"], ["y_fw", "fw", "Fireworks"], ["y_heli", "hel", "Helicopter"], ["y_rkt", "rkt", "Rocket"], ["y_aur", "aur", "Northern lights"]].filter(x => own(x[0])).map(x => onoff(x[1], x[2])).join(""); }
+const skyPic = k => hmPic(() => `<rect x="0" y="0" width="320" height="130" fill="#1A2B55"/>` + homeX2SVG({ [k]: 1 }), ({ bal: "24 16 80 66", fw: "80 4 180 60", hel: "228 52 76 40", rkt: "4 60 64 70", aur: "0 0 320 84" })[k]);
+SHOP.push(
+  { id: "n9", k: "nc", v: 9, n: "Diamond name (sparkles)", p: 4000, need: 8 }, { id: "n10", k: "nc", v: 10, n: "Neon name (glows)", p: 7000, need: 12 }, { id: "n11", k: "nc", v: 11, n: "Lava name (moves)", p: 12000, need: 16 },
+  { id: "au1", k: "av", ak: "au", v: 1, n: "Blue aura", p: 2500, need: 6 }, { id: "au2", k: "av", ak: "au", v: 2, n: "Green aura", p: 2500, need: 6 }, { id: "au3", k: "av", ak: "au", v: 3, n: "Fire aura (flickers)", p: 8000, need: 12 }, { id: "au4", k: "av", ak: "au", v: 4, n: "Rainbow aura (moves)", p: 20000, need: 18 },
+  { id: "y_bal", k: "hm", v: "bal", n: "Hot-air balloon over your home", p: 2500, pic: skyPic("bal") }, { id: "y_fw", k: "hm", v: "fw", n: "Fireworks over your home (blink)", p: 5000, pic: skyPic("fw") },
+  { id: "y_aur", k: "hm", v: "aur", n: "Northern lights over your home", p: 8000, need: 10, pic: skyPic("aur") }, { id: "y_heli", k: "hm", v: "hel", n: "Helicopter over your garage", p: 14000, need: 14, pic: skyPic("hel") }, { id: "y_rkt", k: "hm", v: "rkt", n: "Rocket taking off (blinks)", p: 22000, need: 18, pic: skyPic("rkt") },
+  { id: "tg_vip", k: "tagx", v: "tg_vip", n: "Tag: VIP", p: 5000, need: 8 }, { id: "tg_boss", k: "tagx", v: "tg_boss", n: "Tag: Big boss", p: 12000, need: 12 }, { id: "tg_leg", k: "tagx", v: "tg_leg", n: "Tag: Legend of the 10c", p: 30000, need: 18 }, { id: "tg_mil", k: "tagx", v: "tg_mil", n: "Tag: XP millionaire", p: 60000, need: 24 },
+  { id: "z_party", k: "party", v: 1, rep: 1, n: "Confetti party on your profile for 24 hours", p: 300, pic: () => `<span class="ncpic nopic" style="border-style:solid;border-color:var(--sun)">24 h</span>` }
+);
+SHOP.forEach(it => { if (it.k === "nc" && !it.pic) it.pic = () => `<span class="ncpic"><span class="ncx nc${it.v}">${esc(me ? me.name : "Your name")}</span></span>`; if (it.ak === "au") it.pic = () => avatarSVG(Object.assign({}, avOf(st.av), { au: it.v }), Math.min(avLevel(), 5), { noBg: true, aura: 1, cls: "cl", vb: "0 30 120 124" }); if (it.k === "tagx") it.pic = () => `<span class="ncpic"><small class="utag" style="font-size:15px">${esc(it.n.slice(5))}</small></span>`; });
+TAGS.push(["tg_vip", "VIP", "buy it in the XP shop", s => !!(st.own || {}).tg_vip], ["tg_boss", "Big boss", "buy it in the XP shop", s => !!(st.own || {}).tg_boss], ["tg_leg", "Legend of the 10c", "buy it in the XP shop", s => !!(st.own || {}).tg_leg], ["tg_mil", "XP millionaire", "buy it in the XP shop", s => !!(st.own || {}).tg_mil]);
+const partyOn = u => ((u && u.party) || 0) > Date.now();
+
+// ---------- v47: grammar without end: generated tasks that do not repeat, and now and then an old one for a quick win ----------
+// every student gets an own order; a counter per pool remembers how far the student is (it travels with the account)
+function hsh(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+const gcd2 = (a, b) => b ? gcd2(b, a % b) : a;
+function seqIdx(key, N) {
+  st.gq = st.gq || {}; const n = st.gq[key] || 0; st.gq[key] = n + 1; if (N <= 1) return 0;
+  let step = Math.max(1, Math.floor(N * 0.6180339887)); while (gcd2(step, N) !== 1) step++;
+  return (hsh((me ? me.id : "x") + key) % N + (n % N) * step) % N;
+}
+const seqHas = (key, N) => ((st.gq || {})[key] || 0) < N;
+const POOL = {};                                              // key → { g: group, n: () => size, make: index → task }
+function drawNew(key) { const P = POOL[key], idx = seqIdx(key, P.n()); st.gr = [...(st.gr || []), [key, idx]].slice(-80); return P.make(idx); }
+function drawOld(group) {                                     // about every eighth task is one the student has seen before
+  if (Math.random() >= 0.13) return null;
+  const old = (st.gr || []).slice(0, -12).filter(x => POOL[x[0]] && POOL[x[0]].g === group && x[1] < POOL[x[0]].n()); if (old.length < 3) return null;
+  const wrong = old.filter(x => { try { return (st.ist || {})[POOL[x[0]].make(x[1]).id]; } catch (e) { return false; } }), o = pick1(wrong.length && Math.random() < 0.6 ? wrong : old);
+  return POOL[o[0]].make(o[1]);
+}
+function draw(fixedKey, genKey) {                             // hand-written tasks first, then generated ones
+  const group = POOL[genKey || fixedKey].g, old = drawOld(group); if (old) return old;
+  if (fixedKey && POOL[fixedKey] && seqHas(fixedKey, POOL[fixedKey].n())) return drawNew(fixedKey);
+  return drawNew(genKey || fixedKey);
+}
+
+// verbs: base, simple past, 3rd form, things that go with the verb
+var GV = [["play", "played", "played", ["football", "the guitar", "video games", "tennis"]], ["watch", "watched", "watched", ["a film", "the news", "a football match", "a series"]], ["do", "did", "done", ["the homework", "the shopping", "a lot of sport"]],
+  ["write", "wrote", "written", ["an email", "a long text", "a letter to a friend"]], ["eat", "ate", "eaten", ["pizza", "an apple", "lunch at school"]], ["drink", "drank", "drunk", ["a lot of water", "hot tea", "orange juice"]],
+  ["read", "read", "read", ["a book", "the newspaper", "comics"]], ["buy", "bought", "bought", ["new shoes", "a ticket", "a present"]], ["make", "made", "made", ["breakfast", "a cake", "a short video"]],
+  ["take", "took", "taken", ["the bus", "a lot of photos", "the train"]], ["go", "went", "gone", ["to the cinema", "to school by bike", "to the gym", "shopping"]], ["meet", "met", "met", ["friends in town", "the neighbours", "a famous player"]],
+  ["visit", "visited", "visited", ["the grandparents", "a museum", "London"]], ["clean", "cleaned", "cleaned", ["the kitchen", "the bike", "the bathroom"]], ["cook", "cooked", "cooked", ["dinner", "pasta", "a meal for the family"]],
+  ["listen", "listened", "listened", ["to music", "to a podcast", "to the radio"]], ["learn", "learned", "learned", ["new words", "Spanish", "the rules"]], ["study", "studied", "studied", ["for the exam", "English", "at the library"]],
+  ["help", "helped", "helped", ["a friend", "in the garden", "the teacher"]], ["ride", "rode", "ridden", ["a bike", "a horse", "a scooter"]], ["run", "ran", "run", ["five kilometres", "in the park", "a marathon"]],
+  ["swim", "swam", "swum", ["in the lake", "in the sea", "fifty lengths"]], ["sing", "sang", "sung", ["a song", "in a choir", "in the shower"]], ["wear", "wore", "worn", ["a jacket", "sunglasses", "a school uniform"]],
+  ["drive", "drove", "driven", ["to work", "a small car", "to the coast"]], ["see", "saw", "seen", ["a great film", "a deer", "the doctor"]], ["find", "found", "found", ["a wallet", "the keys", "a good solution"]],
+  ["lose", "lost", "lost", ["the keys", "a match", "the phone"]], ["win", "won", "won", ["a prize", "the match", "a medal"]], ["send", "sent", "sent", ["a message", "a postcard", "an application"]],
+  ["spend", "spent", "spent", ["a lot of money", "the weekend at home", "time with friends"]], ["build", "built", "built", ["a snowman", "a tree house", "a website"]], ["bring", "brought", "brought", ["a friend", "some snacks", "the laptop"]],
+  ["teach", "taught", "taught", ["maths", "the dog a trick", "young children"]], ["catch", "caught", "caught", ["the bus", "a cold", "a big fish"]], ["forget", "forgot", "forgotten", ["the password", "the homework", "the tickets"]],
+  ["choose", "chose", "chosen", ["a new phone", "the red bike", "a present"]], ["break", "broke", "broken", ["a glass", "the record", "a window"]], ["speak", "spoke", "spoken", ["English", "to the coach", "in front of the class"]],
+  ["give", "gave", "given", ["a presentation", "a party", "the dog a bath"]], ["get", "got", "got", ["a good mark", "a new bike", "up early"]], ["have", "had", "had", ["breakfast", "a shower", "a party"]],
+  ["sell", "sold", "sold", ["old books", "the car", "tickets"]], ["tell", "told", "told", ["a joke", "the truth", "a story"]], ["throw", "threw", "thrown", ["a ball", "a party", "the rubbish away"]],
+  ["draw", "drew", "drawn", ["a picture", "a comic", "a map"]], ["fly", "flew", "flown", ["to Spain", "a kite", "to London"]], ["sleep", "slept", "slept", ["in a tent", "for ten hours", "on the sofa"]],
+  ["wash", "washed", "washed", ["the car", "the dishes", "the dog"]], ["plan", "planned", "planned", ["a trip", "a party", "the weekend"]], ["try", "tried", "tried", ["a new sport", "sushi", "a new recipe"]],
+  ["carry", "carried", "carried", ["the bags", "a heavy box", "the shopping"]], ["stop", "stopped", "stopped", ["at the bakery", "the car", "at a red light"]], ["travel", "travelled", "travelled", ["to Italy", "by train", "around Europe"]],
+  ["open", "opened", "opened", ["the window", "a present", "a bank account"]], ["paint", "painted", "painted", ["the fence", "a picture", "the bedroom"]], ["repair", "repaired", "repaired", ["the bike", "the computer", "an old car"]],
+  ["order", "ordered", "ordered", ["a pizza", "new trainers", "a taxi"]], ["miss", "missed", "missed", ["the bus", "the train", "the first lesson"]], ["finish", "finished", "finished", ["the project", "the homework", "the book"]]];
+var GP = []; for (let c = 0; c < 4; c++) GV.forEach((v, i) => { if (v[3][c]) GP.push([i, v[3][c]]); });           // verb phrases, the same verb is never next to itself
+var GS = [["Tom", 1], ["Emma", 1], ["My brother", 1], ["My sister", 1], ["Our teacher", 1], ["The coach", 1], ["Mr Brown", 1], ["My best friend", 1], ["Lena", 1], ["Our neighbour", 1], ["Jonas", 1], ["My dad", 1], ["My mum", 1], ["Sophie", 1],
+  ["My friends", 2], ["The students", 2], ["We", 2], ["They", 2], ["Tom and Emma", 2], ["My parents", 2], ["The players", 2], ["Our neighbours", 2], ["I", 0], ["You", 2]];
+var GALT = { learned: ["learnt"], travelled: ["traveled"] };
+var GDBL = { run: 1, swim: 1, get: 1, stop: 1, plan: 1, forget: 1, travel: 1, win: 1 };
+const sForm = b => b === "have" ? "has" : /(s|sh|ch|x|z|o)$/.test(b) ? b + "es" : /[^aeiou]y$/.test(b) ? b.slice(0, -1) + "ies" : b + "s";
+const ingForm = b => GDBL[b] ? b + b.slice(-1) + "ing" : /[^e]e$/.test(b) ? b.slice(0, -1) + "ing" : b + "ing";
+const naiveEd = b => /e$/.test(b) ? b + "d" : b + "ed";
+const lowS = s => /^(Tom|Emma|Mr|Lena|Jonas|Sophie|I)\b/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1);
+const beOf = t => ["am", "is", "are"][t], haveOf = t => t === 1 ? "has" : "have";
+// signal words: e = at the end, m = before the verb, n = own sentence in front, f = in front, t = in front and at the end
+var GSIG = {
+  sp: [["e", "every day"], ["e", "every weekend"], ["e", "on Mondays"], ["e", "twice a week"], ["e", "every morning"], ["m", "always"], ["m", "usually"], ["m", "often"], ["m", "never"], ["m", "sometimes"]],
+  spa: [["e", "yesterday"], ["e", "last week"], ["e", "last night"], ["e", "two days ago"], ["e", "last summer"], ["e", "in 2023"], ["e", "last Saturday"], ["e", "three weeks ago"]],
+  prog: [["n", "Look!"], ["e", "right now"], ["e", "at the moment"], ["e", "now"], ["f", "Right now"], ["f", "At the moment"]],
+  perf: [["e", "already"], ["e", "this week"], ["e", "today"], ["e", "recently"], ["e", "before"], ["e", "twice this month"], ["e", "several times"]],
+  will: [["e", "tomorrow"], ["e", "next week"], ["e", "next year"], ["e", "soon"], ["e", "next Saturday"], ["t", "I think", "tomorrow"], ["t", "Maybe", "next week"], ["t", "I hope", "soon"], ["t", "I am sure", "next year"]]
+};
+var GSIGT = { sp: ["every day", "every weekend", "on Mondays", "twice a week"], spa: ["yesterday", "last week", "two days ago", "last Saturday"], prog: ["right now", "at the moment", "now"], perf: ["this week", "today", "before", "recently"], will: ["tomorrow", "next week", "soon", "next year"] };
+const gFrame = (sg, S, V, C) => sg[0] === "m" ? `${S} ${sg[1]} ${V} ${C}.` : sg[0] === "n" ? `${sg[1]} ${S} ${V} ${C}.` : sg[0] === "f" ? `${sg[1]} ${lowS(S)} ${V} ${C}.` : sg[0] === "t" ? `${sg[1]} ${lowS(S)} ${V} ${C} ${sg[2]}.` : `${S} ${V} ${C} ${sg[1]}.`;
+const gSigTxt = sg => sg[0] === "t" ? sg[2] : sg[1];
+function gParts(x, G) { const P = GP.length, S = GS.length, p = GP[x % P], v = GV[p[0]], s = GS[Math.floor(x / P) % S]; return { b: v[0], past: v[1], pp: v[2], s3: sForm(v[0]), ing: ingForm(v[0]), C: p[1], S: s[0], t: s[1], g: Math.floor(x / (P * S)) % G, irr: !/ed$/.test(v[1]) }; }
+var GTIP = { sp: "Simple present: regelmäßig, immer, oft. Bei he, she, it kommt -s ans Verb.", spa: "Simple past: vorbei und abgeschlossen. Regelmäßig mit -ed, sonst 2. Form.", prog: "Present progressive: gerade jetzt. am / is / are + Verb mit -ing.", perf: "Present perfect: Ergebnis oder Erfahrung bis jetzt. have / has + 3. Form.", will: "will future: Zukunft oder Vermutung. will + Grundform." };
+const uniq2 = (list, not) => [...new Set(list)].filter(x => x && !not.includes(x)).slice(0, 2);
+function gForms(k, o) {                                       // the right verb form (with other correct spellings) and typical wrong ones
+  const alt = w => [w, ...(GALT[w] || [])];
+  if (k === "sp") return { a: [o.t === 1 ? o.s3 : o.b], w: [o.t === 1 ? o.b : o.s3, o.past, o.ing] };
+  if (k === "spa") return { a: alt(o.past), w: [o.irr ? naiveEd(o.b) : o.b, o.s3, `did ${o.b}`] };
+  if (k === "prog") return { a: [`${beOf(o.t)} ${o.ing}`], w: [o.t === 1 ? o.s3 : o.b, `${beOf(o.t)} ${o.b}`, o.past] };
+  if (k === "perf") return { a: alt(o.pp).map(x => `${haveOf(o.t)} ${x}`), w: [o.past === o.pp ? `${haveOf(o.t)} ${o.b}` : `${haveOf(o.t)} ${o.past}`, o.past, `${o.t === 1 ? "have" : "has"} ${o.pp}`] };
+  return { a: [`will ${o.b}`, `'ll ${o.b}`], w: [`will ${o.s3}`, o.s3, `will ${o.past}`] };
+}
+function gDe(k, o, sig) {
+  if (k === "sp") return `„${sig}“ zeigt: Das passiert regelmäßig, also simple present.${o.t === 1 ? " Bei he, she, it kommt -s ans Verb." : ""}`;
+  if (k === "spa") return `„${sig}“ zeigt: Das ist vorbei, also simple past. ${o.irr ? `Unregelmäßig: ${o.b} – ${o.past}.` : "Regelmäßig: Verb + ed."}`;
+  if (k === "prog") return `„${sig}“ zeigt: Es passiert gerade jetzt, also am / is / are + Verb mit -ing.`;
+  if (k === "perf") return `„${sig}“ zeigt: Es geht um ein Ergebnis oder eine Erfahrung bis jetzt, also have / has + 3. Form.${o.irr ? ` ${o.b} – ${o.past} – ${o.pp}.` : ""}`;
+  return `„${sig}“ zeigt: Es geht um die Zukunft oder eine Vermutung, also will + Grundform.`;
+}
+const gEn = (k, o, sig) => ({ sp: `${sig} = regularly: simple present${o.t === 1 ? " · he / she / it: verb + s" : ""}`, spa: `${sig} = finished: simple past · ${o.irr ? `irregular: ${o.b} – ${o.past}` : "regular: verb + ed"}`, prog: `${sig} = happening now: am / is / are + -ing`, perf: `${sig} = until now: have / has + 3rd form${o.irr ? ` · ${o.b} – ${o.past} – ${o.pp}` : ""}`, will: `${sig} = future: will + base form` })[k];
+const gReg = (it, de, k) => { TNS_DE[it.id] = [de, GTIP[k]]; return it; };
+function mkGap(k, x) {
+  const sig = GSIG[k], o = gParts(x, sig.length), sg = sig[o.g], F = gForms(k, o);
+  return gReg({ k: "gap", id: `gg_${k}_${x}`, src: "Tenses", title: cap1(TENSEN[k]), s: gFrame(sg, o.S, "___", o.C), w: o.b, a: F.a, o: uniq2(F.w, F.a), e: gEn(k, o, gSigTxt(sg)), strict: 1, tn: k }, gDe(k, o, gSigTxt(sg)), k);
+}
+function mkTr(k, x) {                                        // make it negative, make it a question
+  const sig = GSIGT[k], o = gParts(x >> 1, sig.length), q = x & 1, tm = sig[o.g], S = o.S, sl = lowS(S), tail = `${o.C} ${tm}`, F = gForms(k, o), be = beOf(o.t), hv = haveOf(o.t), d3 = o.t === 1;
+  const aff = `${S} ${F.a[0]} ${tail}.`; let a, w, de;
+  if (k === "sp") { a = q ? [`${d3 ? "Does" : "Do"} ${sl} ${o.b} ${tail}?`] : [`${S} ${d3 ? "doesn't" : "don't"} ${o.b} ${tail}.`, `${S} ${d3 ? "does" : "do"} not ${o.b} ${tail}.`];
+    w = q ? [`${d3 ? "Do" : "Does"} ${sl} ${o.b} ${tail}?`, `${d3 ? "Does" : "Do"} ${sl} ${d3 ? o.s3 : o.b + "s"} ${tail}?`] : [`${S} ${d3 ? "don't" : "doesn't"} ${o.b} ${tail}.`, `${S} ${F.a[0]} not ${tail}.`];
+    de = q ? `Frage im simple present: ${d3 ? "Does" : "Do"} + Person + Grundform.` : `Verneinung im simple present: ${d3 ? "doesn't" : "don't"} + Grundform.`; }
+  else if (k === "spa") { a = q ? [`Did ${sl} ${o.b} ${tail}?`] : [`${S} didn't ${o.b} ${tail}.`, `${S} did not ${o.b} ${tail}.`];
+    w = q ? [`Did ${sl} ${o.past} ${tail}?`, `Does ${sl} ${o.b} ${tail}?`] : [`${S} didn't ${o.past} ${tail}.`, `${S} ${o.past} not ${tail}.`];
+    de = q ? "Frage im simple past: Did + Person + Grundform." : "Verneinung im simple past: didn't + Grundform."; }
+  else if (k === "prog") { a = q ? [`${cap1(be)} ${sl} ${o.ing} ${tail}?`] : o.t === 0 ? [`I'm not ${o.ing} ${tail}.`, `I am not ${o.ing} ${tail}.`] : [`${S} ${be}n't ${o.ing} ${tail}.`, `${S} ${be} not ${o.ing} ${tail}.`];
+    w = q ? [`${d3 ? "Does" : "Do"} ${sl} ${o.ing} ${tail}?`, `${cap1(be)} ${sl} ${o.b} ${tail}?`] : [`${S} ${d3 ? "doesn't" : "don't"} ${o.ing} ${tail}.`, `${S} ${be} not ${o.b} ${tail}.`];
+    de = q ? "Frage im present progressive: am / is / are kommt nach vorne." : "Verneinung im present progressive: am / is / are + not + Verb mit -ing."; }
+  else if (k === "perf") { a = q ? [`${cap1(hv)} ${sl} ${o.pp} ${tail}?`] : [`${S} ${hv}n't ${o.pp} ${tail}.`, `${S} ${hv} not ${o.pp} ${tail}.`];
+    w = q ? [`Did ${sl} ${o.pp} ${tail}?`, `${cap1(hv)} ${sl} ${o.b} ${tail}?`] : [`${S} didn't ${o.pp} ${tail}.`, `${S} ${hv} not ${o.b} ${tail}.`];
+    de = q ? "Frage im present perfect: have / has kommt nach vorne, das Verb bleibt in der 3. Form." : "Verneinung im present perfect: haven't / hasn't + 3. Form."; }
+  else { a = q ? [`Will ${sl} ${o.b} ${tail}?`] : [`${S} won't ${o.b} ${tail}.`, `${S} will not ${o.b} ${tail}.`];
+    w = q ? [`Does ${sl} will ${o.b} ${tail}?`, `Will ${sl} ${o.s3} ${tail}?`] : [`${S} doesn't will ${o.b} ${tail}.`, `${S} not will ${o.b} ${tail}.`];
+    de = q ? "Frage im will future: Will + Person + Grundform." : "Verneinung im will future: won't + Grundform."; }
+  w.push(q ? `${S} ${F.a[0]} ${tail}?` : `${S} not ${F.a[0]} ${tail}.`, q ? `${cap1(o.b)} ${sl} ${tail}?` : `${S} no ${o.b} ${tail}.`);
+  return gReg({ k: "tx", id: `gg_tr_${k}_${x}`, src: cap1(TENSEN[k]), q: q ? "Make it a question." : "Make it negative.", t: aff, a, o: uniq2(w, a) }, de, k);
+}
+function mkErr(k, x) {                                       // one word is wrong
+  const sig = GSIGT[k], o = gParts(x, sig.length), tail = `${o.C} ${sig[o.g]}`, be = beOf(o.t), hv = haveOf(o.t); let bad, good, pre = "", de;
+  if (k === "sp") { bad = o.t === 1 ? o.b : o.s3; good = o.t === 1 ? o.s3 : o.b; de = o.t === 1 ? `Bei he, she, it kommt -s ans Verb: ${good}.` : `Nur bei he, she, it kommt -s ans Verb. Hier: ${good}.`; }
+  else if (k === "spa") { bad = o.irr ? naiveEd(o.b) : o.b; good = o.past; de = o.irr ? `Unregelmäßiges Verb: ${o.b} – ${o.past}.` : `„${sig[o.g]}“ zeigt die Vergangenheit: Verb + ed.`; }
+  else if (k === "prog") { const naive = o.b + "ing"; bad = naive !== o.ing && x % 2 ? naive : o.b; good = o.ing; pre = be + " "; de = bad === o.b ? "Nach am / is / are steht das Verb mit -ing." : `Schreibweise: ${o.b} → ${o.ing}.`; }
+  else if (k === "perf") { bad = o.past !== o.pp ? o.past : o.b; good = o.pp; pre = hv + " "; de = `Nach have / has steht die 3. Form: ${o.b} – ${o.past} – ${o.pp}.`; }
+  else { bad = x % 2 ? o.s3 : o.past; good = o.b; pre = "will "; de = "Nach will steht die Grundform, ohne -s und ohne -ed."; }
+  if (bad === good) { bad = o.ing; }
+  return gReg({ k: "tx", id: `gg_er_${k}_${x}`, src: cap1(TENSEN[k]), q: "Find the mistake. Type the correct word.", t: `${o.S} ${pre}${bad} ${tail}.`, a: [good, `${o.S} ${pre}${good} ${tail}.`], o: uniq2([bad, o.s3, o.past, o.b, o.ing, naiveEd(o.b)], [good]), strict: 1 }, de, k);
+}
+["sp", "spa", "prog", "perf", "will"].forEach(k => {
+  POOL["g_" + k] = { g: "gap_" + k, n: () => GP.length * GS.length * GSIG[k].length, make: x => mkGap(k, x) };
+  POOL["r_" + k] = { g: "tr_" + k, n: () => GP.length * GS.length * GSIGT[k].length * 2, make: x => mkTr(k, x) };
+  POOL["e_" + k] = { g: "er_" + k, n: () => GP.length * GS.length * GSIGT[k].length, make: x => mkErr(k, x) };
+});
+["prog", "perf", "will"].forEach(k => ["g", "r", "e"].forEach(part => { POOL["f" + part + "_" + k] = { g: ({ g: "gap_", r: "tr_", e: "er_" })[part] + k, n: () => TN2[k][part].length, make: i => tn2Items(k)[part][i] }; }));
+POOL.f_mix = { g: "mix", n: () => TN2.mix.length, make: i => { const x = TN2.mix[i]; return { k: "gap", id: "tm_" + i, src: "Tenses", title: "Which tense?", s: x.s, w: x.w, a: x.a, o: x.o, e: x.e, strict: 1, tn: x.tn }; } };
+POOL.g_mix = { g: "mix", n: () => 5 * GP.length * GS.length * 6, make: x => Object.assign(mkGap(["sp", "spa", "prog", "perf", "will"][x % 5], Math.floor(x / 5)), { title: "Which tense?" }) };
+POOL.f_sig5 = { g: "sig5", n: () => TN2.sig.length, make: i => { const x = TN2.sig[i]; return { k: "tx", id: "ts5_" + i, src: "Signal words", q: "Signal word: which tense?", t: x.t, a: x.a, o: x.o, strict: 1 }; } };
+POOL.f_sig2 = { g: "sig2", n: () => TNS.sig.length, make: i => { const x = TNS.sig[i]; return { k: "tx", id: "tsg_" + i, src: "Signal words", q: "Signal word: simple present or simple past?", t: x.t, a: x.a, o: x.o, strict: 1 }; } };
+Object.keys(TNS.stories).forEach(sid => { const S = TNS.stories[sid];
+  POOL["s_" + sid + "_pr"] = { g: "gap_sp", n: () => S.pres.length, make: i => tnsGap(S.pres[i], i, false, sid) }; POOL["s_" + sid + "_pa"] = { g: "gap_spa", n: () => S.past.length, make: i => tnsGap(S.past[i], i, true, sid) };
+  POOL["s_" + sid + "_tr"] = { g: "tr_s", n: () => S.tr.length, make: i => { const x = S.tr[i]; return { k: "tx", id: sid + "_tr_" + i, src: S.name, q: x.q, t: x.t, a: x.a, o: x.o }; } };
+  POOL["s_" + sid + "_er"] = { g: "er_s", n: () => S.er.length, make: i => { const x = S.er[i]; return { k: "tx", id: sid + "_er_" + i, src: S.name, q: "Find the mistake. Type the correct word.", t: x.t, a: x.a, o: x.o, strict: 1 }; } }; });
+POOL.r_s = { g: "tr_s", n: () => POOL.r_sp.n() * 2, make: x => mkTr(x % 2 ? "spa" : "sp", Math.floor(x / 2)) };
+POOL.e_s = { g: "er_s", n: () => POOL.e_sp.n() * 2, make: x => mkErr(x % 2 ? "spa" : "sp", Math.floor(x / 2)) };
+function tn2Round(mid) {
+  const T = "Which tense?", any = () => draw("f_mix", "g_mix");
+  if (mid === "tmix") return shuffle([any(), any(), any(), any(), any(), any(), any(), any(), draw("f_sig5", "g_mix"), draw("f_sig5", "g_mix")]).map(it => it.k === "gap" ? Object.assign({}, it, { title: T }) : it);
+  const k = TN2M[mid], g = () => draw("fg_" + k, "g_" + k), r = () => draw("fr_" + k, "r_" + k), e = () => draw("fe_" + k, "e_" + k);
+  return shuffle([g(), g(), g(), g(), g(), r(), r(), e(), e(), draw("f_sig5", "g_" + k)]);
+}
+function tnsRound(sid) {
+  sid = TNS.stories[sid] ? sid : "travel"; const p = "s_" + sid + "_";
+  return shuffle([draw(p + "pr", "g_sp"), draw(p + "pr", "g_sp"), draw(p + "pa", "g_spa"), draw(p + "pa", "g_spa"), draw("f_sig2", "g_sp"), draw("f_sig2", "g_spa"), draw(p + "tr", "r_s"), draw(p + "tr", "r_s"), draw(p + "er", "e_s"), draw(p + "er", "e_s")]);
+}
+
+// ---- grammar in sentences (C4): adverbs, passive, if-clauses, comparison ----
+var GADV = [["careful", "carefully"], ["quick", "quickly"], ["slow", "slowly"], ["quiet", "quietly"], ["perfect", "perfectly"], ["easy", "easily"], ["happy", "happily"], ["angry", "angrily"], ["polite", "politely"], ["patient", "patiently"], ["correct", "correctly"], ["bad", "badly"],
+  ["good", "well"], ["nervous", "nervously"], ["calm", "calmly"], ["proud", "proudly"], ["brave", "bravely"], ["safe", "safely"], ["clear", "clearly"], ["loud", "loudly"], ["serious", "seriously"], ["honest", "honestly"], ["terrible", "terribly"], ["beautiful", "beautifully"]];
+var GADVF = ["answered the question ___.", "did the job ___.", "worked ___ all day.", "explained everything ___.", "finished the task ___.", "spoke ___ to the class."];
+function mkAdv(x) { const A = GADV[x % GADV.length], f = GADVF[Math.floor(x / GADV.length) % GADVF.length], S = GS[Math.floor(x / (GADV.length * GADVF.length)) % GS.length][0];
+  return { k: "gap", id: "ga_" + x, src: "Mr. H", title: "Adjective or adverb?", s: `${S} ${f}`, w: A[0], a: [A[1]], o: uniq2([A[0], A[0] + "ly", "more " + A[0]], [A[1]]), e: A[0] === "good" ? "Wie macht jemand etwas? → Adverb. Unregelmäßig: good → well." : "Wie macht jemand etwas? → Adverb: Adjektiv + ly (y → ily, le → ly)." }; }
+var GPAS = [["the kitchen", 0, "clean", "cleaned", "cleaned"], ["the windows", 1, "break", "broke", "broken"], ["this song", 0, "write", "wrote", "written"], ["these cars", 1, "build", "built", "built"], ["the match", 0, "win", "won", "won"], ["the letters", 1, "send", "sent", "sent"],
+  ["the bike", 0, "repair", "repaired", "repaired"], ["the tickets", 1, "sell", "sold", "sold"], ["the room", 0, "paint", "painted", "painted"], ["the photos", 1, "take", "took", "taken"], ["the cake", 0, "eat", "ate", "eaten"], ["the keys", 1, "find", "found", "found"],
+  ["the pizza", 0, "order", "ordered", "ordered"], ["the dishes", 1, "wash", "washed", "washed"], ["the story", 0, "tell", "told", "told"], ["the presents", 1, "open", "opened", "opened"], ["the bridge", 0, "build", "built", "built"], ["the emails", 1, "write", "wrote", "written"],
+  ["the car", 0, "wash", "washed", "washed"], ["the pictures", 1, "draw", "drew", "drawn"], ["the message", 0, "send", "sent", "sent"], ["the books", 1, "read", "read", "read"], ["the dinner", 0, "cook", "cooked", "cooked"], ["the bags", 1, "carry", "carried", "carried"]];
+var GPAST = [[0, "every day"], [0, "every week"], [0, "every year"], [0, "very often"], [1, "yesterday"], [1, "last week"], [1, "two days ago"], [1, "in 2020"]], GPASA = ["", "by the students ", "by a local company "];
+function mkPass(x) { const P = GPAS[x % GPAS.length], T = GPAST[Math.floor(x / GPAS.length) % GPAST.length], ag = GPASA[Math.floor(x / (GPAS.length * GPAST.length)) % GPASA.length], be = T[0] ? (P[1] ? "were" : "was") : (P[1] ? "are" : "is");
+  return { k: "gap", id: "gp_" + x, src: "Mr. H", title: "Passive", s: `${cap1(P[0])} ___ ${ag}${T[1]}.`, w: P[2], a: [`${be} ${P[4]}`], o: uniq2([`${be} ${P[2]}`, P[3], T[0] ? (P[1] ? "was" : "were") + " " + P[4] : (P[1] ? "is" : "are") + " " + P[4]], [`${be} ${P[4]}`]), e: `Passiv: ${T[0] ? "was / were" : "is / are"} + 3. Form. „${T[1]}“ zeigt die ${T[0] ? "Vergangenheit" : "Gegenwart"}.` }; }
+var GIF1 = ["If it rains tomorrow", "If there is time on Saturday", "If the weather is nice", "If school finishes early", "If the shops are open", "If nothing goes wrong"], GIF2 = ["If it was warmer", "If there was more time", "If the tickets were cheaper", "If school started later", "If it was Saturday today"];
+function mkIf(ty, x) { const L = ty === 1 ? GIF1 : GIF2, c = L[x % L.length], p = GP[Math.floor(x / L.length) % GP.length], v = GV[p[0]], S = GS[Math.floor(x / (L.length * GP.length)) % GS.length][0], a = ty === 1 ? [`will ${v[0]}`, `'ll ${v[0]}`] : [`would ${v[0]}`, `'d ${v[0]}`];
+  return { k: "gap", id: `gi${ty}_${x}`, src: "Mr. H", title: "If-clauses", s: `${c}, ${lowS(S)} ___ ${p[1]}.`, w: v[0], a, o: uniq2(ty === 1 ? [`would ${v[0]}`, sForm(v[0])] : [`will ${v[0]}`, v[1]], a), e: ty === 1 ? "if-Satz Typ 1: if + simple present, im Hauptsatz will + Grundform." : "if-Satz Typ 2: if + simple past, im Hauptsatz would + Grundform." }; }
+function mkComp(x) { const i = x >> 1, useSup = x & 1, [adj, cmp, sup, s1, s2] = COMPGEN[i], A = asArr(useSup ? sup : cmp), wrong = useSup ? [asArr(cmp)[0], "the " + adj + "est", "the more " + adj, "most " + adj] : [asArr(sup)[0], "more " + adj, adj + "er", "most " + adj];
+  return { k: "gap", id: `c_${i}_${useSup}`, src: "Mr. H", title: "Comparison of adjectives", s: useSup ? s2 : s1, w: adj, a: A, o: wrong.filter(y => !A.includes(y)).slice(0, 2), e: useSup ? "Superlativ: the + -est oder the most." : "Komparativ mit „than“: -er oder more." }; }
+POOL.c_fx = { g: "c4", n: () => sentItems().length, make: i => sentItems()[i] };
+POOL.c_cmp = { g: "c4", n: () => COMPGEN.length * 2, make: mkComp };
+POOL.c_adv = { g: "c4", n: () => GADV.length * GADVF.length * GS.length, make: mkAdv };
+POOL.c_pas = { g: "c4", n: () => GPAS.length * GPAST.length * GPASA.length, make: mkPass };
+POOL.c_if1 = { g: "c4", n: () => GIF1.length * GP.length * GS.length, make: x => mkIf(1, x) };
+POOL.c_if2 = { g: "c4", n: () => GIF2.length * GP.length * GS.length, make: x => mkIf(2, x) };
+function c4() {
+  const old = drawOld("c4"); if (old) return old;
+  for (let i = 0; i < 6; i++) { const k = ["c_fx", "c_adv", "c_if1", "c_cmp", "c_pas", "c_if2"][seqIdx("c4t", 6)]; if (seqHas(k, POOL[k].n())) return drawNew(k); }
+  return drawNew("c_if1");
+}
+
+// ---- paraphrasing (C5): many more sentences for the patterns that can be built ----
+(function () {
+  const G = UOL.pgen, ag = ["A local artist", "Two students", "My brother", "Our neighbours", "A small company", "My parents", "The new teacher", "A group of volunteers", "My aunt", "The children"];
+  GPAS.forEach(P => ag.forEach((a, j) => { if ((GPAS.indexOf(P) + j) % 2 === 0) G.by.push([a, P[3], P[0], P[4], !!P[1]]); }));
+  const old = ["My grandfather", "My grandmother", "My parents", "Our old neighbour", "My uncle", "My aunt", "My dad", "My mum", "People in our village", "My cousin"], when = ["every week in the past.", "every summer many years ago."];
+  GP.forEach((p, i) => { const v = GV[p[0]], s = old[i % old.length], w = when[i % 2]; if (v[0] === v[1]) return; G.used.push([s, `${v[1]} ${p[1]} ${w}`, v[0], `${p[1]} ${w}`]); G.whether.push([v[0], v[1], p[1]]); });
+  const who = ["scientists", "the weather report", "my teacher", "experts", "the newspaper", "doctors", "a new study", "the coach", "my parents", "the school website"];
+  const stm = ["breakfast is the most important meal.", "the new sports hall will open in May.", "too much sugar is bad for your teeth.", "the exam will not be too difficult.", "the bus will be late again.", "reading helps you learn new words.", "the team will win the next match.", "young people spend too much time online.", "the old bridge is not safe.", "prices will go up next year.", "the trip to London will be great.", "sport is good for your heart.", "the library will close early on Friday.", "the summer will be very hot."];
+  who.forEach((w, i) => stm.forEach((s, j) => { if ((i + j) % 2 === 0) G.according.push([w, s]); }));
+  G.although.push(["the test", "was", "difficult", "Many students passed"], ["the hotel", "was", "expensive", "We stayed for a week"], ["the weather", "was", "bad", "We went for a walk"], ["the film", "was", "long", "We were not bored"], ["the tickets", "were", "cheap", "The seats were great"], ["the bus", "was", "late", "We arrived on time"], ["the food", "was", "cold", "Everybody ate it"], ["the streets", "were", "crowded", "We found a parking space"], ["the music", "was", "loud", "The baby slept well"], ["the shoes", "were", "old", "They were still comfortable"]);
+  G.unless.push(["You will miss the bus", "leave", "now."], ["You won’t pass the test", "study", "harder."], ["You will be hungry later", "eat", "something now."], ["You can’t come in", "show", "your ticket."], ["You won’t get better", "take", "the medicine."], ["You will get wet", "take", "an umbrella."], ["You won’t win", "train", "every day."], ["You will forget the words", "write", "them down."], ["You can’t join the team", "come", "to the training."], ["You will be tired tomorrow", "go", "to bed early."]);
+  G.too.push(["The box was", "heavy", "me", "carry."], ["The soup was", "hot", "him", "eat."], ["The test was", "difficult", "them", "finish."], ["The bike was", "expensive", "her", "buy."], ["The film was", "scary", "us", "watch."], ["The text was", "long", "me", "read."], ["The hill was", "steep", "them", "climb."], ["The coffee was", "strong", "her", "drink."]);
+  G.large.push(["The bus", "the train", "fast"], ["My room", "your room", "big"], ["The lake", "the sea", "deep"], ["Spring", "summer", "hot"], ["The village", "the city", "busy"], ["The old school", "the new school", "modern"], ["A bike", "a car", "expensive"], ["The river", "the lake", "cold"], ["My phone", "your phone", "new"], ["The first test", "the second test", "hard"]);
+  POOL.p_fx = { g: "c5", n: () => paraFixed().length, make: i => paraFixed()[i] };
+  Object.keys(G).forEach(t => { POOL["p_" + t] = { g: "c5", n: () => G[t].length, make: i => genPara(t, i) }; });
+})();
+function c5() {
+  const old = drawOld("c5"); if (old) return old;
+  if (seqIdx("c5t", 2) === 0 && seqHas("p_fx", POOL.p_fx.n())) return drawNew("p_fx");
+  const T = Object.keys(UOL.pgen); for (let i = 0; i < T.length; i++) { const k = "p_" + T[seqIdx("c5k", T.length)]; if (seqHas(k, POOL[k].n())) return drawNew(k); }
+  return drawNew("p_used");
+}
+POOL.t_fx = { g: "txt", n: () => allTexts().length, make: i => allTexts()[i] };
+function buildRound(m) {
+  if (m.id === "tenses") return tnsRound(uq.story);
+  if (TN2M[m.id] || m.id === "tmix") return tn2Round(m.id);
+  if (m.id === "uolgram") { if (seqHas("t_fx", POOL.t_fx.n())) return [...textItems(drawNew("t_fx")), c4(), c4(), c4(), c4()]; return Array.from({ length: 10 }, c4); }
+  if (m.id === "para") return Array.from({ length: 6 }, c5);
+  if (m.id === "uolvoc") return Array.from({ length: 10 }, genVoc);
+  return shuffle([c4(), c4(), c4(), c4(), nextVoc(), nextVoc(), nextVoc(), c5(), c5(), c5()]);
+}
+
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
 drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startScreen();
-window.addEventListener("load", () => { watchReset(); watchHw(); watchTest(); watchGod(); watchGodLim(); watchBal(); watchOnline(); watchTeams(); liveWatch(); uolWatch(); loadCrowns(); });
+window.addEventListener("load", () => { watchReset(); watchHw(); watchTest(); watchGod(); watchGodLim(); watchBal(); watchMl(); watchOnline(); watchTeams(); liveWatch(); uolWatch(); loadCrowns(); });
 </script>
 <script>
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); }); }
