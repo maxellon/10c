@@ -636,6 +636,32 @@ button.pat { cursor: pointer; }
 .tpc { display: flex; align-items: center; gap: 7px; margin: 0 0 -4px; font-size: 14px; font-weight: 700; color: var(--soft); }
 .tpi { width: 28px; height: 28px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; flex: none; }
 .tpi svg { width: 19px; height: 19px; }
+.tdist { display: flex; flex-direction: column; gap: 8px; }
+.thead2 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.thead2 b { font-family: var(--display); font-size: 22px; }
+.thead2 small { color: var(--soft); font-weight: 600; font-size: 13px; }
+.tdi { width: 36px; height: 36px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; flex: none; }
+.tdi svg { width: 22px; height: 22px; }
+.tstreet { border-radius: 20px; overflow: hidden; background: var(--bg2); }
+.td-city .tstreet { background: linear-gradient(#D8DEE6, #C3CBD6); }
+.td-country .tstreet { background: linear-gradient(#DDEBC2, #C4DB9B); }
+.td-forest .tstreet { background: linear-gradient(#CFE3D2, #A9CDB0); }
+.trow { display: flex; gap: 10px; overflow-x: auto; padding: 12px 12px 8px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.thouse { flex: none; width: 148px; display: flex; flex-direction: column; align-items: center; gap: 1px; background: var(--card); color: var(--ink); border: 2px solid transparent; border-radius: 16px; padding: 6px 6px 8px; font: inherit; cursor: pointer; position: relative; scroll-snap-align: start; box-shadow: 0 3px 10px rgba(0, 0, 0, .12); }
+.thouse.mine { border-color: var(--coral); }
+.thouse .tpic { display: block; width: 100%; aspect-ratio: 214 / 140; border-radius: 11px; overflow: hidden; background: #E9EEF2; }
+.thouse .tpic .homesvg { width: 100%; height: 100%; display: block; border-radius: 0; }
+.thouse b { font-size: 15px; line-height: 1.2; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 4px; }
+.thouse small { font-size: 12px; color: var(--soft); font-weight: 600; }
+.thouse .tno { position: absolute; left: 10px; top: 10px; min-width: 22px; height: 22px; border-radius: 7px; background: #1F1E1D; color: #FFFFFF; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0 5px; }
+.troad { height: 22px; background: #5A5F66; background-image: linear-gradient(90deg, #FFFFFF 55%, transparent 55%); background-size: 34px 3px; background-repeat: repeat-x; background-position: 0 50%; }
+.td-forest .troad { background-color: #8A6B45; background-image: none; }
+.td-country .troad { background-color: #B9A27A; background-image: none; }
+.pwalk { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pwalk span { font-weight: 700; font-size: 13px; color: var(--soft); text-align: center; }
+.pwalk .btn { max-width: 38%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pgift { justify-content: center; }
+.pgiftbox { text-align: left; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -1102,7 +1128,7 @@ const SHOP = [
 ];
 const shopLive = it => (!it.until || Date.now() <= it.until) && (!it.th || it.th.includes(myTh()));
 const owns = id => { const it = SHOP.find(x => x.id === id); if (it && it.rep) return false; return !it || !!(st.own && st.own[id]) || (it.lv != null && lvOf(st.xp) >= it.lv) || !!(it.free && it.free()); };
-const wallet = () => Math.max(0, (st.xp || 0) - (st.spent || 0));
+const wallet = () => Math.max(0, (st.xp || 0) - (st.spent || 0) + giftIn());
 const petShop = k => SHOP.find(x => x.k === "pet" && x.v === k);
 const petOwned = k => { const it = petShop(k); return !it || owns(it.id); };
 const bgShop = i => SHOP.find(x => x.k === "bg" && x.v === i);
@@ -1125,7 +1151,7 @@ function shopScreen(focus) {
   if (ltBlock("shop")) return;
   mode = "shop"; stopSpeed(); stopAuto(); offRank();
   const items = SHOP.filter(it => (shopLive(it) || owns(it.id)) && !(it.hide && it.hide())).sort((a, b) => a.p - b.p || a.n.localeCompare(b.n));
-  shell("XP shop", `<div class="hwcard wallet"><span class="wic">${WALI}</span><div class="wmain"><small>Your wallet</small><b>${wallet()} XP</b></div><div class="wsum"><span>Collected: ${st.xp} XP</span><span>Spent: ${st.spent || 0} XP</span></div></div>
+  shell("XP shop", `<div class="hwcard wallet"><span class="wic">${WALI}</span><div class="wmain"><small>Your wallet</small><b>${wallet()} XP</b></div><div class="wsum"><span>Collected: ${st.xp} XP</span><span>Spent: ${st.spent || 0} XP</span>${giftIn() ? `<span>Gifts: +${giftIn()} XP</span>` : ""}</div></div>
     <p class="note">Shopping costs XP from your wallet. Your ranking and your level keep all your XP.</p>
     <details class="shophelp"><summary>More about the shop</summary><ul><li>The cheapest things come first.</li><li>Limited items are only here for a short time. What you buy stays yours.</li><li>Many things are free when you reach a higher level.</li><li>Locked clothes, frames and pet things can be unlocked early: look for the price on them.</li><li>${hobTxt()}</li></ul></details>
     <div class="shopgrid">${items.map(it => { const own = owns(it.id), can = wallet() >= it.p && !(it.need > lvOf(st.xp));
@@ -1430,7 +1456,7 @@ function avScreen() {
   $("bioM").addEventListener("change", bioSave); $("bioH").addEventListener("change", () => { bioSave(); const y = window.scrollY; avScreen(); window.scrollTo(0, y); }); $("bioT").addEventListener("input", bioSave);
   document.querySelectorAll(".avopt").forEach(b => b.addEventListener("click", () => {
     const k = b.dataset.k; if (!k) return; const n = avOf(st.av); n[k] = k === "g" ? b.dataset.v : +b.dataset.v; if (k === "g") { n.h = 0; n.b = 0; }
-    st.av = n; save(); const y = window.scrollY; avScreen(); window.scrollTo(0, y);
+    st.av = n; save(); const y = window.scrollY; avScreen(); seeChange(y, ".avstage");
   }));
   $("avDone").addEventListener("click", () => { st.av = avOf(st.av); save(); home(); });
 }
@@ -1784,7 +1810,7 @@ function getDb() {
 }
 function payload() {
   const wk = weekKey();
-  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, tgu: st.tgu || null, bal: st.bal || null, mt: st.mt || null, party: st.party || null, gq: st.gq || null, t: Date.now() };
+  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, tgu: st.tgu || null, bal: st.bal || null, mt: st.mt || null, party: st.party || null, gq: st.gq || null, gf: st.gf || null, gd: st.gd || null, t: Date.now() };
 }
 function scheduleSync() {
   if (!me) return;
@@ -1867,6 +1893,8 @@ function merge(a, b) {
   if (a.nc == null && b.nc != null) out.nc = b.nc; if (a.tag == null && b.tag != null) out.tag = b.tag; if ((b.tmn || 0) > (a.tmn || 0)) out.tmn = b.tmn; if (b.tgu) out.tgu = Object.assign({}, b.tgu, a.tgu || {});
   if (b.mt) { out.mt = Object.assign({}, a.mt || {}); Object.entries(b.mt).forEach(([k, y]) => { const x = out.mt[k]; if (!x || (y.u || 0) > (x.u || 0) || ((y.u || 0) === (x.u || 0) && (y.t || 0) > (x.t || 0) && (y.s || 0) > (x.s || 0))) out.mt[k] = y; }); }
   if ((b.party || 0) > (a.party || 0)) out.party = b.party;
+  if (b.gf) out.gf = Object.assign({}, b.gf, a.gf || {});
+  if (b.gd && (!a.gd || (a.gd.d === b.gd.d && (b.gd.n || 0) > (a.gd.n || 0)))) out.gd = b.gd;
   if (b.gq) { out.gq = Object.assign({}, a.gq || {}); Object.entries(b.gq).forEach(([k, v]) => { out.gq[k] = Math.max(out.gq[k] || 0, v || 0); }); }
   if (b.bal) { const x = Object.assign({ v: 0, g: 0, c: 0 }, a.bal || {}), y = Object.assign({ v: 0, g: 0, c: 0 }, b.bal); out.bal = y.c > x.c ? y : y.c < x.c ? x : { v: Math.max(x.v, y.v), g: Math.max(x.g, y.g), c: x.c }; }
   out.spent = Math.max(a.spent || 0, b.spent || 0); out.own = Object.assign({}, b.own || {}, a.own || {});
@@ -2879,7 +2907,8 @@ function teacherHome() {
     <button class="tile wide big" type="button" id="tStatB"><span class="ic" style="background:var(--sky)">${svg("list")}</span><span class="txt"><b>Learning statistics</b><span>Who has learned how much: today, 7 days, all time, accuracy</span></span></button>
     <button class="tile wide big" type="button" id="tGodB"><span class="ic" style="background:#1F1E1D">${GODI}</span><span class="txt"><b>God mode: time limit</b><span>Now: ${godLim() ? godLim() + " seconds per task" : "no limit"}</span></span></button>
     <button class="tile wide big" type="button" id="tBalB"><span class="ic" style="background:var(--brand2)">${svg("gaps")}</span><span class="txt"><b>Lexis and grammar</b><span>Now: ${balOn() ? minTxt(balV()) + " of words, then " + minTxt(balG()) + " of grammar" : "off"}</span></span></button>
-    <button class="tile wide big" type="button" id="tMlB"><span class="ic" style="background:var(--coral)">${svg("speed")}</span><span class="txt"><b>Time limit per exercise</b><span>Now: ${mlOn() ? minTxt(mlMin()) + ", then " + (mlCd() / 3600000) + " h pause" : "off"}</span></span></button>`);
+    <button class="tile wide big" type="button" id="tMlB"><span class="ic" style="background:var(--coral)">${svg("speed")}</span><span class="txt"><b>Time limit per exercise</b><span>Now: ${mlOn() ? minTxt(mlMin()) + ", then " + (mlCd() / 3600000) + " h pause" : "off"}</span></span></button>
+    <button class="tile wide big" type="button" data-gcfg="1"><span class="ic" style="background:var(--lime)">${svg("ok")}</span><span class="txt"><b>XP gifts between students</b><span>Now: ${giftOn() ? "on · at most " + GIFT_DAY + " XP a day, for the shop only" : "off"} · tap to switch</span></span></button>`);
   $("tTestB").addEventListener("click", () => testTeacher()); $("tStatB").addEventListener("click", statsScreen); $("tGodB").addEventListener("click", godTeacher); $("tBalB").addEventListener("click", balTeacher); $("tMlB").addEventListener("click", mlTeacher);
   $("tHwB").addEventListener("click", () => hwTeacher()); $("tErrB").addEventListener("click", () => errScreen());
   $("tLive").addEventListener("click", () => liveTeacher());
@@ -3611,7 +3640,7 @@ function petScreen() {
     <div class="row" style="justify-content:center"><label class="note">Name <select id="petN" class="btn small">${PET_NM.map((n, i) => `<option value="${i}" ${i === p.n ? "selected" : ""}>${n}</option>`).join("")}</select></label>
       <label class="note">Animal <select id="petK" class="btn small">${Object.entries(PETS).filter(([k]) => petOwned(k) || k === p.k).map(([k, P]) => `<option value="${k}" ${k === p.k ? "selected" : ""}>${P[0]}</option>`).join("")}</select></label></div>
     ${row("Hats", PET_HAT, "hat")}${row("Scarves", PET_SC, "sc")}${row("Extras", PET_EX, "ex")}${snackRow()}<div class="row"><button class="btn go" type="button" id="petDone">Done</button></div>`);
-  const keep = () => { save(); const y = window.scrollY; petScreen(); window.scrollTo(0, y); };
+  const keep = () => { save(); const y = window.scrollY; petScreen(); seeChange(y, ".petstage"); };
   document.querySelectorAll("[data-pkey]").forEach(b => b.addEventListener("click", () => { p[b.dataset.pkey] = b.dataset.pv; keep(); }));
   $("petN").addEventListener("change", e => { p.n = +e.target.value; keep(); }); $("petK").addEventListener("change", e => { p.k = e.target.value; keep(); });
   $("petDone").addEventListener("click", home);
@@ -4133,7 +4162,7 @@ function myProfile() {
   profileScreen(me.id, home);
 }
 function myLinks() {
-  return `<div class="mylinks"><button class="btn small" type="button" data-x="av">Change my look</button><button class="btn small" type="button" data-go="home">My home</button><button class="btn small" type="button" data-go="home" data-hv2="tree">Decorate my tree</button><button class="btn small" type="button" data-go="pet">My pet</button><button class="btn small" type="button" data-go="me">Progress, tags, name colour</button><button class="btn small" type="button" data-go="shop">XP shop</button>${calmOn() ? "" : `<button class="btn small" type="button" data-x="team">Team challenge</button>`}</div>`;
+  return `<div class="mylinks"><button class="btn small" type="button" data-x="av">Change my look</button><button class="btn small" type="button" data-go="home">My home</button><button class="btn small" type="button" data-go="home" data-hv2="tree">Decorate my tree</button><button class="btn small" type="button" data-go="pet">My pet</button><button class="btn small" type="button" data-go="me">Progress, tags, name colour</button><button class="btn small" type="button" data-go="shop">XP shop</button><button class="btn small" type="button" data-x="town">Our town</button>${calmOn() ? "" : `<button class="btn small" type="button" data-x="team">Team challenge</button>`}</div>`;
 }
 
 document.addEventListener("click", e => {
@@ -4144,7 +4173,7 @@ document.addEventListener("click", e => {
   const tg = t.closest("[data-tag]"); if (tg) { st.tag = tg.dataset.tag || null; save(); onlBeat(); const y = window.scrollY; meScreen(); window.scrollTo(0, y); return; }
   const nc = t.closest("[data-nc]"); if (nc) { st.nc = +nc.dataset.nc || null; save(); onlBeat(); const y = window.scrollY; meScreen(); window.scrollTo(0, y); return; }
   const x = t.closest("[data-x]"); if (!x) return;
-  const f = { team: teamScreen, stats: statsScreen, home: () => home(), av: () => avScreen(), prof: myProfile, tGod: godTeacher, gram: toGrammar, tMl: mlTeacher, rank: rankScreen, lesson: () => lessonScreen(), speed: () => start("speed"), boost: boostStart, wallet: () => shopScreen() }[x.dataset.x]; if (f) f();
+  const f = { team: teamScreen, town: townScreen, stats: statsScreen, home: () => home(), av: () => avScreen(), prof: myProfile, tGod: godTeacher, gram: toGrammar, tMl: mlTeacher, rank: rankScreen, lesson: () => lessonScreen(), speed: () => start("speed"), boost: boostStart, wallet: () => shopScreen() }[x.dataset.x]; if (f) f();
 });
 BADGES.push(["team1", "Team spirit", "won a team challenge", s => s.tmn >= 1, 1], ["team10", "Dream team", "10 team challenges won", s => s.tmn >= 10, 3]);
 
@@ -4226,7 +4255,7 @@ function tabMe() {
 }
 function tabClass() {
   return `${teamCard()}
-    <div class="qgrid">${qbtn('id="goLessonH" data-x="lesson"', "var(--brand2)", svg("live"), "Lesson", "Live in class")}${qbtn('id="goRank" data-x="rank"', "var(--sun)", svg("trophy"), "Ranking", me ? "The 10c" : "Sign in", " pz")}${qbtn('data-x="stats"', "var(--sky)", qi("chart"), "Statistics", "Learning time", " pz")}</div>
+    <div class="qgrid">${qbtn('id="goLessonH" data-x="lesson"', "var(--brand2)", svg("live"), "Lesson", "Live in class")}${qbtn('id="goRank" data-x="rank"', "var(--sun)", svg("trophy"), "Ranking", me ? "The 10c" : "Sign in", " pz")}${qbtn('data-x="stats"', "var(--sky)", qi("chart"), "Statistics", "Learning time", " pz")}${qbtn('data-x="town"', "var(--lime)", svg("home"), "Our town", "Visit the homes", " pz")}</div>
     ${godBar()}${kingBar()}`;
 }
 function home() {
@@ -4444,7 +4473,7 @@ function homeScreen() {
   shell(has ? "My home" : "My camp", `<div class="homestage pfr${FRC[frameUse(myU())] ? "" : " plain"}" style="${frameCss(frameUse(myU()))}">${v === "troph" ? troomSVG(myU(), pSel) : homeSVG(h, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0, { vb: sceneVB(v, has), hit: 1 }) + `<button type="button" class="ptroph" data-hview="troph" aria-label="Trophy room">${pi("cup")}<b>${Object.keys(st.bdg || {}).length}</b></button>`}</div>${views}
     ${P[v]}
     <div class="row">${v === "all" ? "" : `<button class="btn" type="button" data-hview="all">Show everything</button>`}<button class="btn go" type="button" id="hmDone">Done</button></div>`);
-  document.querySelectorAll("[data-hk]").forEach(x => x.addEventListener("click", () => { const k = x.dataset.hk, val = x.dataset.hv; const n = homeOf(st.home); n[k] = k === "pl" ? val : +val; st.home = n; save(); const y = window.scrollY; homeScreen(); window.scrollTo(0, y); }));
+  document.querySelectorAll("[data-hk]").forEach(x => x.addEventListener("click", () => { const k = x.dataset.hk, val = x.dataset.hv; const n = homeOf(st.home); n[k] = k === "pl" ? val : +val; st.home = n; save(); const y = window.scrollY; homeScreen(); seeChange(y, ".homestage"); }));
   hdrTree(); $("hmDone").addEventListener("click", () => { hView = "all"; hTab = "me"; home(); });
 }
 function treeGrow(ok) {
@@ -4979,11 +5008,11 @@ function profCap(u, v, lv, has, mine) {
 function profileScreen(id, bk, keep) {
   const u = rankData[id]; if (!u) return;
   if (ltBlock("profile")) return;
-  if (!keep) { pView = "all"; pSel = ""; }
+  if (!keep) { pView = "all"; pSel = ""; giftId = ""; giftAsk = 0; }
   mode = "profile"; offRank(); stopSpeed(); pCtx = { id, bk: bk || null };
   const xp = u.xp || 0, lv = lvOf(xp), mine = !!(me && id === me.id), okn = lj(u).okn || 0;
   const av = u.av ? avatarSVG(u.av, lv, { xp, crown: CROWN[id], full: true }) : `<span class="avmini ph big">${esc(String(u.name || "?").charAt(0).toUpperCase())}</span>`;
-  const backTxt = bk === home ? "Back to start" : bk === teamScreen ? "Back to the team page" : bk ? "Back" : "Back to ranking";
+  const backTxt = bk === home ? "Back to start" : bk === townScreen ? "Back to the town" : bk === teamScreen ? "Back to the team page" : bk ? "Back" : "Back to ranking";
   const head = `<div class="phead">${avMini(u.av, xp, u.name, id)}<div class="pwho"><div class="pname">${nmH(u.name, u.nc)}${mine ? " <small>(you)</small>" : ""}</div><div class="plv">Level ${lv + 1} · ${lvName(lv, (u.av || {}).th)}${tagName(u.tag) ? tagH(u.tag) : ""}</div>
     ${CROWN[id] || KING[id] ? `<div class="plv">${CROWN[id] ? ["1st", "2nd", "3rd"][CROWN[id] - 1] + " this week" : ""}${CROWN[id] && KING[id] ? " · " : ""}${KING[id] ? "King of the hill today" : ""}</div>` : ""}</div></div>`;
   let body;
@@ -5003,7 +5032,7 @@ function profileScreen(id, bk, keep) {
     const rows = [...TABS.slice(1), ...UTABS, ...GTABS].map(t => [t.name, t.val(u), t.fmt]).filter(r => r[1] > 0);
     const b = u.bio || {}, bl = [];
     if (BIO_H[b.h]) bl.push("I love " + BIO_H[b.h] + "."); if (BIO_M[b.m]) bl.push("“" + BIO_M[b.m] + "”"); if (b.t && !u.bioOff && !badText(b.t)) bl.push(esc(b.t));
-    body = head + scene + `<div class="sec pleft">Reached so far</div>` + profTiles(u, lv)
+    body = head + townNav(id, bk) + scene + giftBox(id, u, mine) + `<div class="sec pleft">Reached so far</div>` + profTiles(u, lv)
       + `<div class="plook"><div class="avstage">${av}</div>${u.pet && PETS[u.pet.k] ? `<div class="ppet">${petSVG(u.pet, pstg)}</div>` : ""}${bl.length ? `<p class="pbio">${bl.join("<br>")}</p>` : ""}</div>`
       + (rows.length ? `<details class="precs"><summary>Records · ${rows.length}</summary><ol class="rank">${rows.map(r => `<li><span class="nm">${r[0]}</span><span class="vl">${r[2](r[1])}</span></li>`).join("")}</ol></details>` : "");
   }
@@ -5067,10 +5096,127 @@ function topicOf(en) {
 function topicChip(en) { try { let t = topicOf(en); if (!t && ["family", "coll", "gaps"].includes(mode)) t = { ic: TPU[0], col: TPU[1], name: UNIT }; return t ? `<p class="tpc" title="Topic">${tpIcon(t.ic, t.col)}<span>${esc(t.name)}</span></p>` : ""; } catch (e) { return ""; } }
 const topicIconOfSet = id => id === "unit" ? tpIcon(TPU[0], TPU[1]) : TPT[+String(id).slice(1)] ? tpIcon(TPT[+String(id).slice(1)][0], TPT[+String(id).slice(1)][1]) : "";
 
+// ====================================================================================================
+// v51 · Our town: all homes in three districts, walk from house to house, give XP for the shop, see what you change
+// ====================================================================================================
+const TOWN_PL = [["city", "Big city", "City Street", '<path d="M4 21V8l6-3v16M10 21V11l9-3v13M2.5 21h19M6.5 10.5v.01M6.5 14v.01M6.5 17.5v.01M13.5 13v.01M13.5 16.5v.01M16.5 12v.01M16.5 15.5v.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>', "#5B6B7D"],
+  ["country", "Countryside", "Meadow Lane", '<circle cx="17" cy="7" r="3" fill="currentColor"/><path d="M2 19c4-6 8-6 11-2 2-3 5-3 9 0v3H2z" fill="currentColor"/>', "#7BAA3B"],
+  ["forest", "Forest", "Forest Path", '<path d="M8 3l5 7h-2.5l4 6H1.5l4-6H3zM17 8l4 6h-2l3 4h-6" fill="currentColor"/><path d="M8 16v5M18 18v3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>', "#2E8B57"]];
+let townData = null, townT = 0, townIO = null;
+const townPl = u => { const p = homeOf(u.home).pl; return TOWN_PL.some(x => x[0] === p) ? p : "forest"; };
+// who lives where: [[place, [ids in the order of the house numbers]]]
+function townGroups() {
+  const all = Object.assign({}, townData || {}); if (me) all[me.id] = Object.assign({}, all[me.id] || {}, payload());
+  const ok = Object.entries(all).filter(([id, u]) => u && u.name && !badName(u.name) && (!u.calm || (me && id === me.id)));
+  return TOWN_PL.map(([k]) => [k, ok.filter(([, u]) => townPl(u) === k).sort((a, b) => String(a[1].name).localeCompare(String(b[1].name)) || (a[0] < b[0] ? -1 : 1)).map(x => x[0])]);
+}
+const townU = id => me && id === me.id ? Object.assign({}, (townData || {})[id] || {}, payload()) : (townData || {})[id];
+const townPic = u => { const xp = u.xp || 0, lv = lvOf(xp), h = homeOf(u.home), has = lv >= HOME_LV || !!h.key, okn = lj(u).okn || 0; return homeSVG(u.home || null, lv, u.av, u.pet, u.pet ? petStage(u.pet, okn) : 0, { okn, vb: sceneVB("house", has) }); };
+function townAddr(id) { for (const [k, ids] of townGroups()) { const i = ids.indexOf(id); if (i >= 0) return { k, n: i + 1, street: TOWN_PL.find(x => x[0] === k)[2] }; } return null; }
+async function townLoad(force) {
+  const d = getDb(); if (!d) return !!townData;
+  if (!force && townData && Date.now() - townT < 60000) return true;
+  try { townData = (await d.ref(ROOT + "/users").get()).val() || {}; townT = Date.now(); return true; } catch (e) { return !!townData; }
+}
+async function townScreen() {
+  if (ltBlock("town")) return; if (!me && !teacher) return joinScreen();
+  mode = "town"; stopSpeed(); stopAuto(); offRank(); document.body.classList.remove("wide");
+  if (!townData) shell("Our town", `<p class="note center">The town is loading …</p>`);
+  const ok = await townLoad(); if (mode !== "town") return;
+  if (!ok) { shell("Our town", `<p class="note center">The town is not reachable right now. It needs internet.</p>`); return; }
+  const G = townGroups(), n = G.reduce((s, g) => s + g[1].length, 0);
+  shell("Our town", `<p class="note">${n} homes in three parts of the town. Where you live depends on the place you chose for your home. Tap a house to visit it, then walk on from door to door.</p>
+    ${G.map(([k, ids]) => { const P = TOWN_PL.find(x => x[0] === k);
+      return `<div class="tdist td-${k}"><div class="thead2"><span class="tdi" style="background:${P[4]}"><svg viewBox="0 0 24 24" aria-hidden="true">${P[3]}</svg></span><b>${P[1]}</b><small>${P[2]} · ${ids.length} ${ids.length === 1 ? "home" : "homes"}</small></div>
+        ${ids.length ? `<div class="tstreet"><div class="trow">${ids.map((id, i) => { const u = townU(id), mine = me && id === me.id;
+          return `<button type="button" class="thouse${mine ? " mine" : ""}" data-th="${esc(id)}"><span class="tpic" data-tp="${esc(id)}"></span><span class="tno">${i + 1}</span><b>${nmH(u.name, u.nc)}</b><small>${mine ? "You · " : ""}Level ${lvOf(u.xp || 0) + 1}</small></button>`; }).join("")}</div><div class="troad"></div></div>`
+        : `<p class="note">Nobody lives here yet.</p>`}</div>`; }).join("")}
+    <p class="note">You want to move? Choose another place in “My home”.</p>
+    <div class="row"><button class="btn go" type="button" data-x="home">Back to start</button><button class="btn" type="button" data-go="home">My home</button></div>`);
+  // the pictures are drawn when a house comes into view
+  const fill = el => { if (el.dataset.done) return; el.dataset.done = 1; const u = townU(el.dataset.tp); if (u) { try { el.innerHTML = townPic(u); } catch (e) {} } };
+  if (townIO) townIO.disconnect();
+  const pics = [...document.querySelectorAll("[data-tp]")];
+  if ("IntersectionObserver" in window) { townIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fill(e.target); townIO.unobserve(e.target); } }), { rootMargin: "200px" }); pics.forEach(p => townIO.observe(p)); }
+  else pics.forEach(fill);
+  const my = document.querySelector(".thouse.mine"); if (my && my.scrollIntoView) { try { my.parentNode.scrollLeft = Math.max(0, my.offsetLeft - 40); } catch (e) {} }
+  window.scrollTo(0, 0);
+}
+function townVisit(id) { const u = townU(id); if (!u) return; rankData = Object.assign({}, rankData, { [id]: u }); profileScreen(id, townScreen); }
+// the row "previous house · address · next house" on a profile that was opened from the town
+function townNav(id, bk) {
+  if (bk !== townScreen || !townData) return "";
+  const flat = townGroups().reduce((a, g) => a.concat(g[1]), []), i = flat.indexOf(id); if (i < 0 || flat.length < 2) return "";
+  const pv = flat[(i - 1 + flat.length) % flat.length], nx = flat[(i + 1) % flat.length], ad = townAddr(id), nm = x => esc((townU(x) || {}).name || "");
+  return `<div class="pwalk"><button type="button" class="btn small" data-walk="${esc(pv)}">‹ ${nm(pv)}</button><span>${ad ? ad.street + " " + ad.n : ""}</span><button type="button" class="btn small" data-walk="${esc(nx)}">${nm(nx)} ›</button></div>`;
+}
+
+// ---- give XP: they leave your wallet and land in the wallet of the other person. The ranking of both stays the same. ----
+const GIFT_AMT = [10, 25, 50, 100], GIFT_DAY = 200;
+let GIFTCFG = null, giftRef = null, giftFor = "", giftId = "", giftAsk = 0, giftBusy = false;
+const giftOn = () => !GIFTCFG || GIFTCFG.on !== 0;
+function giftIn() { try { return Object.values(st.gf || {}).reduce((s, v) => s + (+v || 0), 0); } catch (e) { return 0; } }
+const giftLeft = () => Math.max(0, GIFT_DAY - (st.gd && st.gd.d === dayStr() ? st.gd.n || 0 : 0));
+function watchGiftCfg() { const d = getDb(); if (!d) return; d.ref(ROOT + "/config/gift").on("value", s => { GIFTCFG = s.val(); if (mode === "tHome") teacherHome(); }, () => {}); }
+// my incoming gifts: every gift is counted once (by its id) and then removed from the server
+function giftSync() {
+  const d = getDb(); if (!d || !me || teacher) return;
+  if (giftRef && giftFor === me.id) return;
+  if (giftRef) { try { giftRef.off(); } catch (e) {} }
+  giftFor = me.id; giftRef = d.ref(ROOT + "/gifts/" + me.id);
+  giftRef.on("value", s => { const v = s.val() || {}, got = [];
+    Object.entries(v).forEach(([k, g]) => { if (!g) return; const x = Math.round(+g.x || 0);
+      if (!(st.gf || {})[k] && GIFT_AMT.includes(x) && g.f && g.f !== me.id) { st.gf = Object.assign({}, st.gf || {}, { [k]: x }); got.push(g); }
+      d.ref(ROOT + "/gifts/" + me.id + "/" + k).remove().catch(() => {}); });
+    if (got.length) { save(); const sum = got.reduce((n, g) => n + Math.round(+g.x || 0), 0), who = [...new Set(got.map(g => String(g.n || "Someone")))].filter(n => !badName(n));
+      toast(`<span><b>A gift: +${sum} XP for the shop</b><span>from ${esc(who.join(", ") || "a classmate")}. Your ranking stays the same.</span></span>`); try { confetti(); } catch (e) {}
+      if (mode === "home") home(); if (mode === "shop") shopScreen(); } }, () => {});
+}
+setInterval(giftSync, 5000);
+function giftBox(id, u, mine) {
+  if (mine || !me || teacher || !giftOn() || calmOn() || u.calm) return "";
+  if (giftId !== id) return `<div class="row pgift"><button class="btn" type="button" data-gift="open">Give XP for the shop</button></div>`;
+  const w = wallet(), left = giftLeft();
+  if (giftAsk) return `<div class="tmcard pgiftbox"><b>Give ${giftAsk} XP to ${esc(u.name)}?</b><p class="note">They leave your wallet. ${esc(u.name)} can use them in the XP shop only. Both rankings stay the same.</p><div class="row"><button class="btn go" type="button" data-gift="send">Yes, give ${giftAsk} XP</button><button class="btn" type="button" data-gift="close">No</button></div></div>`;
+  return `<div class="tmcard pgiftbox"><b>Give XP to ${esc(u.name)}</b><p class="note">Your wallet: ${w} XP. Today you can still give ${left} XP. Gifts can only be used in the XP shop, the ranking does not change.</p>
+    <div class="avrow">${GIFT_AMT.map(x => `<button type="button" class="avopt txt" data-gift="amt" data-gx="${x}"${x > w || x > left ? " disabled" : ""}>${x} XP</button>`).join("")}</div><div class="row"><button class="btn small" type="button" data-gift="close">Cancel</button></div></div>`;
+}
+async function giftSend(id, x) {
+  const d = getDb(), u = rankData[id]; if (!d || !me || !u || giftBusy) return;
+  if (!giftOn() || !GIFT_AMT.includes(x) || x > wallet() || x > giftLeft() || id === me.id) { giftAsk = 0; return; }
+  giftBusy = true;
+  try { await d.ref(ROOT + "/gifts/" + id + "/" + me.id + "_" + Date.now()).set({ f: me.id, n: me.name, x, t: Date.now() }); }
+  catch (e) { giftBusy = false; toast(`<span><b>Not sent.</b><span>The gift needs internet. Nothing has left your wallet.</span></span>`); return; }
+  giftBusy = false; st.spent = (st.spent || 0) + x; const today = dayStr(); st.gd = { d: today, n: (st.gd && st.gd.d === today ? st.gd.n || 0 : 0) + x }; save();
+  giftAsk = 0; giftId = "";
+  toast(`<span><b>${x} XP given to ${esc(u.name)}</b><span>Your wallet: ${wallet()} XP. Your ranking stays the same.</span></span>`);
+}
+// after a change in an editor the page moves up to the picture, so the change can be seen
+function seeChange(y, sel) {
+  window.scrollTo(0, y); const el = document.querySelector(sel); if (!el) return;
+  let abs = 0, n = el; while (n) { abs += n.offsetTop || 0; n = n.offsetParent; }      // offsetTop: the pop animation of the page does not disturb it
+  const top = Math.max(0, abs - 12); if (window.scrollY <= top) return;
+  let calm = false; try { calm = st.fx === 0 || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
+  try { window.scrollTo({ top, behavior: calm ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, top); }
+}
+document.addEventListener("click", e => {
+  const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+  const th = t.closest("[data-th]"); if (th) { townVisit(th.dataset.th); return; }
+  const wk = t.closest("[data-walk]"); if (wk) { giftId = ""; giftAsk = 0; townVisit(wk.dataset.walk); return; }
+  const gc = t.closest("[data-gcfg]"); if (gc && teacher) { const on = giftOn() ? 0 : 1; GIFTCFG = { on, t: Date.now() }; const d = getDb(); if (d) d.ref(ROOT + "/config/gift").set(GIFTCFG).catch(() => {}); teacherHome(); return; }
+  const g = t.closest("[data-gift]");
+  if (g && pCtx && mode === "profile") { const a = g.dataset.gift, id = pCtx.id, y = window.scrollY, again = () => { profileScreen(id, pCtx.bk, true); window.scrollTo(0, y); };
+    if (a === "open") { giftId = id; giftAsk = 0; again(); }
+    else if (a === "close") { giftId = ""; giftAsk = 0; again(); }
+    else if (a === "amt") { giftAsk = +g.dataset.gx || 0; again(); }
+    else if (a === "send") giftSend(id, giftAsk).then(again);
+  }
+});
+
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
 drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startScreen();
-window.addEventListener("load", () => { watchReset(); watchHw(); watchTest(); watchGod(); watchGodLim(); watchBal(); watchMl(); watchOnline(); watchTeams(); liveWatch(); uolWatch(); loadCrowns(); });
+window.addEventListener("load", () => { watchReset(); watchHw(); watchTest(); watchGod(); watchGodLim(); watchBal(); watchMl(); watchOnline(); watchTeams(); watchGiftCfg(); giftSync(); liveWatch(); uolWatch(); loadCrowns(); });
 </script>
 <script>
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); }); }
