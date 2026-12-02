@@ -721,6 +721,10 @@ button.pat { cursor: pointer; }
 .pet2.row { justify-content: center; }
 .setopt:disabled { opacity: .4; cursor: default; border-style: dashed; }
 .avlv > div[data-avlv] { cursor: pointer; }
+.namewait { display: flex; flex-direction: column; gap: 4px; border: 2px dashed var(--sun); }
+.adminrow { justify-content: flex-end; margin: -4px 0 0; }
+.rank.names li { flex-wrap: wrap; gap: 6px; }
+.rank.names .tt { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -1808,7 +1812,7 @@ function badText(t) {
   const raw = String(t).toLowerCase(); if (/\d{5,}|@|https?:|www\.|\.(de|com|net|org)\b/.test(raw)) return true;
   return deleet(raw).split(/[^a-zäöüßáàâãéèêëíìîïóòôõúùûçñ]+/).filter(Boolean).some(w => { const v = [w, squash(w)]; return BAD_PART.some(b => v.some(x => x.includes(b))) || BIO_BAD.includes(w) || (!BIO_OK.includes(w) && (BAD_WORD.includes(w) || BAD_WORD.includes(squash(w)))); });
 }
-function badName(n) {
+function badName0(n) {
   const low = deleet(String(n).toLowerCase());
   const joined = low.replace(/[^a-zäöüßáàâãéèêëíìîïóòôõúùûçñ]/g, "");
   const alt = joined.replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
@@ -1875,7 +1879,7 @@ function getDb() {
 }
 function payload() {
   const wk = weekKey();
-  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, tgu: st.tgu || null, bal: st.bal || null, mt: st.mt || null, party: st.party || null, gq: st.gq || null, gf: st.gf || null, gd: st.gd || null, pet2: st.pet2 || null, tu: st.tu || null, tmd: st.tmd || null, setD: st.setD || null, t: Date.now() };
+  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, tgu: st.tgu || null, bal: st.bal || null, mt: st.mt || null, party: st.party || null, gq: st.gq || null, gf: st.gf || null, gd: st.gd || null, nch: st.nch || null, pet2: st.pet2 || null, tu: st.tu || null, tmd: st.tmd || null, setD: st.setD || null, t: Date.now() };
 }
 function scheduleSync() {
   if (!me) return;
@@ -1908,6 +1912,7 @@ async function flushSync(now) {
   clearTimeout(syncT); syncT = null;
   if (!resetChecked) return;
   const d = getDb(), who = me; if (!who || !d) return;
+  if (nameSt(who.id) === "no") return nameKick();
   const ref = d.ref(ROOT + "/users/" + who.id);
   if (now === true) { ref.update(payload()).catch(() => {}); return; }
   try {
@@ -1959,6 +1964,7 @@ function merge(a, b) {
   if (b.mt) { out.mt = Object.assign({}, a.mt || {}); Object.entries(b.mt).forEach(([k, y]) => { const x = out.mt[k]; if (!x || (y.u || 0) > (x.u || 0) || ((y.u || 0) === (x.u || 0) && (y.t || 0) > (x.t || 0) && (y.s || 0) > (x.s || 0))) out.mt[k] = y; }); }
   if ((b.party || 0) > (a.party || 0)) out.party = b.party;
   if (b.gf) out.gf = Object.assign({}, b.gf, a.gf || {});
+  if ((b.nch || 0) > (a.nch || 0)) out.nch = b.nch;
   if (!a.pet2 && b.pet2) out.pet2 = b.pet2;
   if (b.tu) out.tu = Object.assign({}, b.tu, a.tu || {});
   if (b.tmd && (!a.tmd || (a.tmd.d === b.tmd.d && (b.tmd.n || 0) > (a.tmd.n || 0)))) out.tmd = b.tmd;
@@ -1997,10 +2003,12 @@ async function doJoin() {
   const fail = m => { const c = code, n = $("jName").value; joinScreen(m); if ($("jCode")) $("jCode").value = c; $("jName").value = n; };
   if (!classOk) { if (await sha(normCode(code)) !== CLASS_HASH) return fail("Wrong class code. Ask your teacher."); classOk = true; try { localStorage.setItem(CLASS_KEY, "1"); } catch (e) {} }
   if (!name || !NAME_RE.test(name)) return fail("Please enter only your real first name. You may add the first letter of your surname, e.g. “Lena K.”");
-  if (badName(name)) return fail("This name is not allowed. Please use your real first name.");
+  if (badName0(name)) return fail("This name is not allowed. Please use your real first name.");
+  if (famName(name) && nameSt(slug(name)) !== "ok") return fail("Only your own first name is allowed here, nothing added to it.");
+  if (nameSt(slug(name)) === "no") return fail("Your teacher did not accept this name. Please use your real first name.");
   if (!/^\d{4}$/.test(pin)) return fail("Your PIN must have exactly 4 digits.");
   const d = getDb(); if (!d) return fail("No connection. Check your internet and try again.");
-  const id = slug(name), ph = await sha(id + ":" + pin), ref = d.ref(ROOT + "/users/" + id);
+  const id = nameId(name), ph = await sha(id + ":" + pin), ref = d.ref(ROOT + "/users/" + id);
   let snap;
   try { snap = (await ref.get()).val(); } catch (e) { return fail("The ranking is not reachable right now. Try again later."); }
   if (snap && snap.pin && snap.pin !== ph) return fail(`The name “${name}” is already taken and the PIN does not match. If this is not you, add the first letter of your surname, e.g. “${name.split(" ")[0]} K.”`);
@@ -2008,6 +2016,8 @@ async function doJoin() {
   if (snap && srvFresh(snap)) st = merge(st, snap);
   me = { id, name: snap && snap.name ? snap.name : name };
   try { localStorage.setItem(ME_KEY, JSON.stringify(me)); } catch (e) {}
+  if (!snap) nameAsk(id, name);
+  nameSync(true);
   try { await ref.update(Object.assign(payload(), { pin: ph })); } catch (e) { me = null; try { localStorage.removeItem(ME_KEY); } catch (x) {} return fail("Saving did not work. Try again later."); }
   save(); drawTop(); resetIdle(); confetti(); const nx = afterJoin || rankScreen; afterJoin = null; nx();
 }
@@ -2056,7 +2066,7 @@ function drawRank() {
     list.querySelectorAll("[data-hist]").forEach(b => b.addEventListener("click", () => histScreen(b.dataset.hist)));
     list.querySelectorAll("[data-pin]").forEach(b => b.addEventListener("click", () => { getDb().ref(ROOT + "/users/" + b.dataset.pin + "/pin").remove(); b.textContent = "PIN removed"; b.disabled = true; }));
     list.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => {
-      if (b.dataset.sure) getDb().ref(ROOT + "/users/" + b.dataset.del).remove(); else { b.dataset.sure = "1"; b.textContent = "Sure? Delete"; }
+      if (b.dataset.sure) { const did = b.dataset.del, dn = (rankData[did] || {}).name || did, upd = {}; upd[ROOT + "/names/" + did] = { n: dn, st: "no", t: Date.now() }; upd[ROOT + "/users/" + did] = null; upd[ROOT + "/online/" + did] = null; getDb().ref().update(upd); } else { b.dataset.sure = "1"; b.textContent = "Sure? Delete"; }
     }));
   }
 }
@@ -2067,7 +2077,7 @@ async function teacherLogin(err) {
     <div class="row"><button class="btn go" type="button" id="tGo">Sign in</button></div>`);
   const run = async () => {
     const c = $("tCode").value;
-    if (c && await sha(normCode(c)) === TEACHER_HASH) { teacher = true; try { sessionStorage.setItem("app-10c-teacher", "1"); } catch (e) {} try { examKey = await deriveExamKey(c); sessionStorage.setItem("app-10c-ek", examKey); loadExam(examKey); } catch (e) {} uolWatch(); teacherHome(); }
+    if (c && await sha(normCode(c)) === TEACHER_HASH) { teacher = true; try { sessionStorage.setItem("app-10c-teacher", "1"); } catch (e) {} try { examKey = await deriveExamKey(c); sessionStorage.setItem("app-10c-ek", examKey); loadExam(examKey); } catch (e) {} uolWatch(); const ag = adminRemember(); if (ag === "names") namesScreen(); else teacherHome(); }
     else teacherLogin("That code is not correct.");
   };
   $("tGo").addEventListener("click", run);
@@ -2976,6 +2986,7 @@ function teacherHome() {
     <button class="tile wide big" type="button" id="tGodB"><span class="ic" style="background:#1F1E1D">${GODI}</span><span class="txt"><b>God mode: time limit</b><span>Now: ${godLim() ? godLim() + " seconds per task" : "no limit"}</span></span></button>
     <button class="tile wide big" type="button" id="tBalB"><span class="ic" style="background:var(--brand2)">${svg("gaps")}</span><span class="txt"><b>Lexis and grammar</b><span>Now: ${balOn() ? minTxt(balV()) + " of words, then " + minTxt(balG()) + " of grammar" : "off"}</span></span></button>
     <button class="tile wide big" type="button" id="tMlB"><span class="ic" style="background:var(--coral)">${svg("speed")}</span><span class="txt"><b>Time limit per exercise</b><span>Now: ${mlOn() ? minTxt(mlMin()) + ", then " + (mlCd() / 3600000) + " h pause" : "off"}</span></span></button>
+    <button class="tile wide big" type="button" data-names="1"><span class="ic" style="background:var(--sun)">${qi("person")}</span><span class="txt"><b>Names</b><span>${namePend().length ? namePend().length + " waiting for your OK" : "Approve new names, delete and block names"}</span></span></button>
     <button class="tile wide big" type="button" data-gcfg="1"><span class="ic" style="background:var(--lime)">${svg("ok")}</span><span class="txt"><b>XP gifts between students</b><span>Now: ${giftOn() ? "on · at most " + GIFT_DAY + " XP a day, for the shop only" : "off"} · tap to switch</span></span></button>`);
   $("tTestB").addEventListener("click", () => testTeacher()); $("tStatB").addEventListener("click", statsScreen); $("tGodB").addEventListener("click", godTeacher); $("tBalB").addEventListener("click", balTeacher); $("tMlB").addEventListener("click", mlTeacher);
   $("tHwB").addEventListener("click", () => hwTeacher()); $("tErrB").addEventListener("click", () => errScreen());
@@ -4233,7 +4244,7 @@ function myProfile() {
   profileScreen(me.id, home);
 }
 function myLinks() {
-  return `<div class="mylinks"><button class="btn small" type="button" data-x="av">Change my look</button><button class="btn small" type="button" data-go="home">My home</button><button class="btn small" type="button" data-go="home" data-hv2="tree">Decorate my tree</button><button class="btn small" type="button" data-go="pet">My pet</button><button class="btn small" type="button" data-go="me">Progress, tags, name colour</button><button class="btn small" type="button" data-go="shop">XP shop</button><button class="btn small" type="button" data-x="town">Our town</button>${calmOn() ? "" : `<button class="btn small" type="button" data-x="team">Team challenge</button>`}</div>`;
+  return `<div class="mylinks"><button class="btn small" type="button" data-x="av">Change my look</button><button class="btn small" type="button" data-go="home">My home</button><button class="btn small" type="button" data-go="home" data-hv2="tree">Decorate my tree</button><button class="btn small" type="button" data-go="pet">My pet</button><button class="btn small" type="button" data-go="me">Progress, tags, name colour</button><button class="btn small" type="button" data-go="shop">XP shop</button><button class="btn small" type="button" data-x="town">Our town</button><button class="btn small" type="button" data-nmchg="1">Change my name</button>${calmOn() ? "" : `<button class="btn small" type="button" data-x="team">Team challenge</button>`}</div>`;
 }
 
 document.addEventListener("click", e => {
@@ -4336,7 +4347,7 @@ function home() {
   const gram = st.area === "gram", u = st.uol || {};
   const chips = gram ? `<span class="chip">${st.xp} XP</span>${walChip()}<span class="chip">Grammar ${u.gram || 0} pts</span><span class="chip">Paraphrasing ${u.para || 0} pts</span>`
     : `<span class="chip">${Math.min(st.done, DAILY_GOAL)}/${DAILY_GOAL} today</span><span class="chip">${st.xp} XP</span>${walChip()}<span class="chip">${WORDS.filter(w => level(w) === 3).length}/${WORDS.length} words</span>`;
-  $("app").innerHTML = topToggles() + heroHtml(chips) + homeTabs() + (hTab === "me" ? tabMe() : hTab === "class" ? tabClass() : gram ? tabLearnGram() : tabLearnVoc()) + calmToggle();
+  $("app").innerHTML = topToggles() + nameBanner() + heroHtml(chips) + homeTabs() + (hTab === "me" ? tabMe() : hTab === "class" ? tabClass() : gram ? tabLearnGram() : tabLearnVoc()) + calmToggle();
   if (hTab !== "me" && hTab !== "class") { (gram ? fillLearnGram : fillLearnVoc)(); balDecor(); mlDecor(); }
   bindCalm(home); bindAv();
   window.scrollTo(0, 0);
@@ -5663,10 +5674,137 @@ function startAuto() {
   } catch (e) { startScreen(); }
 }
 
+// ====================================================================================================
+// v57 · names: only first names, new names wait for the teacher's OK, rejected names stay away · admin for the profile Hees
+// ====================================================================================================
+var NAMES = {}, adminAsk = false;
+const ADMIN_ID = "hees", ADMIN_KEY = "app-10c-admin";
+function nameSt(id) { const e = NAMES && NAMES[id]; return e ? e.st || "" : ""; }
+// names like "noahsvater": a family word in the name or a word like mama at the end
+function famName(n) {
+  const j = String(n || "").toLowerCase().replace(/[^a-zäöüß]/g, ""), FAM_PART = ["vater", "mutter", "bruder", "schwester", "father", "mother", "brother", "sister", "onkel", "cousin", "freundin", "freundvon"];
+  return FAM_PART.some(w => j.includes(w)) || /^(mama|papa|oma|opa|dad|daddy|mom|mum|mami|papi)$/.test(j) || /[a-zäöüß]{3,}s(mama|papa|oma|opa|dad|mom|mum|sohn|kind|freund)$/.test(j);
+}
+function nameHidden(n) { try { const s = nameSt(slug(String(n || ""))); if (s === "ok") return false; return s === "no" || s === "pend" || famName(n); } catch (e) { return false; } }
+function badName(n) { return badName0(n) || nameHidden(n); }
+function watchNames() {
+  const d = getDb(); if (!d) return;
+  d.ref(ROOT + "/names").on("value", s => { const was = me ? nameSt(me.id) : ""; NAMES = s.val() || {};
+    if (me && nameSt(me.id) === "no") return nameKick();
+    nameSync();
+    if (mode === "tNames") namesScreen(true); else if (mode === "tHome") teacherHome(); else if (mode === "home" && me && (was !== nameSt(me.id) || me.id === ADMIN_ID)) { const y = window.scrollY; home(); window.scrollTo(0, y); } }, () => {});
+}
+// the teacher has rejected this name: leave the account on this device. The progress stays and moves to the new, real name.
+function nameKick() {
+  const nm = me ? me.name : ""; clearTimeout(syncT); syncT = null; try { offRank(); } catch (e) {}
+  me = null; try { localStorage.removeItem(ME_KEY); } catch (e) {}
+  drawTop(); joinScreen(`Your teacher did not accept the name “${nm}”. Please sign in with your real first name. Your progress stays on this phone and moves to your new name.`);
+}
+function nameAsk(id, name) { const d = getDb(); if (!d || nameSt(id)) return; const e = { n: name, st: "pend", t: Date.now() }; NAMES = Object.assign({}, NAMES, { [id]: e }); d.ref(ROOT + "/names/" + id).set(e).catch(() => {}); }
+const namePend = () => Object.entries(NAMES || {}).filter(([, e]) => e && e.st === "pend");
+function nameBanner() {
+  if (!me) return ""; const o = [];
+  if (nameSt(me.id) === "pend") o.push(`<div class="hwcard namewait"><b>Your name “${esc(me.real || (NAMES[me.id] || {}).n || "")}” is waiting for your teacher’s OK.</b><span class="note">You can practise as usual. Until then everybody sees you as ${esc(playerNo(me.id))}.</span></div>`);
+  if (me.id === ADMIN_ID) { const n = adminOk() ? namePend().length : 0; o.push(`<div class="row adminrow"><button class="btn small${n ? " go" : ""}" type="button" data-admin="${n ? "names" : "home"}">${n ? n + (n === 1 ? " name waits" : " names wait") + " for your OK" : "Admin"}</button></div>`); }
+  return o.join("");
+}
+// ---- admin: the profile Hees opens the teacher area. The teacher code is asked once on each device. ----
+const adminOk = () => { try { return !!me && me.id === ADMIN_ID && localStorage.getItem(ADMIN_KEY) === "1"; } catch (e) { return false; } };
+function adminRemember() { try { if (me && me.id === ADMIN_ID) localStorage.setItem(ADMIN_KEY, "1"); } catch (e) {} const go = adminAsk; adminAsk = false; return go; }
+function adminGo(where) {
+  if (!me || me.id !== ADMIN_ID) return;
+  if (!adminOk() && !teacher) { adminAsk = where || "home"; return teacherLogin(); }
+  teacher = true; try { sessionStorage.setItem("app-10c-teacher", "1"); } catch (e) {} try { uolWatch(); } catch (e) {}
+  if (where === "names") namesScreen(); else teacherHome();
+}
+// ---- teacher: approve, reject and delete names ----
+let namesUsers = null;
+async function namesScreen(keep) {
+  if (!teacher) return; mode = "tNames"; stopSpeed(); offRank(); document.body.classList.remove("wide");
+  const d = getDb(); if (!d) { shell("Names", `<p class="note">No connection. This page needs internet.</p>`); return; }
+  if (!keep || !namesUsers) { if (!namesUsers) shell("Names", `<p class="note center">Loading …</p>`); try { namesUsers = (await d.ref(ROOT + "/users").get()).val() || {}; } catch (e) { namesUsers = namesUsers || {}; } if (mode !== "tNames") return; }
+  const U = namesUsers, pend = namePend(), no = Object.entries(NAMES || {}).filter(([, e]) => e && e.st === "no"), shown = id => { const e = NAMES[id]; return e && e.st === "ok" && e.n ? e.n : (U[id] || {}).name; };
+  const row = (id, name, sub, btns) => `<li><span class="nm">${esc(name)}${sub ? ` <small>${sub}</small>` : ""}</span><span class="tt">${btns}</span></li>`;
+  const xp = id => U[id] ? num(U[id].xp || 0) + " XP" : "no account yet";
+  const odd = Object.entries(U).filter(([id, u]) => u && u.name && !nameSt(id) && (badName0(u.name) || famName(u.name) || !NAME_RE.test(u.name)));
+  const all = Object.entries(U).filter(([id, u]) => u && u.name && nameSt(id) !== "no" && nameSt(id) !== "pend" && !odd.some(o => o[0] === id)).sort((a, b) => String(a[1].name).localeCompare(String(b[1].name)));
+  const y = window.scrollY;
+  shell("Names", `<p class="note">Only real first names belong in the class. New names wait here for your OK. A rejected name is deleted, cannot be used again and the phone is signed out.</p>
+    <div class="sec">Waiting for your OK · ${pend.length}</div>${pend.length ? `<ol class="rank names">${pend.map(([id, e]) => row(id, (e.old ? e.old + " → " : "") + (e.n || id), xp(id) + (e.old ? " · wants a new name" : " · new"), `<button class="btn small go" type="button" data-nm="ok" data-id="${esc(id)}">Approve</button>${e.old ? `<button class="btn small" type="button" data-nm="back" data-id="${esc(id)}">Keep old name</button>` : `<button class="btn small no" type="button" data-nm="no" data-id="${esc(id)}">Reject</button>`}`)).join("")}</ol>` : `<p class="note">Nothing is waiting.</p>`}
+    ${odd.length ? `<div class="sec">Please check: not a plain first name · ${odd.length}</div><ol class="rank names">${odd.map(([id, u]) => row(id, u.name, xp(id) + (badName0(u.name) || famName(u.name) ? " · hidden for the class" : ""), `<button class="btn small" type="button" data-nm="ok" data-id="${esc(id)}">Allow</button><button class="btn small no" type="button" data-nm="no" data-id="${esc(id)}">Delete</button>`)).join("")}</ol>` : ""}
+    <div class="sec">Names in the class · ${all.length}</div><ol class="rank names">${all.map(([id, u]) => row(id, u.name, xp(id), `<button class="btn small no" type="button" data-nm="no" data-id="${esc(id)}">Delete</button>`)).join("")}</ol>
+    ${no.length ? `<div class="sec">Rejected names · ${no.length}</div><ol class="rank names">${no.map(([id, e]) => row(id, e.n || id, "blocked", `<button class="btn small" type="button" data-nm="free" data-id="${esc(id)}">Allow again</button>`)).join("")}</ol>` : ""}
+    <div class="row"><button class="btn go" type="button" id="nmBack">Back</button></div>`);
+  $("back").replaceWith($("back").cloneNode(true)); $("back").addEventListener("click", teacherHome); $("nmBack").addEventListener("click", teacherHome);
+  if (keep) window.scrollTo(0, y); else window.scrollTo(0, 0);
+}
+let nmAsk = "";
+function nameAct(a, id) {
+  const d = getDb(); if (!d || !teacher || !id) return; const u = (namesUsers || {})[id], n = (NAMES[id] && NAMES[id].n) || (u && u.name) || id;
+  if (a === "ok") { const old = NAMES[id] && NAMES[id].old, e = { n, st: "ok", t: Date.now() }, upd = {}; upd[`${ROOT}/names/${id}`] = e; NAMES = Object.assign({}, NAMES, { [id]: e });
+    if (old && slug(n) !== id) { const al = { n, st: "alias", to: id, t: Date.now() }; upd[`${ROOT}/names/${slug(n)}`] = al; NAMES[slug(n)] = al; }     // sign-in with the new name finds the old account
+    d.ref().update(upd).catch(() => {}); }
+  else if (a === "back") { const e = { n: (NAMES[id] && NAMES[id].old) || n, st: "ok", t: Date.now() }; NAMES = Object.assign({}, NAMES, { [id]: e }); d.ref(ROOT + "/names/" + id).set(e).catch(() => {}); }
+  else if (a === "free") { const N = Object.assign({}, NAMES); delete N[id]; NAMES = N; d.ref(ROOT + "/names/" + id).remove().catch(() => {}); }
+  else if (a === "no") {
+    if (nmAsk !== id) { nmAsk = id; setTimeout(() => { if (nmAsk === id) { nmAsk = ""; if (mode === "tNames") namesScreen(true); } }, 4000); const b = document.querySelector(`[data-nm="no"][data-id="${CSS.escape(id)}"]`); if (b) b.textContent = "Sure? Delete for good"; return; }
+    nmAsk = ""; const e = { n, st: "no", t: Date.now() }; NAMES = Object.assign({}, NAMES, { [id]: e });
+    const upd = {}; upd[`${ROOT}/names/${id}`] = e; upd[`${ROOT}/users/${id}`] = null; upd[`${ROOT}/online/${id}`] = null; upd[`${ROOT}/gifts/${id}`] = null;
+    d.ref().update(upd).catch(() => {}); if (namesUsers) delete namesUsers[id];
+  }
+  namesScreen(true);
+}
+document.addEventListener("click", e => {
+  const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+  const ad = t.closest("[data-admin]"); if (ad) { adminGo(ad.dataset.admin); return; }
+  const nm = t.closest("[data-nm]"); if (nm && mode === "tNames") { nameAct(nm.dataset.nm, nm.dataset.id); return; }
+  const ns = t.closest("[data-names]"); if (ns && teacher) { namesScreen(); return; }
+});
+
+// ---- while a name waits for the OK, everybody sees "Player N". A new name can be asked for once in 30 days. ----
+const NAME_CH_MS = 30 * 86400000;
+function playerNo(id) { return "Player " + (1 + hsh(String(id)) % 99); }
+function nameId(name) { const id0 = slug(name), al = NAMES && NAMES[id0]; return al && al.st === "alias" && al.to ? al.to : id0; }
+function nameSync(quiet) {
+  if (!me) return; const s = nameSt(me.id), e = NAMES[me.id] || {}; let ch = false;
+  if (s === "pend") { const ph = playerNo(me.id); if (me.name !== ph) { me.real = e.n || me.real || me.name; me.name = ph; ch = true; } }
+  else if (s === "ok" && e.n && (me.name !== e.n || me.real)) { me.name = e.n; delete me.real; ch = true; }
+  if (!ch) return; try { localStorage.setItem(ME_KEY, JSON.stringify(me)); } catch (x) {}
+  if (!quiet) { try { drawTop(); flushSync(true); onlBeat(); } catch (x) {} if (mode === "home") { const y = window.scrollY; home(); window.scrollTo(0, y); } if (s === "ok") toast(`<span><b>Your name is OK.</b><span>You are ${esc(me.name)} for everybody now.</span></span>`); }
+}
+const nameChLeft = () => Math.max(0, (st.nch || 0) + NAME_CH_MS - Date.now());
+function nameChangeScreen(err) {
+  if (!me) return joinScreen(); if (ltBlock("me")) return;
+  mode = "me"; stopSpeed(); stopAuto(); offRank();
+  const left = nameChLeft(), wait = nameSt(me.id) === "pend", cur = me.real || me.name;
+  shell("My name", `<p class="note">Your name now: <b>${esc(cur)}</b>${wait ? ` · waiting for your teacher’s OK. Until then you are ${esc(playerNo(me.id))}` : ""}</p>
+    ${wait ? "" : left ? `<p class="note">You can ask for a new name once in 30 days. The next time is on ${new Date(Date.now() + left).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}.</p>`
+      : `<label class="fld"><span>New first name</span><input class="inp" id="ncName" maxlength="20" autocomplete="off" placeholder="e.g. Lena or Lena K."></label>
+      <p class="note">Only your real first name, you may add the first letter of your surname. Your teacher has to approve it. Until then everybody sees you as ${esc(playerNo(me.id))}. You can do this once in 30 days. You keep your PIN and all your XP.</p>
+      ${err ? `<div class="fb no">${svg("no")}<div>${esc(err)}</div></div>` : ""}<div class="row"><button class="btn go" type="button" id="ncGo">Ask for this name</button></div>`}
+    <div class="row"><button class="btn" type="button" id="ncBack">Back</button></div>`);
+  $("ncBack").addEventListener("click", myProfile); if ($("ncGo")) $("ncGo").addEventListener("click", nameChangeGo);
+}
+async function nameChangeGo() {
+  const d = getDb(), name = cleanName($("ncName").value), keep = $("ncName").value, fail = m => { nameChangeScreen(m); if ($("ncName")) $("ncName").value = keep; };
+  if (!d) return fail("No connection. Try again later.");
+  if (nameChLeft() || nameSt(me.id) === "pend") return nameChangeScreen();
+  if (!name || !NAME_RE.test(name)) return fail("Please enter only your real first name. You may add the first letter of your surname, e.g. “Lena K.”");
+  if (badName0(name) || famName(name)) return fail("This name is not allowed. Please use your real first name.");
+  if (name === (me.real || me.name)) return fail("That is your name already.");
+  const nid = slug(name);
+  if (nid !== me.id) { if (nameSt(nid)) return fail("This name is not free. Add the first letter of your surname."); try { if ((await d.ref(ROOT + "/users/" + nid).get()).val()) return fail("Somebody else has this name already. Add the first letter of your surname."); } catch (e) { return fail("The ranking is not reachable right now. Try again later."); } }
+  const e = { n: name, old: me.real || me.name, st: "pend", t: Date.now() };
+  NAMES = Object.assign({}, NAMES, { [me.id]: e }); st.nch = Date.now(); save();
+  try { await d.ref(ROOT + "/names/" + me.id).set(e); } catch (x) { return fail("Saving did not work. Try again later."); }
+  nameSync(); toast(`<span><b>Sent to your teacher.</b><span>Until the OK you are ${esc(playerNo(me.id))}.</span></span>`); myProfile();
+}
+document.addEventListener("click", e => { const t = e.target && e.target.closest ? e.target.closest("[data-nmchg]") : null; if (t) nameChangeScreen(); });
+
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
 drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startAuto();
-window.addEventListener("load", () => { watchReset(); watchHw(); watchTest(); watchGod(); watchGodLim(); watchBal(); watchMl(); watchOnline(); watchTeams(); watchGiftCfg(); giftSync(); liveWatch(); uolWatch(); loadCrowns(); });
+window.addEventListener("load", () => { watchReset(); watchHw(); watchTest(); watchGod(); watchGodLim(); watchBal(); watchMl(); watchOnline(); watchTeams(); watchNames(); watchGiftCfg(); giftSync(); liveWatch(); uolWatch(); loadCrowns(); });
 </script>
 <script>
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); }); }
