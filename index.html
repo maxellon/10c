@@ -371,6 +371,8 @@ body.hasbar #toasts { bottom: 86px; }
 .qbtn b { font-family: var(--display); font-size: 14px; line-height: 1.15; }
 .qbtn small { font-size: 12px; color: var(--soft); line-height: 1.2; }
 .hviews .tab { font-size: 13px; }
+.homesvg .hit { cursor: pointer; }
+.hviews .tab { padding: 9px 6px; font-size: 12px; }
 .homestage.hv-tree .homesvg { width: auto; max-width: 100%; height: min(48vh, 360px); margin: 0 auto; }
 .avopt svg.cl.tpic { width: 62px; height: 84px; }
 .avopt svg.cl.tpic.top { height: 62px; }
@@ -1280,7 +1282,7 @@ function profileScreen(id, bk) {
       <div class="pframes">${FRAMES.slice(1).map((F, i) => `<svg viewBox="0 0 44 44" class="${xp >= F.xp ? "" : "off"}"><title>${F.n} · ${F.xp} XP</title>${frameSVG(i + 1, 22, 22, 16, 4)}</svg>`).join("")}</div>${Object.keys(u.bdg || {}).length ? `<div class="sec" style="align-self:stretch;text-align:left">Trophies · ${Object.keys(u.bdg).length} of ${BADGES.length}</div>${trophyHtml(u.bdg, false)}` : ""}`
       + (rows.length ? `<div class="sec" style="align-self:stretch;text-align:left">Records</div><ol class="rank" style="align-self:stretch">${rows.map(r => `<li><span class="nm">${r[0]}</span><span class="vl">${r[2](r[1])}</span></li>`).join("")}</ol>` : `<p class="note center">No records yet.</p>`);
   }
-  shell("Profile", `<div class="prof"><div class="avstage">${av}</div>${u.pet && PETS[u.pet.k] ? `<div class="ppet">${petSVG(u.pet, petStage(u.pet, parseJ(u.sJ).okn))}</div>` : ""}${u.home && !(u.calm && !mine && !teacher) ? `<div class="phome">${homeSVG(u.home, lv, u.av, u.pet, u.pet ? petStage(u.pet, parseJ(u.sJ).okn) : 0)}</div>` : ""}<div class="pname">${nmH(u.name, u.nc)}${mine ? " <small>(you)</small>" : ""}${tagName(u.tag) ? "<br>" + tagH(u.tag) : ""}</div>${body}</div>
+  shell("Profile", `<div class="prof"><div class="avstage">${av}</div>${u.pet && PETS[u.pet.k] ? `<div class="ppet">${petSVG(u.pet, petStage(u.pet, parseJ(u.sJ).okn))}</div>` : ""}${u.home && !(u.calm && !mine && !teacher) ? `<div class="phome">${homeSVG(u.home, lv, u.av, u.pet, u.pet ? petStage(u.pet, parseJ(u.sJ).okn) : 0, { okn: parseJ(u.sJ).okn || 0 })}</div>` : ""}<div class="pname">${nmH(u.name, u.nc)}${mine ? " <small>(you)</small>" : ""}${tagName(u.tag) ? "<br>" + tagH(u.tag) : ""}</div>${body}</div>
     ${mine ? myLinks() : ""}<div class="row"><button class="btn go" type="button" id="pBack">${bk ? "Back to start" : "Back to ranking"}</button>${teacher && u.bio && (u.bio.t || u.bioOff) ? `<button class="btn no" type="button" id="pBio">${u.bioOff ? "Allow own text again" : "Remove own text"}</button>` : ""}</div>`);
   $("back").replaceWith($("back").cloneNode(true)); $("back").addEventListener("click", bk || rankScreen);
   $("pBack").addEventListener("click", bk || rankScreen);
@@ -3573,6 +3575,7 @@ function treeSVG(h, x, y, s = 1) {
   return o.join("");
 }
 function homeSVG(hh, lv, av, pet, petStg, vb) {
+  const O = typeof vb === "string" ? { vb } : (vb || {}), tsc = TREE_ST[treeStage(O.okn == null ? st.okn : O.okn)][2];
   const h = homeOf(hh), has = lv >= HOME_LV || !!h.key, sn = !!h.sn, o = [];
   const sky = { forest: ["#101A33", "#3B4F7A"], country: ["#1A2B55", "#6F8FC4"], city: ["#1B1633", "#5B4A7A"] }[h.pl] || ["#101A33", "#3B4F7A"];
   o.push(`<defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><radialGradient id="hglow"><stop offset="0" stop-color="#FFB347" stop-opacity=".55"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient></defs>`);
@@ -3616,14 +3619,15 @@ function homeSVG(hh, lv, av, pet, petStg, vb) {
     o.push(`<path d="M150 176 L182 122 L214 176 Z" fill="#E8792B"/><path d="M182 122 L172 176 L192 176 Z" fill="#2A2220" opacity=".8"/><path d="M182 122 L182 112" stroke="#6B4A2F" stroke-width="2"/><path d="M182 112 l10 4 -10 4 z" fill="#E5484D"/>`);
     if (sn) o.push(`<path d="M166 149 L182 122 L198 149 L194 146 L182 128 L170 146 Z" fill="#FFFFFF" opacity=".9"/>`);
   }
-  if (h.tr) o.push(treeSVG(h, 56, 178, 1));
+  if (h.tr) o.push(treeSVG(h, 56, 178, tsc));
   if (h.fi) o.push(`<ellipse cx="108" cy="186" rx="26" ry="16" fill="url(#hglow)"/><path d="M96 190 L120 182 M96 182 L120 190" stroke="#6B4A2F" stroke-width="4.5" stroke-linecap="round"/><path d="M108 186 C100 178 104 170 106 166 C108 172 110 170 110 164 C116 170 116 180 108 186 Z" fill="#E8792B" class="hfl"/><path d="M108 186 C104 182 106 176 108 173 C110 177 112 182 108 186 Z" fill="#F2C14E" class="hfl" style="animation-delay:.3s"/>${[90, 98, 118, 126].map((x, i) => `<circle cx="${x}" cy="${191 + (i % 2) * 2}" r="3" fill="#8A939B"/>`).join("")}`);
   if (h.sw) o.push(`<circle cx="18" cy="190" r="11" fill="#FFFFFF" stroke="#C9D9E8"/><circle cx="18" cy="172" r="8" fill="#FFFFFF" stroke="#C9D9E8"/><circle cx="15.5" cy="170.5" r="1" fill="#1F1E1D"/><circle cx="20.5" cy="170.5" r="1" fill="#1F1E1D"/><path d="M18 173 l5 1.5 -5 1 z" fill="#E8792B"/><path d="M11 178 Q18 182 25 178 L25 181 Q18 185 11 181 Z" fill="#C8453A"/><path d="M12 164 h12 v-2 h-2 v-6 h-8 v6 h-2 z" fill="#1F1E1D"/>`);
   o.push(homeXSVG(h, has));
   if (av) o.push(avatarSVG(av, lv, { full: true, noBg: true, cls: "hav" }).replace("<svg ", `<svg x="${has ? 128 : 132}" y="${has ? 128 : 124}" width="${has ? 32 : 34}" height="${has ? 61 : 64}" `));
   if (pet && PETS[pet.k]) o.push(petSVG(pet, petStg | 0, "hpet").replace("<svg ", `<svg x="${has ? 150 : 210}" y="${has ? 166 : 162}" width="26" height="26" `));
   if (sn) o.push(Array.from({ length: 22 }, (_, i) => `<circle cx="${(i * 37 + 11) % 320}" cy="-4" r="${1 + (i % 3) * 0.5}" fill="#FFFFFF" class="hsf" style="animation-duration:${6 + (i % 5)}s;animation-delay:-${(i * 0.7) % 9}s"/>`).join(""));
-  return `<svg viewBox="${vb || "0 0 320 210"}" class="homesvg" role="img" aria-label="House and garden">${o.join("")}</svg>`;
+  if (O.hit) o.push(homeHits(h, has));
+  return `<svg viewBox="${O.vb || "0 0 320 210"}" class="homesvg" role="img" aria-label="House and garden">${o.join("")}</svg>`;
 }
 function homeCard() {
   if (calmOn()) return "";
@@ -3903,6 +3907,7 @@ function teamTick(ok) {
   teamBarDraw(T);
 }
 function xTick(ok, cat) {
+  try { treeGrow(ok); } catch (e) {}
   if (ok) { const h = new Date().getHours(), n = Date.now(); if (h >= 21) st.owl = 1; if (h >= 4 && h < 7) st.bird = 1; if (n <= HOL_END && n >= new Date(2026, 11, 1).getTime()) st.hxo = (st.hxo || 0) + 1; }
   teamTick(ok && cat != null);
 }
@@ -4106,7 +4111,6 @@ function fillLearnGram() {
   UMODES.filter(m => m.area !== "voc").forEach(m => $("gtiles2").appendChild(uolTile(m)));
   $("toVoc").addEventListener("click", () => { st.area = "voc"; save(); drawTop(); home(); });
 }
-function sceneVB(v, has) { return v === "tree" ? "16 80 80 108" : v === "me" ? (has ? "112 96 112 100" : "100 104 144 92") : "0 0 320 210"; }
 function tabMe() {
   const lv = avLevel(), has = lv >= HOME_LV || !!(st.home && st.home.key), nb = Object.keys(st.bdg || {}).length;
   const scene = calmOn() ? "" : `<button class="homecard" type="button" data-go="home">${homeSVG(st.home, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0, sceneVB("me", has))}<span class="txt"><b>${has ? "My home" : "My camp"}</b><span>${has ? "Decorate your house, your tree and your garage" : `Decorate your tree. Your own house comes at level ${LEVELS[HOME_LV]}.`}</span></span></button>`;
@@ -4131,39 +4135,6 @@ function home() {
   window.scrollTo(0, 0);
 }
 function gramHome() { return home(); }
-function homeScreen() {
-  if (ltBlock("home2")) return;
-  mode = "home2"; stopSpeed(); stopAuto(); offRank();
-  const h = homeOf(st.home), lv = avLevel(), has = lv >= HOME_LV || !!h.key, v = hView;
-  const b = (k, val, label, cls = "") => `<button type="button" class="avopt txt${cls}${h[k] === val ? " on" : ""}" data-hk="${k}" data-hv="${val}">${esc(label)}</button>`;
-  const swh = (k, arr) => arr.map((c, i) => `<button type="button" class="avopt${h[k] === i ? " on" : ""}" data-hk="${k}" data-hv="${i}" aria-label="Colour ${i + 1}"><span class="sw" style="background:${c}"></span></button>`).join("");
-  const onoff = (k, label) => `<button type="button" class="avopt txt${h[k] ? " on" : ""}" data-hk="${k}" data-hv="${h[k] ? 0 : 1}">${esc(label)}: ${h[k] ? "on" : "off"}</button>`;
-  const cars = SHOP.filter(it => it.k === "car");
-  const tpic = p => `<svg viewBox="-30 -92 60 100" class="cl tpic">${treeSVG(Object.assign({}, h, { sn: 0, tl: 0, tg: 0 }, p), 0, 4, 1)}</svg>`;
-  const views = `<div class="tabs hviews">${[["all", "Everything"], ["me", "Me and my pet"], ["tree", "My tree"]].map(([k, n]) => `<button type="button" class="tab${k === v ? " on" : ""}" data-hview="${k}">${n}</button>`).join("")}</div>`;
-  const tree = `<div class="avsec">Your tree</div><div class="avrow">${onoff("tr", "Christmas tree")}</div>
-    ${h.tr ? `<div class="avsec">Baubles</div><div class="avrow">${ORNS.map((o, i) => `<button type="button" class="avopt cl2${h.tt === i ? " on" : ""}" data-hk="tt" data-hv="${i}"><svg viewBox="0 0 40 24" class="cl bpic"><circle cx="12" cy="12" r="8" fill="${o[1]}"/><circle cx="9.5" cy="9.5" r="2.2" fill="#FFFFFF" opacity=".7"/><circle cx="28" cy="12" r="8" fill="${o[2]}"/><circle cx="25.5" cy="9.5" r="2.2" fill="#FFFFFF" opacity=".7"/></svg><small>${esc(o[0])}</small></button>`).join("")}</div>
-    <div class="avsec">Tree top</div><div class="avrow">${TOPPERS.map((n, i) => `<button type="button" class="avopt cl2${h.to === i ? " on" : ""}" data-hk="to" data-hv="${i}"><svg viewBox="-16 -94 32 34" class="cl tpic top">${treeSVG(Object.assign({}, h, { sn: 0, tl: 0, tg: 0, to: i }), 0, 4, 1)}</svg><small>${esc(n)}</small></button>`).join("")}</div>
-    <div class="avsec">More</div><div class="avrow">${onoff("tl", "Fairy lights")}${onoff("tg", "Presents")}${onoff("sn", "Snow")}</div>` : ""}`;
-  const mine = `<p class="note">This is you and your pet in front of your ${has ? "house" : "tent"}.</p><div class="row"><button class="btn small" type="button" data-x="av">Change my look</button><button class="btn small" type="button" data-go="pet">${st.pet ? "Dress my pet" : "Choose a pet"}</button></div>
-    <div class="avsec">Around you</div><div class="avrow">${onoff("fi", "Campfire")}${has ? onoff("wr", "Wreath") + onoff("la", "Lanterns") : ""}${onoff("sn", "Snow")}</div>`;
-  const all = `${has ? "" : `<p class="note">Your own house with a garage comes at level ${LEVELS[HOME_LV]} (${LVXP[HOME_LV]} XP). Until then you live in a tent. Your tree is ready now.</p><div class="row"><button class="btn small" type="button" data-shop="u_house">Move in now: house key in the XP shop</button></div>`}
-    <div class="avsec">Where do you live?</div><div class="avrow">${PLACES.map(([k, n]) => b("pl", k, n)).join("")}${onoff("sn", "Snow")}</div>
-    ${has ? `<div class="avsec">House</div><div class="avrow">${HSTYLES.map((n, i) => b("hs", i, n)).join("")}</div>
-    <div class="avsec">Walls</div><div class="avrow">${swh("wc", WALLC)}</div><div class="avsec">Roof</div><div class="avrow">${swh("rc", ROOFC)}</div><div class="avsec">Door</div><div class="avrow">${swh("dc", DOORC)}</div>
-    <div class="avsec">Lights on the roof</div><div class="avrow">${LIGHTS.map((n, i) => b("li", i, n)).join("")}</div>
-    <div class="avsec">Decoration</div><div class="avrow">${onoff("wr", "Wreath")}${onoff("sm", "Smoke from the chimney")}${onoff("la", "Lanterns")}</div>` : ""}
-    <div class="avsec">Garden</div><div class="avrow">${onoff("fi", "Campfire")}${onoff("sw", "Snowman")}${onoff("tr", "Christmas tree")}${homeXtra(h, onoff, b)}<button type="button" class="avopt txt" data-hview="tree">Decorate my tree</button></div>
-    ${has ? `<div class="avsec">Garage</div>${cars.some(it => owns(it.id)) ? `<div class="avrow">${b("car", -1, "No car")}${cars.filter(it => owns(it.id)).map(it => b("car", it.v, CARS[it.v][0])).join("")}</div>
-      ${h.car >= 0 ? `<div class="avsec">Car colour</div><div class="avrow">${CARC.map((c, i) => `<button type="button" class="avopt${h.cc === i ? " on" : ""}" data-hk="cc" data-hv="${i}"><span class="sw" style="background:${c}"></span></button>`).join("")}</div>
-      <div class="avsec">Car design</div><div class="avrow">${CARP.map((n, i) => `<button type="button" class="avopt cl2${h.cp === i ? " on" : ""}" data-hk="cp" data-hv="${i}"><svg viewBox="-2 0 84 38" class="cl">${carSVG(h.car, h.cc, i)}</svg><small>${n}</small></button>`).join("")}</div>` : ""}` : `<p class="note">Your garage is empty. Cars are in the XP shop.</p>`}
-      <div class="row"><button class="btn" type="button" data-go="shop">Cars in the XP shop</button></div>` : ""}`;
-  shell(has ? "My home" : "My camp", `<div class="homestage hv-${v}">${homeSVG(h, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0, sceneVB(v, has))}</div>${views}
-    ${v === "tree" ? tree : v === "me" ? mine : all}
-    <div class="row"><button class="btn go" type="button" id="hmDone">Done</button></div>`);
-  document.querySelectorAll("[data-hk]").forEach(x => x.addEventListener("click", () => { const k = x.dataset.hk, val = x.dataset.hv; const n = homeOf(st.home); n[k] = k === "pl" ? val : +val; st.home = n; save(); const y = window.scrollY; homeScreen(); window.scrollTo(0, y); }));
-  hdrTree(); $("hmDone").addEventListener("click", () => { hView = "all"; hTab = "me"; home(); });
-}
 document.addEventListener("click", e => {
   const t = e.target && e.target.closest ? e.target : null; if (!t) return;
   const gh = t.closest('[data-go="home"]'); if (gh) hView = gh.dataset.hv2 || "all";          // capture phase: the view is set before the screen opens
@@ -4311,6 +4282,65 @@ function profLife() {
     if (acts.length) pick1(acts)();
   };
   lifeT = setInterval(tick, 1600); setTimeout(tick, 500);
+}
+
+// ---------- v42: tap things in the picture to change them, softer zoom, the tree grows with right answers ----------
+var TREE_ST = [[0, "Sapling", 0.5], [60, "Little tree", 0.65], [200, "Young tree", 0.8], [500, "Tall tree", 1], [1200, "Big tree", 1.15], [2500, "Giant tree", 1.3]];
+const treeStage = okn => { let s = 0; TREE_ST.forEach((t, i) => { if ((okn || 0) >= t[0]) s = i; }); return s; };
+function sceneVB(v, has) {
+  return ({ tree: "0 62 200 131", garden: "0 84 192 126", house: has ? "86 50 214 140" : "96 84 180 118", garage: "150 76 170 112", me: has ? "96 84 180 118" : "92 92 180 118" })[v] || "0 0 320 210";
+}
+function homeHits(h, has) {
+  const r = (v, x, y, w, hh) => `<rect class="hit" data-hview="${v}" x="${x}" y="${y}" width="${w}" height="${hh}" fill="transparent"/>`, o = [];
+  o.push(has ? r("house", 118, 56, 118, 120) : r("house", 150, 108, 64, 70));
+  if (has) o.push(r("garage", 232, 108, 80, 68));
+  if (h.tr) o.push(r("tree", 20, 58, 72, 130));
+  if (h.sw) o.push(r("garden", 4, 150, 28, 54)); if (h.fi) o.push(r("garden", 84, 162, 48, 40));
+  if (h.gn) o.push(r("garden", 214, 170, 24, 36)); if (h.fl) o.push(r("garden", 288, 164, 28, 42)); if (h.bike) o.push(r("garden", 238, 172, 50, 32)); if (h.ufo) o.push(r("garden", 126, 20, 48, 30));
+  o.push(has ? r("me", 126, 126, 52, 68) : r("me", 130, 122, 38, 68) + r("me", 208, 160, 30, 30));
+  return o.join("");
+}
+function homeScreen() {
+  if (ltBlock("home2")) return;
+  mode = "home2"; stopSpeed(); stopAuto(); offRank();
+  const h = homeOf(st.home), lv = avLevel(), has = lv >= HOME_LV || !!h.key;
+  let v = hView; if (v === "garage" && !has) v = "house"; if (!["house", "tree", "garden", "garage", "me"].includes(v)) v = "all";
+  const b = (k, val, label, cls = "") => `<button type="button" class="avopt txt${cls}${h[k] === val ? " on" : ""}" data-hk="${k}" data-hv="${val}">${esc(label)}</button>`;
+  const swh = (k, arr) => arr.map((c, i) => `<button type="button" class="avopt${h[k] === i ? " on" : ""}" data-hk="${k}" data-hv="${i}" aria-label="Colour ${i + 1}"><span class="sw" style="background:${c}"></span></button>`).join("");
+  const onoff = (k, label) => `<button type="button" class="avopt txt${h[k] ? " on" : ""}" data-hk="${k}" data-hv="${h[k] ? 0 : 1}">${esc(label)}: ${h[k] ? "on" : "off"}</button>`;
+  const cars = SHOP.filter(it => it.k === "car"), ts = treeStage(st.okn), nx = TREE_ST[ts + 1];
+  const tabs = [["all", "Everything"], ["house", has ? "House" : "Tent"], ["tree", "Tree"], ["garden", "Garden"]].concat(has ? [["garage", "Garage"]] : [], [["me", "Me"]]);
+  const views = `<div class="tabs hviews">${tabs.map(([k, n]) => `<button type="button" class="tab${k === v ? " on" : ""}" data-hview="${k}">${n}</button>`).join("")}</div>`;
+  const P = {
+    all: `<p class="note">Tap something in the picture to change it: your ${has ? "house, the garage" : "tent"}, the tree, the garden or yourself.</p>
+      <div class="avsec">Where do you live?</div><div class="avrow">${PLACES.map(([k, n]) => b("pl", k, n)).join("")}${onoff("sn", "Snow")}</div>`,
+    house: has ? `<div class="avsec">House</div><div class="avrow">${HSTYLES.map((n, i) => b("hs", i, n)).join("")}</div>
+      <div class="avsec">Walls</div><div class="avrow">${swh("wc", WALLC)}</div><div class="avsec">Roof</div><div class="avrow">${swh("rc", ROOFC)}</div><div class="avsec">Door</div><div class="avrow">${swh("dc", DOORC)}</div>
+      <div class="avsec">Lights on the roof</div><div class="avrow">${LIGHTS.map((n, i) => b("li", i, n)).join("")}</div>
+      <div class="avsec">Decoration</div><div class="avrow">${onoff("wr", "Wreath")}${onoff("sm", "Smoke from the chimney")}${onoff("la", "Lanterns")}</div>`
+      : `<p class="note">Your own house with a garage comes at level ${LEVELS[HOME_LV]} (${LVXP[HOME_LV]} XP). Until then you live in a tent.</p><div class="row"><button class="btn small" type="button" data-shop="u_house">Move in now: house key in the XP shop</button></div>`,
+    tree: `<p class="note"><b>${TREE_ST[ts][1]}.</b> Your tree grows with every right answer. ${nx ? `${nx[0] - (st.okn || 0)} more and it is a ${nx[1].toLowerCase()}.` : "It is fully grown."}</p>
+      <div class="avrow">${onoff("tr", "Christmas tree")}</div>
+      ${h.tr ? `<div class="avsec">Baubles</div><div class="avrow">${ORNS.map((o, i) => `<button type="button" class="avopt cl2${h.tt === i ? " on" : ""}" data-hk="tt" data-hv="${i}"><svg viewBox="0 0 40 24" class="cl bpic"><circle cx="12" cy="12" r="8" fill="${o[1]}"/><circle cx="9.5" cy="9.5" r="2.2" fill="#FFFFFF" opacity=".7"/><circle cx="28" cy="12" r="8" fill="${o[2]}"/><circle cx="25.5" cy="9.5" r="2.2" fill="#FFFFFF" opacity=".7"/></svg><small>${esc(o[0])}</small></button>`).join("")}</div>
+      <div class="avsec">Tree top</div><div class="avrow">${TOPPERS.map((n, i) => `<button type="button" class="avopt cl2${h.to === i ? " on" : ""}" data-hk="to" data-hv="${i}"><svg viewBox="-16 -94 32 34" class="cl tpic top">${treeSVG(Object.assign({}, h, { sn: 0, tl: 0, tg: 0, to: i }), 0, 4, 1)}</svg><small>${esc(n)}</small></button>`).join("")}</div>
+      <div class="avsec">More</div><div class="avrow">${onoff("tl", "Fairy lights")}${onoff("tg", "Presents")}${onoff("sn", "Snow")}</div>` : ""}`,
+    garden: `<div class="avsec">Garden</div><div class="avrow">${onoff("fi", "Campfire")}${onoff("sw", "Snowman")}${onoff("tr", "Christmas tree")}${homeXtra(h, onoff, b)}</div>
+      <p class="note">More things for your garden are in the XP shop, for example a garden gnome or a UFO.</p><div class="row"><button class="btn small" type="button" data-go="shop">XP shop</button></div>`,
+    garage: `<div class="avsec">Garage</div>${cars.some(it => owns(it.id)) ? `<div class="avrow">${b("car", -1, "No car")}${cars.filter(it => owns(it.id)).map(it => b("car", it.v, CARS[it.v][0])).join("")}</div>
+      ${h.car >= 0 ? `<div class="avsec">Car colour</div><div class="avrow">${CARC.map((c, i) => `<button type="button" class="avopt${h.cc === i ? " on" : ""}" data-hk="cc" data-hv="${i}"><span class="sw" style="background:${c}"></span></button>`).join("")}</div>
+      <div class="avsec">Car design</div><div class="avrow">${CARP.map((n, i) => `<button type="button" class="avopt cl2${h.cp === i ? " on" : ""}" data-hk="cp" data-hv="${i}"><svg viewBox="-2 0 84 38" class="cl">${carSVG(h.car, h.cc, i)}</svg><small>${n}</small></button>`).join("")}</div>` : ""}` : `<p class="note">Your garage is empty. Cars are in the XP shop.</p>`}
+      <div class="row"><button class="btn" type="button" data-go="shop">Cars in the XP shop</button></div>`,
+    me: `<p class="note">This is you and your pet in front of your ${has ? "house" : "tent"}.</p><div class="row"><button class="btn small" type="button" data-x="av">Change my look</button><button class="btn small" type="button" data-go="pet">${st.pet ? "Dress my pet" : "Choose a pet"}</button></div>`
+  };
+  shell(has ? "My home" : "My camp", `<div class="homestage">${homeSVG(h, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0, { vb: sceneVB(v, has), hit: 1 })}</div>${views}
+    ${P[v]}
+    <div class="row">${v === "all" ? "" : `<button class="btn" type="button" data-hview="all">Show everything</button>`}<button class="btn go" type="button" id="hmDone">Done</button></div>`);
+  document.querySelectorAll("[data-hk]").forEach(x => x.addEventListener("click", () => { const k = x.dataset.hk, val = x.dataset.hv; const n = homeOf(st.home); n[k] = k === "pl" ? val : +val; st.home = n; save(); const y = window.scrollY; homeScreen(); window.scrollTo(0, y); }));
+  hdrTree(); $("hmDone").addEventListener("click", () => { hView = "all"; hTab = "me"; home(); });
+}
+function treeGrow(ok) {
+  if (!ok) return; const a = treeStage(st.okn || 0), b2 = treeStage((st.okn || 0) + 1);
+  if (b2 > a && st.home !== undefined && homeOf(st.home).tr) toast(`<span><b>Your tree has grown: ${TREE_ST[b2][1]}</b><span>Look at it under “Me”.</span></span>`);
 }
 
 $("liveBar").addEventListener("click", () => lessonScreen());
