@@ -5651,9 +5651,21 @@ document.addEventListener("click", e => {
   toast(`<span><b>You wear it now.</b><span>${TRK[n.th] ? "Your " + esc(BIO_H[n.th]) + " outfit." : "Your level outfit."} Your own clothes are kept under “Clothes”.</span></span>`);
 });
 
+// ====================================================================================================
+// v56 · no question at the start: straight to Home, and into the lesson by itself when a live session is on
+// ====================================================================================================
+function startAuto() {
+  try {
+    if (!(me || later || st.calm)) return startScreen();                      // new on this device: the first choice stays
+    if (!st.area) return areaPick(() => home(), true);
+    if (st.area !== "gram" && topicsOpen() && st.setD !== dayStr()) return setScreen(home);   // the word topics: once a day
+    home();                                                                 // a running live session moves everybody to the lesson screen by itself
+  } catch (e) { startScreen(); }
+}
+
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
-drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startScreen();
+drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startAuto();
 window.addEventListener("load", () => { watchReset(); watchHw(); watchTest(); watchGod(); watchGodLim(); watchBal(); watchMl(); watchOnline(); watchTeams(); watchGiftCfg(); giftSync(); liveWatch(); uolWatch(); loadCrowns(); });
 </script>
 <script>
