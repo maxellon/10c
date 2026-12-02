@@ -205,6 +205,63 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .wchips small { color: var(--soft); font-weight: 400; }
 .kick { border: 0; background: rgba(0, 0, 0, .2); color: inherit; border-radius: 99px; min-width: 24px; height: 24px; padding: 0 7px; margin-left: 8px; font: 700 14px var(--text); cursor: pointer; line-height: 1; }
 .kick.ask { background: var(--bad); color: #fff; }
+.diffbox { display: flex; align-items: stretch; gap: 6px; background: var(--bg2); border-radius: 18px; padding: 6px; }
+.diffbox .dl { align-self: center; padding: 0 8px 0 10px; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--soft); }
+.dopt { flex: 1; border: 0; background: transparent; color: var(--soft); border-radius: 13px; padding: 7px 4px; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.dopt b { font-family: var(--display); font-size: 15px; }
+.dopt small { font-size: 12px; }
+.dopt.on { background: var(--card); color: var(--ink); box-shadow: 0 2px 0 rgba(0, 0, 0, .12); }
+.qtime { height: 8px; background: var(--bg2); border-radius: 99px; overflow: hidden; }
+.qtime i { display: block; height: 100%; width: 100%; background: var(--coral); border-radius: 99px; animation: cdbar 8s linear forwards; }
+.godbar { display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; border: 0; cursor: pointer; font: inherit; font-size: 15px; color: #F5F3F0; background: linear-gradient(120deg, #1F1E1D, #3B2A12); border-radius: 18px; padding: 12px 14px; box-shadow: var(--shadow); }
+.godbar svg { width: 34px; height: 34px; flex: none; }
+.godbar b { font-family: var(--display); color: #F2C14E; margin-right: 4px; }
+.godtag { background: #1F1E1D; color: #F2C14E; border-radius: 99px; padding: 1px 8px; font-weight: 700; white-space: nowrap; }
+.godhead { display: flex; align-items: center; gap: 14px; background: linear-gradient(120deg, #1F1E1D, #3B2A12); color: #F5F3F0; border-radius: 18px; padding: 14px 16px; }
+.godhead svg { width: 46px; height: 46px; flex: none; }
+.godhead b { display: block; font-family: var(--display); font-size: 20px; color: #F2C14E; }
+.godrules { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--soft); font-size: 15px; }
+.goddots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; }
+.goddots i { height: 10px; border-radius: 99px; background: var(--bg2); }
+.goddots i.on { background: #F2C14E; }
+.goddots i.now { background: var(--coral); }
+.godq small { display: block; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--soft); font-weight: 700; }
+.godhint { font-family: var(--display); font-size: 19px; letter-spacing: 2px; margin: 0; color: var(--coral); }
+.ctlist { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
+textarea.inp { min-height: 150px; resize: vertical; line-height: 1.4; }
+.petcard { display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 22px; padding: 10px 14px; font: inherit; cursor: pointer; box-shadow: var(--shadow); }
+.petcard .pet { width: 84px; height: 84px; flex: none; }
+.petcard .txt { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.petcard .txt > span { color: var(--soft); font-size: 14px; }
+.petcard b { font-family: var(--display); font-size: 18px; }
+.petcard b small { font-family: var(--text); font-size: 13px; color: var(--soft); font-weight: 700; }
+.petpick { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.petpick .tile { align-items: center; }
+.petpick .pet { width: 100px; height: 100px; }
+.petstage { display: grid; place-items: center; background: var(--bg2); border-radius: 22px; padding: 8px; }
+.pet.big { width: 210px; height: 210px; }
+.petopts { display: flex; flex-wrap: wrap; gap: 8px; }
+.petopts .avopt { width: 86px; height: auto; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 4px 4px 6px; border-radius: 16px; border: 2px solid var(--line); background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
+.petopts .avopt.on { border-color: var(--coral); background: var(--bg2); }
+.petopts .avopt.lock { opacity: .4; cursor: default; }
+.petopts .pet { width: 66px; height: 66px; }
+.petopts small { font-size: 11.5px; color: var(--soft); text-align: center; line-height: 1.2; }
+.ppet .pet { width: 92px; height: 92px; }
+.holbtn { align-self: flex-start; }
+#lights { display: flex; justify-content: space-between; gap: 4px; padding: 0 6px; height: 16px; margin: -4px 0 4px; border-top: 2px solid var(--line); }
+#lights i { width: 9px; height: 13px; border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%; background: var(--c); box-shadow: 0 0 8px var(--c); animation: twinkle 1.8s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+#snow { position: fixed; inset: 0; pointer-events: none; z-index: 4; overflow: hidden; }
+#snow i { position: absolute; top: -14px; border-radius: 50%; background: #CFE3F3; box-shadow: 0 0 3px rgba(60, 110, 160, .45); animation: snowf linear infinite; }
+:root[data-theme="dark"] #snow i { background: #fff; box-shadow: none; }
+@keyframes snowf { to { transform: translate3d(var(--dx), 108vh, 0); } }
+body.wide #snow, html.calm #snow, html.calm #lights { display: none; }
+@media (prefers-reduced-motion: reduce) { #snow { display: none; } #lights i { animation: none; } }
+:root[data-hol] { --coral: #C9382E; --lime: #1E7B4C; --lime-bg: #E2F1E7; --sun: #A97A08; --violet: #8A3FA0; --bg2: #F5F0E8; --brand2: #1E5A3C; }
+:root[data-hol][data-theme="dark"] { --coral: #F26B5E; --coral-ink: #1F1E1D; --lime: #74D8A0; --lime-bg: #12281C; --sun: #F6C453; --violet: #D29BEA; --bg: #06110C; --bg2: #0D1F17; --card: #10261C; --line: #1F4033; --brand2: #1E5A3C; }
+:root[data-hol] .hero { background-image: linear-gradient(135deg, rgba(201, 56, 46, .10), rgba(30, 123, 76, .12)); }
+:root[data-hol] .xpbar i { background: linear-gradient(90deg, #C9382E, #F2C14E, #1E7B4C); }
+:root[data-hol] .sec::before { content: "✦ "; color: var(--sun); }
 .chip.boost { background: var(--sun); color: #1F1E1D; font-weight: 700; white-space: nowrap; flex: none; }
 .pbio { font-size: 16px; line-height: 1.45; margin: 0; max-width: 34ch; }
 select.inp { appearance: auto; }
@@ -778,7 +835,7 @@ function profileScreen(id) {
       <div class="pframes">${FRAMES.slice(1).map((F, i) => `<svg viewBox="0 0 44 44" class="${xp >= F.xp ? "" : "off"}"><title>${F.n} · ${F.xp} XP</title>${frameSVG(i + 1, 22, 22, 16, 4)}</svg>`).join("")}</div>${Object.keys(u.bdg || {}).length ? `<div class="sec" style="align-self:stretch;text-align:left">Trophies · ${Object.keys(u.bdg).length} of ${BADGES.length}</div>${trophyHtml(u.bdg, false)}` : ""}`
       + (rows.length ? `<div class="sec" style="align-self:stretch;text-align:left">Records</div><ol class="rank" style="align-self:stretch">${rows.map(r => `<li><span class="nm">${r[0]}</span><span class="vl">${r[2](r[1])}</span></li>`).join("")}</ol>` : `<p class="note center">No records yet.</p>`);
   }
-  shell("Profile", `<div class="prof"><div class="avstage">${av}</div><div class="pname">${esc(u.name)}${mine ? " <small>(you)</small>" : ""}</div>${body}</div>
+  shell("Profile", `<div class="prof"><div class="avstage">${av}</div>${u.pet && PETS[u.pet.k] ? `<div class="ppet">${petSVG(u.pet, petStage(u.pet, parseJ(u.sJ).okn))}</div>` : ""}<div class="pname">${esc(u.name)}${mine ? " <small>(you)</small>" : ""}</div>${body}</div>
     <div class="row"><button class="btn go" type="button" id="pBack">Back to ranking</button>${teacher && u.bio && (u.bio.t || u.bioOff) ? `<button class="btn no" type="button" id="pBio">${u.bioOff ? "Allow own text again" : "Remove own text"}</button>` : ""}</div>`);
   $("back").replaceWith($("back").cloneNode(true)); $("back").addEventListener("click", rankScreen);
   $("pBack").addEventListener("click", rankScreen);
@@ -858,7 +915,7 @@ function fromBag(key, list, idf, prio, again) {
     const pos = x => bag.last.lastIndexOf(idf(x));
     bag.q = [...q.filter(x => !avoid.has(idf(x))), ...q.filter(x => avoid.has(idf(x))).sort((a, b) => pos(a) - pos(b))];
     // difficult items come a second time in the same round, a few tasks later
-    if (again) bag.q.filter(again).slice(0, Math.ceil(list.length / 4)).forEach(x => { const i = bag.q.indexOf(x); bag.q.splice(Math.min(bag.q.length, i + 5 + Math.floor(Math.random() * 6)), 0, x); });
+    if (again) bag.q.filter(again).slice(0, Math.ceil(list.length / 10)).forEach(x => { const i = bag.q.indexOf(x); bag.q.splice(Math.min(bag.q.length, i + 10 + Math.floor(Math.random() * 8)), 0, x); });
   }
   const x = bag.q.shift(); bag.last.push(idf(x)); if (bag.last.length > 200) bag.last.shift();
   return x;
@@ -867,8 +924,8 @@ function fromBag(key, list, idf, prio, again) {
 let LASTBAG = "";
 const hardWord = w => { const r = (st.wst || {})[w.en]; return !!r && r[1] >= 1 && r[1] * 2 >= r[0] && level(w) < 3; };
 function pickWord(list = FOCUS || WORDS) { LASTBAG = "w:" + mode + ":" + list.length; return fromBag(LASTBAG, list, w => w.en, w => level(w) * 0.35, hardWord); }
-// a word that was wrong comes back after 3 and after 9 other words
-function requeue(w) { const bag = BAGS[LASTBAG]; if (!w || !bag || bag.last[bag.last.length - 1] !== w.en) return; [3, 9].forEach(p => { if (bag.q.length >= p) bag.q.splice(p, 0, w); else if (p === 3 && bag.q.length) bag.q.push(w); }); }
+// a word that was wrong comes back once in the same round, after 8 other words
+function requeue(w) { const bag = BAGS[LASTBAG]; if (!w || !bag || bag.last[bag.last.length - 1] !== w.en) return; if (bag.q.includes(w)) return; if (bag.q.length >= 8) bag.q.splice(8, 0, w); else if (bag.q.length) bag.q.push(w); }
 function award(en, ok, xp, rank = true) {
   const w = ALLW.find(x => x.en === en);
   if (w) trackWord(en, ok);
@@ -947,9 +1004,14 @@ function shell(title, body) {
 // ---------- question types ----------
 function choice({ title, prompt, note, options, answer, en, explain, xp = 10, after }) {
   shell(title, `<p class="prompt">${esc(prompt)}</p>${note ? `<p class="note">${esc(note)}</p>` : ""}<div class="answers" id="ch"></div><div id="fb"></div><div class="spacer"></div><div class="row" id="nx"></div>`);
+  // easy: one wrong option less · hard: 8 seconds, then the task counts as wrong
+  if (diffK() === "easy" && options.length > 3) options = [answer, ...shuffle(options.filter(o => o !== answer)).slice(0, options.length - 2)];
+  if (diffK() === "hard" && !after && !calmOn()) { const bar = document.createElement("div"); bar.className = "qtime"; bar.innerHTML = "<i></i>"; $("ch").before(bar);
+    setTimeout(() => { if (!document.body.contains(bar)) return; bar.remove(); document.querySelectorAll(".ans").forEach(c => { c.disabled = true; if (c.textContent === answer) c.classList.add("right"); }); award(en, false, xp); feedback(false, answer, "Time is up. " + (explain || ""), xp, "choice"); }, 8000); }
   shuffle(options).forEach(o => {
     const b = document.createElement("button"); b.type = "button"; b.className = "ans"; b.textContent = o;
     b.addEventListener("click", () => {
+      const qt = document.querySelector(".qtime"); if (qt) qt.remove();
       const ok = o === answer;
       document.querySelectorAll(".ans").forEach(c => { c.disabled = true; if (c.textContent === answer) c.classList.add("right"); });
       if (!ok) { b.classList.add("wrong"); b.classList.add("shake"); }
@@ -960,7 +1022,7 @@ function choice({ title, prompt, note, options, answer, en, explain, xp = 10, af
   });
 }
 function typed({ title, prompt, note, answers, en, explain, hint, xp = 30 }) {
-  shell(title, `<p class="prompt">${esc(prompt)}</p>${note ? `<p class="note">${esc(note)}</p>` : ""}
+  shell(title, `<p class="prompt">${esc(prompt)}</p>${note ? `<p class="note">${esc(note)}</p>` : ""}${diffK() === "easy" ? `<p class="godhint">${esc(letters(answers[0]))}</p>` : ""}
     <form class="row" id="f"><input class="inp" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Type here">
     <button class="btn go" type="submit">Check</button><button class="btn" type="button" id="hint">Hint</button></form>
     <p class="note" id="ht" hidden></p><div id="fb"></div><div class="spacer"></div><div class="row" id="nx"></div>`);
@@ -968,13 +1030,14 @@ function typed({ title, prompt, note, answers, en, explain, hint, xp = 30 }) {
   $("hint").addEventListener("click", () => { h++; $("ht").textContent = "Hint: " + (hint && h === 1 ? hint : main.slice(0, h + 1) + "…"); $("ht").hidden = false; $("inp").focus(); });
   $("f").addEventListener("submit", e => {
     e.preventDefault(); const v = norm($("inp").value); if (!v) return;
-    const ok = answers.some(a => norm(a) === v);
+    const near = diffK() === "easy" ? answers.find(a => norm(a) !== v && norm(a).length >= 5 && lev(norm(a), v) === 1) : null, ok = !!near || answers.some(a => norm(a) === v);
     $("inp").disabled = true; $("f").querySelectorAll("button").forEach(b => b.disabled = true);
     if (!ok) $("inp").classList.add("shake");
     const gain = h ? Math.max(5, xp - 10 * h) : xp;
     const dg = ok ? null : diagWord($("inp").value, answers, en); if (dg) noteErr(dg);
-    award(en, ok, gain); feedback(ok, answers.join(" / "), explain, gain, "typed", dg);
+    award(en, ok, gain); feedback(ok, answers.join(" / "), near ? "Almost. Watch the spelling: " + near + "." : explain, gain, "typed", dg);
   });
+  if (diffK() === "hard") $("hint").hidden = true;
   setTimeout(() => $("inp") && $("inp").focus(), 40);
 }
 // auto next: a short countdown on the Next button, "Stop" keeps the page open
@@ -993,7 +1056,7 @@ function autoNext(sec) {
 }
 function feedback(ok, answer, explain, xp, kind, dg) {
   $("fb").innerHTML = `<div class="fb ${ok ? "ok" : "no"} pop">${svg(ok ? "ok" : "no")}<div><b>${ok ? rnd(["Nice!", "Great!", "Yes!", "Correct!", "Well done!"]) : "Not quite."}</b>
-    ${ok ? `<span class="xp">+${calmOn() ? xp : Math.round(Math.round(xp * streakX()) * xpMult() * kingX())} XP${!calmOn() && streakX() > 1 ? " (streak ×1.5)" : ""}${kingX() > 1 ? " (King +5 %)" : ""}${!calmOn() && xpMult() > 1 ? " (×" + xpMult() + ")" : ""}</span>` : ` Answer: <b>${esc(answer)}</b>`}${explain ? `<div class="note">${esc(explain)}</div>` : ""}${dg ? diagHtml(dg) : ""}</div></div>`;
+    ${ok ? `<span class="xp">+${calmOn() ? xp : Math.round(Math.round(xp * streakX()) * xpMult() * kingX() * diffX())} XP${!calmOn() && streakX() > 1 ? " (streak ×1.5)" : ""}${kingX() > 1 ? " (King +5 %)" : ""}${!calmOn() && diffX() !== 1 ? " (" + DIFF[diffK()][1] + " ×" + diffX() + ")" : ""}${!calmOn() && xpMult() > 1 ? " (×" + xpMult() + ")" : ""}</span>` : ` Answer: <b>${esc(answer)}</b>`}${explain ? `<div class="note">${esc(explain)}</div>` : ""}${dg ? diagHtml(dg) : ""}</div></div>`;
   fbAt = Date.now(); $("nx").innerHTML = `<button class="btn go" type="button" id="go">Next</button>`;
   $("go").addEventListener("click", () => { stopAuto(); RENDER[mode](); }); setTimeout(() => $("go") && $("go").focus(), 40);
   autoNext(ok ? 3 : kind === "choice" ? 5 : 0);
@@ -1170,7 +1233,7 @@ function boostChip() {
   el.hidden = false; el.title = left ? "XP booster" : b > 1 ? "Happy hour until 19:00" : "King of the hill: +5 % XP until midnight"; el.textContent = "×" + m + (left ? " · " + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") : " XP");
 }
 setInterval(boostChip, 1000);
-function addXP(n) { if (calmOn()) return; n = Math.round(n * xpMult() * kingX()); dxAdd(n); const wk = weekKey(); if (st.wk !== wk) { st.wk = wk; st.wxp = 0; } st.xp += n; st.wxp += n; liveAddXP(n, true); }
+function addXP(n) { if (calmOn()) return; n = Math.round(n * xpMult() * kingX() * diffX()); dxAdd(n); const wk = weekKey(); if (st.wk !== wk) { st.wk = wk; st.wxp = 0; } st.xp += n; st.wxp += n; liveAddXP(n, true); }
 const BOOST_WAIT = 7200000; let bt = null;
 const boostWait = () => Math.max(0, (st.boostAt || 0) + BOOST_WAIT - Date.now());
 function boostTxt() {
@@ -1209,7 +1272,7 @@ function getDb() {
 }
 function payload() {
   const wk = weekKey();
-  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, t: Date.now() };
+  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, gdn: st.gdn || null, gdk: st.gdk || null, t: Date.now() };
 }
 function scheduleSync() {
   if (!me) return;
@@ -1287,6 +1350,7 @@ function merge(a, b) {
   out.games = Object.assign({}, a.games || {});
   Object.entries(b.games || {}).forEach(([k, v]) => { const g = GAMES.find(x => x.id === k); if (!g || !v) return; const c = out.games[k]; out.games[k] = !c ? v : g.low ? Math.min(c, v) : Math.max(c, v); });
   if (!a.av && b.av) out.av = b.av;
+  if (!a.pet && b.pet) out.pet = b.pet;
   if (!a.bio && b.bio) out.bio = b.bio;
   if (b.bioOff) { out.bioOff = 1; if (out.bio) out.bio = Object.assign({}, out.bio, { t: "" }); } else delete out.bioOff;
   out.lvl = Object.assign({}, a.lvl || {}); let bl = b.lvl || {}; try { if (b.lvlJ) bl = JSON.parse(b.lvlJ); } catch (e) {}
@@ -1368,7 +1432,7 @@ function drawRank() {
     if (r.v !== prev) { place = i + 1; prev = r.v; }
     const medal = r.v > 0 && place <= 3 ? ` m${place}` : "";
     const tools = teacher ? `<span class="tt"><button class="btn small" type="button" data-hist="${esc(r.id)}">History</button><button class="btn small" type="button" data-pin="${esc(r.id)}">PIN reset</button><button class="btn small no" type="button" data-del="${esc(r.id)}">Delete</button></span>` : "";
-    return `<li class="${me && r.id === me.id ? "me" : ""}" data-u="${esc(r.id)}" title="Show profile"><span class="pl${medal}">${place}</span>${avMini(r.u.av, r.u.xp, r.name, r.id)}<span class="nm">${esc(r.name)}${r.bad ? " <small>(hidden: blocked name)</small>" : ""}${me && r.id === me.id ? " <small>(you)</small>" : ""}${KING[r.id] ? ` <small class="kingtag">King of the hill</small>` : ""}</span><span class="vl">${t.fmt(r.v)}</span>${tools}</li>`;
+    return `<li class="${me && r.id === me.id ? "me" : ""}" data-u="${esc(r.id)}" title="Show profile"><span class="pl${medal}">${place}</span>${avMini(r.u.av, r.u.xp, r.name, r.id)}<span class="nm">${esc(r.name)}${r.bad ? " <small>(hidden: blocked name)</small>" : ""}${me && r.id === me.id ? " <small>(you)</small>" : ""}${KING[r.id] ? ` <small class="kingtag">King of the hill</small>` : ""}${isGod(r.id) ? ` <small class="godtag">GOD</small>` : ""}</span><span class="vl">${t.fmt(r.v)}</span>${tools}</li>`;
   }).join("") || `<li class="note">Nobody is here yet.</li>`;
   $("rankNote").textContent = t.uol ? `${t.name}: all points so far. Right without tip = full points, with tip = fewer points.` : t.game ? `${t.name}: ${t.low ? "fastest time" : "best score"}. Games do not give XP.` : rankTab === "week" ? "The weekly ranking starts again every Monday." : rankTab === "streak" ? "Days in a row with at least one right answer." : rankTab === "speed" ? "Best score in the 60-second speed round." : "All XP you have collected.";
   list.querySelectorAll("li[data-u]").forEach(li => li.addEventListener("click", e => { if (e.target.closest("button")) return; profileScreen(li.dataset.u); }));
@@ -1939,7 +2003,7 @@ function uolItem() {
     <div id="uFb"></div>`);
   $("uGo").addEventListener("click", () => uolCheck($("uIn").value));
   $("uIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); uolCheck($("uIn").value); } });
-  $("uTip").addEventListener("click", uolTip);
+  $("uTip").addEventListener("click", uolTip); if (diffK() === "hard") $("uTip").hidden = true;
   $("uIn").focus();
 }
 function uolTip() {
@@ -1963,7 +2027,7 @@ function uolCheck(val) {
 }
 function uolResult(r, val) {
   uq.done = true; fbAt = Date.now();
-  const it = uq.items[uq.i], [full, tipx] = UXP[it.k], xp = r.ok ? (uq.tip ? tipx : full) : 0;
+  const it = uq.items[uq.i], [full, tipx] = UXP[it.k], xp = r.ok ? Math.round((uq.tip ? tipx : full) * diffX()) : 0;
   if (r.ok) { uq.right++; uq.pts += xp; }
   if (it.id && /^w_[sod]_/.test(it.id)) trackWord(it.id.slice(4), !!r.ok);
   uolScore(it.k, !!r.ok, xp);
@@ -2184,7 +2248,7 @@ function ltVocScreen() {
 function liveAddXP(n, done) {
   if (!liveRunning() || !n) return;
   const lk = liveLock(); if (lk !== null && (mode === "lesson" || !ltOk(lk, mode, curGame))) return;
-  if (!done) n = Math.round(n * xpMult() * kingX());
+  if (!done) n = Math.round(n * xpMult() * kingX() * diffX());
   live.xp += n; liveStore();
   clearTimeout(live.saveT);
   live.saveT = setTimeout(() => { const d = getDb(); if (d && me) d.ref(LIVE + "/players/" + me.id).update({ xp: live.xp, av: st.av || null, lv: avLevel() }).catch(() => {}); }, 400);
@@ -2305,7 +2369,9 @@ function teacherHome() {
   shell("Teacher", `<button class="tile wide big" type="button" id="tLive"><span class="ic" style="background:var(--coral)">${svg("live")}</span><span class="txt"><b>Live lesson</b><span>Teams, live score, view for the board</span></span></button>
     <button class="tile wide big" type="button" id="tRank"><span class="ic" style="background:var(--sun)">${svg("trophy")}</span><span class="txt"><b>Manage ranking</b><span>PIN reset, delete names</span></span></button>
     <button class="tile wide big" type="button" id="tHwB"><span class="ic" style="background:var(--lime)">${svg("ok")}</span><span class="txt"><b>Homework</b><span>Active minutes until a date, who has finished</span></span></button>
-    <button class="tile wide big" type="button" id="tErrB"><span class="ic" style="background:var(--violet)">${svg("quiz")}</span><span class="txt"><b>Mistakes: class overview</b><span>Weak areas, typical mistakes, difficult words, every student</span></span></button>`);
+    <button class="tile wide big" type="button" id="tErrB"><span class="ic" style="background:var(--violet)">${svg("quiz")}</span><span class="txt"><b>Mistakes: class overview</b><span>Weak areas, typical mistakes, difficult words, every student</span></span></button>
+    <button class="tile wide big" type="button" id="tTestB"><span class="ic" style="background:var(--coral)">${svg("list")}</span><span class="txt"><b>Class test</b><span>Write down what is in the next test</span></span></button>`);
+  $("tTestB").addEventListener("click", () => testTeacher());
   $("tHwB").addEventListener("click", () => hwTeacher()); $("tErrB").addEventListener("click", () => errScreen());
   $("tLive").addEventListener("click", () => liveTeacher());
   $("tRank").addEventListener("click", rankScreen);
@@ -2500,9 +2566,13 @@ function kingBar() {
   return `<div class="kingbar${mine ? " me" : ""}">${CROWNI}<span>${mine ? "<b>You are King of the hill today.</b> +5 % XP on everything until midnight." : `<b>King of the hill: ${esc(KINGN)}</b> Most XP yesterday, so +5 % XP today. Who is next?`}</span></div>`;
 }
 function homeExtras() {
-  return hwCard() + kingBar() + `<button class="tile wide" type="button" data-go="me"><span class="ic" style="background:var(--violet)">${svg("trophy")}</span><span class="txt"><b>My progress</b><span>Strengths, typical mistakes and ${Object.keys(st.bdg || {}).length} of ${BADGES.length} trophies</span></span></button>`;
+  return hwCard() + testCard() + diffBox() + petCard() + godBar() + kingBar() + `<button class="tile wide" type="button" data-go="me"><span class="ic" style="background:var(--violet)">${svg("trophy")}</span><span class="txt"><b>My progress</b><span>Strengths, typical mistakes and ${Object.keys(st.bdg || {}).length} of ${BADGES.length} trophies</span></span></button>` + holToggle();
 }
-document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-go]"); if (!b) return; const f = { me: () => meScreen(), sets: () => setScreen(), grow: () => growScreen() }[b.dataset.go]; if (f) f(); });
+document.addEventListener("click", e => { const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+  const keepY = f => { const y = window.scrollY; f(); window.scrollTo(0, y); };
+  const df = t.closest("[data-diff]"); if (df) { st.diff = df.dataset.diff; save(); keepY(home); return; }
+  const b = t.closest("[data-go]"); if (!b) return;
+  const f = { me: () => meScreen(), sets: () => setScreen(), grow: () => growScreen(), god: () => godIntro(), test: () => testScreen(), pet: () => petScreen(), hol: () => { st.hol = holOn() ? 0 : 1; save(); holApply(); keepY(home); } }[b.dataset.go]; if (f) f(); });
 
 // ---------- word sets: every topic can be switched on or off, all topics are on by default ----------
 function setScreen() {
@@ -2630,7 +2700,9 @@ const BADGES = [
   ["speed15", "Quick thinker", "15 words in the speed round", s => s.best >= 15, 0], ["speed25", "Lightning", "25 words in the speed round", s => s.best >= 25, 2],
   ["act60", "One hour", "60 active minutes", s => s.at >= 3600, 0], ["act300", "Five hours", "300 active minutes", s => s.at >= 18000, 2],
   ["hw1", "Homework done", "first homework finished", s => s.hwn >= 1, 0], ["hw5", "Reliable", "5 homeworks finished", s => s.hwn >= 5, 1], ["hw15", "Homework hero", "15 homeworks finished", s => s.hwn >= 15, 3],
-  ["king1", "King of the hill", "most XP of the class on one day", s => s.kgn >= 1, 2], ["king5", "Royal", "5 times King of the hill", s => s.kgn >= 5, 3]
+  ["king1", "King of the hill", "most XP of the class on one day", s => s.kgn >= 1, 2], ["king5", "Royal", "5 times King of the hill", s => s.kgn >= 5, 3],
+  ["god20", "God mode", "20 of the hardest tasks in a row", s => s.gdn >= 1, 3], ["godk", "God of the day", "held the God symbol with all 20 tasks", s => s.gdk >= 1, 3],
+  ["pet2", "Pet friend", "your pet is a teen", s => s.pet >= 2, 1], ["pet4", "Pet legend", "your pet is fully grown", s => s.pet >= 4, 3]
 ];
 const TIER = [["#D99A5B", "#8A5526"], ["#DDE2E7", "#7C858D"], ["#F2C14E", "#B88A12"], ["#B49BFF", "#6A4FC4"]];
 const badgeSVG = (tier, on) => { const c = TIER[tier]; return `<svg viewBox="0 0 48 56" class="bdg${on ? "" : " off"}" aria-hidden="true"><path d="M14 30 L8 54 L18 48 L24 55 Z M34 30 L40 54 L30 48 L24 55 Z" fill="${c[1]}"/><circle cx="24" cy="22" r="19" fill="${c[0]}" stroke="${c[1]}" stroke-width="3"/><path d="M24 11l3.4 7 7.6 1-5.5 5.3 1.3 7.6L24 28.4 17.2 32l1.3-7.6L13 19l7.6-1z" fill="#fff" opacity=".92"/></svg>`; };
@@ -2638,7 +2710,7 @@ function myStats() {
   const SK = st.sk || {}, ok = k => (SK[k] || [0, 0])[0];
   let grown = 0; try { grown = growList().grown.length; } catch (e) {}
   return { okn: st.okn || 0, known: ALLW.filter(w => level(w) === 3).length, mc: st.mc || 0, days: st.days || 0, sk: ok, gram: SKILLS.filter(s => s[2] === "gram").reduce((n, s) => n + ok(s[0]), 0),
-    areas: SKILLS.filter(s => ok(s[0]) >= 10).length, grown, best: st.best || 0, at: st.at || 0, hwn: st.hwn || 0, kgn: st.kgn || 0 };
+    areas: SKILLS.filter(s => ok(s[0]) >= 10).length, grown, best: st.best || 0, at: st.at || 0, hwn: st.hwn || 0, kgn: st.kgn || 0, gdn: st.gdn || 0, gdk: st.gdk || 0, pet: st.pet ? petStage(st.pet, st.okn) : -1 };
 }
 let bdgT = 0;
 function checkBadges() {
@@ -2664,7 +2736,7 @@ function mergeLearn(out, b) {
   out.sk = Object.assign({}, out.sk || {}); Object.entries(L.sk || {}).forEach(([k, r]) => { const c = out.sk[k] || [0, 0]; out.sk[k] = [Math.max(c[0], r[0] || 0), Math.max(c[1], r[1] || 0)]; });
   ["et", "ist", "act"].forEach(f => { out[f] = Object.assign({}, out[f] || {}); Object.entries(L[f] || {}).forEach(([k, v]) => mx(out[f], k, v)); });
   out.wst = Object.assign({}, out.wst || {}); (L.w || []).forEach(([en, ok, no]) => { const c = out.wst[en] || [0, 0]; out.wst[en] = [Math.max(c[0], ok || 0), Math.max(c[1], no || 0)]; });
-  ["at", "okn", "mc"].forEach(f => mx(out, f, L[f])); ["hwn", "kgn"].forEach(f => mx(out, f, b[f]));
+  ["at", "okn", "mc"].forEach(f => mx(out, f, L[f])); ["hwn", "kgn", "gdn", "gdk"].forEach(f => mx(out, f, b[f]));
   out.dx = Object.assign({}, out.dx || {}); Object.entries(b.dx || {}).forEach(([k, v]) => mx(out.dx, k, v));
   out.bdg = Object.assign({}, b.bdg || {}, out.bdg || {});
   if (b.hw && b.hw.id && (!out.hw || b.hw.id > out.hw.id)) out.hw = b.hw;
@@ -2786,9 +2858,232 @@ function liveEnd() {
   const upd = {}; upd[`${LIVE}/current/state`] = "ended"; upd[`${LIVE}/current/k`] = null; upd[`${LIVE}/current/ends`] = null; upd[`${LIVE}/players`] = null; d.ref().update(upd);
 }
 
+// ====================================================================================================
+// Difficulty, God mode, class test overview, holiday mode, pets
+// ====================================================================================================
+// ---------- difficulty: easy = help and fewer XP, hard = no help, time limit and more XP ----------
+const DIFF = { easy: [0.7, "Easy", "help with letters, small typos are ok"], normal: [1, "Normal", "like before"], hard: [1.5, "Hard", "no hints, no tips, 8 seconds in the quiz"] };
+const diffK = () => DIFF[st.diff] ? st.diff : "normal";
+const diffX = () => mode === "god" ? 1 : DIFF[diffK()][0];
+const letters = a => { const p = plain(String(a)); return p.charAt(0) + p.slice(1).replace(/[A-Za-z]/g, " _") + " (" + p.replace(/[^A-Za-z]/g, "").length + " letters)"; };
+function diffBox() {
+  if (calmOn()) return "";
+  return `<div class="diffbox"><span class="dl">Level</span>${Object.entries(DIFF).map(([k, d]) => `<button type="button" class="dopt${k === diffK() ? " on" : ""}" data-diff="${k}" title="${d[2]}"><b>${d[1]}</b><small>×${d[0]} XP</small></button>`).join("")}</div>`;
+}
+
+// ---------- God mode: the 20 hardest tasks in a row, one mistake and you are back at zero ----------
+const GODS = [
+  ["Burning coal, oil and gas releases a lot of carbon ___ into the air.", "dioxide"], ["Polar bears are an ___ species. There are only a few thousand left.", "endangered"], ["Dinosaurs became ___ about 66 million years ago.", "extinct"],
+  ["After months without rain, the ___ destroyed the farmers’ harvest.", "drought"], ["Cutting down huge areas of rainforest is called ___ .", "deforestation"], ["Wind and solar power are forms of ___ energy.", "renewable"],
+  ["A desert is a difficult ___ for most animals.", "habitat"], ["Many birds ___ to warmer countries in winter.", "migrate"], ["Animals must ___ to a changing climate or they die out.", "adapt"],
+  ["A ___ diet contains no meat, fish, milk or eggs.", "vegan"], ["Vegetables are very ___ , so they are good for your body.", "nutritious"], ["After the marathon the runners were completely ___ .", "exhausted"],
+  ["She is ___ to nuts, so she cannot eat this cake.", "allergic"], ["We booked our ___ in advance: a small hostel near the station.", "accommodation"], ["Rome was our final ___ after two weeks on the road.", "destination"],
+  ["We had a two-hour ___ in Dubai before we flew on to Sydney.", "stopover"], ["My phone is at one per cent. Do you have a ___ ?", "charger"], ["After the long flight to Australia I had terrible jet ___ for days.", "lag"],
+  ["A plane usually flies at an ___ of about ten kilometres.", "altitude"], ["Slavery in the USA was ___ in 1865.", "abolished"], ["Martin Luther King fought for ___ between black and white people.", "equality"],
+  ["The police ___ the man because he had stolen a car.", "arrested"], ["She was the only ___ who saw the accident happen.", "witness"], ["The euro is the ___ of many European countries.", "currency"],
+  ["My sister wants to ___ for a job at the hospital.", "apply"], ["We cannot ___ a new car. It is far too expensive.", "afford"], ["Nurses often work the night ___ .", "shift"],
+  ["He lost his job and now has ___ of more than 10,000 euros.", "debts"], ["The paintings are shown in an ___ at the city museum.", "exhibition"], ["I can’t get this song out of my head. It’s a real ___ .", "earworm"],
+  ["At midnight there were colourful ___ in the sky.", "fireworks"], ["She never reads the ___ of a song. She only listens to the melody.", "lyrics"], ["The shop gave me a full ___ because the shoes were broken.", "refund"],
+  ["Biting your nails is a bad ___ .", "habit"], ["Many teenagers feel under ___ to look perfect online.", "pressure"], ["The village is very ___ . The next town is 200 kilometres away.", "remote"],
+  ["This backpack is very ___ . I have used it for ten years.", "durable"], ["The trains here are ___ . They are almost never late.", "reliable"], ["Smoking is ___ to your health.", "harmful"],
+  ["The number of tourists will ___ from two to three million.", "increase"], ["Wearing a helmet can ___ serious injuries.", "prevent"], ["A football team ___ of eleven players.", "consists"],
+  ["You should ___ sugary drinks if you want to stay healthy.", "avoid"], ["___ it was raining, we went for a walk.", "although"], ["The match was cancelled ___ to the bad weather.", "due"],
+  ["___ to the weather forecast, it will snow tomorrow.", "according"], ["You won’t pass the test ___ you study.", "unless"], ["He went to work ___ his bad cold.", "despite"],
+  ["I like tea, ___ my brother prefers coffee.", "whereas"], ["The factory ___ the river with toxic chemicals.", "pollutes", ["polluted"]]
+];
+const GOD_N = 20, GOD_XP = 40, GOD_BONUS = 400;
+let gd = null, GODALL = {}, godRef = null, godK = "";
+const godKey = () => dayStr(new Date(Date.now() - 13 * 3600000));          // a God day runs from 13:00 to 13:00
+const mmss = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+function godBest() { return Object.entries(GODALL).filter(([, r]) => r && r.name && r.n >= 5 && !badName(r.name)).map(([id, r]) => Object.assign({ id }, r)).sort((a, b) => b.n - a.n || a.ms - b.ms || a.t - b.t)[0] || null; }
+const isGod = id => { const b = godBest(); return !!(b && b.id === id); };
+function godHoldTxt() {
+  const b = godBest(); if (!b) return "Nobody holds the God symbol yet. Be the first.";
+  return `<b>${esc(b.name)}</b> holds the God symbol: ${b.n >= GOD_N ? `all ${GOD_N} tasks in ${mmss(b.ms)}` : `${b.n} tasks in a row`}. ${b.n >= GOD_N ? "Be faster and it is yours." : "Get further and it is yours."}`;
+}
+const GODI = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#F2C14E" stroke="#B88A12" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+function godBar() { return calmOn() ? `<span id="godBar"></span>` : `<button class="godbar" type="button" id="godBar" data-go="god">${GODI}<span><b>God mode</b> ${godHoldTxt().replace(/<\/?b>/g, "")}</span></button>`; }
+function watchGod() {
+  const d = getDb(), k = godKey(); if (!d || (k === godK && godRef)) return;
+  if (godRef) godRef.off(); godK = k; godRef = d.ref(ROOT + "/god/" + k);
+  godRef.on("value", s => { GODALL = s.val() || {};
+    if (me && isGod(me.id) && godBest().n >= GOD_N && st.gkd2 !== k) { st.gkd2 = k; st.gdk = (st.gdk || 0) + 1; save(); bdgT = 0; checkBadges(); }
+    if ($("godBar")) $("godBar").outerHTML = godBar(); if ($("gHold")) $("gHold").innerHTML = godHoldTxt(); }, () => {});
+}
+setInterval(watchGod, 60000);
+function godSave(n, ms) {
+  const d = getDb(); if (!d || !me || n < 5 || calmOn()) return; const m = GODALL[me.id];
+  if (!m || n > m.n || (n === m.n && ms < m.ms)) d.ref(ROOT + "/god/" + godKey() + "/" + me.id).set({ name: me.name, n, ms, t: Date.now() }).catch(() => {});
+}
+function godDeck() {
+  const word = (s, a, alts, skill, en) => ({ html: esc(s).replace("___", `<span class="ugap">……………</span>`), hint: letters(a), sol: a, skill, en, check: v => [a, ...(alts || [])].some(x => norm(x) === norm(v)) });
+  const take = (key, n, make) => Array.from({ length: n }, () => cursor("god" + key, make));
+  const ctx = take("c", 10, () => [...GODS.map((g, i) => ({ id: "gc" + i, g })), ...SENTS.map((x, i) => ({ id: "gs" + i, x }))]).map(o => o.g ? word(o.g[0], o.g[1], o.g[2], "sent") : word(o.x[0], o.x[1], null, "sent", o.x[2]));
+  const defs = take("d", 4, () => XWORDS.filter(w => w.def && /^[a-z-]{8,}$/i.test(plain(w.en))).map(w => ({ id: w.en, w }))).map(o => o.w).map(w => ({ html: `<small>Which word is it?</small> ${esc(w.def)}`, hint: letters(plain(w.en)), sol: plain(w.en), skill: "spell", en: w.en, check: v => norm(v) === norm(plain(w.en)) }));
+  const irr = take("i", 3, () => Object.entries(IRR).filter(([b, f]) => b !== "be" && (f[0] !== b || f[1] !== b)).map(e => ({ id: e[0], e }))).map(o => o.e).map(([b, f]) => { const i = f[0] === b ? 1 : f[1] === b ? 0 : Math.random() < 0.5 ? 0 : 1;
+    return { html: `<small>Irregular verb</small> ${b} → ${i ? "3rd form (past participle)" : "simple past"}`, hint: "", sol: f[i], skill: i ? "t_perf" : "t_spa", check: v => un(v) === f[i] }; });
+  const tn = take("t", 3, () => [...TN2.mix.map((x, i) => Object.assign({ id: "m" + i, tnk: x.tn }, x)), ...["prog", "perf", "will"].flatMap(k => TN2[k].g.map((x, i) => Object.assign({ id: k + i, tnk: k }, x)))]).map(x => ({ html: `${gapHtml(x.s)} <b>(${esc(x.w)})</b>`, hint: "", sol: x.a[0], skill: "t_" + x.tnk, check: v => judgeText(v, x.a, x.o, 1).ok }));
+  return shuffle([...ctx, ...defs, ...irr, ...tn]);
+}
+function godIntro() {
+  if (ltBlock("god")) return;
+  mode = "god"; stopSpeed(); stopGame(); stopAuto(); offRank(); document.body.classList.remove("wide"); gd = null; watchGod();
+  const m = me ? GODALL[me.id] : null;
+  shell("God mode", `<div class="godhead">${GODI}<div><b>${GOD_N} of the hardest tasks in a row</b><span>One mistake and you are back at zero.</span></div></div>
+    <p class="note" id="gHold">${godHoldTxt()}</p>
+    <ul class="godrules"><li>Sentences with a gap: find the word from the context. You only get the first letter and the number of letters.</li><li>Also definitions of long words, irregular verbs and all five tenses.</li>
+      <li>${GOD_XP} XP for every right answer, ${GOD_BONUS} XP extra for all ${GOD_N}.</li><li>The God symbol goes to the student who gets furthest. If several finish, the fastest one keeps it. Everything starts again every day at 13:00.</li></ul>
+    ${m ? `<p class="note">Your best run since the last reset: ${m.n} in a row${m.n >= GOD_N ? " in " + mmss(m.ms) : ""}.</p>` : ""}
+    <div class="row"><button class="btn go" type="button" id="go">Start God mode</button></div>`);
+  $("go").addEventListener("click", godStart); window.scrollTo(0, 0);
+}
+function godStart() { if (ltBlock("god")) return; mode = "god"; combo = 0; gd = { n: 0, t0: Date.now(), q: godDeck() }; godNext(); }
+function godNext() {
+  const q = gd.q[gd.n];
+  shell("God mode", `<div class="goddots">${gd.q.map((_, i) => `<i class="${i < gd.n ? "on" : i === gd.n ? "now" : ""}"></i>`).join("")}</div><p class="note center">Task ${gd.n + 1} of ${GOD_N}</p>
+    <p class="usent godq">${q.html}</p>${q.hint ? `<p class="godhint">${esc(q.hint)}</p>` : ""}
+    <form class="row" id="f"><input class="inp" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Type here"><button class="btn go" type="submit">Check</button></form>
+    <div id="fb"></div><div class="row" id="nx"></div>`);
+  $("f").addEventListener("submit", e => { e.preventDefault(); const v = $("inp").value; if (!norm(v) && !un(v)) return; if ($("inp").disabled) return;
+    const ok = !!q.check(v); if (q.en) trackWord(q.en, ok);
+    if (ok) { combo++; addXP(GOD_XP); learnTick(q.skill, true); gd.n++; st.done++; save(); drawTop(); if (gd.n >= GOD_N) return godEnd(true); godNext(); }
+    else { $("inp").disabled = true; $("inp").classList.add("shake"); combo = 0; learnTick(q.skill, false); save(); godEnd(false, q, v); } });
+  setTimeout(() => $("inp") && $("inp").focus(), 40);
+}
+function godEnd(won, q, v) {
+  const n = gd.n, ms = Date.now() - gd.t0; fbAt = Date.now();
+  if (won) { addXP(GOD_BONUS); st.gdn = (st.gdn || 0) + 1; save(); drawTop(); confetti(); bdgT = 0; checkBadges(); }
+  godSave(n, ms);
+  const res = won ? `<div class="fb ok pop">${svg("ok")}<div><b>God mode done!</b> All ${GOD_N} tasks in ${mmss(ms)}. <span class="xp">+${GOD_BONUS} XP extra</span></div></div>`
+    : `<div class="fb no pop">${svg("no")}<div><b>Back to zero.</b> You had ${n} in a row.<div class="usol">Solution: <b>${esc(q.sol)}</b></div><div class="note">Your answer: ${esc(v)}</div></div></div>`;
+  if (won) shell("God mode", `<div class="godhead">${GODI}<div><b>${GOD_N} in a row</b><span>${mmss(ms)}</span></div></div>${res}<p class="note" id="gHold">${godHoldTxt()}</p><div class="row" id="nx"></div>`); else $("fb").innerHTML = res;
+  $("nx").innerHTML = `<button class="btn go" type="button" id="go">Try again</button><button class="btn" type="button" id="gBack">Back</button>`;
+  $("go").addEventListener("click", godStart); $("gBack").addEventListener("click", home); gd.over = true;
+}
+
+// ---------- class test: the teacher writes down what is in the test ----------
+let CT = null;
+function watchTest() { const d = getDb(); if (!d) return; d.ref(ROOT + "/config/test").on("value", s => { CT = s.val(); if (mode === "home") home(); if (mode === "tTest") testTeacher(true); }, () => {}); }
+const ctOpen = () => !!(CT && CT.date && Date.now() <= CT.date);
+const ctDays = () => Math.max(0, Math.round((new Date(CT.date).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 86400000));
+const ctWhen = () => { const n = ctDays(); return dueTxt(CT.date) + " · " + (n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days"); };
+function testCard() { return ctOpen() && !teacher ? `<button class="tile wide testcard" type="button" data-go="test"><span class="ic" style="background:var(--coral)">${svg("list")}</span><span class="txt"><b>Class test: ${esc(CT.title || "English")}</b><span>${ctWhen()} · tap to see what is in it</span></span></button>` : ""; }
+const setNm = id => id === "unit" ? "Unit: " + UNIT : TOPICS[+id.slice(1)] || id;
+function testScreen() {
+  if (ltBlock("test")) return; if (!ctOpen()) return home();
+  mode = "test"; stopSpeed(); stopAuto(); offRank();
+  const lines = String(CT.text || "").split("\n").map(x => x.trim()).filter(Boolean), sets = (CT.sets || []).filter(x => SETIDS().includes(x)), modes = (CT.modes || []).map(id => UMODES.find(m => m.id === id)).filter(Boolean);
+  shell("Class test", `<div class="hwcard"><div class="hwtop"><b>${esc(CT.title || "English")}</b><span>${ctWhen()}</span></div></div>
+    <div class="sec">What is in the test</div>${lines.length ? `<ul class="ctlist">${lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : `<p class="note">Your teacher has not written a list yet.</p>`}
+    ${sets.length && topicsOpen() ? `<div class="sec">Words for the test</div><div class="wchips">${sets.map(id => `<span class="chip">${esc(setNm(id))}</span>`).join("")}</div><div class="row"><button class="btn go" type="button" id="ctSets">Practise exactly these words</button></div>` : ""}
+    ${modes.length ? `<div class="sec">Grammar and use of language for the test</div><div class="grid" id="ctModes"></div>` : ""}`);
+  if ($("ctSets")) $("ctSets").addEventListener("click", () => { st.sets = sets.slice(); st.area = "voc"; save(); setWords(); FOCUS = null; drawTop(); home(); });
+  if ($("ctModes")) modes.forEach(m => $("ctModes").appendChild(uolTile(m)));
+  window.scrollTo(0, 0);
+}
+function testTeacher(refresh) {
+  if (refresh && mode !== "tTest") return; if (refresh && document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  mode = "tTest"; document.body.classList.remove("wide"); offRank();
+  const c = CT || {}, iso = ms => { const d = new Date(ms); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const on = (list, id) => (list || []).includes(id) ? " on" : "";
+  shell("Class test", `<p class="note">The students see this as an overview on their start page until the day of the test.</p>
+    <label class="fld"><span>Title</span><input class="inp" id="ctT" maxlength="60" value="${esc(c.title || "")}" placeholder="e.g. Class test 2: Reading and use of language"></label>
+    <label class="fld"><span>Date of the test</span><input class="inp" type="date" id="ctD" value="${c.date ? iso(c.date) : ""}"></label>
+    <label class="fld"><span>What is in the test (one point per line)</span><textarea class="inp" id="ctX" rows="7" maxlength="1500" placeholder="e.g. Reading: text with tasks&#10;Vocabulary: definitions, synonyms, opposites&#10;Grammar: simple past and present perfect&#10;Comment: 100 to 120 words">${esc(c.text || "")}</textarea></label>
+    <div class="sec">Word topics for the test</div><div class="setlist">${SETIDS().map(id => `<button type="button" class="setopt${on(c.sets, id)}" data-cs="${id}"><span class="tick">${svg("ok")}</span><b>${esc(setNm(id))}</b></button>`).join("")}</div>
+    <div class="sec">Tasks in the app for the test</div><div class="setlist">${UMODES.map(m => `<button type="button" class="setopt${on(c.modes, m.id)}" data-cm="${m.id}"><span class="tick">${svg("ok")}</span><b>${esc(m.name)}</b></button>`).join("")}</div>
+    <div class="row"><button class="btn go" type="button" id="ctSave">Save and show to the class</button>${CT ? `<button class="btn no" type="button" id="ctDel">Remove the overview</button>` : ""}<span class="note" id="ctMsg"></span></div>`);
+  $("back").replaceWith($("back").cloneNode(true)); $("back").addEventListener("click", teacherHome);
+  document.querySelectorAll("[data-cs],[data-cm]").forEach(b => b.addEventListener("click", () => b.classList.toggle("on")));
+  const d = getDb();
+  $("ctSave").addEventListener("click", () => { const v = $("ctD").value; if (!v || !d) { $("ctMsg").textContent = "Please choose a date."; return; } const p = v.split("-").map(Number);
+    d.ref(ROOT + "/config/test").set({ title: $("ctT").value.trim().slice(0, 60), date: new Date(p[0], p[1] - 1, p[2], 23, 59, 59).getTime(), text: $("ctX").value.slice(0, 1500),
+      sets: [...document.querySelectorAll("[data-cs].on")].map(b => b.dataset.cs), modes: [...document.querySelectorAll("[data-cm].on")].map(b => b.dataset.cm), t: Date.now() }).then(() => { if ($("ctMsg")) $("ctMsg").textContent = "Saved. The class can see it now."; }); });
+  if ($("ctDel")) $("ctDel").addEventListener("click", () => d && d.ref(ROOT + "/config/test").remove());
+}
+
+// ---------- holiday mode: festive colours, lights and snow from 1 December to 6 January ----------
+const holSeason = () => { const d = new Date(), m = d.getMonth(), day = d.getDate(); return m === 11 || (m === 0 && day <= 6); };
+const holOn = () => holSeason() && st.hol !== 0;
+function holApply() {
+  const on = holOn(), r = document.documentElement; if (on) r.setAttribute("data-hol", "1"); else r.removeAttribute("data-hol");
+  let s = $("snow"), l = $("lights");
+  if (!on) { if (s) s.remove(); if (l) l.remove(); return; }
+  if (!l) { l = document.createElement("div"); l.id = "lights"; l.setAttribute("aria-hidden", "true"); l.innerHTML = Array.from({ length: 28 }, (_, i) => `<i style="--c:${["#E0453A", "#F2C14E", "#2E9E63", "#4AA3E0"][i % 4]};animation-delay:${(i % 4) * 0.45}s"></i>`).join(""); $("liveBar").before(l); }
+  if (!s) { s = document.createElement("div"); s.id = "snow"; s.setAttribute("aria-hidden", "true");
+    s.innerHTML = Array.from({ length: 26 }, () => { const z = 4 + Math.random() * 6; return `<i style="left:${Math.random() * 100}%;width:${z}px;height:${z}px;--dx:${Math.round(Math.random() * 80 - 40)}px;animation-duration:${9 + Math.random() * 10}s;animation-delay:-${Math.random() * 18}s;opacity:${0.45 + Math.random() * 0.5}"></i>`; }).join(""); document.body.appendChild(s); }
+}
+function holToggle() { return holSeason() ? `<button class="btn small holbtn" type="button" data-go="hol">Holiday mode: ${holOn() ? "on" : "off"}</button>` : ""; }
+
+// ---------- pets: choose one, it grows with every right answer, dress it up ----------
+const PETS = { dog: ["Dog", "#C68A4E", "#8A5526", "#F3DDC0"], cat: ["Cat", "#9AA3AD", "#5E6872", "#F0F2F4"], fox: ["Fox", "#E8792B", "#A6480F", "#FFF3E6"], bunny: ["Bunny", "#F1ECE6", "#B9AFA3", "#FFFFFF"], penguin: ["Penguin", "#2B3440", "#10161D", "#FFFFFF"], dragon: ["Dragon", "#4FA867", "#2B6E3F", "#F4E08A"] };
+const PET_ST = [[0, "Baby"], [60, "Kid"], [200, "Teen"], [500, "Grown-up"], [1200, "Legend"]];
+const PET_HAT = [["none", "No hat", 0], ["santa", "Santa hat", 0], ["elf", "Elf hat", 0], ["beanie", "Beanie", 1], ["antlers", "Reindeer antlers", 1], ["party", "Party hat", 2], ["crown", "Crown", 3]];
+const PET_SC = [["none", "No scarf", 0], ["red", "Red scarf", 0], ["green", "Green scarf", 0], ["stripe", "Candy scarf", 1], ["blue", "Blue scarf", 2]];
+const PET_EX = [["none", "Nothing", 0], ["bell", "Bell", 0], ["bow", "Bow tie", 1], ["glasses", "Glasses", 2], ["star", "Star", 3]];
+const PET_NM = ["Coco", "Milo", "Luna", "Nala", "Rocky", "Bella", "Simba", "Kiwi", "Pixel", "Mochi", "Snowy", "Cookie", "Ziggy", "Pepper", "Sunny", "Frosty"];
+const petGrown = (p, okn) => Math.max(0, (okn || 0) - (p.o || 0));
+const petStage = (p, okn) => { const g = petGrown(p, okn); let s = 0; PET_ST.forEach((t, i) => { if (g >= t[0]) s = i; }); return s; };
+function petSVG(p, stage, cls) {
+  const P = PETS[p.k] || PETS.dog, [, c, d, l] = P, sc = [0.62, 0.74, 0.85, 0.94, 1][stage] || 1, hs = [1.22, 1.14, 1.07, 1.02, 1][stage] || 1;
+  const ears = { dog: `<ellipse cx="38" cy="50" rx="8" ry="15" fill="${d}" transform="rotate(14 38 50)"/><ellipse cx="82" cy="50" rx="8" ry="15" fill="${d}" transform="rotate(-14 82 50)"/>`,
+    cat: `<path d="M40 40 L38 18 L56 32 Z M80 40 L82 18 L64 32 Z" fill="${c}"/><path d="M43 36 L42 25 L51 32 Z M77 36 L78 25 L69 32 Z" fill="#F4B6C2"/>`,
+    fox: `<path d="M38 42 L33 14 L57 31 Z M82 42 L87 14 L63 31 Z" fill="${c}"/><path d="M40 36 L38 22 L50 31 Z M80 36 L82 22 L70 31 Z" fill="${d}"/>`,
+    bunny: `<ellipse cx="49" cy="20" rx="7" ry="19" fill="${c}" stroke="${d}" stroke-width="1.5"/><ellipse cx="71" cy="20" rx="7" ry="19" fill="${c}" stroke="${d}" stroke-width="1.5"/><ellipse cx="49" cy="21" rx="3" ry="13" fill="#F4B6C2"/><ellipse cx="71" cy="21" rx="3" ry="13" fill="#F4B6C2"/>`,
+    penguin: "", dragon: `<path d="M44 32 L40 16 L52 28 Z M76 32 L80 16 L68 28 Z" fill="${l}" stroke="${d}" stroke-width="1.2"/>` }[p.k] || "";
+  const tail = { dog: `<path d="M83 92 q16 -4 13 -20" fill="none" stroke="${d}" stroke-width="6" stroke-linecap="round"/>`, cat: `<path d="M83 98 q20 0 15 -24" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`,
+    fox: `<path d="M82 98 q26 -2 20 -30 q-8 14 -20 16 z" fill="${c}"/><path d="M102 68 q2 10 -5 15 q4 -8 1 -13 z" fill="${l}"/>`, bunny: `<circle cx="85" cy="97" r="6" fill="#fff" stroke="${d}" stroke-width="1"/>`, penguin: "",
+    dragon: `<path d="M83 100 q22 4 22 -14 l5 6 l-1 -10 l-9 3 q4 12 -14 8 z" fill="${c}"/><path d="M36 76 q-18 -14 -8 -28 q6 12 14 16 z M84 76 q18 -14 8 -28 q-6 12 -14 16 z" fill="${d}"/>` }[p.k] || "";
+  const face = p.k === "penguin" ? `<ellipse cx="60" cy="56" rx="17" ry="16" fill="${l}"/><path d="M54 58 h12 l-6 8 z" fill="#F2A33A"/>`
+    : p.k === "dragon" ? `<ellipse cx="60" cy="62" rx="14" ry="9" fill="${l}"/><circle cx="55" cy="60" r="1.5" fill="${d}"/><circle cx="65" cy="60" r="1.5" fill="${d}"/><path d="M53 66 q7 5 14 0" fill="none" stroke="${d}" stroke-width="1.6" stroke-linecap="round"/>`
+    : `<ellipse cx="60" cy="62" rx="${p.k === "fox" ? 15 : 12}" ry="9" fill="${l}"/><path d="M56.5 57 h7 l-3.5 4.5 z" fill="${p.k === "bunny" || p.k === "cat" ? "#E58AA0" : "#2A2220"}"/><path d="M60 61.5 v3 M60 64.5 q-4 4 -7 1 M60 64.5 q4 4 7 1" fill="none" stroke="#2A2220" stroke-width="1.4" stroke-linecap="round"/>${p.k === "cat" ? `<path d="M40 58 h-9 M40 62 l-8 3 M80 58 h9 M80 62 l8 3" stroke="${d}" stroke-width="1" stroke-linecap="round"/>` : ""}`;
+  const body = `<ellipse cx="60" cy="90" rx="24" ry="21" fill="${c}"/><ellipse cx="60" cy="94" rx="14" ry="15" fill="${l}"/><ellipse cx="48" cy="110" rx="9" ry="5" fill="${p.k === "penguin" ? "#F2A33A" : d}"/><ellipse cx="72" cy="110" rx="9" ry="5" fill="${p.k === "penguin" ? "#F2A33A" : d}"/>${p.k === "penguin" ? `<ellipse cx="35" cy="88" rx="6" ry="15" fill="${d}" transform="rotate(12 35 88)"/><ellipse cx="85" cy="88" rx="6" ry="15" fill="${d}" transform="rotate(-12 85 88)"/>` : ""}`;
+  const head = `${ears}<circle cx="60" cy="50" r="25" fill="${c}"/>${p.k === "fox" ? `<path d="M36 52 q8 18 24 18 q16 0 24 -18 q-6 22 -24 22 q-18 0 -24 -22 z" fill="${l}"/>` : ""}${face}
+    <circle cx="50" cy="48" r="4.2" fill="#2A2220"/><circle cx="70" cy="48" r="4.2" fill="#2A2220"/><circle cx="51.3" cy="46.6" r="1.4" fill="#fff"/><circle cx="71.3" cy="46.6" r="1.4" fill="#fff"/><circle cx="42" cy="58" r="4" fill="#F4A6B4" opacity=".55"/><circle cx="78" cy="58" r="4" fill="#F4A6B4" opacity=".55"/>`;
+  const hat = { santa: `<path d="M37 36 q23 -30 46 0 z" fill="#D9372C"/><path d="M78 30 q16 -6 14 12" fill="none" stroke="#D9372C" stroke-width="9" stroke-linecap="round"/><circle cx="92" cy="44" r="6" fill="#fff"/><rect x="33" y="31" width="54" height="10" rx="5" fill="#fff"/>`,
+    elf: `<path d="M38 36 L62 2 L84 36 Z" fill="#2E9E63"/><rect x="34" y="31" width="54" height="9" rx="4.5" fill="#D9372C"/><circle cx="62" cy="3" r="4.5" fill="#F2C14E"/>`,
+    beanie: `<path d="M36 38 q24 -32 48 0 z" fill="#3D7EC2"/><rect x="33" y="32" width="54" height="9" rx="4.5" fill="#2B5E96"/><circle cx="60" cy="14" r="6" fill="#DDE8F3"/>`,
+    antlers: `<path d="M46 30 v-14 m0 6 l-8 -7 m8 3 l7 -6 M74 30 v-14 m0 6 l8 -7 m-8 3 l-7 -6" fill="none" stroke="#8A5526" stroke-width="4" stroke-linecap="round"/>`,
+    party: `<path d="M44 34 L60 0 L76 34 Z" fill="#B49BFF"/><path d="M50 22 l16 6 M54 12 l10 4" stroke="#F2C14E" stroke-width="3"/><circle cx="60" cy="1" r="4" fill="#F2C14E"/>`,
+    crown: `<path d="M42 34 L43.5 14 L52 24 L60 10 L68 24 L76.5 14 L78 34 Z" fill="#F2C14E" stroke="#B88A12" stroke-width="1.6" stroke-linejoin="round"/><circle cx="60" cy="26" r="2.6" fill="#C8453A"/>` }[p.hat] || "";
+  const scc = { red: ["#D9372C", "#A82219"], green: ["#2E9E63", "#1E7045"], blue: ["#3D7EC2", "#2B5E96"], stripe: ["#D9372C", "#fff"] }[p.sc];
+  const scarf = scc ? `<path d="M38 70 q22 12 44 0 l2 8 q-24 13 -48 0 z" fill="${scc[0]}"/><path d="M70 78 l4 20 l-9 1 l-3 -19 z" fill="${scc[0]}"/>${p.sc === "stripe" ? `<path d="M44 73.5 l1.5 8 M54 76 l.5 8 M65 76 l-.5 8 M76 73 l-1.5 8 M66 88 l8 -1" stroke="#fff" stroke-width="3"/>` : `<path d="M64 96 l9 -1" stroke="${scc[1]}" stroke-width="2.5"/>`}` : "";
+  const extra = { bell: `<circle cx="60" cy="80" r="5" fill="#F2C14E" stroke="#B88A12" stroke-width="1.2"/><circle cx="60" cy="82" r="1.4" fill="#8A6508"/>`, bow: `<path d="M60 78 l-11 -6 v12 z M60 78 l11 -6 v12 z" fill="#C8453A"/><circle cx="60" cy="78" r="3" fill="#8E2A22"/>`,
+    glasses: `<circle cx="50" cy="48" r="8" fill="rgba(255,255,255,.25)" stroke="#2A2220" stroke-width="2"/><circle cx="70" cy="48" r="8" fill="rgba(255,255,255,.25)" stroke="#2A2220" stroke-width="2"/><path d="M58 48 h4" stroke="#2A2220" stroke-width="2"/>`,
+    star: `<path d="M97 62 l3 7 7.5 .8 -5.6 5 1.6 7.4 -6.5 -3.8 -6.5 3.8 1.6 -7.4 -5.6 -5 7.5 -.8 z" fill="#F2C14E" stroke="#B88A12" stroke-width="1"/>` }[p.ex] || "";
+  return `<svg viewBox="0 0 120 120" class="pet ${cls || ""}" role="img" aria-label="${P[0]}"><ellipse cx="60" cy="113" rx="${30 * sc}" ry="4" fill="rgba(0,0,0,.12)"/><g transform="translate(60 114) scale(${sc}) translate(-60 -114)">${tail}${body}<g transform="translate(60 74) scale(${hs}) translate(-60 -74)">${head}${hat}</g>${scarf}${extra}</g></svg>`;
+}
+function petCard() {
+  if (calmOn()) return "";
+  const p = st.pet; if (!p) return `<button class="petcard new" type="button" data-go="pet">${petSVG({ k: "fox", hat: "santa", sc: "red" }, 0)}<span class="txt"><b>Choose your pet</b><span>It grows with every right answer. You can dress it up.</span></span></button>`;
+  const s = petStage(p, st.okn), g = petGrown(p, st.okn), nx = PET_ST[s + 1];
+  return `<button class="petcard" type="button" data-go="pet">${petSVG(p, s)}<span class="txt"><b>${esc(PET_NM[p.n] || "Your pet")} <small>${PET_ST[s][1]}</small></b><span>${nx ? `${nx[0] - g} right answers until it is a ${nx[1].toLowerCase()}` : "Fully grown. A real legend."}</span>${nx ? `<span class="xpbar"><i style="width:${Math.round((g - PET_ST[s][0]) / (nx[0] - PET_ST[s][0]) * 100)}%"></i></span>` : ""}</span></button>`;
+}
+function petScreen() {
+  if (ltBlock("pet")) return;
+  mode = "pet"; stopSpeed(); stopAuto(); offRank();
+  if (!st.pet) {
+    shell("Choose your pet", `<p class="note">Your pet starts as a baby and grows with every right answer. You can change its clothes at any time.</p><div class="petpick">${Object.entries(PETS).map(([k, P]) => `<button type="button" class="tile" data-pk="${k}">${petSVG({ k }, 0)}<b>${P[0]}</b></button>`).join("")}</div>`);
+    document.querySelectorAll("[data-pk]").forEach(b => b.addEventListener("click", () => { st.pet = { k: b.dataset.pk, hat: "santa", sc: "none", ex: "none", n: Math.floor(Math.random() * PET_NM.length), o: st.okn || 0 }; save(); petScreen(); }));
+    return window.scrollTo(0, 0);
+  }
+  const p = st.pet, s = petStage(p, st.okn), g = petGrown(p, st.okn), nx = PET_ST[s + 1];
+  const row = (title, list, key) => `<div class="sec">${title}</div><div class="petopts">${list.map(([id, nm, need]) => `<button type="button" class="avopt${p[key] === id ? " on" : ""}${need > s ? " lock" : ""}" data-pkey="${key}" data-pv="${id}" ${need > s ? "disabled" : ""} title="${esc(nm)}${need > s ? " · from " + PET_ST[need][1] : ""}">${petSVG(Object.assign({}, p, { hat: "none", sc: "none", ex: "none", [key]: id }), 4, "mini")}<small>${need > s ? "from " + PET_ST[need][1] : esc(nm)}</small></button>`).join("")}</div>`;
+  shell("Your pet", `<div class="petstage">${petSVG(p, s, "big")}</div><p class="pname">${esc(PET_NM[p.n] || "")} <small>${PET_ST[s][1]} ${PETS[p.k][0].toLowerCase()}</small></p>
+    <p class="note center">${nx ? `${g} right answers so far. ${nx[0] - g} more and it is a ${nx[1].toLowerCase()}.` : `${g} right answers. Your pet is fully grown.`}</p>
+    <div class="row" style="justify-content:center"><label class="note">Name <select id="petN" class="btn small">${PET_NM.map((n, i) => `<option value="${i}" ${i === p.n ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+      <label class="note">Animal <select id="petK" class="btn small">${Object.entries(PETS).map(([k, P]) => `<option value="${k}" ${k === p.k ? "selected" : ""}>${P[0]}</option>`).join("")}</select></label></div>
+    ${row("Hats", PET_HAT, "hat")}${row("Scarves", PET_SC, "sc")}${row("Extras", PET_EX, "ex")}<div class="row"><button class="btn go" type="button" id="petDone">Done</button></div>`);
+  const keep = () => { save(); const y = window.scrollY; petScreen(); window.scrollTo(0, y); };
+  document.querySelectorAll("[data-pkey]").forEach(b => b.addEventListener("click", () => { p[b.dataset.pkey] = b.dataset.pv; keep(); }));
+  $("petN").addEventListener("change", e => { p.n = +e.target.value; keep(); }); $("petK").addEventListener("change", e => { p.k = e.target.value; keep(); });
+  $("petDone").addEventListener("click", home);
+}
+
+try { holApply(); } catch (e) {}
 $("liveBar").addEventListener("click", () => lessonScreen());
 drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startScreen();
-window.addEventListener("load", () => { watchReset(); watchHw(); liveWatch(); uolWatch(); loadCrowns(); });
+window.addEventListener("load", () => { watchReset(); watchHw(); watchTest(); watchGod(); liveWatch(); uolWatch(); loadCrowns(); });
 </script>
 <script>
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); }); }
