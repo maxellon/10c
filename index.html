@@ -944,7 +944,7 @@ function resetIdle() {
   if (me) $("so").addEventListener("click", signOut);
   $("rs").addEventListener("click", () => {
     $("resetBox").innerHTML = `Delete all your progress? <button class="btn small no" type="button" id="rsY">Yes, delete</button><button class="btn small" type="button" id="rsN">Cancel</button>`;
-    $("rsY").addEventListener("click", () => { st = Object.assign(load(), { lvl: {}, xp: 0, best: 0, done: 0, days: 0, last: "", wk: "", wxp: 0, wst: {} }); save(); resetIdle(); drawTop(); home(); });
+    $("rsY").addEventListener("click", () => { const d0 = getDb(); if (me && d0) d0.ref(ROOT + "/users/" + me.id).update({ xp: 0, best: 0, days: 0, last: "", wk: "", wxp: 0, lvlJ: "{}" }).catch(() => {}); st = Object.assign(load(), { lvl: {}, xp: 0, best: 0, done: 0, days: 0, last: "", wk: "", wxp: 0, wst: {} }); save(); resetIdle(); drawTop(); home(); });
     $("rsN").addEventListener("click", resetIdle);
   });
 }
@@ -1005,7 +1005,7 @@ function getDb() {
 }
 function payload() {
   const wk = weekKey();
-  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, t: Date.now() };
+  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, rs: st.resetSeen || 0, t: Date.now() };
 }
 function scheduleSync() {
   if (!me) return;
@@ -1030,10 +1030,23 @@ function watchReset() {
   const d = getDb(); if (!d) return;
   d.ref(ROOT + "/config/reset").on("value", s => { applyReset(s.val()); if (me) scheduleSync(); }, () => {});
 }
-function flushSync() {
+// The server copy is only taken over if it is not older than the last class reset.
+const RS0 = 1795689945468;
+const srvFresh = s => (s.rs == null ? RS0 : s.rs) >= (st.resetSeen || 0);
+// Before every save the server copy is merged in (highest value wins), so a device with an old or empty state can never overwrite newer points.
+async function flushSync(now) {
   clearTimeout(syncT); syncT = null;
   if (!resetChecked) return;
-  const d = getDb(); if (me && d) d.ref(ROOT + "/users/" + me.id).update(payload()).catch(() => {});
+  const d = getDb(), who = me; if (!who || !d) return;
+  const ref = d.ref(ROOT + "/users/" + who.id);
+  if (now === true) { ref.update(payload()).catch(() => {}); return; }
+  try {
+    const snap = (await ref.get()).val();
+    if (me !== who) return;
+    if (snap && srvFresh(snap)) { const x = st.xp; st = merge(st, snap); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} if (st.xp !== x) { drawTop(); if (mode === "home") home(); } }
+  } catch (e) { return; }
+  if (me !== who) return;
+  ref.update(payload()).catch(() => {});
 }
 function merge(a, b) {
   const wk = weekKey(), out = Object.assign({}, a);
@@ -1081,7 +1094,7 @@ async function doJoin() {
   try { snap = (await ref.get()).val(); } catch (e) { return fail("The ranking is not reachable right now. Try again later."); }
   if (snap && snap.pin && snap.pin !== ph) return fail(`The name “${name}” is already taken and the PIN does not match. If this is not you, add the first letter of your surname, e.g. “${name.split(" ")[0]} K.”`);
   await checkReset();
-  if (snap) st = merge(st, snap);
+  if (snap && srvFresh(snap)) st = merge(st, snap);
   me = { id, name: snap && snap.name ? snap.name : name };
   try { localStorage.setItem(ME_KEY, JSON.stringify(me)); } catch (e) {}
   try { await ref.update(Object.assign(payload(), { pin: ph })); } catch (e) { me = null; try { localStorage.removeItem(ME_KEY); } catch (x) {} return fail("Saving did not work. Try again later."); }
@@ -1150,7 +1163,7 @@ async function teacherLogin(err) {
 if (new URLSearchParams(location.search).has("teacher") && !teacher) setTimeout(teacherLogin, 400);
 
 function signOut() {
-  if (syncT) flushSync(); offRank(); me = null;
+  if (syncT) flushSync(true); offRank(); me = null;
   try { localStorage.removeItem(ME_KEY); localStorage.removeItem(KEY); } catch (e) {}
   st = load(); drawTop(); resetIdle(); joinScreen();
 }
