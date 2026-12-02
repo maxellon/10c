@@ -787,6 +787,26 @@ html.nofx .tvme { animation: none; }
 .dccard .tpi svg { width: 28px; height: 28px; }
 .dccard .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
 .dccard .xpbar { display: block; height: 9px; }
+/* v64: 2 vs 2 duels */
+.dlgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dlteam { background: var(--card); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; border: 2px solid transparent; }
+.dlteam.mine { border-color: var(--lime); }
+.dlteam .rank li { gap: 2px 6px; padding: 8px 10px; }
+.dlteam .rank li .nm { flex: 1 1 100%; overflow-wrap: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dlteam .rank li .vl { margin-right: auto; font-size: 14px; }
+.dlteam .rank li.free .nm { color: var(--soft); font-weight: 500; }
+.dlteam .rank li .btn.small { padding: 2px 9px; min-height: 0; }
+.dlbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; background: var(--bg2); border-radius: 16px; padding: 8px 14px; }
+.dls { display: flex; flex-direction: column; gap: 2px; }
+.dls small { font-size: 12px; font-weight: 700; color: var(--soft); }
+.dls b { font-family: var(--display); font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.dls:last-child { align-items: flex-end; text-align: right; }
+.dlt { font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
+.rank.dlonl .tt { display: flex; gap: 6px; width: auto; margin-left: auto; justify-content: flex-end; }
+.rank.dlonl li { flex-wrap: nowrap; }
+.rank.dlonl .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rank.dlonl .btn.small { padding-left: 11px; padding-right: 11px; }
+#duelPop .note { display: block; margin: 2px 0 8px; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -4210,13 +4230,13 @@ function teamLine(T) {
 function teamCard() {
   if (calmOn() || !me || teacher) return `<span id="onlCard"></span>`;
   const on = onlNow().filter(u => u.id !== me.id), T = myTeam();
-  return `<button class="tile wide onlcard" type="button" id="onlCard" data-x="team"><span class="onlheads">${on.slice(0, 5).map(u => avMini(u.av, u.xp, u.n, u.id)).join("") || `<span class="ic" style="background:var(--lime)">${svg("live")}</span>`}</span><span class="txt"><b>${T ? teamLine(T) : "Team challenge"}</b><span>${on.length ? on.length + (on.length === 1 ? " classmate is" : " classmates are") + " online now. Invite them and practise together." : "Nobody else is online right now."}</span></span></button>`;
+  return `<button class="tile wide onlcard" type="button" id="onlCard" data-x="team"><span class="onlheads">${on.slice(0, 5).map(u => avMini(u.av, u.xp, u.n, u.id)).join("") || `<span class="ic" style="background:var(--lime)">${svg("live")}</span>`}</span><span class="txt"><b>${T ? teamLine(T) : "Team challenge"}</b><span>${on.length ? on.length + (on.length === 1 ? " classmate is" : " classmates are") + " online now. Invite them: practise together or play 2 vs 2." : "Nobody else is online right now."}</span></span></button>`;
 }
 function teamScreen() {
   if (ltBlock("team")) return; if (!me) return joinScreen();
   mode = "team"; stopSpeed(); stopAuto(); offRank();
   if (calmOn() && !ccShow()) { shell("Team challenge", ccTabs() + `<p class="note">Team challenges need points. Switch off “Just practise” at the bottom of the start page.</p>`); return; }
-  shell(ccShow() ? "Class challenge" : "Team challenge", ccTabs() + (ccShow() ? ccHtml() : `<div id="tmBox"></div>`)); tmHtml = ""; onlBeat(); teamLive(); window.scrollTo(0, 0);
+  shell(ccShow() ? "Class challenge" : tmTab === "duel" ? "2 vs 2" : "Team challenge", ccTabs() + (ccShow() ? ccHtml() : tmTab === "duel" ? `<div id="dlBox"></div>` : `<div id="tmBox"></div>`)); tmHtml = ""; dlLast = ""; onlBeat(); teamLive(); dlLive(); window.scrollTo(0, 0);
 }
 let tmHtml = "";
 function teamLive() { const box = $("tmBox"); if (!box) return; const h = teamHtml(); if (h !== tmHtml) { tmHtml = h; box.innerHTML = h; } teamBarDraw(myTeam()); }
@@ -6186,7 +6206,7 @@ function townMapFit() { const w = $("tvWrap"); if (!w) return; try { w.scrollLef
 // ====================================================================================================
 // Class challenge: the whole class collects XP together until a deadline. A snowman grows with the progress.
 // ====================================================================================================
-var CC_DEF = { id: "c1", t0: Date.UTC(2026, 11, 2, 19, 0), t1: Date.UTC(2026, 11, 9, 19, 0), goal: 250000, minN: 15, minX: 3000, rw: "20 minutes of chill time at the end of a lesson" };
+var CC_DEF = { id: "c2", t0: Date.UTC(2026, 11, 2, 19, 0), t1: Date.UTC(2026, 11, 9, 19, 0), goal: 250000, minN: 15, minX: 3000, rw: "20 minutes of chill time at the end of a lesson" };
 var CCFG, CCU = {}, ccRefU = null, ccRefId = "", ccPushed = -1, tmTab = "", ccSig = "";
 function ccCfg() { const c = CCFG && CCFG.id ? CCFG : CC_DEF; return !c || c.off || !(c.goal > 0) || !(c.t1 > c.t0) ? null : c; }
 function ccMine() { const c = ccCfg(); return c && st.cc && st.cc.id === c.id ? Math.round(st.cc.x || 0) : 0; }
@@ -6195,9 +6215,9 @@ function ccState() { const c = ccCfg(); if (!c) return ""; const n = Date.now();
 function ccPct() { const c = ccCfg(); return c ? Math.max(0, Math.min(ccTeamOk() ? 100 : 95, ccSum() / c.goal * 100)) : 0; }
 function ccAdd(n) {
   try { const c = ccCfg(), t = Date.now(); if (!c || !me || teacher || !(n > 0) || t < c.t0 || t >= c.t1 || me.id === "hees") return;
-    if (!st.cc || st.cc.id !== c.id) st.cc = { id: c.id, x: 0 }; st.cc.x = Math.round((st.cc.x || 0) + n); } catch (e) {}
+    if (!st.cc || st.cc.id !== c.id) st.cc = { id: c.id, x: 0, v: APPV }; st.cc.x = Math.round((st.cc.x || 0) + n); } catch (e) {}
 }
-function ccMerge(out, a, b) { const c = ccCfg(); if (b.cc && b.cc.id && (!a.cc || (a.cc.id === b.cc.id ? (b.cc.x || 0) > (a.cc.x || 0) : !!c && b.cc.id === c.id))) out.cc = b.cc; }
+function ccMerge0(out, a, b) { const c = ccCfg(); if (b.cc && b.cc.id && (!a.cc || (a.cc.id === b.cc.id ? (b.cc.x || 0) > (a.cc.x || 0) : !!c && b.cc.id === c.id))) out.cc = b.cc; }
 function ccPush(d) { try { const c = ccCfg(); if (!c || !me || !d || !st.cc || st.cc.id !== c.id) return; const x = Math.round(st.cc.x || 0); if (x === ccPushed && (+(CCU || {})[me.id] || 0) >= x) return; ccPushed = x; d.ref(ROOT + "/cc/" + c.id + "/" + me.id).set(x).catch(() => {}); } catch (e) {} }
 function ccWatch() {
   const d = getDb(); if (!d) return;
@@ -6238,8 +6258,8 @@ function ccInner() {
     ${s === "run" ? `<div class="row"><button class="btn go" type="button" data-x="home">Practise now</button></div>` : ""}
     ${ccWaitNote()}<details class="shophelp"><summary>How the snowman grows</summary><ul>${CC_STEPS.slice(1).map(x => `<li>${x[0]} %: ${x[1]}${pct >= x[0] ? " ✓" : ""}</li>`).join("")}</ul></details>`;
 }
-function ccShow() { return !!ccCfg() && tmTab !== "team"; }
-function ccTabs() { return ccCfg() ? `<div class="tabs cctabs"><button type="button" class="tab${ccShow() ? " on" : ""}" data-cc="class">Class challenge</button><button type="button" class="tab${ccShow() ? "" : " on"}" data-cc="team">Team challenge</button></div>` : ""; }
+function ccShow() { return !!ccCfg() && tmTab !== "team" && tmTab !== "duel"; }
+function ccTabs0() { return ccCfg() ? `<div class="tabs cctabs"><button type="button" class="tab${ccShow() ? " on" : ""}" data-cc="class">Class challenge</button><button type="button" class="tab${ccShow() ? "" : " on"}" data-cc="team">Team challenge</button></div>` : ""; }
 function ccHtml() { return `<div id="ccBox">${ccInner()}</div>`; }
 function ccCard() {
   const c = ccCfg(), s = ccState(); if (!c || !me || teacher || calmOn() || s === "soon") return `<span id="ccCard"></span>`;
@@ -6273,7 +6293,7 @@ function ccPop0(kind, c) {
 document.addEventListener("click", e => {
   const t = e.target && e.target.closest ? e.target : null; if (!t) return;
   const pp = t.closest("[data-ccpop]"); if (pp) { const el = $("ccPop"); if (el) el.remove(); if (pp.dataset.ccpop === "show") { tmTab = "class"; teamScreen(); } e.stopPropagation(); return; }
-  const tb = t.closest("[data-cc]"); if (tb) { tmTab = tb.dataset.cc === "team" ? "team" : "class"; if (tb.classList.contains("tab")) { e.stopPropagation(); teamScreen(); } return; }
+  const tb = t.closest("[data-cc]"); if (tb) { tmTab = tb.dataset.cc === "team" ? "team" : tb.dataset.cc === "duel" ? "duel" : "class"; if (tb.classList.contains("tab")) { e.stopPropagation(); teamScreen(); } return; }
   if (t.closest("#onlCard")) { tmTab = "team"; return; }
   const tg = t.closest("[data-cctch]"); if (tg) { e.stopPropagation(); ccTeacher(tg.dataset.cctch); }
 }, true);
@@ -6452,7 +6472,7 @@ function ccPopTick() {
     if (s === "won" && seen.w !== c.id) return ccPop("won", c);
   } catch (e) {}
 }
-function ccPop(kind, c) {
+function ccPop0(kind, c) {
   st.ccS = Object.assign({}, st.ccS || {}, kind === "won" ? { w: c.id, i: ccKey(c) } : { i: ccKey(c) }); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
   const el = document.createElement("div"); el.id = "ccPop"; el.className = "ccpop"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
   el.innerHTML = `<div class="ccpopin">${ccSnow(kind === "won" ? 100 : 90)}<h3>${kind === "won" ? "You did it!" : kind === "rule" ? "Class challenge: one more rule" : "New: the class challenge"}</h3>
@@ -6576,12 +6596,12 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 63, CC_MINV = 63, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 64, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
 function ccWait() { try { return Object.entries(CCU || {}).filter(([id, v]) => +v > 0 && !ccOk(id)).length; } catch (e) { return 0; } }
-function ccWaitNote() { const n = ccWait(); return n ? `<p class="note"><b>${n} ${n === 1 ? "classmate still uses" : "classmates still use"} an old version of the app.</b> Their XP count for the challenge as soon as they open the app again and get the new version. Tell them!</p>` : ""; }
+function ccWaitNote0() { const n = ccWait(); return n ? `<p class="note"><b>${n} ${n === 1 ? "classmate still uses" : "classmates still use"} an old version of the app.</b> Their XP count for the challenge as soon as they open the app again and get the new version. Tell them!</p>` : ""; }
 function ccvWatch() {
   try { const d = getDb(); if (!d) return; const c = ccCfg(), id = c ? c.id : "";
     if (id !== ccvId) { if (ccvRef) { try { ccvRef.off(); } catch (e) {} } ccvRef = null; ccvId = id; CCV = {}; ccvDone = "";
@@ -6615,6 +6635,204 @@ function verGo() {
 }
 setTimeout(verCheck, 20000); setInterval(verCheck, 240000); setInterval(verGo, 7000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(verCheck, 1500); });
+
+
+// ====================================================================================================
+// v64 · Class challenge: fair new start, only XP collected with the newest version count · 2 vs 2 duels
+// ====================================================================================================
+function ccMerge(out, a, b) { const ok = o => !!(o && o.cc && o.cc.id && +o.cc.v >= CC_MINV); if (!ok(b)) return; if (!ok(a)) { out.cc = b.cc; return; } ccMerge0(out, a, b); }
+function ccFix() { try { const c = ccCfg(); if (!c || !me || teacher) return; if (st.cc && st.cc.id === c.id && !(+st.cc.v >= CC_MINV)) { st.cc = { id: c.id, x: 0, v: APPV }; ccPushed = -1; save(); } } catch (e) {} }
+setTimeout(ccFix, 1500); setInterval(ccFix, 5000);
+function ccWaitNote() {
+  try { const n = ccWait(), have = Object.entries(CCV || {}).filter(([id, v]) => id !== "hees" && +v >= CC_MINV).length;
+    return `<p class="note">Only XP you collect with the newest version of the app count. ${have} of you ${have === 1 ? "has" : "have"} it already.${n ? ` <b>${n} ${n === 1 ? "classmate still uses" : "classmates still use"} an old version.</b>` : ""} Old version? Close the app and open it again.</p>`;
+  } catch (e) { return ""; }
+}
+function ccPop(kind, c) {
+  const old = String((st.ccS || {}).i || ""); ccPop0(kind, c);
+  try { if (kind !== "start" || !old || c.id !== "c2") return; const el = $("ccPop"); if (!el) return;
+    el.querySelector("h3").textContent = "Class challenge: a fair new start";
+    el.querySelector("p").innerHTML = `Some XP were collected with an old version of the app and its old rules. That is not fair. So the snowman starts again <b>at zero for everybody</b>. From now on only XP you collect with the newest version count. The goal stays: <b>${num(c.goal)} XP</b> together until <b>${ccEnd(c)}</b>.${ccRule(c)}`;
+  } catch (e) {}
+}
+function ccTabs() {
+  const t = tmTab === "duel" ? "duel" : ccShow() ? "class" : "team", b = (id, name) => `<button type="button" class="tab${t === id ? " on" : ""}" data-cc="${id}">${name}</button>`;
+  return `<div class="tabs cctabs">${ccCfg() ? b("class", "Class challenge") : ""}${b("team", "Team challenge")}${b("duel", "2 vs 2")}</div>`;
+}
+
+// ---------- 2 vs 2: two teams of two play a quick round against each other ----------
+var DUELS = {}, dlRef = null, DL = null, dlLast = "", dlSeen = {}, dlPopId = "", DLC = {};
+var DL_MS = 90000, DL_CD = 5000, DL_WIN = 100, DL_DRAW = 50, DL_LOSE = 25, DL_BON = 5, DL_MIN = 3;
+function dlAll(T, s) { return Object.entries((T && T.m) || {}).filter(([, x]) => x && (!s || x.s === s)); }
+function dlJoined(T, s) { return dlAll(T, s).filter(([, x]) => x.j === 1); }
+function dlPts(T, id, x) { return me && id === me.id && DL && DL.id === T.id ? (DLC[T.id] || 0) : (x.c || 0); }
+function dlPtsTxt(n) { return n + (n === 1 ? " point" : " points"); }
+function dlScore(T, s) { return dlJoined(T, s).reduce((n, [id, x]) => n + dlPts(T, id, x), 0); }
+function dlMine() {
+  if (!me) return null; let best = null; const n = Date.now();
+  Object.entries(DUELS || {}).forEach(([id, t]) => { if (!t || !t.m || !t.m[me.id] || t.m[me.id].j !== 1 || (st.dlx || {})[id] || n - (t.t || 0) > 3600000 || (t.st === "inv" && n - (t.t || 0) > 900000)) return; if (!best || (t.t || 0) > best.t) best = Object.assign({ id }, t); });
+  return best;
+}
+function dlInvites() { if (!me) return []; const n = Date.now(); return Object.entries(DUELS || {}).filter(([id, t]) => t && t.st === "inv" && t.m && t.m[me.id] && t.m[me.id].j === 0 && n - (t.t || 0) < 600000 && !(st.dlx || {})[id]).map(([id, t]) => Object.assign({ id }, t)); }
+function dlBusy(uid, T) {
+  const n = Date.now();
+  return Object.entries(DUELS || {}).some(([id, t]) => t && (!T || id !== T.id) && (t.st === "inv" || t.st === "run") && n - (t.t || 0) < 900000 && t.m && t.m[uid] && t.m[uid].j === 1)
+    || Object.values(TEAMS || {}).some(t => t && t.st === "run" && n < (t.ends || 0) && t.m && t.m[uid] && t.m[uid].j === 1);
+}
+function dlBonusOk() { const d = dayStr(); return !(st.dlb && st.dlb.d === d && st.dlb.n >= DL_BON); }
+function dlNames(T, s) { return dlJoined(T, s).map(([id, x]) => esc(x.n) + (id === me.id ? " (you)" : "")).join(" and "); }
+function dlWatch() { const d = getDb(); if (!d || dlRef) return; dlRef = d.ref(ROOT + "/duels"); dlRef.on("value", s => { DUELS = s.val() || {}; dlSync(); }, () => {}); }
+function dlStop() { if (DL && DL.iv) clearInterval(DL.iv); DL = null; }
+function dlMark(id, t) { st.dld = Object.assign({}, st.dld || {}, { [id]: t }); keepN(st.dld, 30); save(); }
+function dlSync() {
+  try {
+    if (!me || teacher) { const p = $("duelPop"); if (p) p.remove(); return; }
+    const d = getDb(), T = dlMine(), now = Date.now();
+    if (T) {
+      const prev = dlSeen[T.id]; dlSeen[T.id] = T.st; const fin = (st.dld || {})[T.id];
+      if (T.st === "run" && (!DL || DL.id !== T.id) && !fin) dlBegin(T, prev === "inv");
+      if (T.st === "run" && d) { const J = dlJoined(T), f2 = (st.dld || {})[T.id]; if ((J.length && J.every(([, x]) => x.d === 1)) || (f2 && now - f2 > 12000)) d.ref(ROOT + "/duels/" + T.id).update({ st: "end", et: now }).catch(() => {}); }
+      if (T.st === "end" && !(st.dlw || {})[T.id] && (!DL || DL.id !== T.id || DL.done)) dlAward(T);
+    }
+    if (DL && (!T || T.id !== DL.id)) { dlStop(); if (mode === "duel") { tmTab = "duel"; teamScreen(); } }
+    if (d && Math.random() < 0.02) Object.entries(DUELS || {}).forEach(([id, t]) => { if (!t || now - (t.t || 0) > 3 * 3600000) d.ref(ROOT + "/duels/" + id).remove().catch(() => {}); });
+    dlPopDraw(); if (mode === "team" && tmTab === "duel") dlLive(); dlBar();
+  } catch (e) {}
+}
+setTimeout(dlWatch, 1500); setInterval(() => { if (!dlRef) dlWatch(); dlSync(); }, 1000);
+// the round starts for all four at the same moment: everybody counts 5 seconds from the start signal, so different phone clocks do not matter
+function dlBegin(T, live) {
+  const now = Date.now(); let t0, end;
+  if (live) { t0 = now + DL_CD; end = t0 + DL_MS; } else { end = Math.min(T.ends || 0, now + DL_CD + DL_MS); t0 = end - DL_MS; }
+  if (calmOn() || liveBusy() || end - now < 3000) { dlMark(T.id, now + DL_CD + DL_MS); return; }
+  dlStop(); DL = { id: T.id, t0, end, done: 0, go: 0, side: T.m[me.id].s, iv: null }; DLC[T.id] = T.m[me.id].c || 0;
+  mode = "duel"; combo = 0; stopSpeed(); stopAuto(); try { stopGame(); offRank(); } catch (e) {} document.body.classList.remove("wide");
+  ["duelPop", "teamPop"].forEach(id => { const p = $(id); if (p) p.remove(); });
+  dlIntro(T); DL.iv = setInterval(dlFast, 200); window.scrollTo(0, 0);
+}
+function dlIntro(T) {
+  if (!DL || !T) return; const s = DL.side, o = s === "a" ? "b" : "a";
+  shell("2 vs 2", `<div class="spacer"></div><p class="note center">Your team: <b>${dlNames(T, s)}</b><br>against <b>${dlNames(T, o)}</b></p><div class="big" id="dlCd">${Math.max(1, Math.ceil((DL.t0 - Date.now()) / 1000))}</div>
+    <p class="note center">Get ready! You have ${DL_MS / 1000} seconds. A right answer is a point for your team. A wrong answer costs a point.</p><div class="spacer"></div>`);
+}
+function dlFast() {
+  if (!DL) return; const now = Date.now();
+  if (!DL.go) { if (now >= DL.t0) { DL.go = 1; if (mode === "duel") dlQ(); } else { const el = $("dlCd"); if (el) el.textContent = Math.max(1, Math.ceil((DL.t0 - now) / 1000)); } return; }
+  if (!DL.done && now >= DL.end) { dlFinish(); return; }
+  dlBar();
+}
+function dlQ() {
+  if (!DL || DL.done || !DL.go || mode !== "duel") return;
+  rnd([RENDER.quiz, RENDER.quiz, RENDER.synant, RENDER.coll])(ok => { dlHit(ok); setTimeout(dlQ, ok ? 350 : 1200); });
+  const pt = document.querySelector(".playtop"); if (!pt) return; const m = pt.querySelector(".mode"); if (m) m.textContent = "2 vs 2";
+  pt.insertAdjacentHTML("afterend", `<div class="dlbar" id="dlBar"></div><div class="timer"><i id="dlT"></i></div>`); dlBar();
+}
+function dlHit(ok) {
+  try { if (!DL || DL.done || !me) return; const d = getDb(), id = DL.id; DLC[id] = Math.max(0, (DLC[id] || 0) + (ok ? 1 : -1));
+    if (d) d.ref(ROOT + "/duels/" + id + "/m/" + me.id + "/c").set(DLC[id]).catch(() => {}); dlBar(); } catch (e) {}
+}
+function dlBar() {
+  try { const el = $("dlBar"); if (!el || !DL) return; const T = DUELS[DL.id]; if (!T) return;
+    const s = DL.side, o = s === "a" ? "b" : "a", left = Math.max(0, DL.end - Date.now());
+    const h = `<span class="dls me"><small>Your team</small><b>${dlScore(T, s)}</b></span><span class="dlt">${mmss(left)}</span><span class="dls"><small>Other team</small><b>${dlScore(T, o)}</b></span>`;
+    if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; } const t = $("dlT"); if (t) t.style.width = (left / DL_MS * 100).toFixed(1) + "%"; } catch (e) {}
+}
+function dlFinish() {
+  if (!DL || DL.done) return; DL.done = 1; if (DL.iv) clearInterval(DL.iv); DL.iv = null; const d = getDb(), id = DL.id;
+  dlMark(id, Date.now());
+  if (d && DUELS[id]) d.ref(ROOT + "/duels/" + id + "/m/" + me.id).update({ c: DLC[id] || 0, d: 1 }).catch(() => {});
+  if (mode === "duel") { tmTab = "duel"; teamScreen(); } else toast(`<span><b>The 2 vs 2 round is over.</b><span>You find the result under Team.</span></span>`);
+}
+function dlAward(T) {
+  const s = T.m[me.id].s, o = s === "a" ? "b" : "a", a = dlScore(T, s), b = dlScore(T, o), res = a > b ? "win" : a < b ? "lose" : "draw", own = dlPts(T, me.id, T.m[me.id]);
+  st.dlw = Object.assign({}, st.dlw || {}, { [T.id]: Date.now() }); keepN(st.dlw, 30); st.dln = (st.dln || 0) + 1; if (res === "win") st.dlv = (st.dlv || 0) + 1;
+  const xp = res === "win" ? DL_WIN : res === "draw" ? DL_DRAW : DL_LOSE, why = calmOn() ? "calm" : own < DL_MIN ? "min" : !dlBonusOk() ? "day" : "";
+  if (!why) { addXP(xp); const d = dayStr(); st.dlb = { d, n: (st.dlb && st.dlb.d === d ? st.dlb.n : 0) + 1 }; }
+  st.dll = { id: T.id, xp: why ? 0 : xp, why: why || null }; save(); try { drawTop(); } catch (e) {}
+  if (res === "win") { try { confetti(); } catch (e) {} }
+  toast(`<span><b>${res === "win" ? "Your team won the duel!" : res === "draw" ? "The duel ends in a draw." : "The other team won the duel."}</b><span>${a} : ${b}${why ? "" : " · +" + xp + " XP for you"}</span></span>`);
+  if (DL && DL.id === T.id) dlStop();
+  if (mode === "duel") { tmTab = "duel"; teamScreen(); }
+}
+function dlAct(a, id, side) {
+  const d = getDb(); if (!d || !me) return; const T = dlMine(), ref = p => d.ref(ROOT + "/duels/" + p);
+  const close = did => { st.dlx = Object.assign({}, st.dlx || {}, { [did]: Date.now() }); keepN(st.dlx, 30); save(); };
+  if (a === "inv") {
+    const u = ONL[id]; if (!u) return; side = side === "b" ? "b" : "a";
+    let t = T; if (t && t.st === "end") { close(t.id); t = null; }
+    if (t && (t.st !== "inv" || t.host !== me.id)) return;
+    if (dlBusy(id, t)) { toast(`<span><b>${esc(u.n)} is busy right now.</b><span>Try again in a moment.</span></span>`); return; }
+    if ((t ? dlAll(t, side).length : side === "a" ? 1 : 0) >= 2) { toast(`<span><b>This team is full.</b><span>Two players in each team.</span></span>`); return; }
+    if (!t) { const did = "d" + Date.now() + Math.floor(Math.random() * 1000); ref(did).set({ host: me.id, hn: me.name, t: Date.now(), st: "inv", m: { [me.id]: { n: me.name, j: 1, s: "a", c: 0 }, [id]: { n: u.n, j: 0, s: side, c: 0 } } }).catch(() => {}); }
+    else ref(t.id + "/m/" + id).set({ n: u.n, j: 0, s: side, c: 0 }).catch(() => {});
+    toast(`<span><b>Invitation sent</b><span>${esc(u.n)} sees it now.</span></span>`);
+  }
+  if (a === "yes") {
+    const t = DUELS[id]; if (!t || t.st !== "inv" || !t.m || !t.m[me.id]) return;
+    if (T && T.id !== id) { if (T.st === "run") return; if (T.st === "inv") dlAct("leave", T.id); else close(T.id); }
+    ref(id + "/m/" + me.id + "/j").set(1).catch(() => {}); tmTab = "duel"; setTimeout(teamScreen, 300);
+  }
+  if (a === "no") { const t = DUELS[id]; if (t && t.st === "inv") ref(id + "/m/" + me.id).remove().catch(() => {}); close(id); }
+  if (a === "leave") { const t = DUELS[id]; if (t && t.st === "inv") { if (t.host === me.id) ref(id).remove().catch(() => {}); else ref(id + "/m/" + me.id).remove().catch(() => {}); } close(id); }
+  if (a === "kick" && T && T.host === me.id && T.st === "inv" && id !== me.id) ref(T.id + "/m/" + id).remove().catch(() => {});
+  if (a === "close") close(id);
+  if (a === "go" && DL && !DL.done && T) { mode = "duel"; combo = 0; if (DL.go) dlQ(); else dlIntro(T); window.scrollTo(0, 0); }
+  if (a === "start" && T && T.host === me.id && T.st === "inv") {
+    if (dlJoined(T, "a").length !== 2 || dlJoined(T, "b").length !== 2 || dlAll(T).length !== 4) return;
+    const now = Date.now(); ref(T.id).update({ st: "run", start: now + DL_CD, ends: now + DL_CD + DL_MS }).catch(() => {});
+  }
+}
+function dlTeamBox(T, s) {
+  const M = dlAll(T, s), mine = T.m[me.id].s === s, host = T.host === me.id && T.st === "inv";
+  const li = i => { const e = M[i]; if (!e) return `<li class="free"><span class="nm">free place</span></li>`; const [id, x] = e;
+    return `<li><span class="nm">${esc(x.n)}${id === me.id ? " <small>(you)</small>" : ""}</span><span class="vl">${T.st === "inv" ? (x.j ? "ready" : "invited …") : dlPtsTxt(dlPts(T, id, x))}</span>${host && id !== me.id ? `<button class="btn small" type="button" data-dl="kick" data-id="${esc(id)}" aria-label="Remove ${esc(x.n)}">×</button>` : ""}</li>`; };
+  return `<div class="dlteam${mine ? " mine" : ""}"><b>${mine ? "Your team" : "Other team"}${T.st === "inv" ? "" : " · " + dlScore(T, s)}</b><ol class="rank">${li(0)}${li(1)}</ol></div>`;
+}
+function dlHtml() {
+  const T = dlMine(), on = onlNow().filter(u => u.id !== me.id), inv = dlInvites();
+  let h = `<p class="note">Two teams of two play against each other. All four answer quick questions for ${DL_MS / 1000} seconds. A right answer is a point for your team, a wrong answer costs a point. The team with more points wins: +${DL_WIN} XP for each winner, +${DL_LOSE} XP for the others, +${DL_DRAW} XP for everybody after a draw. You need at least ${DL_MIN} points yourself. There is XP for up to ${DL_BON} duels a day.</p>`;
+  if (st.dln) h += `<p class="note"><b>Your duels:</b> ${st.dln} played, ${st.dlv || 0} won</p>`;
+  inv.forEach(t => { const s = t.m[me.id].s, hs = (t.m[t.host] || {}).s || "a";
+    h += `<div class="tmcard inv"><b>${esc(t.hn || "Someone")} invites you to a 2 vs 2 duel.</b><p class="note">You play ${s === hs ? "together with" : "against"} ${esc(t.hn || "the starter")}.</p><div class="row"><button class="btn go small" type="button" data-dl="yes" data-id="${t.id}">Join</button><button class="btn small" type="button" data-dl="no" data-id="${t.id}">No, thanks</button></div></div>`; });
+  if (T) {
+    const my = T.m[me.id].s, ot = my === "a" ? "b" : "a", grid = `<div class="dlgrid">${dlTeamBox(T, my)}${dlTeamBox(T, ot)}</div>`, host = T.host === me.id;
+    if (T.st === "inv") { const ok = dlJoined(T, "a").length === 2 && dlJoined(T, "b").length === 2;
+      h += `<div class="tmcard"><b>${host ? "Your duel" : "Duel of " + esc(T.hn || "a classmate")}</b>${grid}${host ? `<div class="row"><button class="btn go" type="button" data-dl="start" data-id="${T.id}" ${ok ? "" : "disabled"}>Start the duel</button><button class="btn" type="button" data-dl="leave" data-id="${T.id}">Cancel</button></div><p class="note">${ok ? "All four are ready. Tap Start." : "You need one partner and two opponents. Invite them below and wait until all are ready."}</p>` : `<p class="note">Wait until ${esc(T.hn || "the starter")} starts the duel.</p><div class="row"><button class="btn" type="button" data-dl="leave" data-id="${T.id}">Leave the duel</button></div>`}</div>`; }
+    else if (T.st === "run") { const live = DL && DL.id === T.id && !DL.done;
+      h += `<div class="tmcard run"><b>${live ? "The duel is running." : "Time is up. Waiting for the others …"}</b>${grid}${live ? `<div class="row"><button class="btn go" type="button" data-dl="go" data-id="${T.id}">Back to the duel</button></div>` : ""}</div>`; }
+    else { const a = dlScore(T, my), b = dlScore(T, ot), L = st.dll && st.dll.id === T.id ? st.dll : null;
+      h += `<div class="tmcard${a > b ? " won" : ""}"><b>${a > b ? `Your team won ${a} : ${b}.` : a < b ? `The other team won ${b} : ${a}.` : `A draw: ${a} : ${b}.`}</b>${L ? `<p class="note">${L.xp ? "+" + L.xp + " XP for you." : L.why === "min" ? `No XP this time: you need at least ${DL_MIN} points yourself.` : L.why === "day" ? `No XP this time: you already had ${DL_BON} duels with XP today.` : "No XP in “Just practise”."}</p>` : ""}${grid}<div class="row"><button class="btn go" type="button" data-dl="close" data-id="${T.id}">New duel</button></div></div>`; }
+  }
+  const cur = T && T.st === "inv" ? T : null, canInv = !T || (cur && T.host === me.id) || T.st === "end", nA = cur ? dlAll(cur, "a").length : 1, nB = cur ? dlAll(cur, "b").length : 0;
+  h += `<div class="sec">Online now</div>` + (on.length ? `<ol class="rank onl dlonl">${on.map(u => { const mine = cur && cur.m && cur.m[u.id], busy = !mine && dlBusy(u.id, cur);
+    return `<li>${avMini(u.av, u.xp, u.n, u.id)}<span class="nm"><i class="ondot"></i>${esc(u.n)}</span><span class="tt">${mine ? `<small>${mine.s === T.m[me.id].s ? "your team" : "other team"} · ${mine.j ? "ready" : "invited"}</small>` : busy ? "<small>busy</small>" : canInv ? (nA < 2 ? `<button class="btn small go" type="button" data-dl="inv" data-side="a" data-id="${esc(u.id)}">Partner</button>` : "") + (nB < 2 ? `<button class="btn small" type="button" data-dl="inv" data-side="b" data-id="${esc(u.id)}">Opponent</button>` : "") : ""}</span></li>`; }).join("")}</ol>`
+    : `<p class="note">Nobody else is online right now. Online means: the app is open and “Just practise” is off. For a duel you need three classmates.</p>`);
+  return h;
+}
+function dlLive() { try { const box = $("dlBox"); if (!box || !me) return; const h = dlHtml(); if (h !== dlLast) { dlLast = h; box.innerHTML = h; } } catch (e) {} }
+function dlPopDraw() {
+  const t = dlInvites()[0]; let p = $("duelPop");
+  if (!t || (mode === "team" && tmTab === "duel") || mode === "duel" || calmOn() || inLive() || teacher || $("teamPop") || (mode === "god" && gd && !gd.over)) { if (p) p.remove(); dlPopId = ""; return; }
+  if (p && dlPopId === t.id) return;
+  if (!p) { p = document.createElement("div"); p.id = "duelPop"; p.className = "teampop"; document.body.appendChild(p); }
+  dlPopId = t.id; const s = t.m[me.id].s, hs = (t.m[t.host] || {}).s || "a";
+  p.innerHTML = `<b>${esc(t.hn || "Someone")} invites you to a 2 vs 2 duel.</b><span class="note">You play ${s === hs ? "together with" : "against"} ${esc(t.hn || "the starter")}.</span><div class="row"><button class="btn go small" type="button" data-dl="yes" data-id="${t.id}">Join</button><button class="btn small" type="button" data-dl="no" data-id="${t.id}">No, thanks</button></div>`;
+}
+document.addEventListener("click", e => {
+  const t = e.target && e.target.closest ? e.target.closest("[data-dl]") : null; if (!t) return; e.stopPropagation(); e.preventDefault();
+  if (!t.disabled) { dlAct(t.dataset.dl, t.dataset.id, t.dataset.side); dlLast = ""; setTimeout(dlSync, 60); }
+}, true);
+
+// team challenge: when the time starts, everybody lands on the task list under Learn, so no time is lost
+var tmSeen = {};
+function tmStartJump() {
+  try { if (!me || teacher) return; const T = myTeam(); if (!T) return; const prev = tmSeen[T.id]; tmSeen[T.id] = T.st;
+    if (prev !== "inv" || T.st !== "run" || calmOn() || inLive() || $("ccPop")) return;
+    if (!["team", "home", "home2", "rank", "shop", "town", "profile", "me", "stats", "avatar", "pet"].includes(mode)) return;
+    hTab = "learn"; home(); toast(`<span><b>The team challenge has started!</b><span>Choose a task now. You have ${Math.round(TEAM_MS / 60000)} minutes together.</span></span>`);
+  } catch (e) {}
+}
+setInterval(tmStartJump, 400);
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
