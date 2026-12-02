@@ -312,6 +312,57 @@ body.wide #snow, html.calm #snow, html.calm #lights { display: none; }
 :root[data-hol] .btn.go { background: linear-gradient(90deg, var(--g1), #C9382E); }
 :root[data-hol] .xpbar i { background: linear-gradient(90deg, var(--g1), var(--g2), var(--g3), var(--g4)); }
 .toprow { display: flex; flex-wrap: wrap; gap: 8px; }
+@keyframes blk { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .15; } }
+.blk { animation: blk .8s infinite; }
+.blk2 { animation: blk .8s infinite .4s; }
+@keyframes prop { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.12); } }
+.prop { transform-box: fill-box; transform-origin: center; animation: prop .35s linear infinite; }
+@keyframes glo { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+.glo { animation: glo 1.4s ease-in-out infinite; }
+html.nofx .blk, html.nofx .blk2, html.nofx .prop, html.nofx .glo, html.nofx .ncx { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .blk, .blk2, .prop, .glo, .ncx { animation: none !important; } }
+.ncx { font-weight: 800; }
+.nc1 { color: #E8664A; } .nc2 { color: #2F7FD0; } .nc3 { color: #3F8F3A; } .nc4 { color: #8A5BD0; }
+.nc5, .nc6, .nc7, .nc8 { -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.nc5 { background-image: linear-gradient(90deg, #B88A12, #F2C14E, #B88A12); }
+.nc6 { background-image: linear-gradient(90deg, #C8203A, #F07A2A, #F2C14E); }
+.nc7 { background-image: linear-gradient(90deg, #E5484D, #F2C14E, #35D0A0, #3D7EC2, #B45BD0, #E5484D); background-size: 200% 100%; animation: ncm 3s linear infinite; }
+.nc8 { background-image: linear-gradient(90deg, #4FA8D0, #9FD4FF, #4FA8D0); }
+@keyframes ncm { from { background-position: 0 0; } to { background-position: 200% 0; } }
+.ncpic { display: flex; align-items: center; justify-content: center; min-height: 72px; font-size: 20px; }
+.utag { background: var(--bg2); color: var(--ink); border: 1.5px solid var(--soft); border-radius: 99px; padding: 1px 8px; font-weight: 700; white-space: nowrap; }
+.tagrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.utagb { background: var(--bg2); border: 2px solid transparent; border-radius: 99px; padding: 6px 12px; font-weight: 700; color: var(--ink); box-shadow: none; display: inline-flex; flex-direction: column; align-items: center; }
+.utagb.on { border-color: var(--brand2); background: var(--bg); }
+.utagb.lock { opacity: .45; font-weight: 600; }
+.utagb small { font-size: 11px; font-weight: 500; }
+.avopt.early, .petopts .avopt.early { opacity: 1; cursor: pointer; border-style: dashed; border-color: var(--lime); }
+.avopt.early svg, .avopt.early .sw { opacity: .55; }
+.avopt.early.ask { border-style: solid; border-color: var(--coral); }
+.shopit .ltd.free { background: var(--lime); }
+.ondot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #35C46A; margin-right: 6px; vertical-align: middle; box-shadow: 0 0 0 2px var(--bg); }
+.onlcard .onlheads { display: flex; flex: none; }
+.onlcard .onlheads .avmini { width: 34px; height: 34px; margin-left: -8px; }
+.onlcard .onlheads .avmini:first-child { margin-left: 0; }
+.tmcard { background: var(--bg2); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.tmcard.inv { border: 2px dashed var(--sun); }
+.tmcard.run { border: 2px solid var(--lime); }
+.tmcard.won { border: 2px solid var(--sun); }
+.teambar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; width: min(440px, calc(100vw - 24px)); border-radius: 18px; background: var(--ink); color: var(--bg); padding: 10px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; overflow: hidden; text-align: left; }
+.teambar b { font-family: var(--display); }
+.teambar i { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--lime); }
+body.hasbar { padding-bottom: 80px; }
+body.hasbar #toasts { bottom: 86px; }
+.teampop { position: fixed; left: 50%; transform: translateX(-50%); top: calc(10px + env(safe-area-inset-top)); z-index: 75; width: min(440px, calc(100vw - 24px)); border-radius: 18px; background: var(--bg); color: var(--ink); border: 2px solid var(--sun); padding: 12px 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); display: flex; flex-direction: column; gap: 8px; }
+.rank.stat .nm { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.stbar { display: block; height: 6px; border-radius: 99px; background: var(--bg2); overflow: hidden; }
+.stbar i { display: block; height: 100%; background: var(--brand2); border-radius: 99px; }
+.godq { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.hero .lvl[data-x] { cursor: pointer; }
+.hero .lvl .myp { text-decoration: underline; text-underline-offset: 3px; }
+.mylinks { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.snack { align-items: center; }
+
 .unit.pick { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
 html.nofx #lights i, html.nofx .hbl, html.nofx .hfl, html.nofx #lcloud > div, html.nofx .pop { animation: none !important; }
 html.nofx .hsf, html.nofx .hsm, html.nofx #snow { display: none !important; }
@@ -626,8 +677,8 @@ const SENTS = [
 
 const UNIT = "Tourism";
 const KEY = "app-10c-v1";
-const LEVELS = ["Tourist", "Backpacker", "Explorer", "Pioneer", "Globetrotter", "Legend", "Hero", "Champion", "Master", "Grandmaster", "Icon", "Mythic", "Immortal", "Supreme"];
-const LVXP = [0, 200, 400, 600, 800, 1000, 2500, 5000, 10000, 20000, 35000, 60000, 100000, 200000];
+const LEVELS = ["Tourist", "Backpacker", "Explorer", "Pioneer", "Globetrotter", "Adventurer", "Voyager", "Navigator", "Trailblazer", "Pathfinder", "Legend", "Hero", "Champion", "Master", "Grandmaster", "Icon", "Star", "Superstar", "Mythic", "Titan", "Immortal", "Supreme", "Galaxy", "Cosmic", "Eternal", "Phoenix", "Hall of fame", "World star", "Universe", "Living legend", "Celestial", "Infinity", "Unstoppable", "Absolute", "Beyond"];
+const LVXP = [0, 150, 350, 600, 900, 1250, 1700, 2250, 2900, 3700, 4600, 5700, 7000, 8500, 10200, 12200, 14500, 17000, 20000, 23500, 27500, 32000, 37000, 43000, 50000, 58000, 67000, 77000, 88000, 100000, 120000, 145000, 175000, 210000, 250000];
 const lvOf = xp => { let i = 0; while (i < LVXP.length - 1 && (xp || 0) >= LVXP[i + 1]) i++; return i; };
 const XP_PER_LEVEL = 200;
 const DAILY_GOAL = 20;
@@ -770,7 +821,7 @@ const PRINTS = [["No print", 0], ["Volta", 0], ["Kiro", 0], ["Alto", 0], ["Lumo"
 const BOTTOMS = [["Jeans", 0], ["Cargo pants", 0], ["Joggers", 0], ["Shorts", 0], ["Skirt", 0], ["Wide-leg pants", 1]];
 const SHOES = [["Sneakers", 0], ["Chunky sneakers", 1], ["High-tops", 0], ["Running shoes", 0], ["Boots", 2], ["Slides and socks", 1], ["Loafers", 3]];
 const GADGETS = [["Nothing", 0], ["Earbuds", 0], ["Headphones", 0], ["CD player", 1], ["Cassette player", 1], ["Phone", 0]];
-const PHONES = [["Brick phone", 0], ["Flip phone", 2], ["Slider phone", 4], ["Smartphone", 6], ["Foldable", 8], ["Pro phone", 10]];
+const PHONES = [["Brick phone", 0], ["Flip phone", 2], ["Slider phone", 4], ["Smartphone", 7], ["Foldable", 14], ["Pro phone", 21]];
 const lum = h => { const n = parseInt(h.slice(1), 16); return ((n >> 16) * 0.299 + (n >> 8 & 255) * 0.587 + (n & 255) * 0.114) / 255; };
 function printSVG(i, x, y, col) {
   const star = (cx, cy, r) => `<path d="${Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 5, q = k % 2 ? r * 0.45 : r; return (k ? "L" : "M") + (cx + q * Math.cos(a)).toFixed(1) + " " + (cy + q * Math.sin(a)).toFixed(1); }).join(" ")} Z" fill="${col}"/>`;
@@ -867,6 +918,7 @@ const STARS = [[30, 42], [44, 30], [70, 26], [90, 40], [22, 70], [98, 72], [26, 
 function bgSVG(a, opt) {
   const f = opt.bg || AV.bg[a.bg] || "var(--bg2)", shape = opt.full ? `<rect x="4" y="6" width="112" height="216" rx="28" fill="${f}"/>` : `<circle cx="60" cy="78" r="58" fill="${f}"/>`;
   if (opt.bg) return shape;
+  if (BGX && BGX[a.bg]) return BGX[a.bg](shape);
   if (a.bg === 8) return `<defs><linearGradient id="bgsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14213D"/><stop offset="1" stop-color="#3D5A80"/></linearGradient></defs>${shape}${STARS.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1.2 + (i % 3) * 0.7}" fill="#FFFFFF" opacity=".85"/>`).join("")}`;
   if (a.bg === 9) return `<defs><radialGradient id="bggx" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#B49BFF"/><stop offset=".5" stop-color="#5B3FA8"/><stop offset="1" stop-color="#1E1440"/></radialGradient></defs>${shape}${STARS.map(([x, y], i) => i % 2 ? `<circle cx="${x}" cy="${y}" r="1.3" fill="#FFF3C4"/>` : `<path d="M${x} ${y - 3} l.9 2.1 2.1 .9 -2.1 .9 -.9 2.1 -.9 -2.1 -2.1 -.9 2.1 -.9 z" fill="#FFFFFF"/>`).join("")}`;
   return shape;
@@ -892,9 +944,11 @@ function shoesSVG2(a) {
   if (sh === 7) return `<defs><linearGradient id="glds" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".5" stop-color="#E2B33C"/><stop offset="1" stop-color="#9C7A1F"/></linearGradient></defs><path d="${L} ${R}" fill="url(#glds)"/>${soles("#F7F7F5")}<path d="M45 205 L52 205 M68 205 L75 205" stroke="#9C7A1F" stroke-width="1"/>`;
   if (sh === 8) { const K = SHC[a.shc] || SHC[0]; return `<path d="${L} ${R}" fill="${K}"/>${soles("#2A2E33")}` + [34, 39, 44, 49, 54, 65, 70, 75, 80, 85].map((x, i) => `<circle cx="${x}" cy="215.5" r="1.4" fill="${["#39E6FF", "#B49BFF", "#FF5FA2", "#F2C14E", "#4FE08A"][i % 5]}"/>`).join(""); }
   if (sh === 9) { const K = a.shc ? SHC[a.shc] : SHC[7]; return `<path d="M40 186 L57 186 L57 204 L40 204 Z M63 186 L80 186 L80 204 L63 204 Z" fill="${K}"/><path d="${L} ${R}" fill="${K}"/>${soles("#2A2220")}<rect x="38" y="182" width="21" height="7" rx="3.5" fill="#F7F7F5"/><rect x="61" y="182" width="21" height="7" rx="3.5" fill="#F7F7F5"/>`; }
+  if (sh >= 10) return shoesX(a, L, R, soles);
   return "";
 }
 function gadgetSVG2(a, S) {
+  if ((a.gd | 0) >= 7) return gadgetX(a, S);
   if ((a.gd | 0) !== 6) return "";
   return `<rect x="66" y="123" width="28" height="17" rx="6" fill="#7D5BC4"/><rect x="74" y="126" width="12" height="9" rx="1.5" fill="#A8E6C1"/><path d="M69.5 131.5 h4 M71.5 129.5 v4" stroke="#1F1E1D" stroke-width="1.6"/><circle cx="89" cy="129.5" r="1.4" fill="#F2C14E"/><circle cx="91" cy="133" r="1.4" fill="#E5484D"/><circle cx="69" cy="141" r="4.5" fill="${S}"/><circle cx="91" cy="141" r="4.5" fill="${S}"/>`;
 }
@@ -912,7 +966,7 @@ const SHOP = [
   { id: "h_wizard", k: "hat", v: "wizard", n: "Wizard hat for your pet", p: 2000 }, { id: "c_royal", k: "sc", v: "royal", n: "Royal scarf for your pet", p: 1200 }
 ];
 const shopLive = it => !it.until || Date.now() <= it.until;
-const owns = id => { const it = SHOP.find(x => x.id === id); return !it || !!(st.own && st.own[id]); };
+const owns = id => { const it = SHOP.find(x => x.id === id); return !it || !!(st.own && st.own[id]) || (it.lv != null && lvOf(st.xp) >= it.lv) || !!(it.free && it.free()); };
 const wallet = () => Math.max(0, (st.xp || 0) - (st.spent || 0));
 const petShop = k => SHOP.find(x => x.k === "pet" && x.v === k);
 const petOwned = k => { const it = petShop(k); return !it || owns(it.id); };
@@ -920,6 +974,7 @@ const bgShop = i => SHOP.find(x => x.k === "bg" && x.v === i);
 (function () { try { const it = st.pet && petShop(st.pet.k); if (it && !owns(it.id)) { st.own = st.own || {}; st.own[it.id] = 1; } } catch (e) {} })();   // pets chosen before the shop stay theirs
 let buyAsk = null;
 function shopPic(it) {
+  if (it.pic) return it.pic();
   const a = avOf(st.av), lv = avLevel();
   if (it.k === "car") return `<svg viewBox="-2 0 84 38" class="cl">${carSVG(it.v, st.home ? st.home.cc | 0 : 0, 0)}</svg>`;
   if (it.k === "pet") return petSVG({ k: it.v, hat: "none", sc: "none", ex: "none" }, 2);
@@ -932,12 +987,12 @@ function shopPic(it) {
 function shopScreen(focus) {
   if (ltBlock("shop")) return;
   mode = "shop"; stopSpeed(); stopAuto(); offRank();
-  const items = SHOP.filter(it => shopLive(it) || owns(it.id));
+  const items = SHOP.filter(it => (shopLive(it) || owns(it.id)) && !(it.hide && it.hide())).sort((a, b) => a.p - b.p || a.n.localeCompare(b.n));
   shell("XP shop", `<div class="hwcard"><div class="hwtop"><b>You can spend ${wallet()} XP</b><span>${st.spent ? st.spent + " XP spent so far" : ""}</span></div>
-    <span class="note">Your ranking stays the same when you buy something. You can spend every XP only once. Limited items are only in the shop for a short time, but what you buy stays yours.</span></div>
+    <span class="note">Your ranking stays the same when you buy something. You can spend every XP only once. Limited items are only in the shop for a short time, but what you buy stays yours.</span><span class="note">Cheapest first. Many things are free when you reach a higher level. Locked clothes, frames and pet things can also be unlocked early: look for the price on them.</span></div>
     <div class="shopgrid">${items.map(it => { const own = owns(it.id), can = wallet() >= it.p;
-      return `<div class="shopit${own ? " own" : ""}${focus === it.id ? " focus" : ""}" id="si_${it.id}">${shopPic(it)}<b>${esc(it.n)}</b>${it.until ? `<span class="ltd">Limited · until ${dueTxt(it.until)}</span>` : ""}
-        ${own ? `<button class="btn small" type="button" data-wear="${it.id}">Wear it</button>` : `<button class="btn small${can ? " go" : ""}" type="button" data-buy="${it.id}" ${can ? "" : "disabled"}>${buyAsk === it.id ? "Sure? Buy for " : ""}${it.p} XP</button>`}</div>`; }).join("")}</div>`);
+      return `<div class="shopit${own ? " own" : ""}${focus === it.id ? " focus" : ""}" id="si_${it.id}">${shopPic(it)}<b>${esc(it.n)}</b>${it.until ? `<span class="ltd">Limited · until ${dueTxt(it.until)}</span>` : ""}${it.lv != null && !own ? `<span class="ltd free">Free from level ${it.lv + 1}</span>` : ""}
+        ${own ? `<button class="btn small" type="button" data-wear="${it.id}">${it.k === "key" ? "Open my house" : it.k === "nc" ? "Use it" : it.k === "car" ? "Park it" : "Wear it"}</button>` : `<button class="btn small${can ? " go" : ""}" type="button" data-buy="${it.id}" ${can ? "" : "disabled"}>${buyAsk === it.id ? "Sure? Buy for " : ""}${it.p} XP</button>`}</div>`; }).join("")}</div>`);
   document.querySelectorAll("[data-buy]").forEach(b => b.addEventListener("click", () => shopBuy(b.dataset.buy)));
   document.querySelectorAll("[data-wear]").forEach(b => b.addEventListener("click", () => { shopWear(b.dataset.wear); toast(`<b>Done!</b><span>Look at it on your start page.</span>`); }));
   if (focus && $("si_" + focus)) $("si_" + focus).scrollIntoView({ block: "center" }); else window.scrollTo(0, 0);
@@ -950,7 +1005,10 @@ function shopBuy(id) {
 }
 function shopWear(id) {
   const it = SHOP.find(x => x.id === id); if (!it || !owns(id)) return;
-  if (it.k === "car") { const n = homeOf(st.home); n.car = it.v; st.home = n; }
+  if (it.k === "nc") st.nc = it.v;
+  else if (it.k === "key") { const n = homeOf(st.home); n.key = 1; st.home = n; }
+  else if (it.ak) { const n = avOf(st.av); n[it.ak] = it.v; st.av = n; }
+  else if (it.k === "car") { const n = homeOf(st.home); n.car = it.v; st.home = n; }
   else if (it.k === "pet") { if (st.pet) st.pet.k = it.v; else st.pet = { k: it.v, hat: "none", sc: "none", ex: "none", n: Math.floor(Math.random() * PET_NM.length), o: st.okn || 0 }; }
   else if (it.k === "hat" || it.k === "sc") { if (st.pet) st.pet[it.k] = it.v; }
   else { const n = avOf(st.av); n[it.k] = it.v; if (it.k === "tp" || it.k === "br") n.ow = 1; st.av = n; }
@@ -1031,15 +1089,15 @@ const TRK = {
          return `<rect x="${k.girl ? 40 : 36}" y="114" width="12" height="10" rx="1.5" fill="${shade("#9C8A5A", -0.2)}"/><rect x="${k.girl ? 68 : 72}" y="114" width="12" height="10" rx="1.5" fill="${shade("#9C8A5A", -0.2)}"/>` + vtrim("#6B5A2F") + (l === 4 ? `<path d="M50 102 L56 128 M70 102 L64 128" stroke="#2A2220" stroke-width="1.6"/><rect x="52" y="126" width="7" height="11" rx="2.5" fill="#2A2E33"/><rect x="61" y="126" width="7" height="11" rx="2.5" fill="#2A2E33"/>` + medalT(114, "#4F8A3A").replace(/<path d="M51 100[^>]*>/, "") : ""); },
        h: l => l === 2 || l === 4 ? bushH : "" }
 };
-const lvName = (i, th) => TRK[th] && i <= 4 ? TRK[th].n[i] : LEVELS[i];
+const lvName = (i, th) => TRK[th] ? (i <= 4 ? TRK[th].n[i] : hobbyRank(i, th)) : LEVELS[i];
 
 function avatarSVG(a, lv = 0, opt = {}) {
   a = avOf(a); const hi = lv | 0; lv = Math.max(0, Math.min(5, hi));
   const S = AV.skin[a.sk] || AV.skin[1], H = AV.hairC[a.hc] || AV.hairC[1], C = AV.col[a.c] || AV.col[0], Cd = shade(C, -0.25), Hd = shade(H, -0.3), girl = a.g === "g";
-  const thm = a.ow !== 1 && lv <= 4 && TRK[a.th] ? TRK[a.th] : null, o = [], own = a.ow === 1 || !!thm;
+  const thm = a.ow !== 1 && TRK[a.th] ? TRK[a.th] : null, o = [], own = a.ow === 1 || !!thm, tl = thm ? (a.hst >= 0 && a.hst <= Math.min(hi, 4) ? a.hst : Math.min(hi, 4)) : 0, KC = thm && a.kc >= 0 && TOPC[a.kc] ? TOPC[a.kc] : C;
   const cr = !opt.noBg && a.cr !== 0 && opt.crown ? opt.crown | 0 : 0;
   const LASH = `<path d="M44.4 53.4 L42 51.6 M45.4 51.4 L43.8 49 M75.6 53.4 L78 51.6 M74.6 51.4 L76.2 49" stroke="#2A2220" stroke-width="1.5" stroke-linecap="round" fill="none"/>`;
-  const fr = opt.noBg || !FRAMES[a.f] || (opt.xp != null && opt.xp < FRAMES[a.f].xp) ? 0 : a.f;
+  const fr = opt.noBg || !FRAMES[a.f] || (opt.xp != null && opt.xp < FRAMES[a.f].xp && !(((a.fu | 0) >> a.f) & 1)) ? 0 : a.f;
   const EY = a.e === 1 ? `<path d="M44.5 57.5 Q49 51.5 53.5 57.5 M66.5 57.5 Q71 51.5 75.5 57.5" stroke="#2A2220" stroke-width="2.8" stroke-linecap="round" fill="none"/>`
     : a.e === 2 ? `<ellipse cx="49" cy="56" rx="3.4" ry="4.4" fill="#2A2220"/><circle cx="50.2" cy="54.4" r="1.2" fill="#FFFFFF"/><path d="M66.5 55.5 Q71 59.5 75.5 55.5" stroke="#2A2220" stroke-width="2.8" stroke-linecap="round" fill="none"/>`
     : a.e === 3 ? `<ellipse cx="49" cy="56" rx="4.6" ry="5.6" fill="#2A2220"/><ellipse cx="71" cy="56" rx="4.6" ry="5.6" fill="#2A2220"/><circle cx="50.6" cy="53.8" r="1.7" fill="#FFFFFF"/><circle cx="72.6" cy="53.8" r="1.7" fill="#FFFFFF"/><circle cx="47.6" cy="58" r=".9" fill="#FFFFFF"/><circle cx="69.6" cy="58" r=".9" fill="#FFFFFF"/>`
@@ -1054,6 +1112,7 @@ function avatarSVG(a, lv = 0, opt = {}) {
   // things behind the figure
   if (!own && lv === 5) o.push(`<path d="M34 104 C20 120 16 140 18 150 L102 150 C104 140 100 120 86 104 Z" fill="${Cd}"/>`);
   if (!own && lv === 1) o.push(`<rect x="27" y="100" width="66" height="44" rx="14" fill="#7A5A3C"/><rect x="33" y="96" width="54" height="14" rx="7" fill="#8E6B49"/>`);
+  o.push(prestB(a, hi, thm ? KC : C, !!thm, opt));
   const bk = [], hd = [];
   if (girl) {
     if (a.h === 0) bk.push(`<path d="M27 54 C25 26 43 15 60 15 C77 15 95 26 93 54 L95 110 C82 116 38 116 25 110 Z" fill="${H}"/>`);
@@ -1066,14 +1125,14 @@ function avatarSVG(a, lv = 0, opt = {}) {
   // neck and body
   o.push(`<rect x="53" y="80" width="14" height="24" rx="5" fill="${shade(S, -0.08)}"/>`);
   const body = girl ? "M33 150 C33 117 43 100 60 100 C77 100 87 117 87 150 Z" : "M28 150 C28 115 40 99 60 99 C80 99 92 115 92 150 Z";
-  const top = thm ? thm.top(lv, C) : own ? TOPC[a.tc] || TOPC[0] : lv === 2 ? "#C9B37E" : lv === 3 || lv === 4 ? "#F4F1EA" : C;
+  const top = thm ? thm.top(tl, KC) : own ? TOPC[a.tc] || TOPC[0] : lv === 2 ? "#C9B37E" : lv === 3 || lv === 4 ? "#F4F1EA" : C;
   o.push(`<path d="${body}" fill="${top}"/>`);
   if (!own && (lv === 3 || lv === 4)) { // open jacket
     o.push(`<path d="${body}" fill="${lv === 4 ? "#3E4A5C" : C}"/><path d="M50 101 L60 124 L70 101 C68 132 66 150 66 150 L54 150 C54 150 52 132 50 101 Z" fill="#F4F1EA"/>`); }
   if (!own && lv === 5) o.push(`<path d="${body}" fill="${C}"/><path d="M60 101 L60 150" stroke="${Cd}" stroke-width="2"/>`);
   // neckline
   o.push(girl ? `<path d="M50 100 C52 108 68 108 70 100" fill="${shade(S, -0.08)}"/>` : `<path d="M51 100 L60 110 L69 100 Z" fill="${shade(S, -0.08)}"/>`);
-  if (thm) o.push(thm.f(lv, { C, S, girl }));
+  if (thm) o.push(thm.f(tl, { C: KC, S, girl }));
   else if (own) o.push((a.tp | 0) >= 10 ? topSVG2(a, body, girl) + (a.br ? ((a.br | 0) >= 9 ? printSVG2(a.br | 0, 71, 115) : (a.br | 0) < 7 ? printSVG(a.br | 0, 71, 115, "#FFFFFF") : "") : "") : topSVG(a, body, girl) + ((a.br | 0) >= 9 ? printSVG2(a.br | 0, (a.tp | 0) === 8 || (a.tp | 0) === 9 ? 74 : 71, 115) : ""));
   // level details
   if (!own && lv === 0) {
@@ -1090,6 +1149,7 @@ function avatarSVG(a, lv = 0, opt = {}) {
   if (!own && lv === 5) o.push(`<path d="M50 100 L56 122 M70 100 L64 122" stroke="#C8453A" stroke-width="4"/><circle cx="60" cy="128" r="9" fill="#F2C14E" stroke="#B88A12" stroke-width="2"/><path d="M60 122 L61.8 126.5 L66.5 126.7 L62.8 129.6 L64.1 134.2 L60 131.5 L55.9 134.2 L57.2 129.6 L53.5 126.7 L58.2 126.5 Z" fill="#FFF3C4"/>
     <g fill="#F2C14E"><path d="M16 34 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M100 22 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/><path d="M104 66 l1.3 3.2 3.2 1.3 -3.2 1.3 -1.3 3.2 -1.3 -3.2 -3.2 -1.3 3.2 -1.3z"/></g>`);
   if (hi > 5) o.push(own ? `<circle cx="44" cy="118" r="5.6" fill="#F2C14E" stroke="#B88A12" stroke-width=".8"/><text x="44" y="120.8" text-anchor="middle" font-size="7.5" font-weight="700" font-family="Arial, sans-serif" fill="#7A5A0C">${hi + 1}</text>` : `<circle cx="60" cy="128" r="7.4" fill="#F2C14E"/><text x="60" y="131.6" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Arial, sans-serif" fill="#7A5A0C">${hi + 1}</text>`);
+  o.push(prestF(a, hi));
   if (a.gd) o.push(gadgetSVG(a, S) + gadgetSVG2(a, S));
   // head
   hd.push(`<circle cx="31" cy="56" r="6" fill="${S}"/><circle cx="89" cy="56" r="6" fill="${S}"/><circle cx="60" cy="52" r="30" fill="${S}"/>`);
@@ -1127,11 +1187,13 @@ function avatarSVG(a, lv = 0, opt = {}) {
   if (a.hat === 1) hd.push(`<path d="M29 40 C29 20 43 12 60 12 C77 12 91 20 91 40 Z" fill="${C}"/><path d="M60 40 C74 38 92 38 102 44 C96 48 74 46 60 44 Z" fill="${Cd}"/><circle cx="60" cy="13" r="3" fill="${Cd}"/><path d="M60 13 L60 40" stroke="${Cd}" stroke-width="1.5" opacity=".6"/>`);
   if (a.hat === 2) hd.push(`<ellipse cx="60" cy="36" rx="46" ry="9" fill="#E3C27A"/><path d="M36 36 C36 16 46 10 60 10 C74 10 84 16 84 36 Z" fill="#E8CB88"/><path d="M36 30 C50 33 70 33 84 30 L84 35 C70 38 50 38 36 35 Z" fill="${C}"/>`);
   if (a.hat === 3) hd.push(`<path d="M29 42 C27 18 43 10 60 10 C77 10 93 18 91 42 Z" fill="${C}"/><rect x="27" y="36" width="66" height="11" rx="5" fill="${Cd}"/><circle cx="60" cy="8" r="7" fill="#FFFFFF"/>`);
+  hd.push(xtraHead(a, C));
   if (a.x === 1) hd.push(`<path d="M28 50 C26 10 94 10 92 50" fill="none" stroke="#2E2E2E" stroke-width="5" stroke-linecap="round"/><rect x="21" y="44" width="13" height="25" rx="6.5" fill="${C}"/><rect x="86" y="44" width="13" height="25" rx="6.5" fill="${C}"/>`);
   if (a.x === 2) hd.push([[42, 62], [46.5, 64.5], [39.5, 65.5], [78, 62], [73.5, 64.5], [80.5, 65.5]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.2" fill="${shade(S, -0.35)}"/>`).join(""));
   if (a.x === 3) hd.push(`<circle cx="30.5" cy="63" r="2.8" fill="#F2C14E" stroke="#B88A12" stroke-width=".8"/><circle cx="89.5" cy="63" r="2.8" fill="#F2C14E" stroke="#B88A12" stroke-width=".8"/>`);
-  if (thm && thm.h && !a.hat) hd.push(thm.h(lv, { C }) || "");
+  if (thm && thm.h && !a.hat) hd.push(thm.h(tl, { C: KC }) || "");
   if (a.gd) hd.push(earSVG(a, C));
+  hd.push(prestH(a, hi));
   if (cr) hd.push(crownSVG(cr));
   o.push(`<g transform="translate(0 7)">${hd.join("")}</g>`);
   const vb = opt.vb || (opt.head ? "22 14 76 76" : opt.full ? "0 0 120 226" : "0 0 120 150");
@@ -1149,7 +1211,7 @@ function bindAv() { document.querySelectorAll("[data-av]").forEach(b => b.addEve
 function avMini(av, xp, name, id) {
   return av ? avatarSVG(av, lvOf(xp), { head: true, cls: "avmini", xp: xp || 0, crown: CROWN[id] }) : `<span class="avmini ph">${esc(String(name || "?").charAt(0).toUpperCase())}</span>`;
 }
-function profileScreen(id) {
+function profileScreen(id, bk) {
   const u = rankData[id]; if (!u) return;
   if (ltBlock("profile")) return;
   mode = "profile"; offRank(); stopSpeed();
@@ -1163,14 +1225,14 @@ function profileScreen(id) {
     const b = u.bio || {}, bl = [];
     if (BIO_H[b.h]) bl.push("I love " + BIO_H[b.h] + "."); if (BIO_M[b.m]) bl.push("“" + BIO_M[b.m] + "”"); if (b.t && !u.bioOff && !badText(b.t)) bl.push(esc(b.t));
     body = `<p class="note center">Level ${lv + 1} · ${lvName(lv, (u.av || {}).th)}${CROWN[id] ? " · " + ["1st", "2nd", "3rd"][CROWN[id] - 1] + " this week" : ""}${KING[id] ? " · King of the hill today" : ""}</p>${bl.length ? `<p class="pbio">${bl.join("<br>")}</p>` : ""}
-      <div class="stats"><span class="chip">${xp} XP</span><span class="chip">${known} words learned</span>${sn ? `<span class="chip">${sn} ${sn === 1 ? "day" : "days"} in a row</span>` : ""}</div>
+      <div class="stats"><span class="chip">${xp} XP</span><span class="chip">${known} words learned</span><span class="chip">${fmtMin(wkMin(u))} learning time this week</span>${sn ? `<span class="chip">${sn} ${sn === 1 ? "day" : "days"} in a row</span>` : ""}</div>
       <div class="pframes">${FRAMES.slice(1).map((F, i) => `<svg viewBox="0 0 44 44" class="${xp >= F.xp ? "" : "off"}"><title>${F.n} · ${F.xp} XP</title>${frameSVG(i + 1, 22, 22, 16, 4)}</svg>`).join("")}</div>${Object.keys(u.bdg || {}).length ? `<div class="sec" style="align-self:stretch;text-align:left">Trophies · ${Object.keys(u.bdg).length} of ${BADGES.length}</div>${trophyHtml(u.bdg, false)}` : ""}`
       + (rows.length ? `<div class="sec" style="align-self:stretch;text-align:left">Records</div><ol class="rank" style="align-self:stretch">${rows.map(r => `<li><span class="nm">${r[0]}</span><span class="vl">${r[2](r[1])}</span></li>`).join("")}</ol>` : `<p class="note center">No records yet.</p>`);
   }
-  shell("Profile", `<div class="prof"><div class="avstage">${av}</div>${u.pet && PETS[u.pet.k] ? `<div class="ppet">${petSVG(u.pet, petStage(u.pet, parseJ(u.sJ).okn))}</div>` : ""}${u.home && !(u.calm && !mine && !teacher) ? `<div class="phome">${homeSVG(u.home, lv, u.av, u.pet, u.pet ? petStage(u.pet, parseJ(u.sJ).okn) : 0)}</div>` : ""}<div class="pname">${esc(u.name)}${mine ? " <small>(you)</small>" : ""}</div>${body}</div>
-    <div class="row"><button class="btn go" type="button" id="pBack">Back to ranking</button>${teacher && u.bio && (u.bio.t || u.bioOff) ? `<button class="btn no" type="button" id="pBio">${u.bioOff ? "Allow own text again" : "Remove own text"}</button>` : ""}</div>`);
-  $("back").replaceWith($("back").cloneNode(true)); $("back").addEventListener("click", rankScreen);
-  $("pBack").addEventListener("click", rankScreen);
+  shell("Profile", `<div class="prof"><div class="avstage">${av}</div>${u.pet && PETS[u.pet.k] ? `<div class="ppet">${petSVG(u.pet, petStage(u.pet, parseJ(u.sJ).okn))}</div>` : ""}${u.home && !(u.calm && !mine && !teacher) ? `<div class="phome">${homeSVG(u.home, lv, u.av, u.pet, u.pet ? petStage(u.pet, parseJ(u.sJ).okn) : 0)}</div>` : ""}<div class="pname">${nmH(u.name, u.nc)}${mine ? " <small>(you)</small>" : ""}${tagName(u.tag) ? "<br>" + tagH(u.tag) : ""}</div>${body}</div>
+    ${mine ? myLinks() : ""}<div class="row"><button class="btn go" type="button" id="pBack">${bk ? "Back to start" : "Back to ranking"}</button>${teacher && u.bio && (u.bio.t || u.bioOff) ? `<button class="btn no" type="button" id="pBio">${u.bioOff ? "Allow own text again" : "Remove own text"}</button>` : ""}</div>`);
+  $("back").replaceWith($("back").cloneNode(true)); $("back").addEventListener("click", bk || rankScreen);
+  $("pBack").addEventListener("click", bk || rankScreen);
   if ($("pBio")) $("pBio").addEventListener("click", () => { const off = u.bioOff ? null : 1; getDb().ref(ROOT + "/users/" + id + "/bioOff").set(off).then(() => { rankData[id].bioOff = off; profileScreen(id); }).catch(() => {}); });
   window.scrollTo(0, 0);
 }
@@ -1182,11 +1244,11 @@ function avScreen() {
   const sw = (k, arr) => arr.map((c, i) => opt(k, i, `<span class="sw" style="background:${c}"></span>`, "Colour " + (i + 1))).join("");
   const hairs = a.g === "g" ? AV.hairG : AV.hairB;
   const lopt = (k, v, inner, label, need, sid) => { if (sid && !owns(sid)) { const it = SHOP.find(x => x.id === sid); return it && shopLive(it) ? `<button type="button" class="avopt cl2 lock shop" data-shop="${sid}" title="${esc(label)}">${inner}<small>${esc(label)}</small><small class="pr">Shop · ${it.p} XP</small></button>` : ""; }
-    if (need > lv) return `<button type="button" class="avopt cl2 lock" disabled title="${esc(label)}">${inner}<small>${esc(label)}</small><small class="pr">from ${LEVELS[need]}</small></button>`;
+    if (need > lv && !ownE("u_" + k + v)) return `<button type="button" class="avopt cl2 lock early" data-early="u_${k}${v}" data-ep="${earlyP(need)}" data-ek="${k}" data-ev="${v}" title="${esc(label)}">${inner}<small>${esc(label)}</small><small class="pr">${earlyP(need)} XP now · free from ${LEVELS[need]}</small></button>`;
     return opt(k, v, inner + `<small>${esc(label)}</small>`, label, " cl2"); };
   const th = (p, vb, full) => avatarSVG(Object.assign({}, a, p), Math.min(lv, 5), { noBg: true, cls: "cl", vb, full });
   const clothes = `<div class="avsec">Clothes</div><div class="avrow">${opt("ow", 0, "Level outfit", "Level outfit", " txt")}${opt("ow", 1, "My own clothes", "My own clothes", " txt")}</div>
-    <p class="note">${a.ow === 1 ? "You choose every piece. Your level outfit is still there: switch back at any time." : `Your level outfit now: ${esc(TRK[a.th] && lv <= 4 ? lvName(lv, a.th) : AV.outfit[Math.min(lv, 5)])}. It changes with your level. Choose “My own clothes” to put together your own look.`}</p>
+    <p class="note">${a.ow === 1 ? "You choose every piece. Your level outfit is still there: switch back at any time." : `Your level outfit now: ${esc(TRK[a.th] ? lvName(lv, a.th) : AV.outfit[Math.min(lv, 5)])}. It changes with your level. Choose “My own clothes” to put together your own look.`}</p>
     ${a.ow === 1 ? `<div class="avsec">Top</div><div class="avrow">${TOPS.map((t, i) => lopt("tp", i, th({ tp: i, br: 0, gd: 0 }, "18 92 84 60"), t[0], t[1], t[2])).join("")}</div>
     ${(a.tp | 0) < 10 ? `<div class="avsec">Top colour</div><div class="avrow">${sw("tc", TOPC)}</div>` : ""}
     <div class="avsec">Print</div><div class="avrow">${PRINTS.map((t, i) => lopt("br", i, th({ br: i, gd: 0 }, "18 92 84 60"), t[0], t[1], t[2])).join("")}</div>` : ""}
@@ -1201,8 +1263,8 @@ function avScreen() {
     <div class="avsec">Hair</div><div class="avrow">${hairs.map((n, i) => opt("h", i, head({ h: i, hat: 0, gl: 0 }), n)).join("")}</div>
     <div class="avsec">Hair colour</div><div class="avrow">${sw("hc", AV.hairC)}</div>
     <div class="avsec">Skin</div><div class="avrow">${sw("sk", AV.skin)}</div>
-    <div class="avsec">Glasses</div><div class="avrow">${AV.glasses.map((n, i) => opt("gl", i, head({ gl: i, hat: 0 }), n)).join("")}</div>
-    <div class="avsec">Hat</div><div class="avrow">${AV.hat.map((n, i) => opt("hat", i, head({ hat: i }), n)).join("")}</div>
+    <div class="avsec">Glasses</div><div class="avrow">${AV.glasses.map((n, i) => xOpt(opt, "gl", i, head({ gl: i, hat: 0 }), n)).join("")}</div>
+    <div class="avsec">Hat</div><div class="avrow">${AV.hat.map((n, i) => xOpt(opt, "hat", i, head({ hat: i }), n)).join("")}</div>
     <div class="avsec">Colour of hat and headphones</div><div class="avrow">${sw("c", AV.col)}</div>
     ${clothes}
     ${a.g === "b" ? `<div class="avsec">Beard</div><div class="avrow">${AV.beard.map((n, i) => opt("b", i, head({ b: i, hat: 0, gl: 0 }), n)).join("")}</div>` : ""}
@@ -1210,11 +1272,12 @@ function avScreen() {
     <div class="avsec">Mouth</div><div class="avrow">${AV.mouth.map((n, i) => opt("m", i, head({ m: i, hat: 0, gl: 0 }), n)).join("")}</div>
     <div class="avsec">Extras</div><div class="avrow">${AV.extra.map((n, i) => opt("x", i, head({ x: i, hat: 0 }), n)).join("")}</div>
     <div class="avsec">Background</div><div class="avrow">${AV.bg.map((c, i) => { const it = bgShop(i); return it && !owns(it.id) ? (shopLive(it) ? `<button type="button" class="avopt lock shop" data-shop="${it.id}" title="${esc(it.n)} · ${it.p} XP"><span class="sw" style="background:${BGCSS[i]}"></span></button>` : "") : opt("bg", i, `<span class="sw" style="background:${BGCSS[i]}"></span>`, "Background " + (i + 1)); }).join("")}</div>
-    <div class="pz"><div class="avsec">Frame</div><div class="avrow" style="margin-top:12px">${FRAMES.map((F, i) => `<button type="button" class="avopt fr${a.f === i ? " on" : ""}${st.xp < F.xp ? " lock" : ""}" data-k="f" data-v="${i}" ${st.xp < F.xp ? "disabled" : ""} title="${F.n}"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">${i ? frameSVG(i, 22, 22, 16, 4) : `<circle cx="22" cy="22" r="16" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="3 4"/>`}</svg><small>${F.xp ? (F.xp >= 10000 ? F.xp / 1000 + "k" : F.xp) + " XP" : "None"}</small></button>`).join("")}</div>
+    <div class="pz"><div class="avsec">Frame</div><div class="avrow" style="margin-top:12px">${FRAMES.map((F, i) => `<button type="button" class="avopt fr${a.f === i ? " on" : ""}${frL(F, i) ? " lock" : ""}${frE(F, i) ? " early" : ""}" ${frE(F, i) ? `data-early="u_f${i}" data-ep="${frP(F)}" data-ek="fu" data-ev="${i}"` : `data-k="f" data-v="${i}"`} ${frL(F, i) && !frE(F, i) ? "disabled" : ""} title="${F.n}"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">${i ? frameSVG(i, 22, 22, 16, 4) : `<circle cx="22" cy="22" r="16" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="3 4"/>`}</svg><small${frE(F, i) ? ' class="pr"' : ""}>${frE(F, i) ? frP(F) + " XP now" : F.xp ? (F.xp >= 10000 ? F.xp / 1000 + "k" : F.xp) + " XP" : "None"}</small></button>`).join("")}</div>
     <p class="note" style="margin-top:8px">${(nf => nf ? `Next frame: ${nf.n} at ${nf.xp} XP. You have ${st.xp} XP.` : "You have unlocked all frames.")(FRAMES.find(F => F.xp > st.xp))}</p></div>
+    ${hobbyLook(a, lv, opt)}
     <div class="avsec">Your outfit grows with you</div>
     <p class="note">${TRK[a.th] ? `Your look follows what you love: ${esc(BIO_H[a.th])}. Change it under “About me”.` : "Choose what you love under “About me”, for example football, martial arts or music. Then your outfit and your level names follow it."}</p>
-    <div class="avlv">${LEVELS.map((n, i) => `<div class="${i > lv ? "lock" : ""}" title="${esc(AV.outfit[Math.min(i, 5)])}">${avatarSVG(Object.assign({}, a, { ow: 0, gd: 0 }), i)}<b>${lvName(i, a.th)}</b><small>${i === lv ? "now" : i < lv ? "done" : LVXP[i] + " XP"}</small></div>`).join("")}</div>
+    <div class="avlv">${LEVELS.map((n, i) => i < lv - 2 || i > lv + 4 ? "" : `<div class="${i > lv ? "lock" : ""}" title="${esc(AV.outfit[Math.min(i, 5)])}">${avatarSVG(Object.assign({}, a, { ow: 0, gd: 0 }), i)}<b>${lvName(i, a.th)}</b><small>${i === lv ? "now" : i < lv ? "done" : LVXP[i] + " XP"}</small></div>`).join("")}</div>
     <div class="pz"><div class="avsec">Crown for the top 3 of the week</div><div class="avrow" style="margin-top:12px">${opt("cr", 1, "Wear it", "Wear the crown", " txt")}${opt("cr", 0, "No crown", "No crown", " txt")}</div></div>
     <div class="avsec">About me</div>
     <label class="fld"><span>I love …</span><select class="inp" id="bioH">${BIO_H.map((x, i) => `<option value="${i}" ${i === (bio.h | 0) ? "selected" : ""}>${x || "(nothing chosen)"}</option>`).join("")}</select></label>
@@ -1307,7 +1370,7 @@ function home() {
   $("app").innerHTML = `${topToggles()}${avCalm()}
     <section class="hero pz" aria-label="Your progress">
       ${avHero()}
-      <div class="lvl"><div class="meta">Level ${lv + 1}</div><div class="name">${lvName(lv, (st.av || {}).th)}</div>
+      <div class="lvl" data-x="prof" role="button" title="My profile"><div class="meta">Level ${lv + 1} · <span class="myp">My profile</span></div><div class="name">${lvName(lv, (st.av || {}).th)}</div>
         <div class="xpbar" aria-label="XP"><i style="width:${lv === LEVELS.length - 1 ? 100 : inLv / (LVXP[lv + 1] - LVXP[lv]) * 100}%"></i></div>
         <div class="stats"><span class="chip">${Math.min(st.done, DAILY_GOAL)}/${DAILY_GOAL} today</span><span class="chip">${st.xp} XP</span><span class="chip">${known}/${WORDS.length} words</span><span class="chip">Best speed: ${st.best}</span></div></div>
     </section>
@@ -1584,7 +1647,7 @@ function boostChip() {
   el.hidden = false; el.title = left ? "XP booster" : b > 1 ? "Happy hour until 19:00" : "King of the hill: +5 % XP until midnight"; el.textContent = "×" + m + (left ? " · " + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") : " XP");
 }
 setInterval(boostChip, 1000);
-function addXP(n) { if (calmOn()) return; n = Math.round(n * xpMult() * kingX() * diffX()); dxAdd(n); const wk = weekKey(); if (st.wk !== wk) { st.wk = wk; st.wxp = 0; } st.xp += n; st.wxp += n; liveAddXP(n, true); }
+function addXP(n) { if (calmOn()) return; n = Math.round(n * xpMult() * kingX() * diffX() * teamX()); dxAdd(n); const wk = weekKey(); if (st.wk !== wk) { st.wk = wk; st.wxp = 0; } st.xp += n; st.wxp += n; liveAddXP(n, true); }
 const BOOST_WAIT = 7200000; let bt = null;
 const boostWait = () => Math.max(0, (st.boostAt || 0) + BOOST_WAIT - Date.now());
 function boostTxt() {
@@ -1623,7 +1686,7 @@ function getDb() {
 }
 function payload() {
   const wk = weekKey();
-  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, t: Date.now() };
+  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, t: Date.now() };
 }
 function scheduleSync() {
   if (!me) return;
@@ -1703,6 +1766,7 @@ function merge(a, b) {
   if (!a.av && b.av) out.av = b.av;
   if (!a.pet && b.pet) out.pet = b.pet;
   if (!a.home && b.home) out.home = b.home;
+  if (a.nc == null && b.nc != null) out.nc = b.nc; if (a.tag == null && b.tag != null) out.tag = b.tag; if ((b.tmn || 0) > (a.tmn || 0)) out.tmn = b.tmn;
   out.spent = Math.max(a.spent || 0, b.spent || 0); out.own = Object.assign({}, b.own || {}, a.own || {});
   if (!a.bio && b.bio) out.bio = b.bio;
   if (b.bioOff) { out.bioOff = 1; if (out.bio) out.bio = Object.assign({}, out.bio, { t: "" }); } else delete out.bioOff;
@@ -1765,6 +1829,7 @@ function rankScreen() {
   shell("Ranking", `<div class="tabs" role="tablist">${TABS.map(t => `<button type="button" role="tab" class="tab${t.id === rankTab ? " on" : ""}" data-t="${t.id}" aria-selected="${t.id === rankTab}">${t.name}</button>`).join("")}</div>
     <div class="tabs games" role="tablist">${GTABS.map(t => `<button type="button" role="tab" class="tab${t.id === rankTab ? " on" : ""}" data-t="${t.id}" aria-selected="${t.id === rankTab}">${t.name}</button>`).join("")}</div>
     <div class="tabs uol" role="tablist">${UTABS.map(t => `<button type="button" role="tab" class="tab${t.id === rankTab ? " on" : ""}" data-t="${t.id}" aria-selected="${t.id === rankTab}">${t.name}</button>`).join("")}</div>
+    <div class="row"><button class="btn small" type="button" data-x="stats">Learning statistics</button>${me && !teacher && !calmOn() ? `<button class="btn small" type="button" data-x="team">Team challenge</button>` : ""}</div>
     <ol class="rank" id="rankList"><li class="note">Loading …</li></ol>
     <p class="note center" id="rankNote"></p>`);
   document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { rankTab = b.dataset.t; document.querySelectorAll(".tab").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); }); drawRank(); }));
@@ -1785,9 +1850,9 @@ function drawRank() {
     if (r.v !== prev) { place = i + 1; prev = r.v; }
     const medal = r.v > 0 && place <= 3 ? ` m${place}` : "";
     const tools = teacher ? `<span class="tt"><button class="btn small" type="button" data-hist="${esc(r.id)}">History</button><button class="btn small" type="button" data-pin="${esc(r.id)}">PIN reset</button><button class="btn small no" type="button" data-del="${esc(r.id)}">Delete</button></span>` : "";
-    return `<li class="${me && r.id === me.id ? "me" : ""}" data-u="${esc(r.id)}" title="Show profile"><span class="pl${medal}">${place}</span>${avMini(r.u.av, r.u.xp, r.name, r.id)}<span class="nm">${esc(r.name)}${r.bad ? " <small>(hidden: blocked name)</small>" : ""}${me && r.id === me.id ? " <small>(you)</small>" : ""}${KING[r.id] ? ` <small class="kingtag">King of the hill</small>` : ""}${isGod(r.id) ? ` <small class="godtag">GOD</small>` : ""}</span><span class="vl">${t.fmt(r.v)}</span>${tools}</li>`;
+    return `<li class="${me && r.id === me.id ? "me" : ""}" data-u="${esc(r.id)}" title="Show profile"><span class="pl${medal}">${place}</span>${avMini(r.u.av, r.u.xp, r.name, r.id)}<span class="nm">${isOn(r.id) ? '<i class="ondot" title="online"></i>' : ""}${nmH(r.name, r.u.nc)}${r.bad ? " <small>(hidden: blocked name)</small>" : ""}${me && r.id === me.id ? " <small>(you)</small>" : ""}${KING[r.id] ? ` <small class="kingtag">King of the hill</small>` : ""}${isGod(r.id) ? ` <small class="godtag">GOD</small>` : ""}${tagH(r.u.tag)}</span><span class="vl">${t.fmt(r.v)}</span>${tools}</li>`;
   }).join("") || `<li class="note">Nobody is here yet.</li>`;
-  $("rankNote").textContent = t.uol ? `${t.name}: all points so far. Right without tip = full points, with tip = fewer points.` : t.game ? `${t.name}: ${t.low ? "fastest time" : "best score"}. Games do not give XP.` : rankTab === "week" ? "The weekly ranking starts again every Monday." : rankTab === "streak" ? "Days in a row with at least one right answer." : rankTab === "speed" ? "Best score in the 60-second speed round." : "All XP you have collected.";
+  $("rankNote").textContent = t.note ? t.note : t.uol ? `${t.name}: all points so far. Right without tip = full points, with tip = fewer points.` : t.game ? `${t.name}: ${t.low ? "fastest time" : "best score"}. Games do not give XP.` : rankTab === "week" ? "The weekly ranking starts again every Monday." : rankTab === "streak" ? "Days in a row with at least one right answer." : rankTab === "speed" ? "Best score in the 60-second speed round." : "All XP you have collected.";
   list.querySelectorAll("li[data-u]").forEach(li => li.addEventListener("click", e => { if (e.target.closest("button")) return; profileScreen(li.dataset.u); }));
   if (teacher) {
     list.querySelectorAll("[data-hist]").forEach(b => b.addEventListener("click", () => histScreen(b.dataset.hist)));
@@ -1814,7 +1879,7 @@ async function teacherLogin(err) {
 if (new URLSearchParams(location.search).has("teacher") && !teacher) setTimeout(teacherLogin, 400);
 
 function signOut() {
-  if (syncT) flushSync(true); offRank(); me = null;
+  if (syncT) flushSync(true); offRank(); try { if (me && onlOn) { getDb().ref(ROOT + "/online/" + me.id).remove(); onlOn = false; } } catch (e) {} me = null;
   try { localStorage.removeItem(ME_KEY); localStorage.removeItem(KEY); } catch (e) {}
   st = load(); drawTop(); resetIdle(); joinScreen();
 }
@@ -2428,7 +2493,7 @@ function uolSummary() {
 // ---- area choice and grammar home ----
 function areaPick(next, calmOpt) {
   mode = "area";
-  $("app").innerHTML = `<section class="play pop">${calmOpt ? calmToggle() : ""}<p class="prompt" style="font-size:28px">What do you want to practise?</p>
+  $("app").innerHTML = `<section class="play pop"><p class="prompt" style="font-size:28px">What do you want to practise?</p>
     <button class="tile wide big pic" type="button" id="aVoc" style="--pic:var(--pic-lexis)"><span class="ic" style="background:var(--coral)">${svg("cards")}</span><span class="txt"><b>Lexis</b><span>Vocabulary: words, use of language, games</span></span></button>
     <button class="tile wide big pic" type="button" id="aGram" style="--pic:var(--pic-gram)"><span class="ic" style="background:var(--brand2)">${svg("gaps")}</span><span class="txt"><b>Grammar</b><span>Use of language, fill in the text, paraphrasing</span></span></button></section>`;
   $("aVoc").addEventListener("click", () => { st.area = "voc"; save(); drawTop(); if (calmOpt && topicsOpen()) setScreen(next); else next(); });
@@ -2453,7 +2518,7 @@ function gramHome() {
   mode = "home"; stopSpeed(); offRank(); stopGame(); document.body.classList.remove("wide");
   const lv = lvOf(st.xp), inLv = st.xp - LVXP[lv];
   $("app").innerHTML = `${topToggles()}${avCalm()}<section class="hero pz" aria-label="Your progress">${avHero()}
-      <div class="lvl"><div class="meta">Level ${lv + 1}</div><div class="name">${lvName(lv, (st.av || {}).th)}</div>
+      <div class="lvl" data-x="prof" role="button" title="My profile"><div class="meta">Level ${lv + 1} · <span class="myp">My profile</span></div><div class="name">${lvName(lv, (st.av || {}).th)}</div>
         <div class="xpbar" aria-label="XP"><i style="width:${lv === LEVELS.length - 1 ? 100 : inLv / (LVXP[lv + 1] - LVXP[lv]) * 100}%"></i></div>
         <div class="stats"><span class="chip">Grammar ${(st.uol || {}).gram || 0} pts</span><span class="chip">Paraphrasing ${(st.uol || {}).para || 0} pts</span><span class="chip">Use of language ${(st.uol || {}).voc || 0} pts</span></div></div></section>
     ${homeExtras()}
@@ -2724,8 +2789,10 @@ function teacherHome() {
     <button class="tile wide big" type="button" id="tRank"><span class="ic" style="background:var(--sun)">${svg("trophy")}</span><span class="txt"><b>Manage ranking</b><span>PIN reset, delete names</span></span></button>
     <button class="tile wide big" type="button" id="tHwB"><span class="ic" style="background:var(--lime)">${svg("ok")}</span><span class="txt"><b>Homework</b><span>Active minutes until a date, who has finished</span></span></button>
     <button class="tile wide big" type="button" id="tErrB"><span class="ic" style="background:var(--violet)">${svg("quiz")}</span><span class="txt"><b>Mistakes: class overview</b><span>Weak areas, typical mistakes, difficult words, every student</span></span></button>
-    <button class="tile wide big" type="button" id="tTestB"><span class="ic" style="background:var(--coral)">${svg("list")}</span><span class="txt"><b>Class test</b><span>Write down what is in the next test</span></span></button>`);
-  $("tTestB").addEventListener("click", () => testTeacher());
+    <button class="tile wide big" type="button" id="tTestB"><span class="ic" style="background:var(--coral)">${svg("list")}</span><span class="txt"><b>Class test</b><span>Write down what is in the next test</span></span></button>
+    <button class="tile wide big" type="button" id="tStatB"><span class="ic" style="background:var(--sky)">${svg("list")}</span><span class="txt"><b>Learning statistics</b><span>Who has learned how much: today, 7 days, all time, accuracy</span></span></button>
+    <button class="tile wide big" type="button" id="tGodB"><span class="ic" style="background:#1F1E1D">${GODI}</span><span class="txt"><b>God mode: time limit</b><span>Now: ${godLim() ? godLim() + " seconds per task" : "no limit"}</span></span></button>`);
+  $("tTestB").addEventListener("click", () => testTeacher()); $("tStatB").addEventListener("click", statsScreen); $("tGodB").addEventListener("click", godTeacher);
   $("tHwB").addEventListener("click", () => hwTeacher()); $("tErrB").addEventListener("click", () => errScreen());
   $("tLive").addEventListener("click", () => liveTeacher());
   $("tRank").addEventListener("click", rankScreen);
@@ -2866,7 +2933,7 @@ function learnTick(cat, ok) {
   const sec = (actLast && now - actLast < 60000 ? Math.min(45000, now - actLast) : 8000) / 1000; actLast = now;
   st.act = st.act || {}; st.act[day] = Math.round((st.act[day] || 0) + sec); keepDays(st.act, 14);
   st.at = Math.round((st.at || 0) + sec);
-  hwTick(sec);
+  hwTick(sec); try { xTick(ok); } catch (e) {}
   if (cat) { st.sk = st.sk || {}; const r = st.sk[cat] || (st.sk[cat] = [0, 0]); r[ok ? 0 : 1]++; }
   if (ok) { st.okn = (st.okn || 0) + 1; st.mc = Math.max(st.mc || 0, combo); }
   checkBadges();
@@ -2920,7 +2987,7 @@ function kingBar() {
   return `<div class="kingbar${mine ? " me" : ""}">${CROWNI}<span>${mine ? "<b>You are King of the hill today.</b> +5 % XP on everything until midnight." : `<b>King of the hill: ${esc(KINGN)}</b> Most XP yesterday, so +5 % XP today. Who is next?`}</span></div>`;
 }
 function homeExtras() {
-  return hwCard() + testCard() + diffBox() + petCard() + homeCard() + shopTile() + godBar() + kingBar() + `<button class="tile wide" type="button" data-go="me"><span class="ic" style="background:var(--violet)">${svg("trophy")}</span><span class="txt"><b>My progress</b><span>Strengths, typical mistakes and ${Object.keys(st.bdg || {}).length} of ${BADGES.length} trophies</span></span></button>`;
+  return hwCard() + testCard() + teamCard() + diffBox() + petCard() + homeCard() + shopTile() + godBar() + kingBar() + `<button class="tile wide" type="button" data-go="me"><span class="ic" style="background:var(--violet)">${svg("trophy")}</span><span class="txt"><b>My progress</b><span>Strengths, typical mistakes and ${Object.keys(st.bdg || {}).length} of ${BADGES.length} trophies</span></span></button>`;
 }
 document.addEventListener("click", e => { const t = e.target && e.target.closest ? e.target : null; if (!t) return;
   const keepY = f => { const y = window.scrollY; f(); window.scrollTo(0, y); };
@@ -3067,13 +3134,13 @@ function myStats() {
   const SK = st.sk || {}, ok = k => (SK[k] || [0, 0])[0];
   let grown = 0; try { grown = growList().grown.length; } catch (e) {}
   return { okn: st.okn || 0, known: ALLW.filter(w => level(w) === 3).length, mc: st.mc || 0, days: st.days || 0, sk: ok, gram: SKILLS.filter(s => s[2] === "gram").reduce((n, s) => n + ok(s[0]), 0),
-    areas: SKILLS.filter(s => ok(s[0]) >= 10).length, grown, best: st.best || 0, at: st.at || 0, hwn: st.hwn || 0, kgn: st.kgn || 0, gdn: st.gdn || 0, gdk: st.gdk || 0, pet: st.pet ? petStage(st.pet, st.okn) : -1, own: Object.keys(st.own || {}).length };
+    areas: SKILLS.filter(s => ok(s[0]) >= 10).length, grown, best: st.best || 0, at: st.at || 0, hwn: st.hwn || 0, kgn: st.kgn || 0, gdn: st.gdn || 0, gdk: st.gdk || 0, pet: st.pet ? petStage(st.pet, st.okn) : -1, own: Object.keys(st.own || {}).length, tmn: st.tmn || 0 };
 }
 let bdgT = 0;
 function checkBadges() {
   if (Date.now() - bdgT < 1500) return; bdgT = Date.now();
   try {
-    const s = myStats(); st.bdg = st.bdg || {}; const fresh = BADGES.filter(b => !st.bdg[b[0]] && b[3](s));
+    const s = myStats(); try { tagCheck(s); } catch (e) {} st.bdg = st.bdg || {}; const fresh = BADGES.filter(b => !st.bdg[b[0]] && b[3](s));
     if (!fresh.length) return;
     fresh.forEach(b => { st.bdg[b[0]] = Date.now(); });
     confetti(); toast(fresh.length === 1 ? `${badgeSVG(fresh[0][4], true)}<span><b>New trophy: ${fresh[0][1]}</b><span>${fresh[0][2]}</span></span>` : `${badgeSVG(fresh[fresh.length - 1][4], true)}<span><b>${fresh.length} new trophies!</b><span>Look at them in “My progress”.</span></span>`);
@@ -3126,7 +3193,7 @@ function progressHtml(D, mine) {
 function meScreen() {
   if (ltBlock("me")) return;
   mode = "me"; stopSpeed(); stopAuto(); offRank(); checkBadges();
-  shell("My progress", progressHtml({ sk: st.sk, et: st.et, w: topWrong(10), act: st.act, at: st.at, bdg: st.bdg }, true) + `<p class="note">Only you and your teacher can see your strengths, mistakes and active time. Other students see your trophies.</p>`);
+  shell("My progress", tagSec() + progressHtml({ sk: st.sk, et: st.et, w: topWrong(10), act: st.act, at: st.at, bdg: st.bdg }, true) + `<p class="note">Only you and your teacher can see your strengths and mistakes. Your learning time and your right answers are in the class statistics. Other students also see your trophies.</p>`);
   window.scrollTo(0, 0);
 }
 
@@ -3289,7 +3356,7 @@ function godIntro() {
   shell("God mode", `<div class="godhead">${GODI}<div><b>${GOD_N} of the hardest tasks in a row</b><span>One mistake and you are back at zero.</span></div></div>
     <p class="note" id="gHold">${godHoldTxt()}</p>
     <ul class="godrules"><li>Sentences with a gap: find the word from the context. You only get the first letter and the number of letters.</li><li>Also definitions of long words, irregular verbs and all five tenses.</li>
-      <li>${GOD_XP} XP for every right answer, ${GOD_BONUS} XP extra for all ${GOD_N}.</li><li>The God symbol goes to the student who gets furthest. If several finish, the fastest one keeps it. Everything starts again every day at 13:00.</li></ul>
+      ${godRule()}<li>${GOD_XP} XP for every right answer, ${GOD_BONUS} XP extra for all ${GOD_N}.</li><li>The God symbol goes to the student who gets furthest. If several finish, the fastest one keeps it. Everything starts again every day at 13:00.</li></ul>
     ${m ? `<p class="note">Your best run since the last reset: ${m.n} in a row${m.n >= GOD_N ? " in " + mmss(m.ms) : ""}.</p>` : ""}
     <div class="row"><button class="btn go" type="button" id="go">Start God mode</button></div>`);
   $("go").addEventListener("click", godStart); window.scrollTo(0, 0);
@@ -3301,18 +3368,18 @@ function godNext() {
     <p class="usent godq">${q.html}</p>${q.hint ? `<p class="godhint">${esc(q.hint)}</p>` : ""}
     <form class="row" id="f"><input class="inp" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Type here"><button class="btn go" type="submit">Check</button></form>
     <div id="fb"></div><div class="row" id="nx"></div>`);
-  $("f").addEventListener("submit", e => { e.preventDefault(); const v = $("inp").value; if (!norm(v) && !un(v)) return; if ($("inp").disabled) return;
+  $("f").addEventListener("submit", e => { e.preventDefault(); const v = $("inp").value; if (!norm(v) && !un(v)) return; if ($("inp").disabled) return; clearTimeout(gd.tm);
     const ok = !!q.check(v); if (q.en) trackWord(q.en, ok);
     if (ok) { combo++; addXP(GOD_XP); learnTick(q.skill, true); gd.n++; st.done++; save(); drawTop(); if (gd.n >= GOD_N) return godEnd(true); godNext(); }
     else { $("inp").disabled = true; $("inp").classList.add("shake"); combo = 0; learnTick(q.skill, false); save(); godEnd(false, q, v); } });
-  setTimeout(() => $("inp") && $("inp").focus(), 40);
+  setTimeout(() => $("inp") && $("inp").focus(), 40); godGuard(q);
 }
-function godEnd(won, q, v) {
+function godEnd(won, q, v, why) { if (gd) clearTimeout(gd.tm);
   const n = gd.n, ms = Date.now() - gd.t0; fbAt = Date.now();
   if (won) { addXP(GOD_BONUS); st.gdn = (st.gdn || 0) + 1; save(); drawTop(); confetti(); bdgT = 0; checkBadges(); }
   godSave(n, ms);
   const res = won ? `<div class="fb ok pop">${svg("ok")}<div><b>God mode done!</b> All ${GOD_N} tasks in ${mmss(ms)}. <span class="xp">+${GOD_BONUS} XP extra</span></div></div>`
-    : `<div class="fb no pop">${svg("no")}<div><b>Back to zero.</b> You had ${n} in a row.<div class="usol">Solution: <b>${esc(q.sol)}</b></div><div class="note">Your answer: ${esc(v)}</div></div></div>`;
+    : `<div class="fb no pop">${svg("no")}<div><b>${why === "time" ? "Time is up. " : why === "away" ? "You left the app. " : ""}Back to zero.</b> You had ${n} in a row.<div class="usol">Solution: <b>${esc(q.sol)}</b></div>${v ? `<div class="note">Your answer: ${esc(v)}</div>` : ""}</div></div>`;
   if (won) shell("God mode", `<div class="godhead">${GODI}<div><b>${GOD_N} in a row</b><span>${mmss(ms)}</span></div></div>${res}<p class="note" id="gHold">${godHoldTxt()}</p><div class="row" id="nx"></div>`); else $("fb").innerHTML = res;
   $("nx").innerHTML = `<button class="btn go" type="button" id="go">Try again</button><button class="btn" type="button" id="gBack">Back</button>`;
   $("go").addEventListener("click", godStart); $("gBack").addEventListener("click", home); gd.over = true;
@@ -3450,12 +3517,13 @@ function petScreen() {
   const p = st.pet, s = petStage(p, st.okn), g = petGrown(p, st.okn), nx = PET_ST[s + 1];
   const row = (title, list, key) => `<div class="sec">${title}</div><div class="petopts">${list.map(([id, nm, need, sid]) => { const pic = petSVG(Object.assign({}, p, { hat: "none", sc: "none", ex: "none", [key]: id }), 4, "mini");
     if (sid && !owns(sid)) { const it = SHOP.find(x => x.id === sid); return it && shopLive(it) ? `<button type="button" class="avopt lock shop" data-shop="${sid}" title="${esc(nm)}">${pic}<small>${it.p} XP</small></button>` : ""; }
+    if (need > s && !ownE("u_p" + key + id)) return `<button type="button" class="avopt lock early" data-early="u_p${key}${id}" data-ep="${PETEP[need]}" data-ek="pet" data-pk="${key}" data-ev="${id}" title="${esc(nm)}">${pic}<small class="pr">${PETEP[need]} XP now</small></button>`; need = 0;
     return `<button type="button" class="avopt${p[key] === id ? " on" : ""}${need > s ? " lock" : ""}" data-pkey="${key}" data-pv="${id}" ${need > s ? "disabled" : ""} title="${esc(nm)}${need > s ? " · from " + PET_ST[need][1] : ""}">${pic}<small>${need > s ? "from " + PET_ST[need][1] : esc(nm)}</small></button>`; }).join("")}</div>`;
   shell("Your pet", `<div class="petstage">${petSVG(p, s, "big")}</div><p class="pname">${esc(PET_NM[p.n] || "")} <small>${PET_ST[s][1]} ${PETS[p.k][0].toLowerCase()}</small></p>
     <p class="note center">${nx ? `${g} right answers so far. ${nx[0] - g} more and it is a ${nx[1].toLowerCase()}.` : `${g} right answers. Your pet is fully grown.`}</p>
     <div class="row" style="justify-content:center"><label class="note">Name <select id="petN" class="btn small">${PET_NM.map((n, i) => `<option value="${i}" ${i === p.n ? "selected" : ""}>${n}</option>`).join("")}</select></label>
       <label class="note">Animal <select id="petK" class="btn small">${Object.entries(PETS).filter(([k]) => petOwned(k) || k === p.k).map(([k, P]) => `<option value="${k}" ${k === p.k ? "selected" : ""}>${P[0]}</option>`).join("")}</select></label></div>
-    ${row("Hats", PET_HAT, "hat")}${row("Scarves", PET_SC, "sc")}${row("Extras", PET_EX, "ex")}<div class="row"><button class="btn go" type="button" id="petDone">Done</button></div>`);
+    ${row("Hats", PET_HAT, "hat")}${row("Scarves", PET_SC, "sc")}${row("Extras", PET_EX, "ex")}${snackRow()}<div class="row"><button class="btn go" type="button" id="petDone">Done</button></div>`);
   const keep = () => { save(); const y = window.scrollY; petScreen(); window.scrollTo(0, y); };
   document.querySelectorAll("[data-pkey]").forEach(b => b.addEventListener("click", () => { p[b.dataset.pkey] = b.dataset.pv; keep(); }));
   $("petN").addEventListener("change", e => { p.n = +e.target.value; keep(); }); $("petK").addEventListener("change", e => { p.k = e.target.value; keep(); });
@@ -3526,7 +3594,7 @@ function treeSVG(h, x, y, s = 1) {
   return o.join("");
 }
 function homeSVG(hh, lv, av, pet, petStg) {
-  const h = homeOf(hh), has = lv >= HOME_LV, sn = !!h.sn, o = [];
+  const h = homeOf(hh), has = lv >= HOME_LV || !!h.key, sn = !!h.sn, o = [];
   const sky = { forest: ["#101A33", "#3B4F7A"], country: ["#1A2B55", "#6F8FC4"], city: ["#1B1633", "#5B4A7A"] }[h.pl] || ["#101A33", "#3B4F7A"];
   o.push(`<defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><radialGradient id="hglow"><stop offset="0" stop-color="#FFB347" stop-opacity=".55"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient></defs>`);
   o.push(`<rect width="320" height="210" fill="url(#hsky)"/><circle cx="270" cy="30" r="13" fill="#FFF3C4"/><circle cx="276" cy="26" r="12" fill="${sky[0]}" opacity=".85"/>`);
@@ -3579,19 +3647,19 @@ function homeSVG(hh, lv, av, pet, petStg) {
 }
 function homeCard() {
   if (calmOn()) return "";
-  const lv = avLevel(), has = lv >= HOME_LV;
+  const lv = avLevel(), has = lv >= HOME_LV || !!(st.home && st.home.key);
   return `<button class="homecard" type="button" data-go="home">${homeSVG(st.home, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0)}<span class="txt"><b>${has ? "My home" : "My camp"}</b><span>${has ? "Decorate your house, your tree and your garage" : `Decorate your tree. Your own house comes at level ${LEVELS[HOME_LV]}.`}</span></span></button>`;
 }
 function homeScreen() {
   if (ltBlock("home2")) return;
   mode = "home2"; stopSpeed(); stopAuto(); offRank();
-  const h = homeOf(st.home), lv = avLevel(), has = lv >= HOME_LV;
+  const h = homeOf(st.home), lv = avLevel(), has = lv >= HOME_LV || !!h.key;
   const b = (k, v, label, cls = "") => `<button type="button" class="avopt txt${cls}${h[k] === v ? " on" : ""}" data-hk="${k}" data-hv="${v}">${esc(label)}</button>`;
   const swh = (k, arr) => arr.map((c, i) => `<button type="button" class="avopt${h[k] === i ? " on" : ""}" data-hk="${k}" data-hv="${i}" aria-label="Colour ${i + 1}"><span class="sw" style="background:${c}"></span></button>`).join("");
   const onoff = (k, label) => `<button type="button" class="avopt txt${h[k] ? " on" : ""}" data-hk="${k}" data-hv="${h[k] ? 0 : 1}">${esc(label)}: ${h[k] ? "on" : "off"}</button>`;
   const cars = SHOP.filter(it => it.k === "car");
   shell(has ? "My home" : "My camp", `<div class="homestage">${homeSVG(h, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0)}</div>
-    ${has ? "" : `<p class="note">Your own house with a garage comes at level ${LEVELS[HOME_LV]} (${LVXP[HOME_LV]} XP). Until then you live in a tent. Your tree is ready now.</p>`}
+    ${has ? "" : `<p class="note">Your own house with a garage comes at level ${LEVELS[HOME_LV]} (${LVXP[HOME_LV]} XP). Until then you live in a tent. Your tree is ready now.</p><div class="row"><button class="btn small" type="button" data-shop="u_house">Move in now: house key in the XP shop</button></div>`}
     <div class="avsec">Where do you live?</div><div class="avrow">${PLACES.map(([k, n]) => b("pl", k, n)).join("")}${onoff("sn", "Snow")}</div>
     ${has ? `<div class="avsec">House</div><div class="avrow">${HSTYLES.map((n, i) => b("hs", i, n)).join("")}</div>
     <div class="avsec">Walls</div><div class="avrow">${swh("wc", WALLC)}</div><div class="avsec">Roof</div><div class="avrow">${swh("rc", ROOFC)}</div><div class="avsec">Door</div><div class="avrow">${swh("dc", DOORC)}</div>
@@ -3611,10 +3679,407 @@ SHOP.push(...CARS.map((c, i) => ({ id: "car" + i, k: "car", v: i, n: c[0], p: c[
 function hdrTree() { let t = $("htree"); if (!holOn() || calmOn()) { if (t) t.remove(); return; } if (!t) { t = document.createElement("span"); t.id = "htree"; t.setAttribute("aria-hidden", "true"); const bc = $("boostChip"); if (!bc) return; bc.before(t); }
   t.innerHTML = `<svg viewBox="-30 -92 60 100">${treeSVG(Object.assign(homeOf(st.home), { tg: 0, sn: 0 }), 0, 4, 1)}</svg>`; }
 try { holApply(); hdrTree(); } catch (e) {}
+// ---------- v39: more levels, hobby looks for every level, level rewards, early unlocks, crazy shop items ----------
+var HPRE = { 1: "Football", 2: "Dojo", 3: "Dance", 4: "Riding", 5: "Music", 6: "Gaming", 7: "Book", 8: "Art", 10: "Kitchen", 11: "Court", 12: "Pool", 13: "Road", 14: "Wildlife" };
+var HRANK = { 5: "talent", 6: "rising star", 7: "pro", 8: "expert", 9: "ace", 10: "legend", 11: "hero", 12: "champion", 13: "master", 14: "grandmaster", 15: "icon", 16: "star", 17: "superstar", 18: "wizard", 19: "titan",
+  20: "immortal", 21: "royal", 22: "galaxy star", 23: "cosmic star", 24: "eternal", 25: "phoenix", 26: "hall of famer", 27: "world star", 28: "universe star", 29: "living legend", 30: "celestial", 31: "infinity", 32: "unstoppable", 33: "absolute legend", 34: "beyond" };
+const ordEn = n => n + (n % 10 === 1 && n !== 11 ? "st" : n % 10 === 2 && n !== 12 ? "nd" : n % 10 === 3 && n !== 13 ? "rd" : "th");
+function hobbyRank(i, th) {
+  if (+th === 2 && i <= 13) return "Black belt, " + ordEn(i - 3) + " dan";
+  return (HPRE[th] || "") + " " + (HRANK[Math.min(i, 34)] || "legend");
+}
+// rewards that come with the level (no XP needed)
+var LVREW = [[5, "a gold trim"], [7, "a star on your outfit"], [10, "a cape"], [12, "a second star"], [14, "a gold edge on your cape"], [15, "a third star"], [16, "sparkles around you"], [18, "a golden glow"], [20, "a laurel wreath"], [22, "a galaxy glow"], [24, "a golden laurel wreath"], [25, "wings"], [29, "a halo"], [32, "a rainbow glow"]];
+function nextRewardTxt(lv) {
+  const r = LVREW.find(x => x[0] > lv), s = SHOP.filter(it => it.lv > lv && !owns(it.id)).sort((a, b) => a.lv - b.lv)[0];
+  const a = r ? `Next level reward: ${r[1]} at level ${r[0] + 1} (${LEVELS[r[0]]}).` : "You have all level rewards.";
+  return a + (s ? ` Free at level ${s.lv + 1}: ${s.n}.` : "");
+}
+function prestB(a, hi, col, hob, opt) {
+  if (hi < 5) return ""; const o = [], glow = a.pa !== 0;
+  if (glow && hi >= 18) { const c = hi >= 32 ? "url(#prR)" : hi >= 22 ? "#B49BFF" : "#F2C14E";
+    o.push(`${hi >= 32 ? `<defs><linearGradient id="prR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5484D"/><stop offset=".33" stop-color="#F2C14E"/><stop offset=".66" stop-color="#35D0A0"/><stop offset="1" stop-color="#7D5BC4"/></linearGradient></defs>` : ""}<ellipse class="glo" cx="60" cy="${opt.full ? 116 : 94}" rx="52" ry="${opt.full ? 104 : 64}" fill="${c}" opacity=".26"/>`); }
+  if (glow && hi >= 25) { const w = `<path d="M44 112 C30 94 12 90 5 98 C10 104 12 108 9 115 C16 115 18 119 15 125 C22 125 26 129 25 136 C32 132 38 128 44 124 Z" fill="#FFFFFF" stroke="#E2D5A8" stroke-width="1.2"/><path d="M40 112 C30 104 20 102 12 104 M38 118 C30 114 22 114 16 118 M38 124 C32 122 28 124 24 128" fill="none" stroke="#E2D5A8" stroke-width=".9"/>`;
+    o.push(`<g opacity=".95">${w}<g transform="matrix(-1 0 0 1 120 0)">${w}</g></g>`); }
+  if (hob && a.pc !== 0 && a.ow !== 1 && hi >= 10) o.push(`<path d="M36 104 C21 121 17 141 19 150 L101 150 C103 141 99 121 84 104 Z" fill="${shade(col, -0.32)}" ${hi >= 14 ? `stroke="#F2C14E" stroke-width="2.4"` : ""}/>`);
+  return o.join("");
+}
+function prestF(a, hi) {
+  if (hi < 5) return ""; const o = [];
+  if (a.ow !== 1) o.push(`<path d="M51 100 L60 110 L69 100" fill="none" stroke="#F2C14E" stroke-width="1.8"/>`);
+  const star = x => `<path d="M${x} 107 l1.5 3.2 3.5 .4 -2.6 2.4 .7 3.5 -3.1 -1.8 -3.1 1.8 .7 -3.5 -2.6 -2.4 3.5 -.4 z" fill="#F2C14E" stroke="#B88A12" stroke-width=".6"/>`;
+  if (hi >= 7) o.push(star(78)); if (hi >= 12) o.push(star(71)); if (hi >= 15) o.push(star(85));
+  if (a.pa !== 0 && hi >= 16) o.push(`<g class="blk">${sparkle(20, 96, 4, "#F2C14E")}${sparkle(104, 120, 3.4, "#FFFFFF")}</g><g class="blk2">${sparkle(16, 132, 3, "#FFF3C4")}${sparkle(100, 92, 3.6, "#F2C14E")}</g>`);
+  return o.join("");
+}
+function prestH(a, hi) {
+  const o = [];
+  if (hi >= 20) { const c = hi >= 24 ? "#E2B33C" : "#5E9E45", L = [];
+    for (let d = 195; d <= 255; d += 12) L.push(d); for (let d = 285; d <= 345; d += 12) L.push(d);
+    o.push(L.map(d => { const r = d * Math.PI / 180, x = (60 + 32 * Math.cos(r)).toFixed(1), y = (50 + 32 * Math.sin(r)).toFixed(1); return `<ellipse cx="${x}" cy="${y}" rx="4.6" ry="2.1" fill="${c}" stroke="${shade(c, -0.3)}" stroke-width=".5" transform="rotate(${d + 90 + (d < 270 ? -25 : 25)} ${x} ${y})"/>`; }).join("")); }
+  if (hi >= 29 && a.pa !== 0) o.push(`<g class="glo"><ellipse cx="60" cy="10" rx="20" ry="4.5" fill="none" stroke="#F2C14E" stroke-width="3"/><ellipse cx="60" cy="10" rx="20" ry="4.5" fill="none" stroke="#FFF3C4" stroke-width="1"/></g>`);
+  return o.join("");
+}
+function hobbyLook(a, lv, opt) {
+  if (a.ow === 1) return "";
+  const T = TRK[a.th], out = [], big = p => avatarSVG(Object.assign({}, a, p), lv, { noBg: true, cls: "cl", vb: "14 40 92 112" });
+  if (T) {
+    out.push(`<div class="avsec">Your ${esc(BIO_H[a.th])} outfit</div><div class="avrow">${opt("hst", -1, big({ hst: -1 }) + "<small>Newest</small>", "Newest", " cl2")}${T.n.map((n, i) => i <= Math.min(lv, 4) ? opt("hst", i, big({ hst: i }) + `<small>${esc(n)}</small>`, n, " cl2") : "").join("")}</div>`);
+    out.push(`<div class="avsec">Kit colour</div><div class="avrow">${opt("kc", -1, "Standard", "Standard colour", " txt")}${TOPC.map((c, i) => opt("kc", i, `<span class="sw" style="background:${c}"></span>`, "Kit colour " + (i + 1))).join("")}</div>`);
+  }
+  const ex = [];
+  if (lv >= 10 && T) ex.push(opt("pc", a.pc === 0 ? 1 : 0, `Cape: ${a.pc === 0 ? "off" : "on"}`, "Cape", " txt"));
+  if (lv >= 16) ex.push(opt("pa", a.pa === 0 ? 1 : 0, `Glow${lv >= 25 ? " and wings" : ""}: ${a.pa === 0 ? "off" : "on"}`, "Glow", " txt"));
+  if (ex.length) out.push(`<div class="avsec">Level rewards</div><div class="avrow">${ex.join("")}</div>`);
+  out.push(`<p class="note">${nextRewardTxt(lv)}</p>`);
+  return out.join("");
+}
+
+// ---------- crazy items: hats, glasses, gadgets, shoes (some of them blink) ----------
+AV.hat.push("Propeller cap", "Unicorn horn", "Blinking crown", "Light-up antlers");     // 4 to 7
+AV.glasses.push("LED party glasses", "Star glasses");                                   // 3 and 4
+GADGETS.push(["Disco ball", 0, "g_disco"], ["Light stick", 0, "g_light"], ["Rubber chicken", 0, "g_chick"], ["Magic wand", 0, "g_wand"]);   // 7 to 10
+SHOES.push(["Football boots", 0, "s_boots"], ["Glitter shoes", 0, "s_glit"]);           // 10 and 11
+function xtraHead(a, C) {
+  const o = [];
+  if (a.hat === 4) o.push(capH(C) + `<rect x="58.6" y="4" width="2.8" height="10" fill="#2A2E33"/><g class="prop"><ellipse cx="60" cy="4" rx="16" ry="3" fill="#E5484D"/><ellipse cx="60" cy="4" rx="7" ry="3" fill="#3D7EC2"/></g><circle cx="60" cy="4" r="2" fill="#F2C14E"/>`);
+  if (a.hat === 5) o.push(`<path d="M30 40 C34 24 86 24 90 40" fill="none" stroke="#E07BA6" stroke-width="5" stroke-linecap="round"/><path d="M53 24 L60 -6 L67 24 Z" fill="#F7E08A" stroke="#C9A436" stroke-width="1"/><path d="M55 17 L65 14 M56.5 10 L63.5 8 M58 3 L62 2" stroke="#C9A436" stroke-width="1.4"/><circle cx="40" cy="27" r="3.4" fill="#B49BFF"/><circle cx="80" cy="27" r="3.4" fill="#8FD3F4"/>`);
+  if (a.hat === 6) o.push(`<path d="M36 30 L38 8 L49 19 L60 4 L71 19 L82 8 L84 30 Z" fill="#F2C14E" stroke="#B88A12" stroke-width="1.6" stroke-linejoin="round"/><rect x="36" y="26" width="48" height="6" rx="3" fill="#B88A12"/><circle class="blk" cx="60" cy="16" r="3" fill="#E5484D"/><circle class="blk2" cx="47" cy="22" r="2.4" fill="#39E6FF"/><circle class="blk2" cx="73" cy="22" r="2.4" fill="#4FE08A"/><circle class="blk" cx="38" cy="9" r="2" fill="#FF5FA2"/><circle class="blk" cx="82" cy="9" r="2" fill="#B49BFF"/>`);
+  if (a.hat === 7) o.push(`<path d="M42 26 C38 14 30 10 26 2 M38 18 C32 16 28 18 24 14 M78 26 C82 14 90 10 94 2 M82 18 C88 16 92 18 96 14" fill="none" stroke="#8A5A3B" stroke-width="4" stroke-linecap="round"/>${[[26, 2, "blk"], [24, 14, "blk2"], [33, 12, "blk"], [94, 2, "blk2"], [96, 14, "blk"], [87, 12, "blk2"]].map(([x, y, c], i) => `<circle class="${c}" cx="${x}" cy="${y}" r="2.6" fill="${["#E5484D", "#F2C14E", "#4FE08A", "#39E6FF"][i % 4]}"/>`).join("")}`);
+  if (a.gl === 3) o.push(`<rect x="37" y="48" width="21" height="15" rx="4" fill="#1F1E1D"/><rect x="62" y="48" width="21" height="15" rx="4" fill="#1F1E1D"/><path d="M58 54 L62 54 M37 53 L31 51 M83 53 L89 51" stroke="#1F1E1D" stroke-width="2.4"/>${[[41, 51], [47, 51], [53, 51], [41, 57], [47, 57], [53, 57]].map(([x, y], i) => `<rect class="${i % 2 ? "blk" : "blk2"}" x="${x - 1.8}" y="${y - 1.8}" width="3.6" height="3.6" rx="1" fill="${["#39E6FF", "#FF5FA2", "#F2C14E"][i % 3]}"/><rect class="${i % 2 ? "blk2" : "blk"}" x="${x + 23.2}" y="${y - 1.8}" width="3.6" height="3.6" rx="1" fill="${["#4FE08A", "#B49BFF", "#E5484D"][i % 3]}"/>`).join("")}`);
+  if (a.gl === 4) { const st = (x, y) => `<path d="M${x} ${y - 10} l2.9 6 6.6 .8 -4.9 4.6 1.3 6.5 -5.9 -3.3 -5.9 3.3 1.3 -6.5 -4.9 -4.6 6.6 -.8 z" fill="#FF5FA2" fill-opacity=".55" stroke="#E5484D" stroke-width="2"/>`; o.push(st(49, 56) + st(71, 56) + `<path d="M57 55 L63 55" stroke="#E5484D" stroke-width="2"/>`); }
+  return o.join("");
+}
+function gadgetX(a, S) {
+  const g = a.gd | 0;
+  if (g === 7) return `<path d="M82 104 L82 118" stroke="#9AA3AD" stroke-width="1.2"/><circle cx="82" cy="128" r="11" fill="#B9C2CC" stroke="#7C858D" stroke-width="1"/>${[[78, 122], [86, 122], [76, 130], [84, 130], [80, 136], [88, 128]].map(([x, y], i) => `<rect class="${i % 2 ? "blk" : "blk2"}" x="${x - 2}" y="${y - 2}" width="4" height="4" fill="${["#FFFFFF", "#39E6FF", "#FF5FA2", "#F2C14E"][i % 4]}"/>`).join("")}<path d="M71 128 h22 M82 117 v22" stroke="#7C858D" stroke-width=".6"/><circle cx="82" cy="146" r="5.5" fill="${S}"/>`;
+  if (g === 8) return `<path d="M80 148 L98 100" stroke="#39E6FF" stroke-width="9" stroke-linecap="round" opacity=".35" class="glo"/><path d="M80 148 L98 100" stroke="#B8F6FF" stroke-width="4" stroke-linecap="round" class="glo"/><rect x="76" y="140" width="7" height="12" rx="2" fill="#2A2E33" transform="rotate(20 79 146)"/><circle cx="80" cy="146" r="5.5" fill="${S}"/>`;
+  if (g === 9) return `<path d="M72 132 C70 122 78 116 86 120 C90 112 98 112 100 118 C102 124 96 126 94 124 C96 132 92 142 82 142 C76 142 72 138 72 132 Z" fill="#F7D33A" stroke="#C9A436" stroke-width="1"/><path d="M100 118 l6 2 -6 2 z" fill="#F2A33A"/><circle cx="96" cy="117" r="1.3" fill="#1F1E1D"/><path d="M95 112 l1 -4 2 3 1 -4 1 5" fill="#E5484D"/><circle cx="80" cy="146" r="5.5" fill="${S}"/>`;
+  if (g === 10) return `<path d="M80 148 L94 110" stroke="#4A2F1E" stroke-width="3" stroke-linecap="round"/><g class="blk">${sparkle(96, 104, 8, "#F2C14E")}</g><g class="blk2">${sparkle(104, 96, 3, "#FFFFFF")}${sparkle(88, 98, 2.4, "#FFF3C4")}</g><circle cx="80" cy="146" r="5.5" fill="${S}"/>`;
+  return "";
+}
+function shoesX(a, L, R, soles) {
+  const sh = a.sh | 0, K = SHC[a.shc] || SHC[0];
+  if (sh === 10) return `<path d="${L} ${R}" fill="${a.shc ? K : "#1F1E1D"}"/>${soles("#2A2E33")}<path d="M40 206 L54 204 M66 204 L80 206" stroke="#F2C14E" stroke-width="2"/>${[34, 41, 49, 56, 64, 71, 79, 86].map(x => `<rect x="${x - 1.3}" y="217.5" width="2.6" height="3" rx=".8" fill="#9AA3AD"/>`).join("")}`;
+  if (sh === 11) return `<path d="${L} ${R}" fill="${a.shc ? K : "#E07BA6"}"/>${soles("#F7F7F5")}${[[38, 208], [46, 206], [52, 210], [68, 210], [74, 206], [82, 208]].map(([x, y], i) => `<circle class="${i % 2 ? "blk" : "blk2"}" cx="${x}" cy="${y}" r="1.4" fill="#FFFFFF"/>`).join("")}`;
+  return "";
+}
+// shop lock for rows without their own lock (hats, glasses)
+function xOpt(opt, k, i, inner, n) {
+  const it = SHOP.find(x => (x.ak || x.k) === k && x.v === i);
+  if (it && !owns(it.id)) return shopLive(it) ? `<button type="button" class="avopt lock shop" data-shop="${it.id}" title="${esc(it.n)} · ${it.p} XP">${inner}</button>` : "";
+  return opt(k, i, inner, n);
+}
+
+// ---------- name colours, backgrounds, house key, more and cheaper shop items ----------
+var NCS = [null, "Coral", "Ocean", "Forest", "Violet", "Gold", "Fire", "Rainbow", "Frost"];
+const nmH = (name, nc) => NCS[nc | 0] ? `<span class="ncx nc${nc | 0}">${esc(name)}</span>` : esc(name);
+var BGX = {
+  10: s => `<defs><linearGradient id="bgx10" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB37A"/><stop offset=".55" stop-color="#E5484D"/><stop offset="1" stop-color="#7D5BC4"/></linearGradient></defs>${s}<circle cx="60" cy="112" r="20" fill="#FFE08A" opacity=".7"/>`,
+  11: s => `<defs><linearGradient id="bgx11" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD3F4"/><stop offset="1" stop-color="#2F6FD0"/></linearGradient></defs>${s}<path d="M8 110 q13 -8 26 0 t26 0 t26 0 t26 0 M8 124 q13 -8 26 0 t26 0 t26 0 t26 0" fill="none" stroke="#FFFFFF" stroke-width="2.4" opacity=".5"/>`,
+  12: s => `<defs><linearGradient id="bgx12" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4FBEF"/><stop offset="1" stop-color="#7FD6B0"/></linearGradient></defs>${s}`,
+  13: s => `<defs><linearGradient id="bgx13" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD1E8"/><stop offset="1" stop-color="#B9D7FF"/></linearGradient></defs>${s}${STARS.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="2" fill="${["#FF5FA2", "#FFFFFF", "#7FB8FF"][i % 3]}"/>`).join("")}`,
+  14: s => `<defs><linearGradient id="bgx14" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1430"/><stop offset="1" stop-color="#16294D"/></linearGradient></defs>${s}<path class="glo" d="M6 60 C30 30 50 70 70 40 C86 20 100 44 114 30 L114 52 C100 64 86 44 70 62 C50 86 30 50 6 80 Z" fill="#35D0A0" opacity=".45"/><path class="glo" d="M6 40 C34 20 60 50 84 26 C96 16 106 24 114 20 L114 32 C104 36 96 30 84 40 C60 62 34 34 6 54 Z" fill="#B49BFF" opacity=".4"/>${STARS.map(([x, y]) => `<circle cx="${x}" cy="${y + 40}" r="1" fill="#FFFFFF"/>`).join("")}`,
+  15: s => `<defs><linearGradient id="bgx15" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D99A5B"/><stop offset="1" stop-color="#A9683A"/></linearGradient></defs>${s}<path d="M8 30 q8 6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>${STARS.map(([x, y], i) => `<circle cx="${x}" cy="${y + 14}" r="2.2" fill="${["#FFFFFF", "#E5484D", "#4F8A3A"][i % 3]}"/>`).join("")}`
+};
+AV.bg.push("url(#bgx10)", "url(#bgx11)", "url(#bgx12)", "url(#bgx13)", "url(#bgx14)", "url(#bgx15)");
+BGCSS.push("linear-gradient(#FFB37A,#E5484D,#7D5BC4)", "linear-gradient(#8FD3F4,#2F6FD0)", "linear-gradient(135deg,#E4FBEF,#7FD6B0)", "linear-gradient(135deg,#FFD1E8,#B9D7FF)", "linear-gradient(#0B1430,#35D0A0 60%,#B49BFF)", "linear-gradient(#D99A5B,#A9683A)");
+const avPic = (p, vb, full) => () => avatarSVG(Object.assign({}, avOf(st.av), p), avLevel(), { noBg: true, cls: "cl", vb, full });
+const headPic = p => () => avatarSVG(Object.assign({}, avOf(st.av), { hat: 0, gl: 0 }, p), avLevel(), { head: true, noBg: true, cls: "cl" });
+SHOP.push(
+  { id: "n1", k: "nc", v: 1, n: "Coral name", p: 40 }, { id: "n2", k: "nc", v: 2, n: "Ocean name", p: 50 }, { id: "n3", k: "nc", v: 3, n: "Forest name", p: 60 }, { id: "n4", k: "nc", v: 4, n: "Violet name", p: 80 },
+  { id: "n8", k: "nc", v: 8, n: "Frost name", p: 100, until: HOL_END }, { id: "n5", k: "nc", v: 5, n: "Gold name", p: 250, lv: 14 }, { id: "n6", k: "nc", v: 6, n: "Fire name", p: 400, lv: 18 }, { id: "n7", k: "nc", v: 7, n: "Rainbow name (moves)", p: 700, lv: 24 },
+  { id: "b10", k: "bg", v: 10, n: "Sunset background", p: 120 }, { id: "b11", k: "bg", v: 11, n: "Ocean background", p: 120 }, { id: "b12", k: "bg", v: 12, n: "Mint background", p: 90 }, { id: "b13", k: "bg", v: 13, n: "Candy background", p: 150 },
+  { id: "b14", k: "bg", v: 14, n: "Northern lights background (moves)", p: 600, lv: 20 }, { id: "b15", k: "bg", v: 15, n: "Gingerbread background", p: 150, until: HOL_END },
+  { id: "x_prop", k: "av", ak: "hat", v: 4, n: "Propeller cap (spins)", p: 200, pic: headPic({ hat: 4 }) }, { id: "x_horn", k: "av", ak: "hat", v: 5, n: "Unicorn horn", p: 180, pic: headPic({ hat: 5 }) },
+  { id: "x_crown", k: "av", ak: "hat", v: 6, n: "Blinking crown", p: 500, lv: 17, pic: headPic({ hat: 6 }) }, { id: "x_ant", k: "av", ak: "hat", v: 7, n: "Light-up antlers (blink)", p: 150, until: HOL_END, pic: headPic({ hat: 7 }) },
+  { id: "x_led", k: "av", ak: "gl", v: 3, n: "LED party glasses (blink)", p: 250, pic: headPic({ gl: 3 }) }, { id: "x_star", k: "av", ak: "gl", v: 4, n: "Star glasses", p: 120, pic: headPic({ gl: 4 }) },
+  { id: "g_disco", k: "gd", v: 7, n: "Disco ball (blinks)", p: 350 }, { id: "g_light", k: "gd", v: 8, n: "Light stick (glows)", p: 300, lv: 13 }, { id: "g_chick", k: "gd", v: 9, n: "Rubber chicken", p: 120 }, { id: "g_wand", k: "gd", v: 10, n: "Magic wand (sparkles)", p: 250 },
+  { id: "s_boots", k: "sh", v: 10, n: "Football boots (free for football fans)", p: 120, free: () => avOf(st.av).th === 1 }, { id: "s_glit", k: "sh", v: 11, n: "Glitter shoes (free for dancers)", p: 150, free: () => avOf(st.av).th === 3 },
+  { id: "u_house", k: "key", v: 1, n: "House key: your own house now", p: 250, hide: () => lvOf(st.xp) >= HOME_LV && !(st.own || {}).u_house, pic: () => `<svg viewBox="0 0 40 40" class="cl"><path d="M6 20 L20 8 L34 20 L34 34 L6 34 Z" fill="#F3E9D8" stroke="#7A3B2E" stroke-width="2"/><path d="M3 21 L20 6 L37 21" fill="none" stroke="#7A3B2E" stroke-width="3" stroke-linecap="round"/><rect x="16" y="23" width="8" height="11" fill="#7A3B2E"/><circle cx="29" cy="12" r="4" fill="none" stroke="#F2C14E" stroke-width="2"/><path d="M29 16 v8 M29 21 h3" stroke="#F2C14E" stroke-width="2"/></svg>` }
+);
+SHOP.forEach(it => { if (it.k === "nc") it.pic = () => `<span class="ncpic"><span class="ncx nc${it.v}">${esc(me ? me.name : "Your name")}</span></span>`; });
+// many shop items come free with higher levels
+var AUTO_LV = { p_flame: 9, c_royal: 10, g_game: 11, s_led: 12, h_wizard: 13, p_crown: 15, t_neon: 16, s_gold: 18, b_gal: 19, a_dragon: 20, t_gold: 22, a_unicorn: 26, car0: 8, car1: 12, car2: 15, car3: 17, car4: 21, car5: 25, car6: 30 };
+SHOP.forEach(it => { if (AUTO_LV[it.id] != null) it.lv = AUTO_LV[it.id]; });
+
+// ---------- early unlocks: clothes, frames, pet things before the level ----------
+const ownE = id => !!(st.own && st.own[id]);
+const earlyP = need => need <= 5 ? [0, 50, 100, 200, 300, 400][need] : need * 120;
+const frL = (F, i) => st.xp < F.xp && !(((avOf(st.av).fu | 0) >> i) & 1);
+const frE = (F, i) => frL(F, i) && i >= 1 && i <= 8;
+const frP = F => Math.max(30, Math.round(F.xp * 0.35 / 10) * 10);
+const PETEP = [0, 60, 120, 200, 300];
+function earlyBuy(b) {
+  const id = b.dataset.early, p = +b.dataset.ep, k = b.dataset.ek, v = b.dataset.ev;
+  if (!id || ownE(id)) return;
+  if (wallet() < p) { toast(`<b>Not enough XP yet</b><span>You need ${p} XP. You can spend ${wallet()} XP.</span>`); return; }
+  if (!b.classList.contains("ask")) { document.querySelectorAll("[data-early].ask").forEach(x => x.classList.remove("ask")); b.classList.add("ask"); const pr = b.querySelector(".pr"); if (pr) pr.textContent = "Tap again: " + p + " XP"; return; }
+  st.spent = (st.spent || 0) + p; st.own = Object.assign({}, st.own || {}, { [id]: Date.now() });
+  const y = window.scrollY;
+  if (k === "pet") { if (st.pet) st.pet[b.dataset.pk] = v; save(); petScreen(); }
+  else if (k === "fu") { const n = avOf(st.av); n.fu = (n.fu | 0) | (1 << +v); n.f = +v; st.av = n; save(); avScreen(); }
+  else { const n = avOf(st.av); n[k] = +v; if (k === "tp" || k === "br") n.ow = 1; if (k === "ph") n.gd = 5; st.av = n; save(); avScreen(); }
+  window.scrollTo(0, y); confetti(); toast(`<b>Unlocked!</b><span>${p} XP spent. Your ranking stays the same.</span>`); bdgT = 0; checkBadges();
+}
+function snackRow() {
+  if (!st.pet || petStage(st.pet, st.okn) >= 4) return "";
+  const d = dayStr(), n = st.snk && st.snk.d === d ? st.snk.n : 0;
+  return `<div class="row snack"><button class="btn small" type="button" data-snack="1" ${n >= 5 ? "disabled" : ""}>Give a pet snack · 40 XP</button><span class="note">+15 growth points · ${5 - n} left today</span></div>`;
+}
+function petSnack() {
+  if (!st.pet) return; const d = dayStr(); if (!st.snk || st.snk.d !== d) st.snk = { d, n: 0 };
+  if (st.snk.n >= 5) return; if (wallet() < 40) { toast(`<b>Not enough XP yet</b><span>A snack costs 40 XP.</span>`); return; }
+  st.snk.n++; st.spent = (st.spent || 0) + 40; st.pet.o = (st.pet.o || 0) - 15; save(); const y = window.scrollY; petScreen(); window.scrollTo(0, y);
+  toast(`<b>Yummy!</b><span>Your pet grows a little faster.</span>`);
+}
+
+// ---------- profile tags: unlock them, choose one for your profile ----------
+var TAGS = [
+  ["rookie", "Rookie", "always yours", s => true], ["solo", "Solo hero", "300 right answers", s => s.okn >= 300], ["team", "Team player", "win a team challenge", s => s.tmn >= 1],
+  ["dream", "Dream team", "win 10 team challenges", s => s.tmn >= 10], ["machine", "Machine", "1,000 right answers", s => s.okn >= 1000], ["wordm", "Word machine", "200 words learned", s => s.known >= 200],
+  ["speed", "Speed demon", "20 words in the speed round", s => s.best >= 20], ["gram", "Grammar nerd", "200 right grammar answers", s => s.gram >= 200], ["streak", "Never stops", "7 days in a row", s => s.days >= 7],
+  ["combo", "Perfectionist", "30 right answers in a row", s => s.mc >= 30], ["owl", "Night owl", "practise after 9 pm", s => !!st.owl], ["bird", "Early bird", "practise before 7 am", s => !!st.bird],
+  ["hw", "Homework hero", "3 homeworks finished", s => s.hwn >= 3], ["saver", "Saver", "2,000 XP in your wallet", s => wallet() >= 2000], ["spender", "Big spender", "spend 3,000 XP", s => (st.spent || 0) >= 3000],
+  ["royal", "Royal", "King of the hill once", s => s.kgn >= 1], ["god", "God-like", "finish God mode", s => s.gdn >= 1], ["pet", "Pet whisperer", "your pet is a grown-up", s => s.pet >= 3],
+  ["time", "Marathon", "5 active hours", s => s.at >= 18000], ["xpl", "XP legend", "10,000 XP", s => (st.xp || 0) >= 10000], ["elf", "Holiday elf", "50 right answers in the holidays (until 6 Jan)", s => (st.hxo || 0) >= 50]
+];
+const tagName = id => { const t = TAGS.find(x => x[0] === id); return t ? t[1] : ""; };
+const tagH = id => tagName(id) ? ` <small class="utag">${esc(tagName(id))}</small>` : "";
+function tagCheck(s) {
+  st.tgu = st.tgu || {}; const first = !Object.keys(st.tgu).length, fresh = TAGS.filter(t => !st.tgu[t[0]] && t[4] == null && (() => { try { return t[3](s); } catch (e) { return false; } })());
+  if (!fresh.length) return; fresh.forEach(t => { st.tgu[t[0]] = Date.now(); });
+  if (!first || fresh.length < 3) toast(fresh.length === 1 ? `<b>New tag: ${esc(fresh[0][1])}</b><span>Choose it for your profile in “My progress”.</span>` : `<b>${fresh.length} new tags</b><span>Choose one for your profile in “My progress”.</span>`);
+}
+function tagSec() {
+  const u = st.tgu || {}, ncs = SHOP.filter(it => it.k === "nc" && owns(it.id));
+  return `<div class="avsec">Your profile tag</div><p class="note">Everybody sees your tag next to your name. New tags come with what you do in the app.</p>
+    <div class="tagrow"><button type="button" class="utagb${!st.tag ? " on" : ""}" data-tag="">No tag</button>${TAGS.map(t => u[t[0]] ? `<button type="button" class="utagb${st.tag === t[0] ? " on" : ""}" data-tag="${t[0]}" title="${esc(t[2])}">${esc(t[1])}</button>` : `<span class="utagb lock">${esc(t[1])}<small>${esc(t[2])}</small></span>`).join("")}</div>
+    <div class="avsec">Name colour</div>${ncs.length ? `<div class="tagrow"><button type="button" class="utagb${!st.nc ? " on" : ""}" data-nc="0">Normal</button>${ncs.map(it => `<button type="button" class="utagb${st.nc === it.v ? " on" : ""}" data-nc="${it.v}"><span class="ncx nc${it.v}">${esc(NCS[it.v])}</span></button>`).join("")}</div>` : ""}
+    <p class="note">${ncs.length ? "" : "Name colours are in the XP shop, from 40 XP. "}<button class="btn small" type="button" data-go="shop">XP shop</button></p>`;
+}
+
+// ---------- learning statistics ----------
+const ljC = new Map();
+function lj(u) { const s = u && u.sJ || ""; if (!ljC.has(s)) { if (ljC.size > 300) ljC.clear(); ljC.set(s, parseJ(s)); } return ljC.get(s); }
+const dayMin = (u, i) => Math.round(((lj(u).act || {})[dayBack(i)] || 0) / 60);
+const wkMin = u => { let s = 0; for (let i = 0; i < 7; i++) s += ((lj(u).act || {})[dayBack(i)] || 0); return Math.round(s / 60); };
+const fmtMin = m => m >= 60 ? Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0") + " min" : m + " min";
+const accOf = u => { let a = 0, b = 0; Object.values(lj(u).sk || {}).forEach(r => { a += r[0] || 0; b += r[1] || 0; }); return a + b ? Math.round(a / (a + b) * 100) : 0; };
+TABS.push({ id: "time", name: "Learning time", val: u => wkMin(u), fmt: fmtMin, note: "Active learning time in the last 7 days. Only time with answers counts, not just having the app open." },
+  { id: "okn", name: "Right answers", val: u => lj(u).okn || 0, fmt: v => v + " right", note: "All right answers so far." });
+var STT = [["w", "Last 7 days", u => wkMin(u), fmtMin], ["d", "Today", u => dayMin(u, 0), fmtMin], ["a", "All time", u => Math.round((lj(u).at || 0) / 60), fmtMin], ["r", "Right answers", u => lj(u).okn || 0, v => v + " right"]];
+let stTab = "w", stData = null;
+function statsScreen() {
+  if (ltBlock("stats")) return; if (!me && !teacher) return joinScreen();
+  mode = "stats"; stopSpeed(); stopAuto(); offRank();
+  const T = teacher ? [...STT, ["q", "Accuracy", u => accOf(u), v => v + " %"]] : STT;
+  shell("Learning statistics", `<p class="note">Who has learned how much? Only active time counts: the time between two answers, at most 45 seconds each.</p>
+    <div class="tabs" role="tablist">${T.map(t => `<button type="button" class="tab${t[0] === stTab ? " on" : ""}" data-st="${t[0]}">${t[1]}</button>`).join("")}</div><ol class="rank stat" id="stList"><li class="note">Loading …</li></ol>`);
+  if (teacher) { $("back").replaceWith($("back").cloneNode(true)); $("back").addEventListener("click", teacherHome); }
+  document.querySelectorAll("[data-st]").forEach(b => b.addEventListener("click", () => { stTab = b.dataset.st; document.querySelectorAll("[data-st]").forEach(x => x.classList.toggle("on", x === b)); statsDraw(T); }));
+  const d = getDb(); if (!d) { $("stList").innerHTML = `<li class="note">No connection.</li>`; return; }
+  if (me) scheduleSync();
+  d.ref(ROOT + "/users").get().then(s => { stData = s.val() || {}; statsDraw(T); }).catch(() => { if ($("stList")) $("stList").innerHTML = `<li class="note">Not reachable right now.</li>`; });
+  window.scrollTo(0, 0);
+}
+function statsDraw(T) {
+  const list = $("stList"); if (!list || !stData) return;
+  const t = T.find(x => x[0] === stTab) || T[0];
+  const rows = Object.entries(stData).filter(([, u]) => u && u.name && (teacher || (!badName(u.name) && !u.calm))).map(([id, u]) => ({ id, u, v: t[2](u) })).sort((a, b) => b.v - a.v || a.u.name.localeCompare(b.u.name));
+  const max = Math.max(1, ...rows.map(r => r.v));
+  list.innerHTML = rows.map((r, i) => `<li class="${me && r.id === me.id ? "me" : ""}"><span class="pl">${i + 1}</span><span class="nm">${nmH(r.u.name, r.u.nc)}${teacher && stTab !== "q" ? ` <small>${accOf(r.u)} % right · ${lj(r.u).okn || 0} answers</small>` : ""}<span class="stbar"><i style="width:${Math.round(r.v / max * 100)}%"></i></span></span><span class="vl">${t[3](r.v)}</span></li>`).join("") || `<li class="note">No data yet.</li>`;
+}
+
+// ---------- who is online ----------
+var ONL = {}; let onlRef = null, onlOn = false;
+const ONL_MS = 180000;
+const isOn = id => { const u = ONL[id]; return !!(u && Date.now() - (u.t || 0) < ONL_MS); };
+function onlNow() { const n = Date.now(); return Object.entries(ONL).filter(([, u]) => u && u.n && n - (u.t || 0) < ONL_MS && !badName(u.n)).map(([id, u]) => Object.assign({ id }, u)); }
+function onlBeat() {
+  const d = getDb(), who = me; if (!d || !who || teacher) return;
+  const r = d.ref(ROOT + "/online/" + who.id);
+  if (calmOn() || document.hidden) { if (onlOn) { onlOn = false; r.remove().catch(() => {}); } return; }
+  if (!onlOn) { onlOn = true; try { r.onDisconnect().remove(); } catch (e) {} }
+  const T = myTeam(); r.set({ n: who.name, av: st.av || null, xp: st.xp || 0, tag: st.tag || null, nc: st.nc || null, t: Date.now(), tm: T ? T.id : null }).catch(() => {});
+}
+function watchOnline() {
+  const d = getDb(); if (!d || onlRef) return;
+  onlRef = d.ref(ROOT + "/online"); onlRef.on("value", s => { ONL = s.val() || {}; onlDraw(); }, () => {});
+  onlBeat(); setInterval(onlBeat, 60000); document.addEventListener("visibilitychange", onlBeat);
+}
+function onlDraw() {
+  if ($("onlCard")) $("onlCard").outerHTML = teamCard();
+  if (mode === "team") teamLive();
+  if (mode === "rank") drawRank();
+}
+
+// ---------- team challenges ----------
+var TEAMS = {}; let teamRef = null; const TEAMC = {};
+const TEAM_MS = 300000, TEAM_PER = 20, TEAM_BONUS = 150, TEAM_MAX = 4;
+function myTeam() {
+  if (!me) return null; let best = null;
+  Object.entries(TEAMS).forEach(([id, t]) => { if (!t || !t.m || !t.m[me.id] || t.m[me.id].j !== 1 || (st.tmx || {})[id] || Date.now() - (t.t || 0) > 3600000) return; if (!best || (t.t || 0) > best.t) best = Object.assign({ id }, t); });
+  return best;
+}
+function teamInvites() { if (!me) return []; const n = Date.now(); return Object.entries(TEAMS).filter(([, t]) => t && t.st === "inv" && t.m && t.m[me.id] && t.m[me.id].j === 0 && n - (t.t || 0) < 600000).map(([id, t]) => Object.assign({ id }, t)); }
+const teamSum = t => Object.values(t.m || {}).filter(x => x && x.j === 1).reduce((s, x) => s + (x.c || 0), 0);
+const teamRun = () => { const t = myTeam(); return t && t.st === "run" && Date.now() < (t.ends || 0) ? t : null; };
+const teamX = () => { try { return teamRun() && !calmOn() ? 1.2 : 1; } catch (e) { return 1; } };
+const keepN = (o, n) => { const k = Object.keys(o).sort((a, b) => o[a] - o[b]); k.slice(0, Math.max(0, k.length - n)).forEach(x => delete o[x]); };
+function watchTeams() { const d = getDb(); if (!d || teamRef) return; teamRef = d.ref(ROOT + "/teams"); teamRef.on("value", s => { TEAMS = s.val() || {}; teamSync(); }, () => {}); setInterval(teamSync, 1000); }
+function teamSync() {
+  if (!me) return; const d = getDb(), T = myTeam(), now = Date.now();
+  if (T && T.st === "won" && !(st.tmw || {})[T.id]) { st.tmw = Object.assign({}, st.tmw || {}, { [T.id]: now }); keepN(st.tmw, 30); st.tmn = (st.tmn || 0) + 1; if (!calmOn()) addXP(TEAM_BONUS); save(); drawTop(); confetti(); toast(`<b>Team challenge won!</b><span>+${TEAM_BONUS} XP for everybody in the team.</span>`); bdgT = 0; checkBadges(); }
+  if (T && T.st === "run" && d) { if (teamSum(T) >= (T.goal || 1)) d.ref(ROOT + "/teams/" + T.id).update({ st: "won", wt: now }).catch(() => {}); else if (now > (T.ends || 0) + 1500) d.ref(ROOT + "/teams/" + T.id + "/st").set("end").catch(() => {}); }
+  if (d && Math.random() < 0.02) Object.entries(TEAMS).forEach(([id, t]) => { if (!t || now - (t.t || 0) > 3 * 3600000) d.ref(ROOT + "/teams/" + id).remove().catch(() => {}); });
+  teamBarDraw(T); teamPopDraw();
+  if (mode === "team") teamLive();
+}
+function teamTick(ok) {
+  const T = teamRun(); if (!ok || !T || calmOn() || !me) return; const d = getDb(), m = T.m[me.id]; if (!m) return;
+  TEAMC[T.id] = Math.max(TEAMC[T.id] || 0, m.c || 0) + 1; m.c = TEAMC[T.id];
+  if (d) d.ref(ROOT + "/teams/" + T.id + "/m/" + me.id + "/c").set(TEAMC[T.id]).catch(() => {});
+  teamBarDraw(T);
+}
+function xTick(ok) {
+  if (ok) { const h = new Date().getHours(), n = Date.now(); if (h >= 21) st.owl = 1; if (h >= 4 && h < 7) st.bird = 1; if (n <= HOL_END && n >= new Date(2026, 11, 1).getTime()) st.hxo = (st.hxo || 0) + 1; }
+  teamTick(ok);
+}
+function teamLine(T) {
+  const sum = teamSum(T), j = Object.values(T.m || {}).filter(x => x && x.j === 1).length;
+  if (T.st === "run") return `Team challenge: ${sum} of ${T.goal} right`;
+  if (T.st === "inv") return `Your team: ${j} ready`;
+  return T.st === "won" ? "Team challenge won!" : "Team challenge over";
+}
+function teamCard() {
+  if (calmOn() || !me || teacher) return `<span id="onlCard"></span>`;
+  const on = onlNow().filter(u => u.id !== me.id), T = myTeam();
+  return `<button class="tile wide onlcard" type="button" id="onlCard" data-x="team"><span class="onlheads">${on.slice(0, 5).map(u => avMini(u.av, u.xp, u.n, u.id)).join("") || `<span class="ic" style="background:var(--lime)">${svg("live")}</span>`}</span><span class="txt"><b>${T ? teamLine(T) : "Team challenge"}</b><span>${on.length ? on.length + (on.length === 1 ? " classmate is" : " classmates are") + " online now. Invite them and practise together." : "Nobody else is online right now."}</span></span></button>`;
+}
+function teamScreen() {
+  if (ltBlock("team")) return; if (!me) return joinScreen();
+  mode = "team"; stopSpeed(); stopAuto(); offRank();
+  if (calmOn()) { shell("Team challenge", `<p class="note">Team challenges need points. Switch off “Just practise” at the bottom of the start page.</p>`); return; }
+  shell("Team challenge", `<div id="tmBox"></div>`); tmHtml = ""; onlBeat(); teamLive(); window.scrollTo(0, 0);
+}
+let tmHtml = "";
+function teamLive() { const box = $("tmBox"); if (!box) return; const h = teamHtml(); if (h !== tmHtml) { tmHtml = h; box.innerHTML = h; } teamBarDraw(myTeam()); }
+function teamHtml() {
+  const T = myTeam(), on = onlNow().filter(u => u.id !== me.id), inv = teamInvites();
+  let h = `<p class="note">Invite up to ${TEAM_MAX - 1} classmates who are online. Together you have 5 minutes. Every player needs about ${TEAM_PER} right answers, all answers count together. During the challenge all your XP count +20 %. If you make it, everybody gets ${TEAM_BONUS} XP extra.</p>`;
+  inv.forEach(t => { h += `<div class="tmcard inv"><b>${esc(t.hn || "Someone")} invites you to a team challenge.</b><div class="row"><button class="btn go small" type="button" data-tm="yes" data-id="${t.id}">Join</button><button class="btn small" type="button" data-tm="no" data-id="${t.id}">No, thanks</button></div></div>`; });
+  if (T) {
+    const mem = Object.entries(T.m || {}).filter(([, x]) => x), sum = teamSum(T), host = T.host === me.id, jn = mem.filter(([, x]) => x.j === 1).length;
+    const rows = mem.map(([id, x]) => `<li><span class="nm">${esc(x.n)}${id === me.id ? " <small>(you)</small>" : ""}</span><span class="vl">${T.st === "inv" ? (x.j ? "ready" : "invited …") : (x.c || 0) + " right"}</span></li>`).join("");
+    if (T.st === "inv") h += `<div class="tmcard"><b>Your team</b><ol class="rank">${rows}</ol>${host ? `<div class="row"><button class="btn go" type="button" data-tm="start" data-id="${T.id}" ${jn < 2 ? "disabled" : ""}>Start the challenge</button><button class="btn" type="button" data-tm="leave" data-id="${T.id}">Cancel</button></div><p class="note">${jn < 2 ? "Wait until at least one classmate has joined." : "Tap Start. Then everybody practises in the app."}</p>` : `<p class="note">Wait until ${esc(T.hn || "the team starter")} starts the challenge.</p><div class="row"><button class="btn" type="button" data-tm="leave" data-id="${T.id}">Leave the team</button></div>`}</div>`;
+    else if (T.st === "run") h += `<div class="tmcard run"><b>${sum} of ${T.goal} right answers</b><div class="xpbar"><i style="width:${Math.min(100, sum / T.goal * 100)}%"></i></div><p class="note"><span class="tmclock"></span> · +20 % XP on everything</p><ol class="rank">${rows}</ol><div class="row"><button class="btn go" type="button" data-x="home">Practise now</button></div><p class="note">Every task in the app counts: words, grammar, use of language, God mode.</p></div>`;
+    else h += `<div class="tmcard${T.st === "won" ? " won" : ""}"><b>${T.st === "won" ? `You made it: ${sum} of ${T.goal} right. +${TEAM_BONUS} XP for everybody.` : `Time is up: ${sum} of ${T.goal} right. Try again!`}</b><ol class="rank">${rows}</ol><div class="row"><button class="btn go" type="button" data-tm="close" data-id="${T.id}">New team</button></div></div>`;
+  }
+  const canInv = !T || (T.st === "inv" && T.host === me.id) || T.st === "won" || T.st === "end";
+  h += `<div class="sec">Online now</div>` + (on.length ? `<ol class="rank onl">${on.map(u => { const mine = T && T.m && T.m[u.id], busy = u.tm && (!T || u.tm !== T.id);
+    return `<li>${avMini(u.av, u.xp, u.n, u.id)}<span class="nm"><i class="ondot"></i>${nmH(u.n, u.nc)}${tagH(u.tag)}</span><span class="tt">${mine && T.st === "inv" ? `<small>${mine.j ? "in your team" : "invited"}</small>` : busy ? "<small>in a team</small>" : canInv ? `<button class="btn small go" type="button" data-tm="inv" data-id="${esc(u.id)}">Invite</button>` : ""}</span></li>`; }).join("")}</ol>`
+    : `<p class="note">Nobody else is online right now. Online means: the app is open and “Just practise” is off.</p>`);
+  return h;
+}
+function teamAct(a, id) {
+  const d = getDb(); if (!d || !me) return; const T = myTeam(), ref = p => d.ref(ROOT + "/teams/" + p);
+  const close = tid => { st.tmx = Object.assign({}, st.tmx || {}, { [tid]: Date.now() }); keepN(st.tmx, 30); save(); };
+  if (a === "inv") {
+    const u = ONL[id]; if (!u) return;
+    let t = T; if (t && (t.st === "won" || t.st === "end")) { close(t.id); t = null; }
+    if (t && (t.st !== "inv" || t.host !== me.id)) return;
+    if (t && Object.values(t.m || {}).filter(Boolean).length >= TEAM_MAX) { toast(`<b>Your team is full.</b><span>${TEAM_MAX} players at most.</span>`); return; }
+    if (!t) { const tid = "t" + Date.now() + Math.floor(Math.random() * 1000); ref(tid).set({ host: me.id, hn: me.name, t: Date.now(), st: "inv", m: { [me.id]: { n: me.name, j: 1, c: 0 }, [id]: { n: u.n, j: 0, c: 0 } } }).catch(() => {}); }
+    else ref(t.id + "/m/" + id).set({ n: u.n, j: 0, c: 0 }).catch(() => {});
+    toast(`<b>Invitation sent</b><span>${esc(u.n)} sees it now.</span>`);
+  }
+  if (a === "yes") { if (T && T.id !== id) { if (T.st === "inv" || T.st === "run") teamAct("leave", T.id); else close(T.id); } ref(id + "/m/" + me.id + "/j").set(1).catch(() => {}); if (mode !== "team") setTimeout(teamScreen, 300); }
+  if (a === "no") ref(id + "/m/" + me.id).remove().catch(() => {});
+  if (a === "leave") { const t = TEAMS[id]; if (t && t.host === me.id && t.st === "inv") ref(id).remove().catch(() => {}); else ref(id + "/m/" + me.id).remove().catch(() => {}); close(id); }
+  if (a === "close") close(id);
+  if (a === "start" && T && T.host === me.id && T.st === "inv") {
+    const upd = {}, now = Date.now(); let j = 0;
+    Object.entries(T.m || {}).forEach(([mid, x]) => { if (x && x.j === 1) j++; else upd["m/" + mid] = null; });
+    if (j < 2) return;
+    Object.assign(upd, { st: "run", start: now, ends: now + TEAM_MS, goal: TEAM_PER * j }); ref(T.id).update(upd).catch(() => {});
+  }
+  tmHtml = ""; setTimeout(() => { if (mode === "team") teamLive(); }, 50);
+}
+function teamBarDraw(T) {
+  let b = $("teamBar"); const show = T && (T.st === "run" || T.st === "inv") && !calmOn() && !inLive() && !teacher;
+  if (!show) { if (b) b.remove(); document.body.classList.remove("hasbar"); return; }
+  if (!b) { b = document.createElement("button"); b.id = "teamBar"; b.type = "button"; b.className = "teambar"; b.dataset.x = "team"; document.body.appendChild(b); }
+  document.body.classList.add("hasbar");
+  const left = Math.max(0, (T.ends || 0) - Date.now()), clock = mmss(left);
+  b.innerHTML = T.st === "run" ? `<b>Team: ${teamSum(T)} of ${T.goal} right</b><span>${clock} left · +20 % XP</span><i style="width:${Math.min(100, teamSum(T) / T.goal * 100)}%"></i>` : `<b>${teamLine(T)}</b><span>${T.host === me.id ? "Tap to start" : "Waiting for the start"}</span>`;
+  document.querySelectorAll(".tmclock").forEach(x => { x.textContent = clock + " left"; });
+}
+let tpopLast = "";
+function teamPopDraw() {
+  const inv = teamInvites().filter(t => !(st.tmx || {})[t.id]), t = inv[0]; let p = $("teamPop");
+  if (!t || mode === "team" || calmOn() || inLive() || teacher || (mode === "god" && gd && !gd.over)) { if (p) p.remove(); return; }
+  if (p && tpopLast === t.id) return;
+  if (!p) { p = document.createElement("div"); p.id = "teamPop"; p.className = "teampop"; document.body.appendChild(p); }
+  tpopLast = t.id;
+  p.innerHTML = `<b>${esc(t.hn || "Someone")} invites you to a team challenge.</b><div class="row"><button class="btn go small" type="button" data-tm="yes" data-id="${t.id}">Join</button><button class="btn small" type="button" data-tm="no" data-id="${t.id}">No, thanks</button></div>`;
+}
+
+// ---------- God mode: time limit, no paste, leaving the app counts as a mistake ----------
+var GODLIM = null;
+const godLim = () => GODLIM == null ? 20 : GODLIM | 0;
+function watchGodLim() { const d = getDb(); if (!d) return; d.ref(ROOT + "/config/god").on("value", s => { const v = s.val(); GODLIM = v && v.lim != null ? +v.lim : null; if (mode === "tGod") godTeacher(); }, () => {}); }
+function godRule() { const l = godLim(); return l ? `<li>You have <b>${l} seconds</b> for each task. Copy and paste does not work. If you leave the app or switch to another window, you are back at zero.</li>` : `<li>Copy and paste does not work.</li>`; }
+function godGuard(q) {
+  const inp = $("inp"); if (!inp || !gd) return;
+  ["paste", "drop"].forEach(ev => inp.addEventListener(ev, e => { e.preventDefault(); toast(`<b>No copy and paste in God mode.</b><span>Type the answer yourself.</span>`); }));
+  clearTimeout(gd.tm); const lim = godLim(); if (!lim) return;
+  const bar = document.createElement("div"); bar.className = "qtime godt"; bar.innerHTML = `<i style="animation-duration:${lim}s"></i>`; $("f").before(bar);
+  const run = gd; gd.tm = setTimeout(() => { if (gd !== run || gd.over || mode !== "god" || !$("inp") || $("inp").disabled) return; godFail(q, "time"); }, lim * 1000);
+}
+function godFail(q, why) { const inp = $("inp"); if (inp) { inp.disabled = true; inp.classList.add("shake"); } combo = 0; learnTick(q.skill, false); save(); godEnd(false, q, inp ? inp.value.trim() : "", why); }
+let godBlurT = null;
+function godAway() { if (mode !== "god" || !gd || gd.over || !gd.q || !$("inp") || $("inp").disabled || !godLim()) return; godFail(gd.q[gd.n], "away"); }
+document.addEventListener("visibilitychange", () => { if (document.hidden) godAway(); });
+window.addEventListener("blur", () => { clearTimeout(godBlurT); godBlurT = setTimeout(() => { if (!document.hasFocus()) godAway(); }, 2000); });
+window.addEventListener("focus", () => clearTimeout(godBlurT));
+document.addEventListener("contextmenu", e => { if (e.target && e.target.closest && e.target.closest(".godq")) e.preventDefault(); });
+function godTeacher() {
+  mode = "tGod"; const cur = godLim();
+  shell("God mode", `<p class="note">Time limit for every task in God mode. Without a limit students could look up the answers, for example with AI. Copy and paste is always blocked. With a time limit, leaving the app or switching windows also counts as a mistake.</p>
+    <div class="avrow">${[0, 40, 30, 25, 20, 15, 10].map(s => `<button type="button" class="avopt txt${cur === s ? " on" : ""}" data-gl="${s}">${s ? s + " seconds" : "No limit"}</button>`).join("")}</div>
+    <p class="note">Now: ${cur ? cur + " seconds per task" : "no time limit"}${GODLIM == null ? " (standard)" : ""}.</p><div class="row"><button class="btn go" type="button" id="glBack">Back</button></div>`);
+  $("back").replaceWith($("back").cloneNode(true)); $("back").addEventListener("click", teacherHome); $("glBack").addEventListener("click", teacherHome);
+  document.querySelectorAll("[data-gl]").forEach(b => b.addEventListener("click", () => { GODLIM = +b.dataset.gl; const d = getDb(); if (d) d.ref(ROOT + "/config/god").set({ lim: +b.dataset.gl, t: Date.now() }).catch(() => {}); godTeacher(); }));
+}
+
+// ---------- my own profile from the start page ----------
+function myProfile() {
+  if (!me) return avScreen();
+  if (ltBlock("profile")) return;
+  rankData = Object.assign({}, rankData, { [me.id]: Object.assign({}, rankData[me.id] || {}, payload()) });
+  profileScreen(me.id, home);
+}
+function myLinks() {
+  return `<div class="mylinks"><button class="btn small" type="button" data-x="av">Change my look</button><button class="btn small" type="button" data-go="home">My home and tree</button><button class="btn small" type="button" data-go="pet">My pet</button><button class="btn small" type="button" data-go="me">Progress, tags, name colour</button><button class="btn small" type="button" data-go="shop">XP shop</button>${calmOn() ? "" : `<button class="btn small" type="button" data-x="team">Team challenge</button>`}</div>`;
+}
+
+document.addEventListener("click", e => {
+  const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+  const eb = t.closest("[data-early]"); if (eb) { e.preventDefault(); earlyBuy(eb); return; }
+  const sn = t.closest("[data-snack]"); if (sn) { if (!sn.disabled) petSnack(); return; }
+  const tm = t.closest("[data-tm]"); if (tm) { if (!tm.disabled) teamAct(tm.dataset.tm, tm.dataset.id); return; }
+  const tg = t.closest("[data-tag]"); if (tg) { st.tag = tg.dataset.tag || null; save(); onlBeat(); const y = window.scrollY; meScreen(); window.scrollTo(0, y); return; }
+  const nc = t.closest("[data-nc]"); if (nc) { st.nc = +nc.dataset.nc || null; save(); onlBeat(); const y = window.scrollY; meScreen(); window.scrollTo(0, y); return; }
+  const x = t.closest("[data-x]"); if (!x) return;
+  const f = { team: teamScreen, stats: statsScreen, home: () => home(), av: () => avScreen(), prof: myProfile, tGod: godTeacher }[x.dataset.x]; if (f) f();
+});
+BADGES.push(["team1", "Team spirit", "won a team challenge", s => s.tmn >= 1, 1], ["team10", "Dream team", "10 team challenges won", s => s.tmn >= 10, 3]);
+
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
 drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startScreen();
-window.addEventListener("load", () => { watchReset(); watchHw(); watchTest(); watchGod(); liveWatch(); uolWatch(); loadCrowns(); });
+window.addEventListener("load", () => { watchReset(); watchHw(); watchTest(); watchGod(); watchGodLim(); watchOnline(); watchTeams(); liveWatch(); uolWatch(); loadCrowns(); });
 </script>
 <script>
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); }); }
