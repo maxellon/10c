@@ -3824,7 +3824,7 @@ function homeSVG(hh, lv, av, pet, petStg, vb) {
   }
   if (h.tr) o.push(treeSVG(h, 56, 178, tsc));
   if (h.fi) o.push(`<ellipse cx="108" cy="186" rx="26" ry="16" fill="url(#hglow)"/><path d="M96 190 L120 182 M96 182 L120 190" stroke="#6B4A2F" stroke-width="4.5" stroke-linecap="round"/><path d="M108 186 C100 178 104 170 106 166 C108 172 110 170 110 164 C116 170 116 180 108 186 Z" fill="#E8792B" class="hfl"/><path d="M108 186 C104 182 106 176 108 173 C110 177 112 182 108 186 Z" fill="#F2C14E" class="hfl" style="animation-delay:.3s"/>${[90, 98, 118, 126].map((x, i) => `<circle cx="${x}" cy="${191 + (i % 2) * 2}" r="3" fill="#8A939B"/>`).join("")}`);
-  if (h.sw) o.push(`<circle cx="18" cy="190" r="11" fill="#FFFFFF" stroke="#C9D9E8"/><circle cx="18" cy="172" r="8" fill="#FFFFFF" stroke="#C9D9E8"/><circle cx="15.5" cy="170.5" r="1" fill="#1F1E1D"/><circle cx="20.5" cy="170.5" r="1" fill="#1F1E1D"/><path d="M18 173 l5 1.5 -5 1 z" fill="#E8792B"/><path d="M11 178 Q18 182 25 178 L25 181 Q18 185 11 181 Z" fill="#C8453A"/><path d="M12 164 h12 v-2 h-2 v-6 h-8 v6 h-2 z" fill="#1F1E1D"/>`);
+  if (h.sw) o.push(`<g transform="${swTf(h)}"><circle cx="18" cy="190" r="11" fill="#FFFFFF" stroke="#C9D9E8"/><circle cx="18" cy="172" r="8" fill="#FFFFFF" stroke="#C9D9E8"/><circle cx="15.5" cy="170.5" r="1" fill="#1F1E1D"/><circle cx="20.5" cy="170.5" r="1" fill="#1F1E1D"/><path d="M18 173 l5 1.5 -5 1 z" fill="#E8792B"/><path d="M11 178 Q18 182 25 178 L25 181 Q18 185 11 181 Z" fill="#C8453A"/><path d="M12 164 h12 v-2 h-2 v-6 h-8 v6 h-2 z" fill="#1F1E1D"/>${swExtra(h)}</g>`);
   o.push(homeX2SVG(h) + homeXSVG(h, has));
   if (av) o.push(avatarSVG(av, lv, { full: true, noBg: true, cls: "hav" }).replace("<svg ", `<svg x="${has ? 128 : 132}" y="${has ? 128 : 124}" width="${has ? 32 : 34}" height="${has ? 61 : 64}" `));
   if (pet && PETS[pet.k]) o.push(petSVG(pet, petStg | 0, "hpet").replace("<svg ", `<svg x="${has ? 150 : 210}" y="${has ? 166 : 162}" width="26" height="26" `));
@@ -4438,7 +4438,7 @@ function homeXSVG(h, has) {
   if (h.ufo) o.push(ufoSVG(150, 34));
   if (h.gn) o.push(gnomeSVG(226, 202));
   if (h.fl) o.push(flamingoSVG(304, 204));
-  if (h.bike) o.push(bikeSVG(h.bike, has ? 250 : 246, 194));
+  if (h.bike) o.push(bikeSVG(h.bike, has ? 250 : 246, 194, h.bkc != null ? BIKEC[h.bkc] : undefined));
   return o.join("");
 }
 function homeXtra(h, onoff, b) {
@@ -4531,7 +4531,7 @@ function homeScreen() {
       ${h.tr ? `<div class="avsec">Baubles</div><div class="avrow">${ORNS.map((o, i) => `<button type="button" class="avopt cl2${h.tt === i ? " on" : ""}" data-hk="tt" data-hv="${i}"><svg viewBox="0 0 40 24" class="cl bpic"><circle cx="12" cy="12" r="8" fill="${o[1]}"/><circle cx="9.5" cy="9.5" r="2.2" fill="#FFFFFF" opacity=".7"/><circle cx="28" cy="12" r="8" fill="${o[2]}"/><circle cx="25.5" cy="9.5" r="2.2" fill="#FFFFFF" opacity=".7"/></svg><small>${esc(o[0])}</small></button>`).join("")}</div>
       <div class="avsec">Tree top</div><div class="avrow">${TOPPERS.map((n, i) => `<button type="button" class="avopt cl2${h.to === i ? " on" : ""}" data-hk="to" data-hv="${i}"><svg viewBox="-16 -94 32 34" class="cl tpic top">${treeSVG(Object.assign({}, h, { sn: 0, tl: 0, tg: 0, to: i }), 0, 4, 1)}</svg><small>${esc(n)}</small></button>`).join("")}</div>
       <div class="avsec">More</div><div class="avrow">${onoff("tl", "Fairy lights")}${onoff("tg", "Presents")}${onoff("sn", "Snow")}</div>` : ""}`,
-    garden: `<div class="avsec">Garden</div><div class="avrow">${onoff("fi", "Campfire")}${onoff("sw", "Snowman")}${onoff("tr", "Christmas tree")}${homeXtra(h, onoff, b)}${homeXtra2(h, onoff)}</div>
+    garden: `<div class="avsec">Garden</div><div class="avrow">${onoff("fi", "Campfire")}${onoff("sw", "Snowman")}${onoff("tr", "Christmas tree")}${homeXtra(h, onoff, b)}${homeXtra2(h, onoff)}</div>${homeXtra4(h, onoff, swh)}
       <p class="note">More things for your garden are in the XP shop, for example a garden gnome or a UFO.</p><div class="row"><button class="btn small" type="button" data-go="shop">XP shop</button></div>`,
     garage: `<div class="avsec">Garage</div>${cars.some(it => owns(it.id)) ? `<div class="avrow">${b("car", -1, "No car")}${cars.filter(it => owns(it.id)).map(it => b("car", it.v, CARS[it.v][0])).join("")}</div>
       ${h.car >= 0 ? `<div class="avsec">Car colour</div><div class="avrow">${CARC.map((c, i) => `<button type="button" class="avopt${h.cc === i ? " on" : ""}" data-hk="cc" data-hv="${i}"><span class="sw" style="background:${c}"></span></button>`).join("")}</div>
@@ -5613,6 +5613,28 @@ function sfxCrystal(n) {
 const sfxLevel = () => { try { if (mode === "pet" || mode === "profile" || mode === "shop") return 5; return Math.max(1, Math.min(6, Math.floor((combo || 0) / 5))); } catch (e) { return 1; } };
 const confetti0 = confetti;
 confetti = function () { sfxCrystal(sfxLevel()); return confetti0.apply(this, arguments); };
+
+// ====================================================================================================
+// v54 · accessories from the shop: bike paint, things for the snowman
+// ====================================================================================================
+const BIKEC = ["#E5484D", "#3D7EC2", "#4F8A3A", "#F2C14E", "#B45BD0", "#1F1E1D", "#FF7AB6", "#35C4C4"];
+const swTf = h => h.swb ? "translate(18 201) scale(1.45) translate(-18 -201)" : "";
+function swExtra(h) {
+  const o = [];
+  if (h.swr) o.push(`<path d="M10 180 L2 172 M2 172 l-2 -3 M2 172 l-3 0 M26 180 L31 174" stroke="#6B4A2F" stroke-width="1.4" stroke-linecap="round"/><path d="M31 160 L34 199" stroke="#8A5A2B" stroke-width="1.6" stroke-linecap="round"/><path d="M28.5 153 l5.5 -1.5 l1.5 8 l-6.5 1.5 z" fill="#D9A531" stroke="#8A6508" stroke-width=".6"/><circle cx="18" cy="186" r="1.2" fill="#1F1E1D"/><circle cx="18" cy="190.5" r="1.2" fill="#1F1E1D"/><circle cx="18" cy="195" r="1.2" fill="#1F1E1D"/>`);
+  if (h.swg) o.push(`<rect x="12.8" y="168.6" width="4.6" height="3.4" rx="1.1" fill="#1F1E1D"/><rect x="18.6" y="168.6" width="4.6" height="3.4" rx="1.1" fill="#1F1E1D"/><path d="M17.4 169.8 h1.2 M12.8 169.6 l-2.2 -1 M23.2 169.6 l2.2 -1" stroke="#1F1E1D" stroke-width=".9"/>`);
+  if (h.swl) o.push([[8, 184], [11, 193], [18, 199], [25, 193], [28, 184], [13, 177], [23, 177]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.5" fill="${["#F2C14E", "#E5484D", "#4AA3E0", "#4FE08A"][i % 4]}" class="hbl" style="animation-delay:${(i % 4) * 0.35}s"/>`).join(""));
+  return o.join("");
+}
+function homeXtra4(h, onoff, swh) {
+  const own = id => !!(st.own || {})[id], o = [];
+  if (h.sw) { const t = [["y_swbig", "swb", "Giant snowman"], ["y_swbroom", "swr", "Broom and buttons"], ["y_swglass", "swg", "Snowman sunglasses"], ["y_swlight", "swl", "Snowman lights"]].filter(x => own(x[0])).map(x => onoff(x[1], x[2])).join("");
+    o.push(`<div class="avsec">Snowman</div><div class="avrow">${t || `<span class="note">Things for your snowman are in the XP shop: make it a giant, give it a broom, sunglasses or lights.</span>`}</div>`); }
+  if (h.bike) o.push(`<div class="avsec">Bike colour</div><div class="avrow">${own("y_bpaint") ? swh("bkc", BIKEC) : `<button class="btn small" type="button" data-shop="y_bpaint">Bike paint set in the XP shop</button>`}</div>`);
+  return o.join("");
+}
+SHOP.push({ id: "y_swglass", k: "hm", v: "swg", n: "Sunglasses for your snowman", p: 150 }, { id: "y_swbroom", k: "hm", v: "swr", n: "Broom, arms and buttons for your snowman", p: 250 }, { id: "y_bpaint", k: "hm", v: "bkp", n: "Bike paint set: 8 colours", p: 350, hide: () => !(owns("y_road") || owns("y_mtb")) },
+  { id: "y_swlight", k: "hm", v: "swl", n: "Fairy lights for your snowman (blink)", p: 500 }, { id: "y_swbig", k: "hm", v: "swb", n: "Giant snowman", p: 900 });
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
