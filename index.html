@@ -814,6 +814,22 @@ html.nofx .tvme { animation: none; }
 .xhide:hover, .xhide:focus-visible { color: var(--ink); }
 .xwrap > span:first-child + .xhide { display: none; }
 .xshow { background: none; border: 0; padding: 6px 10px; font: inherit; color: var(--soft); text-decoration: underline; cursor: pointer; }
+/* v66: more closable cards, things for the home that move */
+.xwrap > .hwcard { padding-right: 46px; }
+.setbox.xwrap { padding-right: 46px; }
+@keyframes wmsp { to { transform: rotate(360deg); } }
+.wmsp { transform-box: fill-box; transform-origin: center; animation: wmsp 9s linear infinite; }
+.fwsp { transform-box: fill-box; transform-origin: center; animation: wmsp 40s linear infinite; }
+@keyframes sfl { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
+.sfl { animation: sfl 3.2s ease-in-out infinite alternate; }
+@keyframes rdr { 0% { transform: translateY(-3px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
+.rdr { animation: rdr 1s linear infinite; }
+@keyframes bnc { from { transform: translateY(0); } to { transform: translateY(-17px); } }
+.bnc { animation: bnc .5s ease-out infinite alternate; }
+@keyframes wfl { from { transform: scaleY(1); } to { transform: scaleY(.5); } }
+.wfl { transform-box: fill-box; transform-origin: bottom; animation: wfl .26s ease-in-out infinite alternate; }
+html.nofx .wmsp, html.nofx .fwsp, html.nofx .sfl, html.nofx .rdr, html.nofx .bnc, html.nofx .wfl { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .wmsp, .fwsp, .sfl, .rdr, .bnc, .wfl { animation: none !important; } }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -3895,18 +3911,20 @@ function homeSVG(hh, lv, av, pet, petStg, vb) {
   o.push(`<rect width="320" height="210" fill="url(#hsky-${h.pl})"/>`);
   o.push([[20, 20], [60, 12], [96, 30], [140, 14], [180, 24], [220, 10], [300, 52], [40, 48], [118, 50]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 0.9 : 1.4}" fill="#FFFFFF" opacity="${(0.8 * SK.star).toFixed(2)}"/>`).join("") + SK.body);
   const G = SK.dim(sn ? "#E9F1F8" : "#3F6B3A"), Gd = SK.dim(sn ? "#C9D9E8" : "#335A30");
+  o.push(homeBgSVG(h, SK, sn, 0));
   if (h.pl === "forest") o.push([[-4, 150, 34], [24, 148, 42], [52, 150, 30], [258, 148, 40], [286, 150, 46], [314, 150, 34], [96, 146, 26], [226, 147, 28]].map(([x, y, hgt]) => `<path d="M${x - hgt * 0.4} ${y} L${x} ${y - hgt * 1.6} L${x + hgt * 0.4} ${y} Z" fill="${sn ? "#2B4A44" : "#1E3B2C"}"/>${sn ? `<path d="M${x - hgt * 0.13} ${y - hgt * 1.15} L${x} ${y - hgt * 1.6} L${x + hgt * 0.13} ${y - hgt * 1.15} Z" fill="#FFFFFF" opacity=".85"/>` : ""}`).join(""));
   if (h.pl === "city") o.push([[0, 70, 34], [36, 50, 30], [68, 82, 26], [96, 40, 34], [232, 56, 30], [264, 36, 28], [292, 66, 30]].map(([x, y, w], k) => `<rect x="${x}" y="${y}" width="${w}" height="${160 - y}" fill="${SK.day ? (k % 2 ? "#8E97A6" : "#A3ABB8") : (k % 2 ? "#2A2540" : "#332D4D")}"/>` + Array.from({ length: Math.floor((150 - y) / 12) }, (_, r) => [0, 1, 2].map(c => (r * 3 + c + k) % 4 ? `<rect x="${x + 5 + c * 9}" y="${y + 8 + r * 12}" width="5" height="6" fill="${SK.day ? "#E8F0F8" : "#F2C14E"}" opacity="${0.45 + ((r + c + k) % 3) * 0.2}"/>` : "").join("")).join("")).join(""));
   if (h.pl === "country") o.push(`<path d="M0 150 Q60 118 130 140 Q200 120 260 138 Q295 128 320 136 L320 160 L0 160 Z" fill="${sn ? "#D5E3EF" : "#4E7D44"}"/><path d="M20 150 L20 140 L36 132 L52 140 L52 150 Z" fill="#6B4A2F"/><rect x="30" y="141" width="6" height="5" fill="#F2C14E"/><path d="M262 150 L262 142 L274 136 L286 142 L286 150 Z" fill="#6B4A2F"/><rect x="270" y="143" width="5" height="4" fill="#F2C14E"/>`);
+  o.push(homeBgSVG(h, SK, sn, 1));
   o.push(`<rect x="0" y="158" width="320" height="52" fill="${G}"/><path d="M0 158 Q160 152 320 158" fill="none" stroke="${Gd}" stroke-width="2"/>`);
   if (has) {
     o.push(`<path d="M168 210 L176 172 L190 172 L198 210 Z" fill="${sn ? "#D2DEEA" : "#8A7A5A"}"/>`);
     // garage
-    o.push(garSVG(h, HS, sn)); if (0) o.push(`<rect x="234" y="128" width="72" height="46" fill="${shade(WALLC[h.wc] || WALLC[0], -0.08)}"/><path d="M230 130 L270 112 L310 130 Z" fill="${ROOFC[h.rc] || ROOFC[0]}"/><rect x="242" y="140" width="56" height="34" rx="2" fill="${h.car >= 0 ? "#2A2E33" : "#B8BDC4"}"/>${h.car >= 0 ? "" : [146, 152, 158, 164, 170].map(y => `<path d="M242 ${y} h56" stroke="#9AA3AD" stroke-width="1"/>`).join("")}`);
+    o.push(garSVG(h, HS, sn)); if (0) o.push(`<rect x="234" y="128" width="72" height="46" fill="${shade(WALLC[h.wc] || WALLC[0], -0.08)}"/><path d="M230 130 L270 112 L310 130 Z" fill="${roofCol(h)}"/><rect x="242" y="140" width="56" height="34" rx="2" fill="${h.car >= 0 ? "#2A2E33" : "#B8BDC4"}"/>${h.car >= 0 ? "" : [146, 152, 158, 164, 170].map(y => `<path d="M242 ${y} h56" stroke="#9AA3AD" stroke-width="1"/>`).join("")}`);
     if (0) o.push(`<path d="M230 130 L270 112 L310 130 L306 131 L270 116 L234 131 Z" fill="#FFFFFF"/>`);
     // house
     o.push(hsExtra(h, HS, "back", sn) + `<g transform="${hsTf(HS)}">`);
-    const W = WALLC[h.wc] || WALLC[0], Rf = ROOFC[h.rc] || ROOFC[0], Dr = DOORC[h.dc] || DOORC[0], hs = h.hs | 0, win = (x, y) => `<rect x="${x}" y="${y}" width="18" height="16" rx="1.5" fill="#F7D98A"/><path d="M${x + 9} ${y} v16 M${x} ${y + 8} h18" stroke="${shade(W, -0.4)}" stroke-width="1.6"/><rect x="${x}" y="${y}" width="18" height="16" rx="1.5" fill="none" stroke="${shade(W, -0.4)}" stroke-width="1.6"/>`;
+    const W = WALLC[h.wc] || WALLC[0], Rf = roofCol(h), Dr = DOORC[h.dc] || DOORC[0], hs = h.hs | 0, win = (x, y) => `<rect x="${x}" y="${y}" width="18" height="16" rx="1.5" fill="#F7D98A"/><path d="M${x + 9} ${y} v16 M${x} ${y + 8} h18" stroke="${shade(W, -0.4)}" stroke-width="1.6"/><rect x="${x}" y="${y}" width="18" height="16" rx="1.5" fill="none" stroke="${shade(W, -0.4)}" stroke-width="1.6"/>`;
     let roofPts;
     if (hs === 1) { roofPts = [[120, 98], [234, 98]];
       o.push(`<rect x="200" y="78" width="7" height="22" fill="#5A6068"/><rect x="124" y="98" width="106" height="76" fill="${W}"/><rect x="118" y="92" width="118" height="8" fill="${Rf}"/><rect x="134" y="112" width="34" height="30" fill="#F7D98A"/><path d="M151 112 v30" stroke="${shade(W, -0.4)}" stroke-width="2"/><rect x="198" y="112" width="24" height="22" fill="#F7D98A"/>`); }
@@ -3920,6 +3938,7 @@ function homeSVG(hh, lv, av, pet, petStg, vb) {
       if (hs !== 3) o.push(`<circle cx="177" cy="${top + 22}" r="7" fill="#F7D98A" stroke="${shade(W, -0.4)}" stroke-width="1.6"/>`);
       o.push(win(138, 128) + win(198, 128));
     }
+    o.push(roofDeco(h, hs, roofPts, W));
     if (sn) o.push(hs === 1 ? `<rect x="118" y="88" width="118" height="5" rx="2.5" fill="#FFFFFF"/>` : `<path d="M${roofPts[0][0]} ${roofPts[0][1]} L${roofPts[1][0]} ${roofPts[1][1]} L${roofPts[2][0]} ${roofPts[2][1]} L${roofPts[2][0] - 6} ${roofPts[2][1] - 1} L${roofPts[1][0]} ${roofPts[1][1] + 6} L${roofPts[0][0] + 6} ${roofPts[0][1] - 1} Z" fill="#FFFFFF"/>`);
     o.push(`<rect x="170" y="146" width="16" height="28" rx="1.5" fill="${Dr}"/><circle cx="182" cy="161" r="1.3" fill="#F2C14E"/>`);
     if (h.wr) o.push(`<circle cx="178" cy="153" r="5.5" fill="none" stroke="#2E7D4F" stroke-width="3"/><path d="M178 158 l-3 4 M178 158 l3 4" stroke="#E5484D" stroke-width="1.6"/><circle cx="178" cy="158" r="1.5" fill="#E5484D"/>`);
@@ -3937,7 +3956,7 @@ function homeSVG(hh, lv, av, pet, petStg, vb) {
   if (h.tr) o.push(treeSVG(h, 56, 178, tsc));
   if (h.fi) o.push(`<ellipse cx="108" cy="186" rx="26" ry="16" fill="url(#hglow)"/><path d="M96 190 L120 182 M96 182 L120 190" stroke="#6B4A2F" stroke-width="4.5" stroke-linecap="round"/><path d="M108 186 C100 178 104 170 106 166 C108 172 110 170 110 164 C116 170 116 180 108 186 Z" fill="#E8792B" class="hfl"/><path d="M108 186 C104 182 106 176 108 173 C110 177 112 182 108 186 Z" fill="#F2C14E" class="hfl" style="animation-delay:.3s"/>${[90, 98, 118, 126].map((x, i) => `<circle cx="${x}" cy="${191 + (i % 2) * 2}" r="3" fill="#8A939B"/>`).join("")}`);
   if (h.sw) o.push(`<g transform="${swTf(h)}"><circle cx="18" cy="190" r="11" fill="#FFFFFF" stroke="#C9D9E8"/><circle cx="18" cy="172" r="8" fill="#FFFFFF" stroke="#C9D9E8"/><circle cx="15.5" cy="170.5" r="1" fill="#1F1E1D"/><circle cx="20.5" cy="170.5" r="1" fill="#1F1E1D"/><path d="M18 173 l5 1.5 -5 1 z" fill="#E8792B"/><path d="M11 178 Q18 182 25 178 L25 181 Q18 185 11 181 Z" fill="#C8453A"/><path d="M12 164 h12 v-2 h-2 v-6 h-8 v6 h-2 z" fill="#1F1E1D"/>${swExtra(h)}</g>`);
-  o.push(homeX2SVG(h) + homeXSVG(h, has));
+  o.push(homeSkySVG(h) + homeX2SVG(h) + homeXSVG(h, has) + homeGdSVG(h, has, sn));
   if (av) o.push(avatarSVG(av, lv, { full: true, noBg: true, cls: "hav" }).replace("<svg ", `<svg x="${has ? 128 : 132}" y="${has ? 128 : 124}" width="${has ? 32 : 34}" height="${has ? 61 : 64}" `));
   if (pet && PETS[pet.k]) o.push(petSVG(pet, petStg | 0, "hpet").replace("<svg ", `<svg x="${has ? 150 : 210}" y="${has ? 166 : 162}" width="26" height="26" `));
   if (pet && pet.b && PETS[pet.b.k]) o.push(petSVG(pet.b, pet.b.s | 0, "hpet").replace("<svg ", `<svg x="${has ? 192 : 232}" y="${has ? 170 : 166}" width="24" height="24" `));
@@ -4395,8 +4414,8 @@ function heroHtml(chips) {
 }
 function tabLearnVoc() {
   const gl = growList().growing.length;
-  return `${hwCard()}${testCard()}
-    ${topicsOpen() ? `<div class="setbox"><div><b>Your words: ${esc(setName())}</b><span class="note">${WORDS.length} words from ${setsOn().length} of ${SETIDS().length} topics${tbChip(setsOn().length)}</span></div><button class="btn small" type="button" data-go="sets">Choose topics</button></div>` : ""}
+  return `${hidWrap("hw", hwCard(), "the homework")}${testCard()}
+    ${topicsOpen() && !hidOn("ws") ? `<div class="setbox xwrap"><button class="xhide" type="button" data-hide="ws" aria-label="Hide your words for today" title="Hide for today">×</button><div><b>Your words: ${esc(setName())}</b><span class="note">${WORDS.length} words from ${setsOn().length} of ${SETIDS().length} topics${tbChip(setsOn().length)}</span></div><button class="btn small" type="button" data-go="sets">Choose topics</button></div>` : ""}
     <div class="sec">Practise</div>
     <div class="grid cmp" id="tiles"></div>
     <div class="qgrid">${qbtn('id="goSpeed" data-x="speed"', "var(--coral)", svg("speed"), "Speed round", "60 seconds", " pz")}${qbtn('id="goBoost" data-x="boost"', "var(--sun)", qi("bolt"), "Booster test", esc(boostTxt()), " pz")}${qbtn('id="goGrow" data-go="grow"', "var(--lime)", SPROUT, "Growing words", gl ? gl + " growing" : "Your word garden")}</div>
@@ -4422,7 +4441,7 @@ function fillLearnVoc() {
   });
 }
 function tabLearnGram() {
-  return `${hwCard()}${testCard()}<div class="sec">Use of language</div><div class="grid cmp" id="gtiles2"></div>${diffBox()}<button class="btn" type="button" id="toVoc">Switch to lexis</button>`;
+  return `${hidWrap("hw", hwCard(), "the homework")}${testCard()}<div class="sec">Use of language</div><div class="grid cmp" id="gtiles2"></div>${diffBox()}<button class="btn" type="button" id="toVoc">Switch to lexis</button>`;
 }
 function fillLearnGram() {
   UMODES.filter(m => m.area !== "voc").forEach(m => $("gtiles2").appendChild(uolTile(m)));
@@ -4633,7 +4652,7 @@ function homeScreen() {
     all: `<p class="note">Tap something in the picture to change it: your ${has ? "house, the garage" : "tent"}, the tree, the garden or yourself.</p>
       <div class="avsec">Where do you live?</div><div class="avrow">${PLACES.map(([k, n]) => b("pl", k, n)).join("")}${onoff("sn", "Snow")}</div>`,
     house: has ? `${hsInfo(lv, h)}<div class="avsec">House</div><div class="avrow">${HSTYLES.map((n, i) => b("hs", i, n)).join("")}</div>
-      <div class="avsec">Walls</div><div class="avrow">${swh("wc", WALLC)}</div><div class="avsec">Roof</div><div class="avrow">${swh("rc", ROOFC)}</div><div class="avsec">Door</div><div class="avrow">${swh("dc", DOORC)}</div>
+      <div class="avsec">Walls</div><div class="avrow">${swh("wc", WALLC)}</div><div class="avsec">Roof</div><div class="avrow">${swh("rc", ROOFC)}</div>${roofPick(h, b)}<div class="avsec">Door</div><div class="avrow">${swh("dc", DOORC)}</div>
       <div class="avsec">Lights on the roof</div><div class="avrow">${LIGHTS.map((n, i) => b("li", i, n)).join("")}</div>
       <div class="avsec">Decoration</div><div class="avrow">${onoff("wr", "Wreath")}${onoff("sm", "Smoke from the chimney")}${onoff("la", "Lanterns")}${homeXtra3(h, onoff)}</div>
       <p class="note">More for your house is in the XP shop: disco lights, a golden door, a tower room.</p>`
@@ -4643,7 +4662,7 @@ function homeScreen() {
       ${h.tr ? `<div class="avsec">Baubles</div><div class="avrow">${ORNS.map((o, i) => `<button type="button" class="avopt cl2${h.tt === i ? " on" : ""}" data-hk="tt" data-hv="${i}"><svg viewBox="0 0 40 24" class="cl bpic"><circle cx="12" cy="12" r="8" fill="${o[1]}"/><circle cx="9.5" cy="9.5" r="2.2" fill="#FFFFFF" opacity=".7"/><circle cx="28" cy="12" r="8" fill="${o[2]}"/><circle cx="25.5" cy="9.5" r="2.2" fill="#FFFFFF" opacity=".7"/></svg><small>${esc(o[0])}</small></button>`).join("")}</div>
       <div class="avsec">Tree top</div><div class="avrow">${TOPPERS.map((n, i) => `<button type="button" class="avopt cl2${h.to === i ? " on" : ""}" data-hk="to" data-hv="${i}"><svg viewBox="-16 -94 32 34" class="cl tpic top">${treeSVG(Object.assign({}, h, { sn: 0, tl: 0, tg: 0, to: i }), 0, 4, 1)}</svg><small>${esc(n)}</small></button>`).join("")}</div>
       <div class="avsec">More</div><div class="avrow">${onoff("tl", "Fairy lights")}${onoff("tg", "Presents")}${onoff("sn", "Snow")}</div>` : ""}`,
-    garden: `<div class="avsec">Garden</div><div class="avrow">${onoff("fi", "Campfire")}${onoff("sw", "Snowman")}${onoff("tr", "Christmas tree")}${homeXtra(h, onoff, b)}${homeXtra2(h, onoff)}</div>${homeXtra4(h, onoff, swh)}
+    garden: `<div class="avsec">Garden</div><div class="avrow">${onoff("fi", "Campfire")}${onoff("sw", "Snowman")}${onoff("tr", "Christmas tree")}${homeXtra(h, onoff, b)}${homeXtra2(h, onoff)}</div>${homeXtra4(h, onoff, swh)}${homeXtra5(h, onoff)}
       <p class="note">More things for your garden are in the XP shop, for example a garden gnome or a UFO.</p><div class="row"><button class="btn small" type="button" data-go="shop">XP shop</button></div>`,
     garage: garTab(h), garage0: `<div class="avsec">Garage</div>${cars.some(it => owns(it.id)) ? `<div class="avrow">${b("car", -1, "No car")}${cars.filter(it => owns(it.id)).map(it => b("car", it.v, CARS[it.v][0])).join("")}</div>
       ${h.car >= 0 ? `<div class="avsec">Car colour</div><div class="avrow">${CARC.map((c, i) => `<button type="button" class="avopt${h.cc === i ? " on" : ""}" data-hk="cc" data-hv="${i}"><span class="sw" style="background:${c}"></span></button>`).join("")}</div>
@@ -5572,7 +5591,7 @@ const HS_LV = [0, 3, 8, 14, 21, 27], HS_NM = ["Tent", "Hut", "Cottage", "Family 
 function hsStage0(lv, h) { let s = 0; HS_LV.forEach((L, i) => { if (lv >= L) s = i; }); if (!s && h && h.key) s = 1; return s; }
 const hsTf = s => { const k = [1, 0.7, 0.85, 1, 1, 1][s] || 1; return k === 1 ? "" : `translate(177 174) scale(${k}) translate(-177 -174)`; };
 function hsExtra(h, HS, where, sn) {
-  const W = WALLC[h.wc] || WALLC[0], Rf = ROOFC[h.rc] || ROOFC[0], ln = shade(W, -0.4), o = [], tf = hsTf(HS);
+  const W = WALLC[h.wc] || WALLC[0], Rf = roofCol(h), ln = shade(W, -0.4), o = [], tf = hsTf(HS);
   const win = (x, y, w = 14) => `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="1.5" fill="#F7D98A" stroke="${ln}" stroke-width="1.4"/><path d="M${x + w / 2} ${y} v${w} M${x} ${y + w / 2} h${w}" stroke="${ln}" stroke-width="1.2"/>`;
   if (where === "back") {
     o.push(`<g transform="${tf}">`);
@@ -5952,7 +5971,7 @@ setTimeout(() => { try { if (me || (st.xp || 0) > 0) hsNews(); } catch (e) {} },
 function garLv(h, HS) { const s = HS == null ? hsStage(0, h) : HS; return s < 1 ? 0 : (s >= 4 || (h.g2 && s >= 3)) ? 2 : (s >= 2 || h.g1) ? 1 : 0; }
 function garSVG(h, HS, sn) {
   const g = garLv(h, HS); if (!g) return "";
-  const W = shade(WALLC[h.wc] || WALLC[0], -0.08), Rf = ROOFC[h.rc] || ROOFC[0], c1 = h.car >= 0 && !!CARS[h.car], c2 = h.car2 >= 0 && !!CARS[h.car2];
+  const W = shade(WALLC[h.wc] || WALLC[0], -0.08), Rf = roofCol(h), c1 = h.car >= 0 && !!CARS[h.car], c2 = h.car2 >= 0 && !!CARS[h.car2];
   const door = (x, w, open) => `<rect x="${x}" y="140" width="${w}" height="34" rx="2" fill="${open ? "#2A2E33" : "#B8BDC4"}"/>` + (open ? "" : [146, 152, 158, 164, 170].map(y => `<path d="M${x} ${y} h${w}" stroke="#9AA3AD" stroke-width="1"/>`).join(""));
   if (g === 1 && HS < 2) return `<path d="M241 176 V139 M301 176 V132" stroke="#6B4A2F" stroke-width="4" stroke-linecap="round"/><path d="M232 141 L310 131 L310 136 L232 146 Z" fill="${Rf}"/><path d="M241 150 L252 144 M301 144 L290 138" stroke="#6B4A2F" stroke-width="2.4"/>${sn ? `<path d="M232 141 L310 131 L310 133 L232 143 Z" fill="#FFFFFF"/>` : ""}`;
   if (g === 1) return `<rect x="234" y="128" width="72" height="46" fill="${W}"/><path d="M230 130 L270 112 L310 130 Z" fill="${Rf}"/>${door(242, 56, c1)}${sn ? `<path d="M230 130 L270 112 L310 130 L306 131 L270 116 L234 131 Z" fill="#FFFFFF"/>` : ""}`;
@@ -6179,7 +6198,7 @@ function townTree(p, fir, snow, dm) {
 }
 function townHouse(u, id, gx, gy, mine, T) {
   const { P, poly, quad, box, dm, snow, win, labs } = T, L = [], h = homeU(u), s = hsStage(0, h), g = garLv(h, s), o = [];
-  const W = dm(WALLC[h.wc] || WALLC[0]), Rc = dm(ROOFC[h.rc] || ROOFC[0]), Rf = h.sn || snow ? dm("#F4F8FB") : Rc, Dr = DOORC[h.dc] || DOORC[0];
+  const W = dm(WALLC[h.wc] || WALLC[0]), Rc = dm(roofCol(h)), Rf = h.sn || snow ? dm("#F4F8FB") : Rc, Dr = DOORC[h.dc] || DOORC[0];
   o.push(quad(gx + 0.03, gy + 0.03, gx + 0.97, gy + 0.97, mine ? "rgba(255,122,89,.28)" : "rgba(255,255,255,.14)", 0, mine ? ` stroke="#FF7A59" stroke-width="1.6"` : ""));
   let top = 14;
   if (s === 0) { const x0 = gx + 0.32, x1 = gx + 0.66, y0 = gy + 0.3, y1 = gy + 0.7, ym = gy + 0.5;
@@ -6603,7 +6622,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 65, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 66, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -6850,7 +6869,7 @@ function hidWrap(k, html, name) {
   if (!html || /^<span/.test(html)) return html || ""; if (hidOn(k)) return "";
   return `<div class="xwrap">${html}<button class="xhide" type="button" data-hide="${k}" aria-label="Hide ${name} for today" title="Hide for today">×</button></div>`;
 }
-function hidNote() {
+function hidNote0() {
   try { const n = (hidOn("cc") && !/^<span/.test(ccCard()) ? 1 : 0) + (hidOn("dc") && dcCard() ? 1 : 0);
     return n ? `<p class="note center"><button class="xshow" type="button" data-hide="show">Show hidden ${n === 1 ? "card" : "cards"} again</button></p>` : ""; } catch (e) { return ""; }
 }
@@ -6861,6 +6880,141 @@ document.addEventListener("click", e => {
   save(); if (mode === "home") { const y = window.scrollY; home(); window.scrollTo(0, y); }
   if (k !== "show") toast(`<span><b>Hidden for today.</b><span>Tomorrow it is back. At the bottom of the start page you can show it again.</span></span>`);
 }, true);
+
+
+// ====================================================================================================
+// v66 · Homework and "Your words" can be closed for today · many new things for the home in the XP shop
+// ====================================================================================================
+function hidNote() {
+  try { const h = st.hid, n = h && h.d === dayStr() && h.k ? Object.keys(h.k).length : 0;
+    return n ? `<p class="note center"><button class="xshow" type="button" data-hide="show">Show hidden ${n === 1 ? "card" : "cards"} again</button></p>` : ""; } catch (e) { return ""; }
+}
+
+// ---------- roofs: other tiles and things on the roof ----------
+var ROOFT = [null, ["Red clay tiles", "#B5482F"], ["Slate tiles", "#3E4652"], ["Straw roof", "#D2A94A"], ["Grass roof", "#5E9A45"], ["Candy roof", "#F6F2EC"], ["Rainbow roof", "#E5484D"], ["Golden roof", "#E2B33C"]];
+var ROOFX = [null, "Weather vane", "Satellite dish", "Stork nest", "10c flag", "Giant rubber duck"];
+function roofCol(h) { const t = ROOFT[h.rt | 0]; return t ? t[1] : (ROOFC[h.rc] || ROOFC[0]); }
+function roofDeco(h, hs, pts, W) {
+  const t = h.rt | 0, o = [], flat = hs === 1, top = flat ? 92 : pts[1][1], bot = flat ? 100 : pts[0][1], H = bot - top, base = roofCol(h), dk = shade(base, -0.3), id = "rfc" + hs;
+  if (ROOFT[t]) {
+    o.push(`<clipPath id="${id}">${flat ? `<rect x="118" y="92" width="118" height="8"/>` : `<path d="M${pts[0][0]} ${pts[0][1]} L${pts[1][0]} ${pts[1][1]} L${pts[2][0]} ${pts[2][1]} Z"/>`}</clipPath><g clip-path="url(#${id})">`);
+    if (t === 1) for (let y = top + 3, r = 0; y < bot + 5; y += 6, r++) o.push(`<path d="M${114 - (r % 2) * 4} ${y} ${"q4 5 8 0 ".repeat(17)}" fill="none" stroke="${dk}" stroke-width="1.1"/>`);
+    if (t === 2) for (let x = 118 - H; x < 240; x += 9) o.push(`<path d="M${x} ${top} l${H} ${H} M${x + H} ${top} l${-H} ${H}" stroke="#6B7685" stroke-width=".9" fill="none"/>`);
+    if (t === 3) ["#B8892E", "#EBD08A", "#A87A22"].forEach((c, k) => { let d = ""; for (let i = k; i < 120; i += 3) d += `M${118 + (i * 37) % 118} ${top + (i * 53) % Math.max(1, Math.round(H))} l-1.5 7 `; o.push(`<path d="${d}" stroke="${c}" stroke-width="1.2" stroke-linecap="round" fill="none"/>`); });
+    if (t === 4) { let d = ""; for (let i = 0; i < 46; i++) { const x = 120 + (i * 41) % 114, y = bot - 2 - (i * 29) % Math.max(1, Math.round(H * 0.85)); d += `M${x - 2} ${y - 3} l2 3 l2 -3 `; }
+      o.push(`<path d="${d}" stroke="#3F7A30" stroke-width="1.1" fill="none"/>` + Array.from({ length: 12 }, (_, i) => `<circle cx="${124 + (i * 67) % 106}" cy="${bot - 4 - (i * 23) % Math.max(1, Math.round(H * 0.6))}" r="2" fill="${["#FF7AA8", "#FFD23A", "#FFFFFF", "#B49BFF"][i % 4]}"/>`).join("")); }
+    if (t === 5) for (let x = 118 - H; x < 240; x += 16) o.push(`<path d="M${x} ${bot} l${H} ${-H} h8 l${-H} ${H} Z" fill="#E5484D"/>`);
+    if (t === 6) ["#E5484D", "#F2A33A", "#F2D03A", "#4FBF6A", "#4AA3E0", "#8A5BD0"].forEach((c, i) => o.push(`<rect x="116" y="${(top + i * H / 6).toFixed(1)}" width="122" height="${(H / 6 + 0.6).toFixed(1)}" fill="${c}"/>`));
+    if (t === 7) { for (let x = 118 - H; x < 240; x += 34) o.push(`<path d="M${x} ${bot} l${H} ${-H} h7 l${-H} ${H} Z" fill="#FFF3C4" opacity=".6"/>`);
+      [[150, bot - 8], [177, top + 14], [204, bot - 9], [166, bot - 20]].forEach(([x, y], i) => o.push(`<path d="M${x} ${y - 4} l1.2 2.8 l2.8 1.2 l-2.8 1.2 l-1.2 2.8 l-1.2 -2.8 l-2.8 -1.2 l2.8 -1.2 z" fill="#FFFFFF" class="hbl" style="animation-delay:${i * 0.35}s"/>`)); }
+    o.push(`</g>`);
+    if (!flat) { o.push(`<path d="M${pts[0][0]} ${pts[0][1]} L${pts[1][0]} ${pts[1][1]} L${pts[2][0]} ${pts[2][1]}" fill="none" stroke="${dk}" stroke-width="2"/>`);
+      if (hs !== 3) o.push(`<circle cx="177" cy="${top + 22}" r="7" fill="#F7D98A" stroke="${shade(W || "#F3E9D8", -0.4)}" stroke-width="1.6"/>`); }
+  }
+  if (h.rx) o.push(roofTop(h.rx | 0, flat ? 150 : (pts[0][0] + pts[1][0]) / 2, flat ? 92 : (pts[0][1] + pts[1][1]) / 2));
+  return o.join("");
+}
+function roofTop(v, x, y) {
+  const g = s => `<g transform="translate(${x} ${y})">${s}</g>`;
+  if (v === 1) return g(`<path d="M0 2 V-22" stroke="#3A3F4A" stroke-width="1.4"/><path d="M-7 -11 H7 M0 -18 V-4" stroke="#3A3F4A" stroke-width="1"/><path d="M-10 -22 H9 l-3 -2.4 M9 -22 l-3 2.4" stroke="#3A3F4A" stroke-width="1.2" fill="none"/><path d="M-3 -23 q-1 -6 4 -7 q1 -3 3 -1 q2 0 1 2 l2 1 l-2 1 q0 4 -4 5 z" fill="#C8453A"/><path d="M-3 -24 q-5 -1 -5 -6 q3 2 5 3 z" fill="#8A2E22"/>`);
+  if (v === 2) return g(`<path d="M0 2 V-8" stroke="#5E6872" stroke-width="2"/><ellipse cx="2" cy="-13" rx="9" ry="6" transform="rotate(-30 2 -13)" fill="#E3E7EC" stroke="#8A939B" stroke-width="1"/><path d="M2 -13 L10 -19" stroke="#5E6872" stroke-width="1.2"/><circle cx="10" cy="-19" r="1.7" fill="#E5484D" class="hbl"/>`);
+  if (v === 3) return g(`<ellipse cx="0" cy="-1" rx="11" ry="4" fill="#7A5A3A"/><path d="M-11 -2 l-3 -2 M11 -2 l3 -2 M-6 -4 l-2 -3 M6 -4 l2 -3" stroke="#5A4028" stroke-width="1"/><path d="M-1 -4 V-13 M2 -4 V-13" stroke="#E5484D" stroke-width="1"/><ellipse cx="0.5" cy="-17" rx="6" ry="4.2" fill="#FFFFFF" stroke="#C9D2DA" stroke-width=".6"/><path d="M-5.5 -17 q3 3 7 1 l-1 -2 z" fill="#1F1E1D"/><path d="M5 -19 q4 -3 3 -9" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="-29" r="2.4" fill="#FFFFFF"/><circle cx="8.6" cy="-29.4" r=".6" fill="#1F1E1D"/><path d="M10 -29.5 l8 2.5 h-8 z" fill="#E5484D"/>`);
+  if (v === 4) return g(`<path d="M0 2 V-31" stroke="#DDE2E7" stroke-width="1.6"/><circle cx="0" cy="-32" r="1.6" fill="#F2C14E"/><path d="M0.8 -30 q6 -3 11 0 q5 3 10 0 v12 q-5 3 -10 0 q-5 -3 -11 0 z" fill="#FF7A59"/><text x="11.5" y="-20" text-anchor="middle" font-size="8" font-weight="700" font-family="sans-serif" fill="#FFFFFF">10c</text>`);
+  if (v === 5) return g(`<path d="M-11 -11 l-5 -5 l3 8 z" fill="#FFD23A"/><ellipse cx="0" cy="-8" rx="12" ry="9" fill="#FFD23A"/><circle cx="8" cy="-20" r="7" fill="#FFD23A"/><path d="M14 -20 q6 -1 6 2 q-3 2 -7 1 z" fill="#F2853A"/><circle cx="10" cy="-22" r="1.3" fill="#1F1E1D"/><path d="M-6 -8 q6 -5 10 0 q-5 4 -10 0 z" fill="#F2B21A"/>`);
+  return "";
+}
+
+// ---------- background: far things behind the place, near things on the horizon ----------
+function homeBgSVG(h, SK, sn, near) {
+  const o = [], d = c => { try { return SK && SK.dim ? SK.dim(c) : c; } catch (e) { return c; } };
+  if (!near) {
+    if (h.mt) o.push(`<path d="M-10 158 L34 92 L58 118 L104 70 L150 126 L196 84 L236 124 L284 74 L340 158 Z" fill="${d("#8492A8")}"/>` + [[34, 92], [104, 70], [196, 84], [284, 74]].map(([x, y]) => `<path d="M${x - 7} ${y + 12} L${x} ${y} L${x + 7} ${y + 12} L${x + 3} ${y + 9} L${x} ${y + 13} L${x - 3} ${y + 9} Z" fill="#FFFFFF" opacity=".92"/>`).join("") + `<path d="M-10 158 L20 128 L62 146 L96 120 L140 150 L190 126 L230 148 L270 122 L330 158 Z" fill="${d("#6B7A90")}"/>`);
+    if (h.rb) o.push(["#E5484D", "#F2A33A", "#F2D03A", "#4FBF6A", "#4AA3E0", "#8A5BD0"].map((c, i) => { const r = 134 - i * 4.6; return `<path d="M${(160 - r).toFixed(1)} 160 A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(160 + r).toFixed(1)} 160" fill="none" stroke="${c}" stroke-width="4.8" opacity=".8"/>`; }).join(""));
+    return o.join("");
+  }
+  if (h.ca) o.push(`<rect x="276" y="128" width="40" height="30" fill="${d("#AEB4BD")}"/>${[276, 284, 292, 300, 308].map(x => `<rect x="${x}" y="123" width="5" height="5" fill="${d("#AEB4BD")}"/>`).join("")}<rect x="270" y="112" width="12" height="46" fill="${d("#9BA2AC")}"/><path d="M267.5 112 L276 96 L284.5 112 Z" fill="${d("#C8453A")}"/><rect x="306" y="106" width="12" height="52" fill="${d("#9BA2AC")}"/><path d="M303.5 106 L312 88 L320.5 106 Z" fill="${d("#C8453A")}"/><path d="M276 96 v-9 l6 2.5 l-6 2.5 M312 88 v-9 l6 2.5 l-6 2.5" fill="#F2C14E" stroke="#5A4A3A" stroke-width=".8"/><path d="M291 158 v-12 a5 5 0 0 1 10 0 v12 z" fill="#4A3A2A"/><rect x="274" y="120" width="4" height="6" rx="2" fill="#F7D98A"/><rect x="310" y="114" width="4" height="6" rx="2" fill="#F7D98A"/><rect x="286" y="134" width="4" height="5" fill="#F7D98A"/><rect x="302" y="134" width="4" height="5" fill="#F7D98A"/>`);
+  if (h.di) { const g = d("#6DBE6A"), g2 = d("#4E9A4C");
+    o.push(`<path d="M288 138 Q306 136 319 152 Q304 147 288 148 Z" fill="${g}"/><rect x="256" y="147" width="7" height="13" rx="3" fill="${g2}"/><rect x="277" y="147" width="7" height="13" rx="3" fill="${g2}"/><ellipse cx="270" cy="141" rx="22" ry="13" fill="${g}"/><ellipse cx="270" cy="146" rx="15" ry="6" fill="${d("#B9E3A6")}"/><circle cx="262" cy="134" r="2.4" fill="${g2}"/><circle cx="272" cy="131" r="2" fill="${g2}"/><circle cx="281" cy="135" r="2.4" fill="${g2}"/><path d="M252 138 Q243 118 250 97" fill="none" stroke="${g}" stroke-width="9" stroke-linecap="round"/><ellipse cx="246" cy="93" rx="9.5" ry="6.2" fill="${g}"/><circle cx="243" cy="91" r="1.7" fill="#FFFFFF"/><circle cx="242.6" cy="91.1" r=".8" fill="#1F1E1D"/><path d="M238.5 95 q3 2.4 6 .6" fill="none" stroke="${g2}" stroke-width="1"/>`); }
+  if (h.fe) o.push(`<path d="M84 112 L70 158 M84 112 L98 158" stroke="${d("#7D8894")}" stroke-width="2.4"/><g transform="translate(84 112)"><g class="fwsp"><circle r="32" fill="none" stroke="${d("#C8453A")}" stroke-width="2.2"/><circle r="25" fill="none" stroke="${d("#C8453A")}" stroke-width=".8"/>${[0, 45, 90, 135].map(a => `<path d="M-32 0 H32" transform="rotate(${a})" stroke="${d("#9AA3AD")}" stroke-width="1"/>`).join("")}${[0, 1, 2, 3, 4, 5, 6, 7].map(k => { const a = k * Math.PI / 4; return `<circle cx="${(32 * Math.cos(a)).toFixed(1)}" cy="${(32 * Math.sin(a)).toFixed(1)}" r="4.2" fill="${["#F2C14E", "#4AA3E0", "#4FBF6A", "#E07BA6"][k % 4]}" stroke="#2A2220" stroke-width=".6"/>`; }).join("")}</g><circle r="3" fill="#F2C14E" stroke="#2A2220" stroke-width=".6"/></g>`);
+  if (h.wm) o.push(`<path d="M21 158 L25.5 114 L34.5 114 L39 158 Z" fill="${d("#EDE6D6")}" stroke="${d("#B9AE98")}" stroke-width="1"/><path d="M23.5 114 L30 104 L36.5 114 Z" fill="${d("#8A4B3A")}"/><rect x="27.5" y="146" width="5" height="12" rx="2.5" fill="${d("#6B4A2F")}"/><rect x="28" y="126" width="4" height="5" fill="#F7D98A"/><g transform="translate(30 110)"><g class="wmsp">${[0, 90, 180, 270].map(a => `<g transform="rotate(${a})"><path d="M0 0 V-27" stroke="#5A4A3A" stroke-width="1.6"/><path d="M1.5 -8 h7 v-18 h-7 z" fill="#F4F1EA" stroke="#8A7A5A" stroke-width=".8"/></g>`).join("")}</g><circle r="2.2" fill="#5A4A3A"/></g>`);
+  if (h.lh) o.push(`<path class="glo" d="M298 104 L236 90 L236 118 Z" fill="#FFE7A3" opacity=".35"/><path d="M294 158 L297 112 L307 112 L310 158 Z" fill="${d("#F4F1EA")}"/><path d="M294.7 148 L295.3 138 L308.7 138 L309.3 148 Z M296 128 L296.6 118 L307.4 118 L308 128 Z" fill="${d("#E5484D")}"/><rect x="295" y="109" width="14" height="3" fill="#3A3F4A"/><rect x="298" y="100" width="8" height="9" fill="#FFE7A3" stroke="#3A3F4A" stroke-width="1"/><path d="M296.5 100 L302 93 L307.5 100 Z" fill="${d("#C8453A")}"/>`);
+  return o.join("");
+}
+
+// ---------- sky ----------
+function homeSkySVG(h) {
+  const o = [], fl = (x, y, s) => `<g transform="translate(${x} ${y})"><g class="sfl">${s}</g></g>`;
+  if (h.brd) o.push(`<g transform="translate(112 62)">${["#FFFFFF", "#22262B"].map((c, k) => [[0, 0], [-9, 5], [9, 5], [-18, 10], [18, 10], [-27, 15], [27, 15]].map(([x, y]) => `<path d="M${x - 4} ${y + 2} q2 -4 4 0 q2 -4 4 0" fill="none" stroke="${c}" stroke-width="${k ? 1.3 : 2.6}" stroke-linecap="round" opacity="${k ? 1 : 0.45}"/>`).join("")).join("")}</g>`);
+  if (h.blp) o.push(fl(214, 36, `<path d="M-27 0 l-10 -8 v16 z" fill="#C8453A"/><ellipse rx="28" ry="10.5" fill="#FF7A59"/><path d="M-16 -8 Q0 -12.5 16 -8" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".5"/><rect x="-7" y="9.5" width="14" height="5" rx="2" fill="#3A3F4A"/><text x="1" y="4" text-anchor="middle" font-size="11" font-weight="700" font-family="sans-serif" fill="#FFFFFF">10c</text>`));
+  if (h.pig) o.push(fl(254, 40, `<path d="M-13 -1 q-4 -2 -3 -5 q2 -2 3 1" fill="none" stroke="#EE86A6" stroke-width="1.4"/><path d="M-6 7 v5 M-1 8 v5 M5 8 v5 M9 7 v5" stroke="#EE86A6" stroke-width="2.4" stroke-linecap="round"/><ellipse rx="13" ry="9" fill="#F7A8C0"/><circle cx="12" cy="-3" r="7" fill="#F7A8C0"/><path d="M8 -8 l2 -6 l4 4 z" fill="#EE86A6"/><ellipse cx="18.5" cy="-2" rx="3.2" ry="2.6" fill="#EE86A6"/><circle cx="17.6" cy="-2" r=".7" fill="#8A3A58"/><circle cx="19.6" cy="-2" r=".7" fill="#8A3A58"/><circle cx="12" cy="-5" r="1" fill="#1F1E1D"/><path class="wfl" d="M-4 -6 q-9 -14 4 -16 q7 4 3 14 z" fill="#FFFFFF" stroke="#C9D2DA" stroke-width=".7"/>`));
+  if (h.cld) o.push(`<g transform="translate(177 38)"><g fill="#7D8794"><circle cx="-12" cy="2" r="8"/><circle cx="0" cy="-3" r="11"/><circle cx="13" cy="2" r="8"/><rect x="-19" y="2" width="38" height="8" rx="4"/></g>${[-12, -4, 4, 12].map((x, i) => `<path d="M${x} 14 l-2 7" stroke="#6EC8FF" stroke-width="1.6" stroke-linecap="round" class="rdr" style="animation-delay:${(i * 0.23).toFixed(2)}s"/>`).join("")}</g>`);
+  if (h.slg) { const deer = (x, nose) => `<path d="M${x - 3} 2 l-2 5 M${x + 3} 2 l2 5" stroke="#8A5A3B" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="${x}" cy="0" rx="6" ry="3.2" fill="#8A5A3B"/><circle cx="${x + 7}" cy="-3" r="2.4" fill="#8A5A3B"/><path d="M${x + 7} -5 l-1 -4 M${x + 8} -5 l2 -4" stroke="#5A3A20" stroke-width=".8"/>${nose ? `<circle cx="${x + 9.6}" cy="-2.6" r="1.1" fill="#E5484D" class="hbl"/>` : ""}`;
+    o.push(fl(98, 28, `<path d="M-14 -1 L0 0 L16 0" stroke="#F2C14E" stroke-width=".7" fill="none"/>${deer(6, 0)}${deer(22, 1)}<circle cx="-26" cy="-6" r="4.6" fill="#6B4A2F"/><path d="M-31 -4 h15 q3 0 3 4 v3 h-18 z" fill="#C8453A"/><path d="M-33 6 h21 q4 0 5 -4" fill="none" stroke="#F2C14E" stroke-width="1.2"/><circle cx="-19" cy="-8" r="2.6" fill="#F7D9C4"/><path d="M-21.8 -9.4 q2.8 -5.4 5.6 0 z" fill="#E5484D"/><circle cx="-16.4" cy="-13.4" r="1" fill="#FFFFFF"/>${[-40, -47, -53].map((x, i) => `<circle cx="${x}" cy="${2 + i * 2}" r="1" fill="#FFE7A3" class="hbl" style="animation-delay:${i * 0.3}s"/>`).join("")}`)); }
+  return o.join("");
+}
+
+// ---------- garden ----------
+function homeGdSVG(h, has, sn) {
+  const o = [];
+  if (h.crp) o.push(`<path d="M168 210 L175.5 174 L190.5 174 L198 210 Z" fill="#B81F2D"/><path d="M168 210 L175.5 174 M198 210 L190.5 174" stroke="#F2C14E" stroke-width="1.6"/>`);
+  if (h.flw) o.push([[8, 170], [30, 166], [44, 200], [70, 168], [92, 176], [100, 172], [118, 198], [136, 182], [150, 168], [156, 190], [210, 180], [216, 200], [232, 186], [246, 204], [262, 182], [276, 190], [290, 186], [306, 196], [314, 174], [24, 186], [60, 192], [128, 170], [222, 168], [298, 168]].map(([x, y], i) => `<path d="M${x} ${y} v-5" stroke="#3F7A30" stroke-width="1"/><circle cx="${x}" cy="${y - 6}" r="2.6" fill="${["#FF7AA8", "#FFD23A", "#FFFFFF", "#B49BFF", "#FF7A59"][i % 5]}"/><circle cx="${x}" cy="${y - 6}" r="1" fill="${i % 5 === 1 ? "#F2853A" : "#FFE08A"}"/>`).join(""));
+  if (h.wsh) o.push(`<path d="M84 180 V152 M124 178 V150" stroke="#8A7A5A" stroke-width="2" stroke-linecap="round"/><path d="M84 154 Q104 161 124 152" fill="none" stroke="#3A3F4A" stroke-width=".8"/><path d="M89 156 v7 h4 v-2.5 h-1.8 v-4.5 z" fill="#E5484D"/><path d="M96 157.5 v7 h4 v-2.5 h-1.8 v-4.5 z" fill="#F2C14E"/><path d="M103 158.5 l3 -1 h4 l3 1 l-1.5 2.5 l-1.5 -1 v6 h-4 v-6 l-1.5 1 z" fill="#4AA3E0"/><path d="M116 155.5 v7 h4 v-2.5 h-1.8 v-4.5 z" fill="#4FBF6A"/>`);
+  if (h.pnd) { const dk = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="4" ry="2.4" fill="#FFD23A"/><circle cx="${x + 3.4}" cy="${y - 2.6}" r="2" fill="#FFD23A"/><path d="M${x + 5} ${y - 2.9} l2.6 .6 l-2.6 .8 z" fill="#F2853A"/>`;
+    o.push(`<ellipse cx="76" cy="203" rx="24" ry="6" fill="${sn ? "#CFE6F5" : "#5FB3E0"}" stroke="${sn ? "#A9CDE6" : "#3D8FC2"}" stroke-width="1"/><path d="M62 201 q4 -1.5 8 0 M80 205.5 q4 -1.5 8 0" stroke="#FFFFFF" stroke-width=".8" fill="none" opacity=".7"/>${dk(68, 202)}${dk(84, 203.5)}<path d="M98 204 v-11 M101 204 v-7" stroke="#3F7A30" stroke-width="1.2"/><ellipse cx="98" cy="192" rx="1.4" ry="3" fill="#6B4A2F"/>`); }
+  if (h.shp) { const sh = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-5 0 v6 M5 0 v6" stroke="#2A2220" stroke-width="1.6" stroke-linecap="round"/><g fill="#FFFFFF" stroke="#D5DCE3" stroke-width=".6"><circle cx="-5" cy="-3" r="5"/><circle cx="5" cy="-3" r="5"/><circle cx="0" cy="-5" r="6"/></g><ellipse cx="9.5" cy="-5" rx="3.4" ry="4" fill="#2A2220"/><circle cx="10.6" cy="-6" r=".8" fill="#FFFFFF"/></g>`; o.push(sh(228, 185, 0.8) + sh(211, 190, 1)); }
+  if (h.stt) o.push(`<rect x="139" y="200" width="14" height="7" rx="1" fill="#9AA3AD"/><rect x="141" y="197" width="10" height="3" fill="#B8BDC4"/><path d="M144 197 v-8 M148 197 v-8" stroke="#E2B33C" stroke-width="2.2"/><rect x="142.5" y="179" width="7" height="11" rx="2" fill="#E2B33C"/><circle cx="146" cy="175" r="3.4" fill="#F2C14E"/><path d="M149 181 l5 -7 M143 181 l-4 4" stroke="#E2B33C" stroke-width="2" stroke-linecap="round"/><path d="M155 168 l1 2.4 l2.4 1 l-2.4 1 l-1 2.4 l-1 -2.4 l-2.4 -1 l2.4 -1 z" fill="#FFF3C4" class="hbl"/>`);
+  if (h.trp) o.push(`<path d="M270 198 v9 M298 198 v9 M278 201 v8 M290 201 v8" stroke="#5E6872" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="284" cy="198" rx="16" ry="5" fill="#3D7EC2"/><ellipse cx="284" cy="198" rx="12" ry="3.4" fill="#1F1E1D"/><circle cx="284" cy="193" r="4" fill="#FF7A59" class="bnc"/>`);
+  if (h.fen) { let p = ""; for (let x = 2; x < 318; x += 8) if (x < 160 || x > 204) p += `<path d="M${x} 211 V199 l2 -3 l2 3 V211 Z" fill="#F4F1EA" stroke="#B9B2A4" stroke-width=".6"/>`;
+    o.push(`<path d="M0 202 H164 M206 202 H320 M0 207 H164 M206 207 H320" stroke="#E3DDD0" stroke-width="1.8"/>` + p); }
+  return o.join("");
+}
+
+// ---------- the editor: choose what you own ----------
+function roofPick(h, b) {
+  const own = id => !!(st.own || {})[id]; if (h.rt == null) h.rt = 0; if (h.rx == null) h.rx = 0;
+  const t = ROOFT.map((r, i) => i && own("q_rt" + i) ? b("rt", i, r[0]) : "").join(""), x = ROOFX.map((n, i) => i && own("q_rx" + i) ? b("rx", i, n) : "").join("");
+  return (t ? `<div class="avsec">Roof tiles</div><div class="avrow">${b("rt", 0, "Plain colour")}${t}</div>` : "") + (x ? `<div class="avsec">On the roof</div><div class="avrow">${b("rx", 0, "Nothing")}${x}</div>` : "");
+}
+var HOMEQ = { gd: [["q_flw", "flw", "Flower meadow"], ["q_pnd", "pnd", "Pond with ducks"], ["q_wsh", "wsh", "Washing line"], ["q_shp", "shp", "Sheep"], ["q_fen", "fen", "Garden fence"], ["q_trp", "trp", "Trampoline"], ["q_crp", "crp", "Red carpet"], ["q_stt", "stt", "Golden statue"]],
+  bg: [["q_mt", "mt", "Mountains"], ["q_rb", "rb", "Rainbow"], ["q_wm", "wm", "Windmill"], ["q_lh", "lh", "Lighthouse"], ["q_fe", "fe", "Ferris wheel"], ["q_ca", "ca", "Castle"], ["q_di", "di", "Dinosaur"]],
+  sky: [["q_brd", "brd", "Birds"], ["q_cld", "cld", "Rain cloud"], ["q_pig", "pig", "Flying pig"], ["q_blp", "blp", "10c airship"], ["q_slg", "slg", "Flying sleigh"]] };
+function homeXtra5(h, onoff) {
+  const own = id => !!(st.own || {})[id], row = (title, L) => { const t = L.filter(x => own(x[0])).map(x => onoff(x[1], x[2])).join(""); return t ? `<div class="avsec">${title}</div><div class="avrow">${t}</div>` : ""; };
+  return row("More for the garden", HOMEQ.gd) + row("Behind your home", HOMEQ.bg) + row("In the sky", HOMEQ.sky);
+}
+
+// ---------- the shop ----------
+(function () {
+  const PSK = { dim: c => c, day: 1 }, scene = (s, vb) => () => `<svg viewBox="${vb}" class="cl"><rect x="-20" y="-20" width="360" height="178" fill="#BFE3F7"/><rect x="-20" y="158" width="360" height="72" fill="#4E8A45"/>${s()}</svg>`;
+  const P0 = [[118, 112], [177, 72], [236, 112]], W0 = WALLC[0];
+  const house = hh => `<rect x="128" y="110" width="98" height="48" fill="${W0}"/><path d="M118 112 L177 72 L236 112 Z" fill="${roofCol(hh)}"/>${roofDeco(hh, 0, P0, W0)}`;
+  const needHouse = () => hsStage(0, homeMe()) < 1 ? "You need a house first" : "";
+  const RTP = [0, 350, 350, 500, 700, 900, 1500, 6000], RTN = ["", "Roof: red clay tiles", "Roof: slate tiles", "Roof: straw", "Roof: grass with flowers", "Roof: candy stripes", "Roof: rainbow", "Roof: pure gold (sparkles)"];
+  for (let i = 1; i < ROOFT.length; i++) SHOP.push(Object.assign({ id: "q_rt" + i, k: "hm", v: "rt", hv: i, n: RTN[i], p: RTP[i], lock: needHouse, pic: scene(() => house({ rt: i }), "108 60 138 104") }, i === 7 ? { need: 8 } : {}));
+  const RXP = [0, 250, 300, 800, 400, 1200], RXN = ["", "Weather vane on the roof", "Satellite dish on the roof", "Stork nest on the roof", "10c flag on the roof", "Giant rubber duck on the roof"];
+  for (let i = 1; i < ROOFX.length; i++) SHOP.push({ id: "q_rx" + i, k: "hm", v: "rx", hv: i, n: RXN[i], p: RXP[i], lock: needHouse, pic: scene(() => house({ rx: i, rc: 0 }), "114 52 72 62") });
+  const it = (id, v, n, p, s, vb, x) => SHOP.push(Object.assign({ id, k: "hm", v, n, p, pic: scene(s, vb) }, x || {}));
+  it("q_mt", "mt", "Snowy mountains behind your home", 900, () => homeBgSVG({ mt: 1 }, PSK, 0, 0), "0 56 320 120");
+  it("q_rb", "rb", "Rainbow over your home", 1200, () => homeBgSVG({ rb: 1 }, PSK, 0, 0), "10 14 300 160");
+  it("q_wm", "wm", "Windmill (turns)", 1500, () => homeBgSVG({ wm: 1 }, PSK, 0, 1), "-14 76 88 90");
+  it("q_lh", "lh", "Lighthouse (shines)", 1800, () => homeBgSVG({ lh: 1 }, PSK, 0, 1), "232 86 88 80");
+  it("q_fe", "fe", "Ferris wheel (turns)", 3500, () => homeBgSVG({ fe: 1 }, PSK, 0, 1), "40 72 88 94");
+  it("q_ca", "ca", "Castle next door", 5000, () => homeBgSVG({ ca: 1 }, PSK, 0, 1), "254 72 76 94", { need: 6 });
+  it("q_di", "di", "Friendly dinosaur behind your home", 2500, () => homeBgSVG({ di: 1 }, PSK, 0, 1), "228 80 96 86");
+  it("q_flw", "flw", "Flower meadow", 200, () => homeGdSVG({ flw: 1 }, 0, 0), "200 156 124 56");
+  it("q_pnd", "pnd", "Pond with ducks", 450, () => homeGdSVG({ pnd: 1 }, 0, 0), "46 182 62 32");
+  it("q_wsh", "wsh", "Washing line with socks", 150, () => homeGdSVG({ wsh: 1 }, 0, 0), "76 142 56 46");
+  it("q_shp", "shp", "Two sheep for the garden", 600, () => homeGdSVG({ shp: 1 }, 0, 0), "196 168 50 34");
+  it("q_fen", "fen", "White garden fence", 400, () => homeGdSVG({ fen: 1 }, 0, 0), "40 184 80 30");
+  it("q_trp", "trp", "Trampoline with a bouncing ball", 700, () => homeGdSVG({ trp: 1 }, 0, 0), "258 166 52 46");
+  it("q_crp", "crp", "Red carpet to your door", 1000, () => homeGdSVG({ crp: 1 }, 0, 0), "150 166 66 46");
+  it("q_stt", "stt", "Golden statue of yourself", 8000, () => homeGdSVG({ stt: 1 }, 0, 0), "126 160 44 52", { need: 10 });
+  it("q_brd", "brd", "Birds in the sky", 150, () => homeSkySVG({ brd: 1 }), "76 50 72 40");
+  it("q_cld", "cld", "Rain cloud that only rains on your home", 300, () => homeSkySVG({ cld: 1 }), "150 18 54 46");
+  it("q_pig", "pig", "Flying pig", 900, () => homeSkySVG({ pig: 1 }), "228 16 56 46");
+  it("q_blp", "blp", "10c airship", 1500, () => homeSkySVG({ blp: 1 }), "172 16 78 42");
+  it("q_slg", "slg", "Flying sleigh with reindeer", 800, () => homeSkySVG({ slg: 1 }), "38 8 100 40", { until: HOL_END });
+})();
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
