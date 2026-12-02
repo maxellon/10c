@@ -1789,9 +1789,10 @@ function stopSpeed() { if (speed && speed.t) clearInterval(speed.t); speed = nul
 function endSpeed() {
   const score = speed.score, rec = score > st.best; stopSpeed();
   if (rec) { st.best = score; addXP(10); save(); confetti(); }
-  shell("Speed round", `<div class="spacer"></div><p class="note center">Time is up!</p><div class="big">${score}</div><p class="note center">${rec ? "New record! +10 XP" : `Your record: ${st.best}`}</p><div class="spacer"></div>
+  shell("Speed round", `<div class="spacer"></div><p class="note center">Time is up!</p><div class="big">${score}</div><p class="note center">${rec ? "New record! +10 XP" : `Your record: ${st.best}`}</p>
     <div class="row" style="justify-content:center"><button class="btn go" type="button" id="again">Play again</button><button class="btn" type="button" id="home2">Back to start</button></div>`);
   $("again").addEventListener("click", () => start("speed")); $("home2").addEventListener("click", home);
+  if (me && !calmOn()) { $("home2").closest(".row").insertAdjacentHTML("afterend", `<div class="pz"><div class="sec">Class ranking</div><div id="gboard"></div></div>`); speedBoard($("gboard")); }
 }
 
 // ---------- confetti ----------
@@ -2089,9 +2090,7 @@ function rankScreen() {
   if (!me && !teacher) return joinScreen();
   if (ltBlock("rank")) return;
   mode = "rank"; stopSpeed(); offRank();
-  shell("Ranking", `<div class="tabs" role="tablist">${TABS.map(t => `<button type="button" role="tab" class="tab${t.id === rankTab ? " on" : ""}" data-t="${t.id}" aria-selected="${t.id === rankTab}">${t.name}</button>`).join("")}</div>
-    <div class="tabs games" role="tablist">${GTABS.map(t => `<button type="button" role="tab" class="tab${t.id === rankTab ? " on" : ""}" data-t="${t.id}" aria-selected="${t.id === rankTab}">${t.name}</button>`).join("")}</div>
-    <div class="tabs uol" role="tablist">${UTABS.map(t => `<button type="button" role="tab" class="tab${t.id === rankTab ? " on" : ""}" data-t="${t.id}" aria-selected="${t.id === rankTab}">${t.name}</button>`).join("")}</div>
+  shell("Ranking", `<div class="tabs" role="tablist">${RTABS.map(t => `<button type="button" role="tab" class="tab${t.id === rankTab ? " on" : ""}" data-t="${t.id}" aria-selected="${t.id === rankTab}">${t.name}</button>`).join("")}</div>
     <div class="row"><button class="btn small" type="button" data-x="stats">Learning statistics</button>${me && !teacher && !calmOn() ? `<button class="btn small" type="button" data-x="team">Team challenge</button>` : ""}</div>
     <ol class="rank" id="rankList"><li class="note">Loading …</li></ol>
     <p class="note center" id="rankNote"></p>`);
@@ -2104,7 +2103,7 @@ function rankScreen() {
 let rankData = {};
 function drawRank() {
   const list = $("rankList"); if (!list) return;
-  const t = [...TABS, ...GTABS, ...UTABS].find(x => x.id === rankTab) || TABS[0];
+  const t = RTABS.find(x => x.id === rankTab) || RTABS[0];
   const rows = Object.entries(rankData).filter(([, u]) => u && u.name && (teacher || !badName(u.name))).map(([id, u]) => ({ id, name: u.name, v: t.val(u), u, bad: badName(u.name) }))
     .filter(r => !t.game || r.v > 0)
     .sort((a, b) => (t.low ? a.v - b.v : b.v - a.v) || a.name.localeCompare(b.name));
@@ -4359,7 +4358,7 @@ function tabLearnVoc() {
     <div class="grid cmp" id="tiles"></div>
     <div class="qgrid">${qbtn('id="goSpeed" data-x="speed"', "var(--coral)", svg("speed"), "Speed round", "60 seconds", " pz")}${qbtn('id="goBoost" data-x="boost"', "var(--sun)", qi("bolt"), "Booster test", esc(boostTxt()), " pz")}${qbtn('id="goGrow" data-go="grow"', "var(--lime)", SPROUT, "Growing words", gl ? gl + " growing" : "Your word garden")}</div>
     ${diffBox()}
-    <p class="note pz">Typing gives the most XP. 10 right answers in a row: ×1.5 XP. Difficult words come back more often. Every task gives full XP twice a day, then less.</p>
+    <p class="note pz">Typing gives the most XP. 10 right answers in a row: ×1.5 XP. Difficult words come back more often. Every task gives full XP twice a day, then less. After ${minTxt(mdHalfAt())} in one exercise it gives half XP for the rest of the day.</p>
     <div class="sec">B Teil: Use of language</div>
     <div class="grid cmp" id="utiles"></div>
     <div class="sec">Games</div>
@@ -4690,6 +4689,7 @@ const mlLock = id => { try { if (!mlOn() || teacher || inLive() || !mlHas(id)) r
 const clockTxt = ms => new Date(ms).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 function mlTick(sec) {
   const id = mode; if (!mlOn() || teacher || inLive() || !mlHas(id)) return;
+  mdAdd(id, sec);
   const m = Object.assign({}, mlState(id)); if (m.u) return;
   m.s = Math.round((m.s || 0) + sec); m.t = Date.now();
   if (m.s >= mlMin()) { m.u = Date.now() + mlCd(); toast(`<span><b>${esc(mlName(id))}: time for a pause</b><span>${minTxt(mlMin())} are done. Finish this task. It opens again at ${clockTxt(m.u)}.</span></span>`); }
@@ -6294,7 +6294,7 @@ function ccTeacher(act) {
 // v59 · Fair XP: a task gives full XP twice a day, then less · all bonuses together ×2.5 at most · ten more levels
 // ====================================================================================================
 var XP_CAP = 2.5, XKEY = "", XFADE = null;
-function xpMulAll() { try { return Math.min(xpMult() * kingX() * diffX() * teamX(), XP_CAP / streakX()); } catch (e) { return 1; } }
+function xpMulAll() { try { return Math.min(xpMult() * kingX() * diffX() * teamX(), XP_CAP / streakX()) * mdX(); } catch (e) { return 1; } }
 function xpFade(en, xp) {
   try { const d = dayStr(); if (!st.xr || st.xr.d !== d) st.xr = { d, c: {} };
     const key = hsh((XKEY || mode) + "|" + (en || "")).toString(36), n = st.xr.c[key] || 0; st.xr.c[key] = n + 1;
@@ -6306,6 +6306,7 @@ function xpNote(xp) {
   if (calmOn()) return ""; let s = "";
   if (XFADE && XFADE.raw === xp && XFADE.n >= 2) s += XFADE.n < 4 ? " (third or fourth time today: half XP)" : " (done many times today: try other words)";
   if (xpMult() * kingX() * diffX() * teamX() * streakX() > XP_CAP + 0.001) s += " (all bonuses together: ×" + XP_CAP + " at most)";
+  if (mdX() < 1) s += " (over " + minTxt(mdHalfAt()) + " in this exercise today: half XP)";
   return s;
 }
 LVXP.push(300000, 360000, 430000, 510000, 600000, 700000, 820000, 960000, 1120000, 1300000);
@@ -6388,6 +6389,31 @@ function xaDraw(pv) {
   window.scrollTo(0, pv ? y : 0);
 }
 document.addEventListener("click", e => { const t = e.target && e.target.closest ? e.target.closest("[data-xatch]") : null; if (!t) return; e.stopPropagation(); xaTeacher(t.dataset.xatch, t.dataset.id); }, true);
+
+
+// ====================================================================================================
+// v61 · Half XP after half of the time limit in one exercise (per day) · the ranking shows total, today and this week only
+// ====================================================================================================
+function mdHalfAt() { return mlMin() / 2; }
+function mdSec(id) { const d = dayStr(); return st.md && st.md.d === d ? (st.md.s[id] || 0) : 0; }
+function mdAdd(id, sec) {
+  try { const d = dayStr(); if (!st.md || st.md.d !== d) st.md = { d, s: {} }; const a = st.md.s[id] || 0, b = a + sec, h = mdHalfAt(); st.md.s[id] = Math.round(b);
+    if (a < h && b >= h && !calmOn()) toast(`<span><b>${esc(mlName(id))}: ${minTxt(h)} today</b><span>From now on this exercise gives half XP today. Try another exercise.</span></span>`); } catch (e) {}
+}
+function mdX() { try { return mlOn() && !teacher && !inLive() && mlHas(mode) && mdSec(mode) >= mdHalfAt() ? 0.5 : 1; } catch (e) { return 1; } }
+var RTABS = [
+  { id: "xp", name: "Total", val: u => u.xp || 0, fmt: v => num(v) + " XP", note: "All XP collected so far." },
+  { id: "day", name: "Today", val: u => Math.round((u.dx || {})[dayStr()] || 0), fmt: v => num(v) + " XP", note: "XP collected today. The best of the day is King of the hill tomorrow: +5 % XP for one day." },
+  { id: "week", name: "This week", val: u => u.wk === weekKey() ? (u.wxp || 0) : 0, fmt: v => num(v) + " XP", note: "The weekly ranking starts again every Monday. The first three wear a crown." }
+];
+async function speedBoard(box) {
+  try { const d = getDb(); if (!box || !d || !me || calmOn()) return; box.innerHTML = `<p class="note">Loading ranking …</p>`;
+    const data = (await d.ref(ROOT + "/users").get()).val() || {};
+    const rows = Object.entries(data).filter(([, u]) => u && u.name && !badName(u.name) && u.best > 0).map(([id, u]) => ({ id, name: u.name, v: u.best })).sort((a, b) => b.v - a.v), mine = rows.findIndex(r => r.id === me.id);
+    box.innerHTML = `<ol class="rank">${rows.slice(0, 10).map((r, i) => `<li class="${r.id === me.id ? "me" : ""}"><span class="pl${i < 3 ? " m" + (i + 1) : ""}">${i + 1}</span><span class="nm">${esc(r.name)}${r.id === me.id ? " <small>(you)</small>" : ""}</span><span class="vl">${r.v} words</span></li>`).join("") || `<li class="note">Nobody has played yet.</li>`}
+      ${mine >= 10 ? `<li class="me"><span class="pl">${mine + 1}</span><span class="nm">${esc(me.name)} <small>(you)</small></span><span class="vl">${rows[mine].v} words</span></li>` : ""}</ol>`;
+  } catch (e) { if (box) box.innerHTML = ""; }
+}
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
