@@ -662,6 +662,53 @@ button.pat { cursor: pointer; }
 .pwalk .btn { max-width: 38%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pgift { justify-content: center; }
 .pgiftbox { text-align: left; }
+.petbar { margin: -2px 0 2px; }
+.evoline { display: flex; align-items: flex-end; justify-content: center; gap: 4px; }
+.evo { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 8px; border-radius: 16px; border: 2px solid transparent; }
+.evo.now { border-color: var(--coral); background: var(--bg2); }
+.evo .pet { width: 62px; height: 62px; }
+.evo:nth-child(3) .pet { width: 74px; height: 74px; }
+.evo:nth-child(5) .pet { width: 88px; height: 88px; }
+.evo:not(.on) .pet { filter: brightness(0); opacity: .28; }
+.evo small { font-size: 12px; font-weight: 700; color: var(--soft); }
+.evo.on small { color: var(--ink); }
+.evoar { font-style: normal; font-size: 22px; color: var(--soft); padding-bottom: 26px; }
+.petfood { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.petfood .pfmain { display: flex; flex-direction: column; flex: 1; min-width: 150px; }
+.petfood .pfmain small { font-weight: 700; color: var(--soft); font-size: 13px; }
+.petfood .pfmain b { font-family: var(--display); font-size: 34px; line-height: 1; }
+.petfood .pfbtns { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.pfood { color: var(--coral); font-family: var(--text); font-size: 14px; }
+.pet.eat { animation: peteat .9s ease; transform-origin: 50% 90%; }
+@keyframes peteat { 0%, 100% { transform: none; } 20% { transform: scale(1.06, .92); } 45% { transform: scale(.95, 1.08) translateY(-8px); } 70% { transform: scale(1.04, .96); } }
+#evo { position: fixed; inset: 0; z-index: 90; background: rgba(15, 16, 30, .88); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.evobox { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: #FFFFFF; max-width: 380px; }
+.evot { font-family: var(--display); font-size: 22px; min-height: 30px; margin: 0; }
+.evopics { position: relative; width: 250px; height: 250px; display: grid; place-items: center; }
+.evopics > span { position: absolute; inset: 0; display: grid; place-items: center; }
+.evopics .pet { width: 230px; height: 230px; }
+.evoold { animation: evoglow 2.6s ease-in forwards; }
+.evonew { opacity: 0; transform: scale(.6); }
+.evoflash { position: absolute; inset: -40px; border-radius: 50%; background: radial-gradient(circle, #FFFFFF 0%, rgba(255, 255, 255, 0) 65%); opacity: 0; animation: evoflash 2.6s ease-in forwards; pointer-events: none; }
+@keyframes evoglow { 0% { filter: none; transform: scale(1); } 30% { filter: brightness(1.8); transform: scale(1.05); } 45% { filter: brightness(1); transform: scale(.97); } 60% { filter: brightness(3); transform: scale(1.08); } 75% { filter: brightness(1.4); transform: scale(.96); } 100% { filter: brightness(8) saturate(0); transform: scale(1.12); } }
+@keyframes evoflash { 0%, 70% { opacity: 0; } 100% { opacity: 1; } }
+#evo.done .evoold { display: none; }
+#evo.done .evoflash { animation: evofade .9s ease-out forwards; }
+@keyframes evofade { from { opacity: 1; } to { opacity: 0; } }
+#evo.done .evonew { opacity: 1; transform: none; transition: transform .5s cubic-bezier(.2, 1.6, .4, 1), opacity .3s; }
+.evon { font-size: 20px; margin: 0; opacity: 0; }
+.evon b { color: #F2C14E; font-family: var(--display); }
+#evo.done .evon { opacity: 1; transition: opacity .4s .3s; }
+#evoOk { visibility: hidden; }
+#evo.done #evoOk { visibility: visible; }
+.tskybox { position: relative; border-radius: 20px; overflow: hidden; }
+.tsky { display: block; width: 100%; height: auto; }
+.tclk { position: absolute; left: 10px; bottom: 8px; background: rgba(20, 22, 34, .72); color: #FFFFFF; border-radius: 10px; padding: 3px 9px; font-size: 13px; font-weight: 600; }
+.tclk b { font-family: var(--display); font-size: 15px; }
+.avstage.avz { background: var(--bg2); border-radius: 22px; padding: 8px; }
+.avstage.avz .avatar, .avstage.avz .avatar.full { max-width: 100%; }
+.tabs.avtabs { flex-wrap: wrap; justify-content: center; }
+.avtabs .tab { font-size: 13px; padding: 9px 10px; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -1459,6 +1506,7 @@ function avScreen() {
     st.av = n; save(); const y = window.scrollY; avScreen(); seeChange(y, ".avstage");
   }));
   $("avDone").addEventListener("click", () => { st.av = avOf(st.av); save(); home(); });
+  avTabs();
 }
 // ---- growing words: a private list of the words that need a bit more time
 const SPROUT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 13C12 9 9.5 7 5 7c0 4 2.5 6 7 6z"/><path d="M12 11c0-3.5 2.5-6 7-6 0 4-2.5 6-7 6z"/></svg>`;
@@ -3563,12 +3611,12 @@ function holToggle() { return holSeason() ? `<div class="row"><button class="btn
 const PETS = { dog: ["Dog", "#C68A4E", "#8A5526", "#F3DDC0"], cat: ["Cat", "#9AA3AD", "#5E6872", "#F0F2F4"], fox: ["Fox", "#E8792B", "#A6480F", "#FFF3E6"], bunny: ["Bunny", "#F1ECE6", "#B9AFA3", "#FFFFFF"], penguin: ["Penguin", "#2B3440", "#10161D", "#FFFFFF"], dragon: ["Dragon", "#4FA867", "#2B6E3F", "#F4E08A"],
   reindeer: ["Reindeer", "#A0673A", "#6B4022", "#F1DFC6"], pig: ["Pig", "#F4B4C0", "#D98597", "#FBD9DF"], elephant: ["Elephant", "#A9B3BE", "#76818D", "#D5DBE1"], panda: ["Panda", "#F7F7F5", "#1F1E1D", "#FFFFFF"],
   owl: ["Owl", "#9C7552", "#664729", "#F1E2C8"], polar: ["Polar bear", "#F3F1EC", "#C9C3B8", "#FFFFFF"], unicorn: ["Unicorn", "#FBF7FF", "#C9B8E0", "#FFFFFF"] };
-const PET_ST = [[0, "Baby"], [60, "Kid"], [200, "Teen"], [500, "Grown-up"], [1200, "Legend"]];
+const PET_ST = [[0, "Baby"], [60, "Kid"], [200, "Teen"], [500, "Evolved"], [1000, "Strong"], [2000, "Final form"], [4000, "Legend"]];
 const PET_HAT = [["none", "No hat", 0], ["santa", "Santa hat", 0], ["elf", "Elf hat", 0], ["beanie", "Beanie", 1], ["antlers", "Reindeer antlers", 1], ["party", "Party hat", 2], ["crown", "Crown", 3], ["wizard", "Wizard hat", 0, "h_wizard"]];
 const PET_SC = [["none", "No scarf", 0], ["red", "Red scarf", 0], ["green", "Green scarf", 0], ["stripe", "Candy scarf", 1], ["blue", "Blue scarf", 2], ["royal", "Royal scarf", 0, "c_royal"]];
 const PET_EX = [["none", "Nothing", 0], ["bell", "Bell", 0], ["bow", "Bow tie", 1], ["glasses", "Glasses", 2], ["star", "Star", 3]];
 const PET_NM = ["Coco", "Milo", "Luna", "Nala", "Rocky", "Bella", "Simba", "Kiwi", "Pixel", "Mochi", "Snowy", "Cookie", "Ziggy", "Pepper", "Sunny", "Frosty"];
-const petGrown = (p, okn) => Math.max(0, (okn || 0) - (p.o || 0));
+const petGrown = (p, okn) => p && p.f != null ? Math.max(0, +p.f || 0) : Math.max(0, (okn || 0) - (p.o || 0));
 const petStage = (p, okn) => { const g = petGrown(p, okn); let s = 0; PET_ST.forEach((t, i) => { if (g >= t[0]) s = i; }); return s; };
 const PFACE = {
   pig: (c, d, l) => `<ellipse cx="60" cy="61" rx="11.5" ry="8.5" fill="${d}"/><ellipse cx="56" cy="61" rx="2.2" ry="3.2" fill="#8E4C5A"/><ellipse cx="64" cy="61" rx="2.2" ry="3.2" fill="#8E4C5A"/><path d="M55 71 q5 3 10 0" fill="none" stroke="#8E4C5A" stroke-width="1.5" stroke-linecap="round"/>`,
@@ -3578,7 +3626,7 @@ const PFACE = {
   unicorn: (c, d, l) => `<ellipse cx="60" cy="62" rx="12" ry="9" fill="${l}"/><ellipse cx="56" cy="61" rx="1.4" ry="2" fill="#D98597"/><ellipse cx="64" cy="61" rx="1.4" ry="2" fill="#D98597"/><path d="M55 66 q5 4 10 0" fill="none" stroke="#9C8AB8" stroke-width="1.4" stroke-linecap="round"/>`
 };
 function petSVG(p, stage, cls) {
-  const P = PETS[p.k] || PETS.dog, [, c, d, l] = P, sc = [0.62, 0.74, 0.85, 0.94, 1][stage] || 1, hs = [1.22, 1.14, 1.07, 1.02, 1][stage] || 1;
+  const P = PETS[p.k] || PETS.dog, [, c, d, l] = P, sc = [0.6, 0.7, 0.8, 0.84, 0.9, 0.94, 1][stage] || 1, hs = [1.22, 1.14, 1.07, 1.05, 1.02, 1, 1][stage] || 1, EV = petEvo(p, stage);
   const ears = { dog: `<ellipse cx="38" cy="50" rx="8" ry="15" fill="${d}" transform="rotate(14 38 50)"/><ellipse cx="82" cy="50" rx="8" ry="15" fill="${d}" transform="rotate(-14 82 50)"/>`,
     cat: `<path d="M40 40 L38 18 L56 32 Z M80 40 L82 18 L64 32 Z" fill="${c}"/><path d="M43 36 L42 25 L51 32 Z M77 36 L78 25 L69 32 Z" fill="#F4B6C2"/>`,
     fox: `<path d="M38 42 L33 14 L57 31 Z M82 42 L87 14 L63 31 Z" fill="${c}"/><path d="M40 36 L38 22 L50 31 Z M80 36 L82 22 L70 31 Z" fill="${d}"/>`,
@@ -3614,9 +3662,9 @@ function petSVG(p, stage, cls) {
   const extra = { bell: `<circle cx="60" cy="80" r="5" fill="#F2C14E" stroke="#B88A12" stroke-width="1.2"/><circle cx="60" cy="82" r="1.4" fill="#8A6508"/>`, bow: `<path d="M60 78 l-11 -6 v12 z M60 78 l11 -6 v12 z" fill="#C8453A"/><circle cx="60" cy="78" r="3" fill="#8E2A22"/>`,
     glasses: `<circle cx="50" cy="48" r="8" fill="rgba(255,255,255,.25)" stroke="#2A2220" stroke-width="2"/><circle cx="70" cy="48" r="8" fill="rgba(255,255,255,.25)" stroke="#2A2220" stroke-width="2"/><path d="M58 48 h4" stroke="#2A2220" stroke-width="2"/>`,
     star: `<path d="M97 62 l3 7 7.5 .8 -5.6 5 1.6 7.4 -6.5 -3.8 -6.5 3.8 1.6 -7.4 -5.6 -5 7.5 -.8 z" fill="#F2C14E" stroke="#B88A12" stroke-width="1"/>` }[p.ex] || "";
-  return `<svg viewBox="0 0 120 120" class="pet ${cls || ""}" role="img" aria-label="${P[0]}"><ellipse cx="60" cy="113" rx="${30 * sc}" ry="4" fill="rgba(0,0,0,.12)"/><g transform="translate(60 114) scale(${sc}) translate(-60 -114)">${tail}${body}<g transform="translate(60 74) scale(${hs}) translate(-60 -74)">${head}${hat}</g>${scarf}${extra}</g></svg>`;
+  return `<svg viewBox="0 0 120 120" class="pet ${cls || ""}" role="img" aria-label="${P[0]}"><ellipse cx="60" cy="113" rx="${30 * sc}" ry="4" fill="rgba(0,0,0,.12)"/><g transform="translate(60 114) scale(${sc}) translate(-60 -114)">${EV.back}${tail}${body}${EV.body}<g transform="translate(60 74) scale(${hs}) translate(-60 -74)">${EV.headBack}${head}${EV.headFront}${hat}</g>${scarf}${extra}${EV.front}</g>${EV.fx}</svg>`;
 }
-function petCard() {
+function petCardOld() {
   if (calmOn()) return "";
   const p = st.pet; if (!p) return `<button class="petcard new" type="button" data-go="pet">${petSVG({ k: "fox", hat: "santa", sc: "red" }, 0)}<span class="txt"><b>Choose your pet</b><span>It grows with every right answer. You can dress it up.</span></span></button>`;
   const s = petStage(p, st.okn), g = petGrown(p, st.okn), nx = PET_ST[s + 1];
@@ -3626,7 +3674,7 @@ function petScreen() {
   if (ltBlock("pet")) return;
   mode = "pet"; stopSpeed(); stopAuto(); offRank();
   if (!st.pet) {
-    shell("Choose your pet", `<p class="note">Your pet starts as a baby and grows with every right answer. You can change its clothes at any time.</p><div class="petpick">${Object.entries(PETS).map(([k, P]) => { const it = petShop(k); if (petOwned(k)) return `<button type="button" class="tile" data-pk="${k}">${petSVG({ k }, 0)}<b>${P[0]}</b></button>`; return shopLive(it) ? `<button type="button" class="tile lock shop" data-shop="${it.id}">${petSVG({ k }, 0)}<b>${P[0]}</b><small class="pr">Shop · ${it.p} XP</small></button>` : ""; }).join("")}</div>`);
+    shell("Choose your pet", `<p class="note">Your pet starts as a baby. Every right answer gives food. Feed it and it grows and evolves into two more forms. You can change its clothes at any time.</p><div class="petpick">${Object.entries(PETS).map(([k, P]) => { const it = petShop(k); if (petOwned(k)) return `<button type="button" class="tile" data-pk="${k}">${petSVG({ k }, 0)}<b>${P[0]}</b></button>`; return shopLive(it) ? `<button type="button" class="tile lock shop" data-shop="${it.id}">${petSVG({ k }, 0)}<b>${P[0]}</b><small class="pr">Shop · ${it.p} XP</small></button>` : ""; }).join("")}</div>`);
     document.querySelectorAll("[data-pk]").forEach(b => b.addEventListener("click", () => { st.pet = { k: b.dataset.pk, hat: "santa", sc: "none", ex: "none", n: Math.floor(Math.random() * PET_NM.length), o: st.okn || 0 }; save(); petScreen(); }));
     return window.scrollTo(0, 0);
   }
@@ -3635,8 +3683,8 @@ function petScreen() {
     if (sid && !owns(sid)) { const it = SHOP.find(x => x.id === sid); return it && shopLive(it) ? `<button type="button" class="avopt lock shop" data-shop="${sid}" title="${esc(nm)}">${pic}<small>${it.p} XP</small></button>` : ""; }
     if (need > s && !ownE("u_p" + key + id)) return `<button type="button" class="avopt lock early" data-early="u_p${key}${id}" data-ep="${PETEP[need]}" data-ek="pet" data-pk="${key}" data-ev="${id}" title="${esc(nm)}">${pic}<small class="pr">${PETEP[need]} XP now</small></button>`; need = 0;
     return `<button type="button" class="avopt${p[key] === id ? " on" : ""}${need > s ? " lock" : ""}" data-pkey="${key}" data-pv="${id}" ${need > s ? "disabled" : ""} title="${esc(nm)}${need > s ? " · from " + PET_ST[need][1] : ""}">${pic}<small>${need > s ? "from " + PET_ST[need][1] : esc(nm)}</small></button>`; }).join("")}</div>`;
-  shell("Your pet", `<div class="petstage">${petSVG(p, s, "big")}</div><p class="pname">${esc(PET_NM[p.n] || "")} <small>${PET_ST[s][1]} ${PETS[p.k][0].toLowerCase()}</small></p>
-    <p class="note center">${nx ? `${g} right answers so far. ${nx[0] - g} more and it is a ${nx[1].toLowerCase()}.` : `${g} right answers. Your pet is fully grown.`}</p>
+  shell("Your pet", `<div class="petstage">${petSVG(p, s, "big")}</div><p class="pname">${esc(PET_NM[p.n] || "")} <small>${petFormName(p, s)}</small></p>
+    ${petInfo(p, s)}
     <div class="row" style="justify-content:center"><label class="note">Name <select id="petN" class="btn small">${PET_NM.map((n, i) => `<option value="${i}" ${i === p.n ? "selected" : ""}>${n}</option>`).join("")}</select></label>
       <label class="note">Animal <select id="petK" class="btn small">${Object.entries(PETS).filter(([k]) => petOwned(k) || k === p.k).map(([k, P]) => `<option value="${k}" ${k === p.k ? "selected" : ""}>${P[0]}</option>`).join("")}</select></label></div>
     ${row("Hats", PET_HAT, "hat")}${row("Scarves", PET_SC, "sc")}${row("Extras", PET_EX, "ex")}${snackRow()}<div class="row"><button class="btn go" type="button" id="petDone">Done</button></div>`);
@@ -3712,13 +3760,13 @@ function treeSVG(h, x, y, s = 1) {
 function homeSVG(hh, lv, av, pet, petStg, vb) {
   const O = typeof vb === "string" ? { vb } : (vb || {}), tsc = TREE_ST[treeStage(O.okn == null ? st.okn : O.okn)][2];
   const h = homeOf(hh), has = lv >= HOME_LV || !!h.key, sn = !!h.sn, o = [];
-  const sky = { forest: ["#101A33", "#3B4F7A"], country: ["#1A2B55", "#6F8FC4"], city: ["#1B1633", "#5B4A7A"] }[h.pl] || ["#101A33", "#3B4F7A"];
-  o.push(`<defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><radialGradient id="hglow"><stop offset="0" stop-color="#FFB347" stop-opacity=".55"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient></defs>`);
-  o.push(`<rect width="320" height="210" fill="url(#hsky)"/><circle cx="270" cy="30" r="13" fill="#FFF3C4"/><circle cx="276" cy="26" r="12" fill="${sky[0]}" opacity=".85"/>`);
-  o.push([[20, 20], [60, 12], [96, 30], [140, 14], [180, 24], [220, 10], [300, 52], [40, 48], [118, 50]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 0.9 : 1.4}" fill="#FFFFFF" opacity=".8"/>`).join(""));
-  const G = sn ? "#E9F1F8" : "#3F6B3A", Gd = sn ? "#C9D9E8" : "#335A30";
+  const SK = skyNow(h.pl, O.vb), sky = SK.c;
+  o.push(`<defs><linearGradient id="hsky-${h.pl}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><radialGradient id="hglow"><stop offset="0" stop-color="#FFB347" stop-opacity=".55"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient></defs>`);
+  o.push(`<rect width="320" height="210" fill="url(#hsky-${h.pl})"/>`);
+  o.push([[20, 20], [60, 12], [96, 30], [140, 14], [180, 24], [220, 10], [300, 52], [40, 48], [118, 50]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 0.9 : 1.4}" fill="#FFFFFF" opacity="${(0.8 * SK.star).toFixed(2)}"/>`).join("") + SK.body);
+  const G = SK.dim(sn ? "#E9F1F8" : "#3F6B3A"), Gd = SK.dim(sn ? "#C9D9E8" : "#335A30");
   if (h.pl === "forest") o.push([[-4, 150, 34], [24, 148, 42], [52, 150, 30], [258, 148, 40], [286, 150, 46], [314, 150, 34], [96, 146, 26], [226, 147, 28]].map(([x, y, hgt]) => `<path d="M${x - hgt * 0.4} ${y} L${x} ${y - hgt * 1.6} L${x + hgt * 0.4} ${y} Z" fill="${sn ? "#2B4A44" : "#1E3B2C"}"/>${sn ? `<path d="M${x - hgt * 0.13} ${y - hgt * 1.15} L${x} ${y - hgt * 1.6} L${x + hgt * 0.13} ${y - hgt * 1.15} Z" fill="#FFFFFF" opacity=".85"/>` : ""}`).join(""));
-  if (h.pl === "city") o.push([[0, 70, 34], [36, 50, 30], [68, 82, 26], [96, 40, 34], [232, 56, 30], [264, 36, 28], [292, 66, 30]].map(([x, y, w], k) => `<rect x="${x}" y="${y}" width="${w}" height="${160 - y}" fill="${k % 2 ? "#2A2540" : "#332D4D"}"/>` + Array.from({ length: Math.floor((150 - y) / 12) }, (_, r) => [0, 1, 2].map(c => (r * 3 + c + k) % 4 ? `<rect x="${x + 5 + c * 9}" y="${y + 8 + r * 12}" width="5" height="6" fill="#F2C14E" opacity="${0.45 + ((r + c + k) % 3) * 0.2}"/>` : "").join("")).join("")).join(""));
+  if (h.pl === "city") o.push([[0, 70, 34], [36, 50, 30], [68, 82, 26], [96, 40, 34], [232, 56, 30], [264, 36, 28], [292, 66, 30]].map(([x, y, w], k) => `<rect x="${x}" y="${y}" width="${w}" height="${160 - y}" fill="${SK.day ? (k % 2 ? "#8E97A6" : "#A3ABB8") : (k % 2 ? "#2A2540" : "#332D4D")}"/>` + Array.from({ length: Math.floor((150 - y) / 12) }, (_, r) => [0, 1, 2].map(c => (r * 3 + c + k) % 4 ? `<rect x="${x + 5 + c * 9}" y="${y + 8 + r * 12}" width="5" height="6" fill="${SK.day ? "#E8F0F8" : "#F2C14E"}" opacity="${0.45 + ((r + c + k) % 3) * 0.2}"/>` : "").join("")).join("")).join(""));
   if (h.pl === "country") o.push(`<path d="M0 150 Q60 118 130 140 Q200 120 260 138 Q295 128 320 136 L320 160 L0 160 Z" fill="${sn ? "#D5E3EF" : "#4E7D44"}"/><path d="M20 150 L20 140 L36 132 L52 140 L52 150 Z" fill="#6B4A2F"/><rect x="30" y="141" width="6" height="5" fill="#F2C14E"/><path d="M262 150 L262 142 L274 136 L286 142 L286 150 Z" fill="#6B4A2F"/><rect x="270" y="143" width="5" height="4" fill="#F2C14E"/>`);
   o.push(`<rect x="0" y="158" width="320" height="52" fill="${G}"/><path d="M0 158 Q160 152 320 158" fill="none" stroke="${Gd}" stroke-width="2"/>`);
   if (has) {
@@ -3918,7 +3966,7 @@ function earlyBuy(b) {
   else { const n = avOf(st.av); n[k] = +v; if (k === "tp" || k === "br") n.ow = 1; if (k === "ph") n.gd = 5; st.av = n; save(); avScreen(); }
   window.scrollTo(0, y); confetti(); toast(`<b>Unlocked!</b><span>${p} XP spent. Your ranking stays the same.</span>`); bdgT = 0; checkBadges();
 }
-function snackRow() {
+function snackRowOld() {
   if (!st.pet || petStage(st.pet, st.okn) >= 4) return "";
   const d = dayStr(), n = st.snk && st.snk.d === d ? st.snk.n : 0;
   return `<div class="row snack"><button class="btn small" type="button" data-snack="1" ${n >= 5 ? "disabled" : ""}>Give a pet snack · 40 XP</button><span class="note">+15 growth points · ${5 - n} left today</span></div>`;
@@ -4992,7 +5040,7 @@ function profTiles(u, lv) {
   o.push(t("cup", "var(--coral)", nb, `of ${BADGES.length} trophies`, "in the trophy room", nb / BADGES.length * 100, "troph"));
   o.push(t("frame", "var(--sky)", nf, `of ${FRAMES.length - 1} frames`, FRAMES[frameUse(u)].n === "None" ? "" : FRAMES[frameUse(u)].n + " frame", nf / (FRAMES.length - 1) * 100, "troph"));
   o.push(t("tree", "var(--lime)", TREE_ST[ts][1], "the tree", "", (ts + 1) / TREE_ST.length * 100, "tree"));
-  if (u.pet && PETS[u.pet.k]) { const ps = petStage(u.pet, okn); o.push(t("paw", "var(--violet)", esc(PET_NM[u.pet.n] || PETS[u.pet.k][0]), PETS[u.pet.k][0].toLowerCase() + " · " + PET_ST[ps][1].toLowerCase(), "", (ps + 1) / PET_ST.length * 100, "me")); }
+  if (u.pet && PETS[u.pet.k]) { const ps = petStage(u.pet, okn); o.push(t("paw", "var(--violet)", esc(PET_NM[u.pet.n] || PETS[u.pet.k][0]), esc(petFormName(u.pet, ps)) + " · " + PET_ST[ps][1].toLowerCase(), "", (ps + 1) / PET_ST.length * 100, "me")); }
   if (has && h.car >= 0 && CARS[h.car]) o.push(t("car", "var(--sun)", esc(CARS[h.car][0]), "in the garage", "", null, "garage"));
   return `<div class="pach">${o.join("")}</div>`;
 }
@@ -5125,7 +5173,7 @@ async function townScreen() {
   const ok = await townLoad(); if (mode !== "town") return;
   if (!ok) { shell("Our town", `<p class="note center">The town is not reachable right now. It needs internet.</p>`); return; }
   const G = townGroups(), n = G.reduce((s, g) => s + g[1].length, 0);
-  shell("Our town", `<p class="note">${n} homes in three parts of the town. Where you live depends on the place you chose for your home. Tap a house to visit it, then walk on from door to door.</p>
+  shell("Our town", `${townSkyHtml()}<p class="note">${n} homes in three parts of the town. Where you live depends on the place you chose for your home. Tap a house to visit it, then walk on from door to door.</p>
     ${G.map(([k, ids]) => { const P = TOWN_PL.find(x => x[0] === k);
       return `<div class="tdist td-${k}"><div class="thead2"><span class="tdi" style="background:${P[4]}"><svg viewBox="0 0 24 24" aria-hidden="true">${P[3]}</svg></span><b>${P[1]}</b><small>${P[2]} · ${ids.length} ${ids.length === 1 ? "home" : "homes"}</small></div>
         ${ids.length ? `<div class="tstreet"><div class="trow">${ids.map((id, i) => { const u = townU(id), mine = me && id === me.id;
@@ -5212,6 +5260,173 @@ document.addEventListener("click", e => {
     else if (a === "send") giftSend(id, giftAsk).then(again);
   }
 });
+
+// ====================================================================================================
+// v52 · Pets evolve: three forms per animal, they have to eat to grow · the sky follows the time of day
+// ====================================================================================================
+// ---- time of day: sky colours, sun and moon move with the clock ----
+const SUN_MONTH = [[8.2, 16.8], [7.5, 17.6], [6.6, 18.4], [6.6, 20.1], [5.7, 20.9], [5.3, 21.4], [5.6, 21.2], [6.3, 20.5], [7, 19.4], [7.7, 18.4], [7.5, 16.7], [8.1, 16.4]];
+const mixHex = (a, b, t) => { const p = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), A = p(a), B = p(b); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * Math.max(0, Math.min(1, t))).toString(16).padStart(2, "0")).join("").toUpperCase(); };
+function skyState(date) {
+  const d = date || new Date(), t = d.getHours() + d.getMinutes() / 60, [rise, set] = SUN_MONTH[d.getMonth()], R = 0.75;
+  const ramp = (x, a, b) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+  const day = Math.min(ramp(t, rise - R, rise + R), 1 - ramp(t, set - R, set + R));           // 0 = night, 1 = full day
+  const warm = Math.max(0, 1 - Math.abs(t - rise) / R, 1 - Math.abs(t - set) / R);            // sunrise and sunset glow
+  const isDay = t >= rise && t <= set, nightLen = 24 - set + rise;
+  const f = isDay ? (t - rise) / (set - rise) : ((t > set ? t - set : t + 24 - set) / nightLen);  // way of the sun or of the moon, 0 to 1
+  const name = t < rise - R ? "night" : t < rise + R ? "sunrise" : t < 11.5 ? "morning" : t < 13.5 ? "midday" : t < set - R - 1.5 ? "afternoon" : t < set - R ? "late afternoon" : t < set + R ? "sunset" : t < 22 ? "evening" : "night";
+  return { t, day, warm, isDay, f, name, clock: String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") };
+}
+const SKY_N = { forest: ["#101A33", "#3B4F7A"], country: ["#1A2B55", "#6F8FC4"], city: ["#1B1633", "#5B4A7A"] };
+const SKY_D = { forest: ["#4A9FE6", "#C4E6FA"], country: ["#4D9CE6", "#D2ECFB"], city: ["#5B9BD8", "#CBDFF0"] };
+function skyNow(pl, vbStr) {
+  const S = skyState(), N = SKY_N[pl] || SKY_N.forest, D = SKY_D[pl] || SKY_D.forest;
+  const c = [mixHex(mixHex(N[0], D[0], S.day), "#4A4F8E", S.warm * 0.55), mixHex(mixHex(N[1], D[1], S.day), "#F7A261", S.warm * 0.85)];
+  const v = String(vbStr || "0 0 320 210").split(" ").map(Number), vx = v[0], vy = v[1], vw = v[2], vh = v[3];
+  const top = vy + 14, low = Math.min(vy + vh * 0.45, 118), x = vx + vw * (0.1 + 0.8 * S.f), y = low - (low - top) * Math.sin(Math.PI * S.f), r = Math.max(8, Math.min(13, vw / 24));
+  let body;
+  if (S.isDay) { const col = mixHex("#FFD84A", "#FF9A3D", S.warm);
+    body = `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 1.9).toFixed(1)}" fill="${col}" opacity=".22"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}"/>`; }
+  else body = `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#FFF3C4"/><circle cx="${(x + r * 0.46).toFixed(1)}" cy="${(y - r * 0.3).toFixed(1)}" r="${(r * 0.92).toFixed(1)}" fill="${c[0]}" opacity=".9"/>`;
+  const cl = (cx, cy, s) => `<g opacity="${(0.9 * S.day).toFixed(2)}" fill="#FFFFFF"><ellipse cx="${cx}" cy="${cy}" rx="${16 * s}" ry="${6 * s}"/><ellipse cx="${cx - 8 * s}" cy="${cy - 4 * s}" rx="${9 * s}" ry="${6 * s}"/><ellipse cx="${cx + 6 * s}" cy="${cy - 5 * s}" rx="${10 * s}" ry="${7 * s}"/></g>`;
+  const clouds = S.day > 0.05 ? cl((vx + vw * 0.22).toFixed(0), (vy + 20).toFixed(0), 1) + cl((vx + vw * 0.7).toFixed(0), (vy + 34).toFixed(0), 0.8) : "";
+  return { c, body: body + clouds, star: 1 - Math.min(1, S.day * 1.6), day: S.day > 0.5, dim: col => mixHex(col, "#44557A", 0.3 * (1 - S.day)), S };
+}
+const TOWN_SKY = () => { const S = skyState(), K = skyNow("country", "0 0 320 70");
+  const stars = K.star > 0.05 ? [[18, 12], [52, 26], [96, 10], [138, 22], [178, 8], [214, 28], [262, 14], [300, 24]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1" fill="#FFFFFF" opacity="${(0.85 * K.star).toFixed(2)}"/>`).join("") : "";
+  const dk = t => mixHex(t, "#141B33", 0.55 * (1 - S.day)), lit = K.day ? "#E8F0F8" : "#F2C14E";
+  return `<svg viewBox="0 0 320 70" class="tsky" role="img" aria-label="The sky over the town"><defs><linearGradient id="tskyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${K.c[0]}"/><stop offset="1" stop-color="${K.c[1]}"/></linearGradient></defs><rect width="320" height="70" fill="url(#tskyg)"/>${stars}${K.body}
+    ${[[6, 40, 16], [24, 30, 14], [40, 44, 12], [54, 34, 16], [72, 46, 12]].map(([x, y, w], k) => `<rect x="${x}" y="${y}" width="${w}" height="${70 - y}" fill="${dk(k % 2 ? "#7C8696" : "#909AAA")}"/><rect x="${x + 3}" y="${y + 5}" width="3" height="4" fill="${lit}"/><rect x="${x + w - 6}" y="${y + 13}" width="3" height="4" fill="${lit}"/>`).join("")}
+    <path d="M92 70 Q130 44 170 58 Q200 46 232 60 L232 70 Z" fill="${dk("#7BAA3B")}"/>
+    ${[[240, 30], [256, 24], [272, 32], [288, 22], [304, 30], [316, 26]].map(([x, h]) => `<path d="M${x - 9} 70 L${x} ${70 - h * 1.5} L${x + 9} 70 Z" fill="${dk("#2E7D4F")}"/>`).join("")}
+    <rect y="66" width="320" height="4" fill="${dk("#5A5F66")}"/></svg>`; };
+const townSkyHtml = () => { const S = skyState(); return `<div class="tskybox" id="tSky">${TOWN_SKY()}<span class="tclk"><b>${S.clock}</b> ${S.name}</span></div>`; };
+setInterval(() => { if (mode === "town" && $("tSky")) $("tSky").outerHTML = townSkyHtml(); }, 60000);
+
+// ---- pets: three forms, growth by eating ----
+// element and names of the three forms. All creatures are our own.
+const PEVO = { dog: ["bolt", "Pup", "Boltdog", "Thunderhound"], cat: ["moon", "Kitten", "Mooncat", "Shadowlynx"], fox: ["fire", "Fox cub", "Flamefox", "Infernofox"], bunny: ["leaf", "Bun", "Leafbun", "Bloomhare"],
+  penguin: ["ice", "Chick", "Frostwing", "Glacier king"], dragon: ["fire", "Hatchling", "Drake", "Skydragon"], reindeer: ["star", "Fawn", "Starbuck", "Aurora stag"], pig: ["rock", "Piglet", "Rockhog", "Titan boar"],
+  elephant: ["water", "Calf", "Wavetusk", "Tide mammoth"], panda: ["leaf", "Cub", "Bamboo bear", "Jade guardian"], owl: ["wind", "Owlet", "Nightwing", "Storm owl"], polar: ["ice", "Snow cub", "Frostbear", "Blizzard king"], unicorn: ["star", "Foal", "Starhorn", "Cosmic unicorn"] };
+const PELC = { fire: ["#FF7A1A", "#FFD34D", "#C8321A"], water: ["#2F8FE0", "#A8DBFF", "#1B5FA8"], ice: ["#58C4EA", "#E8FAFF", "#2C86B0"], leaf: ["#3FB86A", "#C9F2A8", "#1F7A45"], bolt: ["#F7C81E", "#FFF3A8", "#B07E00"],
+  moon: ["#8A63E8", "#DCCBFF", "#4B2FA8"], star: ["#F25FA8", "#FFD9EC", "#B02A78"], rock: ["#B07A45", "#E8C9A0", "#6E4A26"], wind: ["#3FBFAE", "#D5FFF7", "#1F7F72"] };
+const petForm = s => s < 3 ? 0 : s < 5 ? 1 : 2;
+const petFormName = (p, s) => (PEVO[p.k] || PEVO.dog)[1 + petForm(s)];
+function elemSym(el, cx, cy, r, A, B, D) {
+  const n = v => (+v).toFixed(1), P = (x, y) => n(cx + x * r) + " " + n(cy + y * r);
+  if (el === "fire") return `<path d="M${P(-0.15, -1)} Q${P(1, -0.1)} ${P(0, 1)} Q${P(-1, 0.3)} ${P(-0.55, -0.25)} Q${P(-0.2, -0.05)} ${P(-0.15, -1)} Z" fill="${A}" stroke="${D}" stroke-width="${n(r * 0.14)}"/><path d="M${P(0.05, -0.2)} Q${P(0.5, 0.3)} ${P(0, 0.75)} Q${P(-0.45, 0.4)} ${P(0.05, -0.2)} Z" fill="${B}"/>`;
+  if (el === "water") return `<path d="M${P(0, -1)} Q${P(1, 0.25)} ${P(0, 1)} Q${P(-1, 0.25)} ${P(0, -1)} Z" fill="${A}" stroke="${D}" stroke-width="${n(r * 0.14)}"/><path d="M${P(-0.3, 0.2)} Q${P(-0.3, 0.6)} ${P(0.05, 0.65)}" fill="none" stroke="${B}" stroke-width="${n(r * 0.2)}" stroke-linecap="round"/>`;
+  if (el === "ice") return `<path d="M${P(0, -1)} L${P(0, 1)} M${P(-0.87, -0.5)} L${P(0.87, 0.5)} M${P(-0.87, 0.5)} L${P(0.87, -0.5)}" stroke="${A}" stroke-width="${n(r * 0.26)}" stroke-linecap="round"/><circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r * 0.26)}" fill="${B}" stroke="${D}" stroke-width="${n(r * 0.1)}"/>`;
+  if (el === "leaf") return `<path d="M${P(-0.9, 0.9)} Q${P(-1, -1)} ${P(0.9, -0.9)} Q${P(1, 1)} ${P(-0.9, 0.9)} Z" fill="${A}" stroke="${D}" stroke-width="${n(r * 0.14)}"/><path d="M${P(-0.6, 0.6)} L${P(0.5, -0.5)}" stroke="${B}" stroke-width="${n(r * 0.18)}" stroke-linecap="round"/>`;
+  if (el === "bolt") return `<path d="M${P(0.25, -1)} L${P(-0.7, 0.15)} L${P(-0.05, 0.15)} L${P(-0.3, 1)} L${P(0.7, -0.2)} L${P(0.05, -0.2)} Z" fill="${A}" stroke="${D}" stroke-width="${n(r * 0.14)}" stroke-linejoin="round"/>`;
+  if (el === "moon") return `<path d="M${P(0.35, -0.95)} A${n(r)} ${n(r)} 0 1 0 ${P(0.35, 0.95)} A${n(r * 0.78)} ${n(r * 0.78)} 0 1 1 ${P(0.35, -0.95)} Z" fill="${A}" stroke="${D}" stroke-width="${n(r * 0.12)}"/>`;
+  if (el === "star") return STAR5(cx, cy, r, A).replace("/>", ` stroke="${D}" stroke-width="${n(r * 0.12)}" stroke-linejoin="round"/>`);
+  if (el === "rock") return `<path d="M${P(-0.5, -0.9)} L${P(0.55, -0.9)} L${P(1, 0)} L${P(0.5, 0.9)} L${P(-0.55, 0.9)} L${P(-1, 0)} Z" fill="${A}" stroke="${D}" stroke-width="${n(r * 0.14)}" stroke-linejoin="round"/><path d="M${P(-0.5, -0.9)} L${P(0, -0.1)} L${P(0.55, -0.9)} M${P(0, -0.1)} L${P(0, 0.9)}" fill="none" stroke="${B}" stroke-width="${n(r * 0.12)}"/>`;
+  return `<path d="M${P(-1, -0.35)} Q${P(0.6, -0.9)} ${P(0.7, -0.2)} Q${P(0.6, 0.25)} ${P(0.1, 0.05)} M${P(-1, 0.45)} Q${P(0.2, 0.1)} ${P(0.9, 0.55)}" fill="none" stroke="${A}" stroke-width="${n(r * 0.3)}" stroke-linecap="round"/>`;
+}
+// the extra layers of form 2 and form 3
+function petEvo(p, stage) {
+  const E = { back: "", body: "", headBack: "", headFront: "", front: "", fx: "" }, f = petForm(stage | 0); if (!f) return E;
+  const el = (PEVO[p.k] || PEVO.dog)[0], [A, B, D] = PELC[el], hat = p.hat && p.hat !== "none";
+  const cheeks = `<path d="M35 53 l7 1.5 M35.5 58.5 l6.5 -.5 M85 53 l-7 1.5 M84.5 58.5 l-6.5 -.5" stroke="${A}" stroke-width="2" stroke-linecap="round"/>`;
+  if (f === 1) {
+    E.back = `<path d="M40 80 Q20 66 18 86 Q28 84 40 92 Z" fill="${A}" stroke="${D}" stroke-width="1.2"/><path d="M80 80 Q100 66 102 86 Q92 84 80 92 Z" fill="${A}" stroke="${D}" stroke-width="1.2"/>`;
+    E.headBack = hat ? "" : `<path d="M50 31 L54 13 L58 28 L60 9 L62 28 L66 13 L70 31 Z" fill="${A}" stroke="${D}" stroke-width="1.2" stroke-linejoin="round"/>`;
+    E.headFront = cheeks + `<path d="M60 28.5 l3.5 4.5 l-3.5 4.5 l-3.5 -4.5 z" fill="${B}" stroke="${D}" stroke-width="1"/>`;
+    E.body = elemSym(el, 60, 95, 7, A, B, D);
+    return E;
+  }
+  const wing = `<path d="M42 80 Q24 38 4 44 Q12 52 9 62 Q17 62 16 72 Q24 72 24 82 Q32 82 40 92 Z" fill="${A}" stroke="${D}" stroke-width="1.4" stroke-linejoin="round"/><path d="M40 82 Q26 52 10 48 M38 86 Q26 68 13 63 M38 89 Q30 78 19 74" fill="none" stroke="${B}" stroke-width="1.6" stroke-linecap="round"/>`;
+  E.back = `<ellipse cx="60" cy="112" rx="36" ry="7" fill="${A}" opacity=".28"><animate attributeName="opacity" values=".16;.4;.16" dur="2.6s" repeatCount="indefinite"/></ellipse>${wing}<g transform="translate(120 0) scale(-1 1)">${wing}</g>`;
+  E.headBack = hat ? "" : `<path d="M43 35 L46 12 L52.5 28 L56 4 L60 25 L64 4 L67.5 28 L74 12 L77 35 Z" fill="${A}" stroke="${D}" stroke-width="1.3" stroke-linejoin="round"/><path d="M56 4 L60 25 L64 4" fill="${B}" opacity=".7"/>`;
+  E.headFront = cheeks + `<circle cx="50" cy="48" r="5" fill="none" stroke="${A}" stroke-width="1.3"/><circle cx="70" cy="48" r="5" fill="none" stroke="${A}" stroke-width="1.3"/>
+    <circle cx="60" cy="33" r="7" fill="${B}" opacity=".5"><animate attributeName="r" values="5;8.5;5" dur="2.2s" repeatCount="indefinite"/></circle><path d="M60 26.5 l5 6.5 l-5 6.5 l-5 -6.5 z" fill="${B}" stroke="${D}" stroke-width="1.1"/><path d="M60 26.5 l5 6.5 h-10 z" fill="#FFFFFF" opacity=".7"/>`;
+  E.body = `<path d="M38 84 q6 -7 12 -3 M82 84 q-6 -7 -12 -3" fill="none" stroke="${A}" stroke-width="3" stroke-linecap="round"/>` + elemSym(el, 60, 95, 9.5, A, B, D);
+  E.fx = [[16, 24, 3.4, 0], [104, 30, 3, 0.9], [10, 96, 2.6, 1.6], [110, 92, 3, 0.5], [60, 6, 2.4, 1.2]].map(([x, y, r, dl]) => `<g opacity="0">${elemSym(el, x, y, r, A, B, D)}<animate attributeName="opacity" values="0;1;0" dur="2.8s" begin="${dl}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 4;0 -5" dur="2.8s" begin="${dl}s" repeatCount="indefinite"/></g>`).join("");
+  return E;
+}
+// food: every right answer gives one. The pet only grows with what it has eaten.
+const PET_MEAL = 20;
+function petMig() { const p = st.pet; if (p && p.f == null) { p.f = Math.max(0, (st.okn || 0) - (p.o || 0)); save(); } }
+const petEarned = p => Math.max(0, (st.okn || 0) - (p.o || 0));
+const petFood = p => Math.max(0, petEarned(p) - (+p.f || 0));
+function petBar(p, s) { const g = petGrown(p, st.okn), nx = PET_ST[s + 1]; return nx ? Math.round((g - PET_ST[s][0]) / (nx[0] - PET_ST[s][0]) * 100) : 100; }
+function petNextTxt(p, s) {
+  const g = petGrown(p, st.okn), nx = PET_ST[s + 1]; if (!nx) return "Fully grown. A real legend.";
+  const evo = petForm(s + 1) !== petForm(s);
+  return `${nx[0] - g} more food and it ${evo ? "evolves into a " + petFormName(p, s + 1) : "grows: " + nx[1].toLowerCase()}`;
+}
+function petCard() {
+  if (calmOn()) return "";
+  const p = st.pet; if (!p) return `<button class="petcard new" type="button" data-go="pet">${petSVG({ k: "fox", hat: "santa", sc: "red" }, 0)}<span class="txt"><b>Choose your pet</b><span>Feed it and it evolves: three forms, each one bigger.</span></span></button>`;
+  petMig(); const s = petStage(p, st.okn), food = petFood(p), nx = PET_ST[s + 1];
+  return `<button class="petcard" type="button" data-go="pet">${petSVG(p, s)}<span class="txt"><b>${esc(PET_NM[p.n] || "Your pet")} <small>${petFormName(p, s)}</small></b><span>${nx && food >= 1 ? `<b class="pfood">${food} food in the bowl.</b> Tap to feed.` : petNextTxt(p, s)}</span>${nx ? `<span class="xpbar"><i style="width:${petBar(p, s)}%"></i></span>` : ""}</span></button>`;
+}
+function petInfo(p, s) {
+  petMig(); const food = petFood(p), nx = PET_ST[s + 1], f = petForm(s), d = dayStr(), sn = st.snk && st.snk.d === d ? st.snk.n : 0;
+  const line = [0, 1, 2].map(i => { const first = [0, 3, 5][i], got = f >= i;
+    return `<span class="evo${got ? " on" : ""}${f === i ? " now" : ""}">${petSVG(Object.assign({}, p, got ? {} : { hat: "none", sc: "none", ex: "none" }), Math.max(first, f === i ? s : first), "mini")}<small>${got ? (PEVO[p.k] || PEVO.dog)[1 + i] : "???"}</small></span>`; }).join(`<i class="evoar">›</i>`);
+  return `<p class="note center"><b>${PET_ST[s][1]}</b> · ${petNextTxt(p, s)}</p>${nx ? `<div class="xpbar petbar"><i style="width:${petBar(p, s)}%"></i></div>` : ""}
+    <div class="evoline">${line}</div>
+    <div class="hwcard petfood"><div class="pfmain"><small>Food bowl</small><b>${food}</b><span class="note">Every right answer gives 1 food. Your pet only grows when you feed it.</span></div>
+      <div class="pfbtns"><button class="btn go" type="button" data-feed="1" ${food < 1 || !nx ? "disabled" : ""}>Feed${food >= 1 ? " · " + Math.min(PET_MEAL, food) : ""}</button>${food > PET_MEAL && nx ? `<button class="btn small" type="button" data-feed="all">Feed everything</button>` : ""}</div></div>
+    ${nx ? `<div class="row snack"><button class="btn small" type="button" data-snack="1" ${sn >= 5 ? "disabled" : ""}>Buy a snack · 40 XP</button><span class="note">+15 food for the bowl · ${5 - sn} left today</span></div>` : ""}`;
+}
+function snackRow() { return ""; }
+function petFeed(all) {
+  const p = st.pet; if (!p) return; petMig();
+  const food = petFood(p), s0 = petStage(p, st.okn); if (food < 1 || !PET_ST[s0 + 1]) return;
+  let n = all ? food : Math.min(PET_MEAL, food);
+  // one meal never jumps over an evolution: the pet stops eating when it changes its form
+  const nextEvo = [3, 5].map(i => PET_ST[i][0]).find(v => v > (p.f || 0)); if (nextEvo && (p.f || 0) + n > nextEvo) n = nextEvo - (p.f || 0);
+  p.f = (+p.f || 0) + n; p.lf = Date.now(); save();
+  const s1 = petStage(p, st.okn), y = window.scrollY; petScreen(); seeChange(y, ".petstage");
+  const pic = document.querySelector(".petstage .pet"); if (pic) { pic.classList.add("eat"); setTimeout(() => pic.classList.remove("eat"), 900); }
+  if (petForm(s1) !== petForm(s0)) petEvolve(p, s0, s1);
+  else if (s1 !== s0) { try { confetti(); } catch (e) {} toast(`<span><b>${esc(PET_NM[p.n] || "Your pet")} has grown!</b><span>Now: ${PET_ST[s1][1].toLowerCase()}.</span></span>`); }
+  else toast(`<span><b>Yummy! +${n}</b><span>${petNextTxt(p, s1)}.</span></span>`);
+  bdgT = 0; try { checkBadges(); } catch (e) {}
+}
+// the big moment: the old form glows, then the new form appears
+function petEvolve(p, s0, s1) {
+  const old = $("evo"); if (old) old.remove();
+  let calm = false; try { calm = st.fx === 0 || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
+  const nm = esc(PET_NM[p.n] || "Your pet"), box = document.createElement("div"); box.id = "evo"; box.className = calm ? "done" : "";
+  box.innerHTML = `<div class="evobox"><p class="evot" id="evoT">${calm ? "" : `Something is happening … ${nm} is changing!`}</p><div class="evopics"><span class="evoold">${petSVG(p, s0, "big")}</span><span class="evonew">${petSVG(p, s1, "big")}</span><i class="evoflash"></i></div>
+    <p class="evon" id="evoN">${nm} evolved into a <b>${petFormName(p, s1)}</b>!</p><button class="btn go" type="button" id="evoOk">Great!</button></div>`;
+  document.body.appendChild(box);
+  const done = () => { box.classList.add("done"); $("evoT").textContent = ""; try { confetti(); } catch (e) {} };
+  if (calm) done(); else setTimeout(() => { if (document.body.contains(box)) done(); }, 2600);
+  $("evoOk").addEventListener("click", () => box.remove());
+}
+document.addEventListener("click", e => {
+  const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+  const fd = t.closest("[data-feed]"); if (fd && mode === "pet") petFeed(fd.dataset.feed === "all");
+});
+window.addEventListener("load", () => { try { petMig(); } catch (e) {} });
+
+// ---- avatar editor: one group at a time, the picture zooms in on what you change ----
+var avTab = "hair";
+const AV_TABS = [["face", "Face", "24 16 72 72", 216, 216], ["hair", "Hair", "16 0 88 88", 216, 216], ["head", "Hat & glasses", "12 -4 96 96", 216, 216], ["clothes", "Clothes", "4 80 112 146", 200, 261], ["gadgets", "Gadgets", "6 28 108 126", 204, 238], ["style", "Style", "0 0 120 226", 150, 282], ["about", "About me", "0 0 120 226", 150, 282]];
+const AV_CAT = [[/^I am a|^Skin|^Beard|^Eyes|^Mouth/, "face"], [/^Hair/, "hair"], [/^Glasses|^Hat|^Colour of hat|^Extras/, "head"], [/^Clothes|^Top|^Print|^Trousers|^Shoe/, "clothes"], [/^Gadgets|^Your phone/, "gadgets"], [/^About me|^Your outfit grows/, "about"]];
+function avTabs() {
+  const box = document.querySelector(".play"), stage = box && box.querySelector(".avstage"); if (!stage) return;
+  const T = AV_TABS.find(t => t[0] === avTab) || AV_TABS[1], a = avOf(st.av), lv = avLevel();
+  stage.className = "avstage avz avz-" + T[0];
+  stage.innerHTML = avatarSVG(a, lv, { xp: st.xp, crown: me ? CROWN[me.id] : 0, full: true, vb: T[2] }).replace("<svg ", `<svg style="width:${T[3]}px;height:${T[4]}px" `);
+  let cat = "style";
+  [...box.children].forEach(el => {
+    if (el === stage || el.classList.contains("playtop")) return;
+    if (el.querySelector && el.querySelector("#avDone")) return;                                  // the Done button stays
+    const h = el.classList.contains("avsec") ? el : (el.querySelector && el.classList.contains("pz") ? el.querySelector(".avsec") : null);
+    if (h) { const t = h.textContent.trim(), m = AV_CAT.find(c => c[0].test(t)); cat = m ? m[1] : "style"; }
+    el.hidden = cat !== T[0];
+  });
+  const bar = document.createElement("div"); bar.className = "tabs avtabs";
+  bar.innerHTML = AV_TABS.map(t => `<button type="button" class="tab${t[0] === T[0] ? " on" : ""}" data-avt="${t[0]}">${t[1]}</button>`).join("");
+  stage.after(bar);
+  bar.querySelectorAll("[data-avt]").forEach(b => b.addEventListener("click", () => { avTab = b.dataset.avt; const y = window.scrollY; avScreen(); window.scrollTo(0, Math.min(y, 0)); }));
+}
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
