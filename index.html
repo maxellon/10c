@@ -1946,7 +1946,7 @@ function getDb() {
 }
 function payload() {
   const wk = weekKey();
-  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, tgu: st.tgu || null, bal: st.bal || null, mt: st.mt || null, party: st.party || null, gq: st.gq || null, gf: st.gf || null, gd: st.gd || null, nch: st.nch || null, hx0: st.hx0 == null ? null : st.hx0, cc: st.cc || null, xa: st.xa || null, xpn: st.xp || 0, pet2: st.pet2 || null, tu: st.tu || null, tmd: st.tmd || null, setD: st.setD || null, t: Date.now() };
+  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, tgu: st.tgu || null, bal: st.bal || null, mt: st.mt || null, party: st.party || null, gq: st.gq || null, gf: st.gf || null, gd: st.gd || null, nch: st.nch || null, hx0: st.hx0 == null ? null : st.hx0, cc: st.cc || null, xa: st.xa || null, xpn: st.xp || 0, av: APPV, pet2: st.pet2 || null, tu: st.tu || null, tmd: st.tmd || null, setD: st.setD || null, t: Date.now() };
 }
 function scheduleSync() {
   if (!me) return;
@@ -6190,7 +6190,7 @@ var CC_DEF = { id: "c1", t0: Date.UTC(2026, 11, 2, 19, 0), t1: Date.UTC(2026, 11
 var CCFG, CCU = {}, ccRefU = null, ccRefId = "", ccPushed = -1, tmTab = "", ccSig = "";
 function ccCfg() { const c = CCFG && CCFG.id ? CCFG : CC_DEF; return !c || c.off || !(c.goal > 0) || !(c.t1 > c.t0) ? null : c; }
 function ccMine() { const c = ccCfg(); return c && st.cc && st.cc.id === c.id ? Math.round(st.cc.x || 0) : 0; }
-function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if (!me || id !== me.id) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
+function ccSum0() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if (!me || id !== me.id) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccState() { const c = ccCfg(); if (!c) return ""; const n = Date.now(); return n < c.t0 ? "soon" : ccSum() >= c.goal && ccTeamOk() ? "won" : n < c.t1 ? "run" : "over"; }
 function ccPct() { const c = ccCfg(); return c ? Math.max(0, Math.min(ccTeamOk() ? 100 : 95, ccSum() / c.goal * 100)) : 0; }
 function ccAdd(n) {
@@ -6236,7 +6236,7 @@ function ccInner() {
     <p class="note"><b>The goal:</b> Together the class collects ${num(c.goal)} XP until ${ccEnd(c)}. Every XP you earn in the app counts.${ccRule(c)}<br><b>The reward:</b> ${esc(c.rw || "")}</p>
     <div class="ccgrid">${s === "run" ? t(ccLeft(c.t1 - now), "time left") + t(num(Math.ceil(left / days)), "XP per day needed", "for the whole class") + t((diff >= 0 ? "+" : "−") + num(Math.abs(diff)), diff >= 0 ? "XP ahead of the plan" : "XP behind the plan") : ""}${t(num(ccMine()), "XP from you")}${c.minN > 0 ? t(ccHelpers() + " of " + c.minN, "classmates with " + num(c.minX || 0) + " XP or more", ccMine() >= (c.minX || 0) ? "You are one of them." : "You need " + num((c.minX || 0) - ccMine()) + " XP more.") : t(helpers, helpers === 1 ? "classmate helps" : "classmates help")}</div>
     ${s === "run" ? `<div class="row"><button class="btn go" type="button" data-x="home">Practise now</button></div>` : ""}
-    <details class="shophelp"><summary>How the snowman grows</summary><ul>${CC_STEPS.slice(1).map(x => `<li>${x[0]} %: ${x[1]}${pct >= x[0] ? " ✓" : ""}</li>`).join("")}</ul></details>`;
+    ${ccWaitNote()}<details class="shophelp"><summary>How the snowman grows</summary><ul>${CC_STEPS.slice(1).map(x => `<li>${x[0]} %: ${x[1]}${pct >= x[0] ? " ✓" : ""}</li>`).join("")}</ul></details>`;
 }
 function ccShow() { return !!ccCfg() && tmTab !== "team"; }
 function ccTabs() { return ccCfg() ? `<div class="tabs cctabs"><button type="button" class="tab${ccShow() ? " on" : ""}" data-cc="class">Class challenge</button><button type="button" class="tab${ccShow() ? "" : " on"}" data-cc="team">Team challenge</button></div>` : ""; }
@@ -6247,7 +6247,7 @@ function ccCard() {
   return `<button class="tile wide cccard" type="button" id="ccCard" data-x="team" data-cc="class">${ccSnow(pct, true)}<span class="txt"><b>Class challenge: ${Math.floor(pct)} %</b><span class="xpbar"><i style="width:${pct.toFixed(1)}%"></i></span><span>${s === "won" ? "Done! " + esc(c.rw || "") : s === "over" ? "Time is up." : num(ccSum()) + " of " + num(c.goal) + " XP · " + (c.minN > 0 ? ccHelpers() + " of " + c.minN + " classmates · " : "") + ccLeft(c.t1 - Date.now()) + " left"}</span></span></button>`;
 }
 function ccDraw() {
-  try { const sig = ccState() + Math.floor(ccPct() * 10) + ccMine() + Object.keys(CCU || {}).length + "h" + ccHelpers(); if (sig === ccSig) return; ccSig = sig;
+  try { const sig = ccState() + Math.floor(ccPct() * 10) + ccMine() + Object.keys(CCU || {}).length + "h" + ccHelpers() + "w" + ccWait(); if (sig === ccSig) return; ccSig = sig;
     if ($("ccCard")) $("ccCard").outerHTML = ccCard();
     if ($("ccBox")) $("ccBox").innerHTML = ccInner();
     if ($("ccTBox")) $("ccTBox").innerHTML = ccInner(); } catch (e) {}
@@ -6295,6 +6295,7 @@ function ccTeacher(act) {
   }
   mode = "ccT"; const off = !!c.off;
   shell("Class challenge", `<div id="ccTBox">${off ? `<p class="note">The class challenge is switched off.</p>` : ccInner()}</div>
+    <div id="ccOld"></div>
     <div class="sec">Settings</div>
     <label class="fld"><span>Goal for the whole class in XP</span><input id="ccG" type="number" inputmode="numeric" min="1" step="1000" value="${c.goal}"></label>
     <label class="fld"><span>How many students must take part (0 = no rule)</span><input id="ccN" type="number" inputmode="numeric" min="0" step="1" value="${c.minN || 0}"></label>
@@ -6305,7 +6306,7 @@ function ccTeacher(act) {
     <div class="row"><button class="btn go" type="button" data-cctch="save">Save changes</button><button class="btn" type="button" data-cctch="new">Start as a new challenge</button></div>
     <div class="row"><button class="btn" type="button" data-cctch="${off ? "on" : "off"}">${off ? "Switch on again" : "Switch off"}</button><button class="btn" type="button" data-cctch="back">Back</button></div>
     <p class="note">“Save changes” keeps the XP collected so far. “Start as a new challenge” begins at zero and shows the pop-up to everybody again.</p>`);
-  window.scrollTo(0, 0);
+  window.scrollTo(0, 0); ccOldFill();
 }
 
 
@@ -6439,7 +6440,7 @@ async function speedBoard(box) {
 // ====================================================================================================
 // v62 · Class challenge: at least N classmates need a minimum of XP each · sound also starts on phones
 // ====================================================================================================
-function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
+function ccHelpers0() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
 function ccTeamOk() { const c = ccCfg(); return !c || !(c.minN > 0) || ccHelpers() >= c.minN; }
 function ccRule(c) { return c && c.minN > 0 ? ` And at least <b>${c.minN} of you</b> collect <b>${num(c.minX || 0)} XP or more</b> each. Only then the snowman is finished.` : ""; }
 function ccKey(c) { return c.id + (c.minN > 0 ? "|" + c.minN + "x" + (c.minX || 0) : ""); }
@@ -6570,6 +6571,50 @@ function dcScreen() {
 }
 document.addEventListener("click", e => { const t = e.target && e.target.closest ? e.target.closest("[data-dc]") : null; if (!t) return; e.stopPropagation(); const a = t.dataset.dc;
   if (a === "open") return dcScreen(); const L = dcWords(); if (L.length < 4) return; FOCUS = L.slice(); start(a); }, true);
+
+
+// ====================================================================================================
+// v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
+// ====================================================================================================
+var APPV = 63, CC_MINV = 63, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
+function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
+function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
+function ccWait() { try { return Object.entries(CCU || {}).filter(([id, v]) => +v > 0 && !ccOk(id)).length; } catch (e) { return 0; } }
+function ccWaitNote() { const n = ccWait(); return n ? `<p class="note"><b>${n} ${n === 1 ? "classmate still uses" : "classmates still use"} an old version of the app.</b> Their XP count for the challenge as soon as they open the app again and get the new version. Tell them!</p>` : ""; }
+function ccvWatch() {
+  try { const d = getDb(); if (!d) return; const c = ccCfg(), id = c ? c.id : "";
+    if (id !== ccvId) { if (ccvRef) { try { ccvRef.off(); } catch (e) {} } ccvRef = null; ccvId = id; CCV = {}; ccvDone = "";
+      if (id) { ccvRef = d.ref(ROOT + "/ccv/" + id); ccvRef.on("value", s => { CCV = s.val() || {}; ccSig = ""; ccDraw(); }, () => {}); } }
+    if (id && me && !teacher && ccvDone !== id + "|" + me.id) { ccvDone = id + "|" + me.id; d.ref(ROOT + "/ccv/" + id + "/" + me.id).set(APPV).catch(() => { ccvDone = ""; }); }
+  } catch (e) {}
+}
+setTimeout(ccvWatch, 1200); setInterval(ccvWatch, 5000);
+async function ccOldFill() {
+  try { const box = $("ccOld"), d = getDb(), c = ccCfg(); if (!box || !d || !teacher) return; const U = (await d.ref(ROOT + "/users").get()).val() || {}; if (!$("ccOld")) return;
+    const nm = id => esc((U[id] || {}).name || id), wait = Object.entries(CCU || {}).filter(([id, v]) => +v > 0 && !ccOk(id)).sort((a, b) => b[1] - a[1]);
+    const act = Object.entries(U).filter(([id, u]) => u && u.name && id !== "hees" && (u.xp || 0) > 0), old = act.filter(([id, u]) => !(+u.av >= CC_MINV));
+    $("ccOld").innerHTML = `<div class="sec">App version</div><p class="note">Only accounts with the current app version (v${CC_MINV}) count for the challenge. ${act.length - old.length} of ${act.length} accounts with XP have it.</p>
+      ${wait.length ? `<p class="note"><b>XP that do not count yet:</b> ${wait.map(([id, v]) => nm(id) + " (" + num(v) + " XP)").join(", ")}. They count as soon as these students open the app again.</p>` : `<p class="note">No XP are waiting.</p>`}
+      ${old.length ? `<details class="shophelp"><summary>${old.length} accounts still on an old version</summary><p class="note">${old.map(([id]) => nm(id)).join(", ")}</p></details>` : ""}`;
+  } catch (e) {}
+}
+// a new version is fetched automatically: every few minutes the app looks for it and reloads when the student is in a menu
+function verCheck() {
+  try { if (location.protocol === "file:" || document.hidden) return;
+    fetch("sw.js?x=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(t => { const m = /app-10c-v(\d+)/.exec(t || ""), v = m ? +m[1] : 0; if (v > APPV) verNew = v; verGo(); }).catch(() => {});
+  } catch (e) {}
+}
+var verNew = 0;
+function verReload(u) { location.replace(u); }
+function verGo() {
+  try { if (!(verNew > APPV)) return; if (sessionStorage.getItem("vr") === String(verNew)) return;
+    if (teacher || !["home", "start", "rank", "shop", "home2", "town", "team", "stats", "me"].includes(mode) || $("ccPop") || liveBusy()) return;
+    sessionStorage.setItem("vr", String(verNew)); try { save(); } catch (e) {} verReload(location.pathname + "?v=" + verNew);
+  } catch (e) {}
+}
+setTimeout(verCheck, 20000); setInterval(verCheck, 240000); setInterval(verGo, 7000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(verCheck, 1500); });
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
