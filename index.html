@@ -720,6 +720,7 @@ button.pat { cursor: pointer; }
 .pet2.tabs { align-self: center; }
 .pet2.row { justify-content: center; }
 .setopt:disabled { opacity: .4; cursor: default; border-style: dashed; }
+.avlv > div[data-avlv] { cursor: pointer; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -1504,8 +1505,9 @@ function avScreen() {
     <p class="note" style="margin-top:8px">${(nf => nf ? `Next frame: ${nf.n} at ${nf.xp} XP. You have ${st.xp} XP.` : "You have unlocked all frames.")(FRAMES.find(F => F.xp > st.xp))}</p></div>
     ${auraRow(a, opt)}${hobbyLook(a, lv, opt)}
     <div class="avsec">Your outfit grows with you</div>
+    <p class="note">Tap a picture to wear this outfit. Greyed pictures come with a higher level.</p>
     <p class="note">${TRK[a.th] ? `Your look follows what you love: ${esc(BIO_H[a.th])}. Change it under “About me”.` : "Choose what you love under “About me”, for example football, martial arts or music. Then your outfit and your level names follow it."}</p>
-    <div class="avlv">${LEVELS.map((n, i) => i < lv - 2 || i > lv + 4 ? "" : `<div class="${i > lv ? "lock" : ""}" title="${esc(AV.outfit[Math.min(i, 5)])}">${avatarSVG(Object.assign({}, a, { ow: 0, gd: 0 }), i)}<b>${lvName(i, a.th)}</b><small>${i === lv ? "now" : i < lv ? "done" : LVXP[i] + " XP"}</small></div>`).join("")}</div>
+    <div class="avlv">${LEVELS.map((n, i) => i < lv - 2 || i > lv + 4 ? "" : `<div class="${i > lv ? "lock" : ""}" data-avlv="${i}" role="button" title="${esc(AV.outfit[Math.min(i, 5)])}">${avatarSVG(Object.assign({}, a, { ow: 0, gd: 0 }), i)}<b>${lvName(i, a.th)}</b><small>${i === lv ? "now" : i < lv ? "done" : LVXP[i] + " XP"}</small></div>`).join("")}</div>
     <div class="pz"><div class="avsec">Crown for the top 3 of the week</div><div class="avrow" style="margin-top:12px">${opt("cr", 1, "Wear it", "Wear the crown", " txt")}${opt("cr", 0, "No crown", "No crown", " txt")}</div></div>
     <div class="avsec">About me</div>
     <label class="fld"><span>I love …</span><select class="inp" id="bioH">${BIO_H.map((x, i) => `<option value="${i}" ${i === (bio.h | 0) ? "selected" : ""}>${x || "(nothing chosen)"}</option>`).join("")}</select></label>
@@ -3884,7 +3886,7 @@ function prestH(a, hi) {
   return o.join("");
 }
 function hobbyLook(a, lv, opt) {
-  if (a.ow === 1) return "";
+  if (a.ow === 1) return TRK[a.th] ? `<div class="avsec">Your ${esc(BIO_H[a.th])} outfit</div><div class="avrow">${opt("ow", 0, avatarSVG(Object.assign({}, a, { ow: 0 }), lv, { noBg: true, cls: "cl", vb: "14 40 92 112" }) + "<small>Wear it</small>", "Wear my hobby outfit", " cl2")}</div><p class="note">This switches to your level outfit with the look of your hobby. Your own clothes are kept.</p>` : `<div class="avsec">Your hobby outfit</div><p class="note">Choose what you love under “About me”, for example road cycling. Then you get the outfit for it here.</p>`;
   const T = TRK[a.th], out = [], big = p => avatarSVG(Object.assign({}, a, p), lv, { noBg: true, cls: "cl", vb: "14 40 92 112" });
   if (T) {
     out.push(`<div class="avsec">Your ${esc(BIO_H[a.th])} outfit</div><div class="avrow">${opt("hst", -1, big({ hst: -1 }) + "<small>Newest</small>", "Newest", " cl2")}${T.n.map((n, i) => i <= Math.min(lv, 4) ? opt("hst", i, big({ hst: i }) + `<small>${esc(n)}</small>`, n, " cl2") : "").join("")}</div>`);
@@ -5430,7 +5432,7 @@ window.addEventListener("load", () => { try { petMig(); } catch (e) {} });
 // ---- avatar editor: one group at a time, the picture zooms in on what you change ----
 var avTab = "hair";
 const AV_TABS = [["face", "Face", "24 16 72 72", 216, 216], ["hair", "Hair", "16 0 88 88", 216, 216], ["head", "Hat & glasses", "12 -4 96 96", 216, 216], ["clothes", "Clothes", "4 80 112 146", 200, 261], ["gadgets", "Gadgets", "6 28 108 126", 204, 238], ["style", "Style", "0 0 120 226", 150, 282], ["about", "About me", "0 0 120 226", 150, 282]];
-const AV_CAT = [[/^I am a|^Skin|^Beard|^Eyes|^Mouth/, "face"], [/^Hair/, "hair"], [/^Glasses|^Hat|^Colour of hat|^Extras/, "head"], [/^Clothes|^Top|^Print|^Trousers|^Shoe/, "clothes"], [/^Gadgets|^Your phone/, "gadgets"], [/^About me|^Your outfit grows/, "about"]];
+const AV_CAT = [[/^I am a|^Skin|^Beard|^Eyes|^Mouth/, "face"], [/^Hair/, "hair"], [/^Glasses|^Hat|^Colour of hat|^Extras/, "head"], [/^Clothes|^Top|^Print|^Trousers|^Shoe|^Your .+ outfit$|^Kit colour|^Level rewards/, "clothes"], [/^Gadgets|^Your phone/, "gadgets"], [/^About me|^Your outfit grows/, "about"]];
 function avTabs() {
   const box = document.querySelector(".play"), stage = box && box.querySelector(".avstage"); if (!stage) return;
   const T = AV_TABS.find(t => t[0] === avTab) || AV_TABS[1], a = avOf(st.av), lv = avLevel();
@@ -5635,6 +5637,19 @@ function homeXtra4(h, onoff, swh) {
 }
 SHOP.push({ id: "y_swglass", k: "hm", v: "swg", n: "Sunglasses for your snowman", p: 150 }, { id: "y_swbroom", k: "hm", v: "swr", n: "Broom, arms and buttons for your snowman", p: 250 }, { id: "y_bpaint", k: "hm", v: "bkp", n: "Bike paint set: 8 colours", p: 350, hide: () => !(owns("y_road") || owns("y_mtb")) },
   { id: "y_swlight", k: "hm", v: "swl", n: "Fairy lights for your snowman (blink)", p: 500 }, { id: "y_swbig", k: "hm", v: "swb", n: "Giant snowman", p: 900 });
+
+// ====================================================================================================
+// v55 · the outfits in the pictures can be chosen: tap a level picture, hobby outfit also from "My own clothes"
+// ====================================================================================================
+document.addEventListener("click", e => {
+  const t = e.target && e.target.closest ? e.target : null; if (!t || mode !== "avatar") return;
+  const p = t.closest("[data-avlv]"); if (!p) return;
+  const i = +p.dataset.avlv, lv = avLevel();
+  if (i > lv) { toast(`<span><b>${esc(lvName(i, (st.av || {}).th))}</b><span>This outfit comes at level ${i + 1} (${num(LVXP[i])} XP).</span></span>`); return; }
+  const n = avOf(st.av); n.ow = 0; n.hst = TRK[n.th] && i <= 4 && i < lv ? i : -1; st.av = n; save();
+  const y = window.scrollY; avScreen(); seeChange(y, ".avstage");
+  toast(`<span><b>You wear it now.</b><span>${TRK[n.th] ? "Your " + esc(BIO_H[n.th]) + " outfit." : "Your level outfit."} Your own clothes are kept under “Clothes”.</span></span>`);
+});
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
