@@ -1122,6 +1122,7 @@ ul.howlist li { margin: 4px 0; line-height: 1.4; }
 .morepr > .grid { padding: 0 8px 8px; }
 .grid.cmp .tile > span:not(.ic) { grid-column: 1 / -1; }
 .grid.cmp .tile > .xpst { grid-column: 1 / -1; margin-top: 2px; }
+.morepr[open] .tto { display: none; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -6919,7 +6920,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 93, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 94, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9379,7 +9380,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
-  [93, "Practise: your 3 favourites first · more below · XP status on each tile"],
+  [94, "Practise: tap to open · all exercises · XP status on each tile"],
   [92, "Short tips · explanations as bullet points"],
   [91, "What’s new · shown after every update"],
   [90, "10c Ville: ride your car or horse · see who is out · say hi"],
@@ -9420,16 +9421,9 @@ var howFold0 = howFold;
 howFold = function (root) { howFold0(root); try { (root || document).querySelectorAll("#app details.howto > p.note").forEach(howBullets); } catch (e) {} };
 
 // ====================================================================================================
-// v93 · Practise: your 3 favourite exercises first, the others folded below · XP status on every tile
+// v93/v94 · Practise: folded, tap to open, then all exercises · XP status on every tile
 // ====================================================================================================
 var PR_OPEN = false;
-var start0p = start;
-start = function (id) { try { if (MODES.some(m => m.id === id)) { st.mu = Object.assign({}, st.mu || {}); st.mu[id] = (st.mu[id] || 0) + 1; } } catch (e) {} return start0p.apply(this, arguments); };
-function prFav() {
-  const u = st.mu || {}, ids = MODES.map(m => m.id).filter(id => id !== "list");
-  const used = ids.filter(id => u[id]).sort((a, b) => u[b] - u[a] || ids.indexOf(a) - ids.indexOf(b));
-  return used.concat(["type", "quiz", "defw"].filter(id => !used.includes(id))).slice(0, 3);
-}
 function prStatus(id) {
   try {
     if (calmOn() || teacher || !mlOn() || !mlHas(id)) return "";
@@ -9443,16 +9437,14 @@ var fillLearnVoc0 = fillLearnVoc;
 fillLearnVoc = function () {
   fillLearnVoc0();
   try {
-    const box = $("tiles"); if (!box) return; const fav = prFav();
-    [...box.querySelectorAll(".tile[data-m]")].forEach(b => { const s = prStatus(b.dataset.m); if (s) b.insertAdjacentHTML("beforeend", s); });
-    const rest = [...box.querySelectorAll(".tile[data-m]")].filter(b => !fav.includes(b.dataset.m));
-    fav.forEach(id => { const b = box.querySelector(`.tile[data-m="${id}"]`); if (b) box.appendChild(b); });
-    if (!rest.length) return;
+    const box = $("tiles"); if (!box) return; const tiles = [...box.querySelectorAll(".tile[data-m]")];
+    tiles.forEach(b => { const s = prStatus(b.dataset.m); if (s) b.insertAdjacentHTML("beforeend", s); });
+    const half = tiles.filter(b => b.querySelector(".xpst.half, .xpst.stop")).length;
     const d = document.createElement("details"); d.className = "morepr"; d.open = PR_OPEN;
-    d.innerHTML = `<summary>More exercises <small>${rest.length}</small></summary><div class="grid cmp" id="tiles2"></div>`;
+    d.innerHTML = `<summary>Practise <small>${tiles.length} exercises${half ? ` · ${half} with less XP` : ""}<span class="tto"> · tap to open</span></small></summary>`;
     d.addEventListener("toggle", () => { PR_OPEN = d.open; });
-    box.after(d); rest.forEach(b => d.querySelector("#tiles2").appendChild(b));
-    const sec = box.previousElementSibling; if (sec && sec.classList.contains("sec")) sec.textContent = "Practise · your favourites";
+    box.before(d); d.appendChild(box);
+    const sec = d.previousElementSibling; if (sec && sec.classList.contains("sec") && /^Practi/.test(sec.textContent)) sec.remove();
   } catch (e) {}
 };
 
