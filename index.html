@@ -7072,7 +7072,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 116, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 117, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9534,6 +9534,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [117, "3D town: sun and shadows, fuller trees, pavements, more homes in 3D"],
   [116, "Talk together: play Just a Minute or Spin & Speak in the voice chat"],
   [115, "Quiz: 7 XP instead of 5 (+40 %)"],
   [114, "Quiz: harder, the wrong answers are the same kind of word"],
@@ -11900,6 +11901,95 @@ vcClockDraw = function () {
 };
 var vcEnd0g = vcEnd;
 vcEnd = function () { try { if (VC) ["game", "card", "ev"].forEach(k => VC.R.child(k).off()); } catch (e) {} return vcEnd0g.apply(this, arguments); };
+
+// ---------- v117 · the 3D town looks more 3D: sun with real shadows, shadows under people and pets, fuller trees, pavements, more 3D homes ----------
+const WK_SH = () => !wkWeak() && st.wksh !== 0;
+var wk3dInit0d = wk3dInit;
+wk3dInit = async function () {
+  const r = await wk3dInit0d.apply(this, arguments);
+  try { if (WK && WK.r3) wkDeep(WK.r3); } catch (e) {}
+  return r;
+};
+function wkDeep(R) {
+  const T = R.T, sc = R.scene, N = R.N || 0, sh = WK_SH();
+  // light: less flat light from everywhere, a stronger sun → every side of a thing looks different
+  sc.children.forEach(o => { if (o.isHemisphereLight) o.intensity *= 0.72; if (o.isDirectionalLight) { o.intensity = (0.6 - 0.45 * N) * 1.3; R.sun = o; } });
+  sc.add(new T.AmbientLight(0xffffff, 0.12));
+  if (sh && R.sun) {
+    R.renderer.shadowMap.enabled = true; R.renderer.shadowMap.type = T.PCFSoftShadowMap;
+    const s = R.sun; s.castShadow = true; s.shadow.mapSize.set(1024, 1024); const c = s.shadow.camera; c.left = c.bottom = -34; c.right = c.top = 34; c.near = 1; c.far = 160; s.shadow.bias = -0.0015; sc.add(s.target);
+  }
+  const trees = [];
+  sc.traverse(m => {
+    if (!m.isMesh) return; const g = m.geometry, t = g && g.type, basic = m.material && m.material.isMeshBasicMaterial;
+    if (t === "PlaneGeometry" || t === "CircleGeometry") { if (!basic) m.receiveShadow = sh; return; }
+    if (basic) return;
+    if (t === "ConeGeometry" || t === "SphereGeometry" && g.parameters.radius > 1) trees.push(m);
+    m.castShadow = sh; m.receiveShadow = sh;
+  });
+  // fuller trees: more layers, cut faces
+  const ph = (c) => new T.MeshPhongMaterial({ color: c, flatShading: true, shininess: 0 });
+  const fir = ph(new T.Color(R.snow ? "#3F7A55" : "#2E7D4F")), firD = ph(new T.Color(R.snow ? "#356A4A" : "#256B43")), leaf = ph(new T.Color("#4F9A44")), leafL = ph(new T.Color("#62AE50"));
+  const coneA = new T.ConeGeometry(1.35, 2.6, 7), coneB = new T.ConeGeometry(1.0, 2.0, 7), ball = new T.IcosahedronGeometry(1.05, 0);
+  trees.forEach(c => {
+    const s = c.scale.x || 1, p = c.position;
+    if (c.geometry.type === "ConeGeometry") { c.material = firD;
+      [[coneA, 1.25, fir], [coneB, 2.35, fir]].forEach(([geo, dy, mt]) => { const k = new T.Mesh(geo, mt); k.position.set(p.x, p.y + dy * s, p.z); k.scale.setScalar(s); k.castShadow = sh; sc.add(k); });
+      if (R.snow) { const cap = new T.Mesh(new T.ConeGeometry(0.55, 0.8, 7), ph(new T.Color("#F4F8FB"))); cap.position.set(p.x, p.y + 3.2 * s, p.z); cap.scale.setScalar(s); sc.add(cap); }
+    } else { c.material = leaf; c.geometry = new T.IcosahedronGeometry(1.5, 1);
+      [[0.9, 0.5, 0.2, leafL], [-0.8, 0.35, -0.4, leaf], [0.1, 1.0, 0.6, leafL]].forEach(([dx, dy, dz, mt]) => { const k = new T.Mesh(ball, mt); k.position.set(p.x + dx * s, p.y + dy * s, p.z + dz * s); k.scale.setScalar(s); k.castShadow = sh; sc.add(k); });
+    }
+  });
+  // pavements with a kerb along every street
+  const pv = new T.MeshLambertMaterial({ color: new T.Color(R.snow ? "#E9EEF3" : "#C9CDD2") }), kb = new T.MeshLambertMaterial({ color: new T.Color("#9AA0A8") }), len = WK.W.maxX + 30;
+  WK.W.dist.forEach(d => [-1, 1].forEach(sd => {
+    const a = new T.Mesh(new T.BoxGeometry(len, 0.16, 1.5), pv); a.position.set(len / 2 - 18, 0.08, d.zc + sd * 3.85); a.receiveShadow = sh; sc.add(a);
+    const b = new T.Mesh(new T.BoxGeometry(len, 0.2, 0.16), kb); b.position.set(len / 2 - 18, 0.1, d.zc + sd * 3.08); b.receiveShadow = sh; sc.add(b);
+  }));
+  // soft shadows under you, your pet, the pets and the other players
+  const cv = document.createElement("canvas"); cv.width = cv.height = 64; const x = cv.getContext("2d"), gr = x.createRadialGradient(32, 32, 2, 32, 32, 31); gr.addColorStop(0, "rgba(0,0,0,.42)"); gr.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+  R.blobM = new T.MeshBasicMaterial({ map: new T.CanvasTexture(cv), transparent: true, depthWrite: false }); R.blobG = new T.PlaneGeometry(1, 1);
+  R.blob = (w) => { const m = new T.Mesh(R.blobG, R.blobM); m.rotation.x = -Math.PI / 2; m.scale.set(w, w * 0.6, 1); m.renderOrder = 1; sc.add(m); return m; };
+  R.bMe = R.blob(1.5); R.bOp = R.op ? R.blob(1.1) : null; R.bPets = new Map(); R.bOth = new Map();
+}
+var wk3dFrame0d = wk3dFrame;
+wk3dFrame = function (dt) {
+  const R = WK && WK.r3;
+  if (R && R.bMe) { try {
+    const p = WK.p, al = WK.alt || 0, k = Math.max(0.25, 1 - al / 30); R.bMe.position.set(p.x, 0.1, p.z); R.bMe.scale.set(1.5 * k, 0.9 * k, 1); R.bMe.material.opacity = 1;
+    if (R.bOp && WK.own) R.bOp.position.set(WK.own.x, 0.1, WK.own.z);
+    WK.pets.forEach(q => { if (!q.sp) return; let b = R.bPets.get(q); if (!b) { b = R.blob(1.1); R.bPets.set(q, b); } b.position.set(q.x, 0.1, q.z); });
+    Object.entries(R.others || {}).forEach(([id, o]) => { if (!o.sp) return; let b = R.bOth.get(id); if (!b) { b = R.blob(1.4); R.bOth.set(id, b); } b.visible = o.sp.visible !== false; b.position.set(o.sp.position.x, 0.1, o.sp.position.z); });
+    if (R.sun && R.sun.castShadow) { R.sun.position.set(p.x + 30, 60, p.z + 20); R.sun.target.position.set(p.x, 0, p.z);
+      // a slow phone: switch the shadows off first, before the town has to change to the view from above
+      R.sf = (R.sf || 0) + 1; R.st = (R.st || 0) + dt; if (R.st > 2.5) { const fps = R.sf / R.st; R.sf = 0; R.st = 0;
+        if (fps < 24) { R.sun.castShadow = false; R.renderer.shadowMap.enabled = false; R.scene.traverse(m => { if (m.material) [].concat(m.material).forEach(x => { x.needsUpdate = true; }); }); WK.fr = 0; WK.ft = 0; } } }
+  } catch (e) {} }
+  return wk3dFrame0d.apply(this, arguments);
+};
+// homes in 3D from further away, and they get shadows
+var wkHouse30d = wkHouse3;
+wkHouse3 = function (R) { const g = wkHouse30d.apply(this, arguments); try { if (g && WK_SH()) g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); } catch (e) {} return g; };
+wkLod = function () {
+  const R = WK && WK.r3; if (!R || WK.lodBusy) return; const p = WK.p, far = wkWeak() ? 56 : 78, drop = far + 18; let best = null, bd = 1e9, n = 0;
+  WK.W.lots.forEach(l => { const d = Math.hypot(l.x - p.x, l.z + l.side * 6 - p.z);
+    if (l.lay && d > drop) { l.lay.forEach(m => wkDisp(R, m)); l.lay = null; if (l.card) l.card.visible = !!l.card.material.map; }
+    if (l.lay) n++; else if (d < far && d < bd) { bd = d; best = l; } });
+  if (!best || n >= (wkWeak() ? 5 : 10)) return; WK.lodBusy = 1; const L = best;
+  wkLayerImgs(L.u).then(async cs => {
+    if (!WK || !WK.r3 || !cs) { if (WK) WK.lodBusy = 0; return; } const T = R.T, k = 15 / 320;
+    L.lay = [];
+    if (cs[0]) { const tx = new T.CanvasTexture(cs[0]); tx.anisotropy = 4; const m = new T.Mesh(R.cardG, new T.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: 0.05, side: T.FrontSide, color: R.dim.clone() }));
+      m.position.set(L.x, (176 - 105) * k, L.z); m.rotation.y = L.side > 0 ? Math.PI : 0; R.scene.add(m); L.lay.push(m); }
+    try { const g = wkHouse3(R, L); if (g) { R.scene.add(g); L.lay.push(g); } } catch (e) {}
+    try { const y = wkYard3(R, L, [cs[1], cs[2]]); R.scene.add(y); L.lay.push(y); } catch (e) {
+      [[1, 189, 1.6], [2, 197, 3.2]].forEach(([i, base, dz]) => { if (!cs[i]) return; const m = new T.Mesh(R.cardG, new T.MeshBasicMaterial({ map: new T.CanvasTexture(cs[i]), transparent: true, alphaTest: 0.05, color: R.dim.clone() }));
+        m.position.set(L.x, (base - 105) * k, L.z - L.side * dz); m.rotation.y = L.side > 0 ? Math.PI : 0; R.scene.add(m); L.lay.push(m); }); }
+    if (L.card) L.card.visible = false;
+    try { const r = await wkRanch3(R, L, wkBack(L)); if (r && L.lay && WK && WK.r3) { if (WK_SH()) r.traverse(m => { if (m.isMesh && !(m.material && m.material.isMeshBasicMaterial)) { m.castShadow = true; m.receiveShadow = true; } }); R.scene.add(r); L.lay.push(r); } } catch (e) {}
+    if (WK) WK.lodBusy = 0;
+  }).catch(() => { if (WK) WK.lodBusy = 0; });
+};
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
