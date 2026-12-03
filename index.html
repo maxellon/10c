@@ -7072,7 +7072,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 118, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 119, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9534,6 +9534,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [119, "3D town: you, the others, pets, horse and bird in 3D"],
   [118, "3D town: cars in real 3D, also in front of the garages"],
   [117, "3D town: sun and shadows, fuller trees, pavements, more homes in 3D"],
   [116, "Talk together: play Just a Minute or Spin & Speak in the voice chat"],
@@ -12086,6 +12087,168 @@ wkYard3 = function (R, l) {
   try { const h = l.h, g = garLv(h), k = 15 / 320, put = (m, cc, cp, sx, sc) => { if (!(m >= 0 && CARS[m])) return; const c = wkCar3(R.T, m, cc | 0, cp | 0); c.scale.setScalar(sc); c.position.set((sx - 160) * k, 0, 2.3); G.add(c); };
     if (g === 1) put(h.car, h.cc, h.cp, 274, 0.82); else if (g === 2) { put(h.car, h.cc, h.cp, 249, 0.72); put(h.car2, h.cc2, h.cp2, 297, 0.72); } } catch (e) {}
   return G;
+};
+
+// ---------- v119 · everything in 3D: avatar as a 3D figure that walks, pets, horse and bird in 3D, garden things thicker ----------
+const wkCrop = (c, x, y, w, h, fill) => { const o = document.createElement("canvas"); o.width = w * 2; o.height = h * 2; const g = o.getContext("2d"); if (fill) { g.fillStyle = fill; g.fillRect(0, 0, o.width, o.height); } g.imageSmoothingEnabled = true; g.drawImage(c, x, y, w, h, 0, 0, o.width, o.height); return o; };
+const wkPix = (c, x, y, d) => { try { const p = c.getContext("2d").getImageData(x, y, 1, 1).data; return p[3] > 100 ? "#" + [p[0], p[1], p[2]].map(v => v.toString(16).padStart(2, "0")).join("") : d; } catch (e) { return d; } };
+// a 3D figure made from the avatar picture (120 × 226): head, body, arms and legs get the parts of the picture
+function wkFig(T, c, sk) {
+  const sh = typeof WK_SH === "function" && WK_SH(), G = new T.Group(), skin = sk || wkPix(c, 60, 84, "#EEBE94");
+  const shirt = wkPix(c, 38, 120, wkPix(c, 60, 128, "#3D7EC2")), pants = wkPix(c, 46, 176, "#3D5A80"), shoe = wkPix(c, 44, 212, "#F7F7F5"), hair = wkPix(c, 60, 34, wkPix(c, 60, 40, "#4B3022"));
+  const tx = cv => { const t = new T.CanvasTexture(cv); t.anisotropy = 4; return t; }, lam = col => new T.MeshLambertMaterial({ color: new T.Color(col) }), mapM = (cv, col) => new T.MeshLambertMaterial({ map: tx(wkCrop(cv.c, cv.x, cv.y, cv.w, cv.h, col)) });
+  const box = (w, h, d, mats, x, y, z, par) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), mats); m.position.set(x, y, z); m.castShadow = sh; (par || G).add(m); return m; };
+  // legs (pivot at the hip)
+  const legs = [-1, 1].map(s => { const g = new T.Group(); g.position.set(s * 0.2, 1.12, 0); G.add(g);
+    const front = mapM({ c, x: s < 0 ? 34 : 60, y: 152, w: 26, h: 50 }, pants), side = lam(pants);
+    box(0.34, 0.9, 0.36, [side, side, side, side, front, side], 0, -0.45, 0, g);
+    const sf = mapM({ c, x: s < 0 ? 34 : 60, y: 200, w: 26, h: 20 }, shoe), ss = lam(shoe); box(0.36, 0.2, 0.5, [ss, ss, ss, ss, sf, ss], 0, -1.0, 0.06, g); return g; });
+  // body
+  const bodyF = mapM({ c, x: 28, y: 98, w: 64, h: 56 }, shirt), bodyS = lam(shirt); box(0.86, 0.98, 0.46, [bodyS, bodyS, bodyS, bodyS, bodyF, bodyS], 0, 1.6, 0);
+  // arms (pivot at the shoulder) with hands
+  const arms = [-1, 1].map(s => { const g = new T.Group(); g.position.set(s * 0.56, 2.02, 0); G.add(g); box(0.24, 0.72, 0.28, lam(shirt), 0, -0.36, 0, g); box(0.22, 0.2, 0.24, lam(skin), 0, -0.82, 0, g); return g; });
+  // head: the face of the avatar in front, hair on top and at the back
+  const hf = mapM({ c, x: 26, y: 24, w: 68, h: 70 }, skin), hs = document.createElement("canvas"); hs.width = hs.height = 32; { const g = hs.getContext("2d"); g.fillStyle = skin; g.fillRect(0, 0, 32, 32); g.fillStyle = hair; g.fillRect(0, 0, 32, 12); }
+  const side = new T.MeshLambertMaterial({ map: tx(hs) }), top = lam(hair);
+  const head = box(0.8, 0.82, 0.72, [side, side, top, lam(skin), hf, top], 0, 2.52, 0);
+  G.userData = { legs, arms, head, k: 0 };
+  return G;
+}
+function wkFigPose(g, walk, sit) {
+  const u = g.userData; if (!u.legs) return;
+  if (sit) { u.legs.forEach(l => { l.rotation.x = -1.45; }); u.arms.forEach((a, i) => { a.rotation.x = -0.9; a.rotation.z = 0; }); return; }
+  const s = Math.sin(walk || 0) * 0.65; u.legs[0].rotation.x = s; u.legs[1].rotation.x = -s; u.arms[0].rotation.x = -s * 0.8; u.arms[1].rotation.x = s * 0.8;
+}
+function wkTurn(o, head, dt) { if (head == null) return; let d = head - o.rotation.y; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; o.rotation.y += d * Math.min(1, dt * 9); }
+// the horse
+function wkHorse3(T) {
+  const sh = typeof WK_SH === "function" && WK_SH(), G = new T.Group(), c = new T.MeshLambertMaterial({ color: 0x8A5A3B }), d = new T.MeshLambertMaterial({ color: 0x3A2414 }), hoof = new T.MeshLambertMaterial({ color: 0x2A2A2A });
+  const add = (geo, m, x, y, z, rx) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); if (rx) o.rotation.x = rx; o.castShadow = sh; G.add(o); return o; };
+  const body = add(new T.SphereGeometry(1, 16, 12), c, 0, 1.55, 0); body.scale.set(0.62, 0.62, 1.25);
+  add(new T.CylinderGeometry(0.28, 0.38, 1.1, 10), c, 0, 2.2, 1.05, -0.6);
+  const hd = add(new T.BoxGeometry(0.42, 0.42, 0.9), c, 0, 2.62, 1.55, 0.35);
+  add(new T.BoxGeometry(0.12, 0.5, 0.9), d, 0, 2.45, 1.0, -0.6);
+  [-1, 1].forEach(s => { add(new T.ConeGeometry(0.08, 0.22, 6), c, s * 0.14, 2.95, 1.35); add(new T.SphereGeometry(0.05, 6, 6), new T.MeshBasicMaterial({ color: 0x111111 }), s * 0.22, 2.72, 1.6); });
+  add(new T.CylinderGeometry(0.1, 0.04, 1.0, 6), d, 0, 1.35, -1.3, 0.5);
+  add(new T.BoxGeometry(0.7, 0.12, 0.8), new T.MeshLambertMaterial({ color: 0xC8453A }), 0, 2.13, -0.05);
+  const legs = [[-1, 1], [1, 1], [-1, -1], [1, -1]].map(([sx, sz]) => { const g = new T.Group(); g.position.set(sx * 0.32, 1.25, sz * 0.75); G.add(g);
+    const l = new T.Mesh(new T.CylinderGeometry(0.11, 0.09, 1.15, 8), c); l.position.y = -0.58; l.castShadow = sh; g.add(l); const h = new T.Mesh(new T.CylinderGeometry(0.11, 0.12, 0.12, 8), hoof); h.position.y = -1.18; g.add(h); return g; });
+  G.userData = { legs, seat: 2.12, seatZ: -0.1 };
+  return G;
+}
+// the bird you turn into
+function wkBird3(T) {
+  const sh = typeof WK_SH === "function" && WK_SH(), G = new T.Group(), b = new T.MeshLambertMaterial({ color: 0x3D7EC2 }), dk = new T.MeshLambertMaterial({ color: 0x2B5E94 }), bl = new T.MeshLambertMaterial({ color: 0xEAF4FB }), bk = new T.MeshLambertMaterial({ color: 0xF2A33A });
+  const add = (geo, m, x, y, z) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = sh; G.add(o); return o; };
+  const body = add(new T.SphereGeometry(1, 16, 12), b, 0, 1.2, 0); body.scale.set(0.75, 0.7, 1.15);
+  const belly = add(new T.SphereGeometry(1, 14, 10), bl, 0, 1.05, 0.2); belly.scale.set(0.55, 0.5, 0.8);
+  add(new T.SphereGeometry(0.52, 14, 10), b, 0, 1.85, 0.95);
+  const beak = add(new T.ConeGeometry(0.16, 0.45, 8), bk, 0, 1.8, 1.55); beak.rotation.x = Math.PI / 2;
+  [-1, 1].forEach(s => { add(new T.SphereGeometry(0.1, 8, 8), new T.MeshBasicMaterial({ color: 0xFFFFFF }), s * 0.3, 1.98, 1.32); add(new T.SphereGeometry(0.055, 6, 6), new T.MeshBasicMaterial({ color: 0x111111 }), s * 0.33, 1.98, 1.4); });
+  const tail = add(new T.BoxGeometry(0.6, 0.08, 0.9), dk, 0, 1.25, -1.35); tail.rotation.x = -0.3;
+  const wings = [-1, 1].map(s => { const g = new T.Group(); g.position.set(s * 0.6, 1.4, 0.1); G.add(g); const w = new T.Mesh(new T.BoxGeometry(1.8, 0.07, 1.0), dk); w.position.x = s * 0.9; w.castShadow = sh; g.add(w); return g; });
+  G.userData = { wings };
+  return G;
+}
+// a 3D pet: body, head, face and ears that fit the kind of animal
+function wkPet3(T, p, stage) {
+  const P = PETS[p.k] || PETS.dog, sh = typeof WK_SH === "function" && WK_SH(), G = new T.Group(), I = new T.Group(); G.add(I);
+  const M = c => new T.MeshLambertMaterial({ color: new T.Color(c) }), main = M(P[1]), dark = M(P[2]), light = M(P[3]), blk = new T.MeshBasicMaterial({ color: 0x111111 }), wht = new T.MeshBasicMaterial({ color: 0xFFFFFF });
+  const add = (geo, m, x, y, z, s) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); if (s) o.scale.set(s[0], s[1], s[2]); o.castShadow = sh; I.add(o); return o; };
+  const S = (r, a, b) => new T.SphereGeometry(r, a || 14, b || 10), k = p.k, up = k === "penguin" || k === "owl";
+  if (up) { add(S(0.5), main, 0, 0.55, 0, [0.9, 1.15, 0.85]); add(S(0.4), light, 0, 0.5, 0.18, [0.75, 0.95, 0.6]); }
+  else { add(S(0.5), main, 0, 0.5, 0, [0.85, 0.75, 1.15]); add(S(0.38), light, 0, 0.42, 0.12, [0.7, 0.55, 0.9]);
+    [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([sx, sz]) => add(new T.CylinderGeometry(0.09, 0.08, 0.3, 8), dark, sx * 0.24, 0.15, sz * 0.32)); }
+  const hy = up ? 1.15 : 0.95, hz = up ? 0.05 : 0.5; add(S(0.36), main, 0, hy, hz);
+  [-1, 1].forEach(s => { add(S(0.075, 8, 8), wht, s * 0.14, hy + 0.06, hz + 0.3); add(S(0.045, 6, 6), blk, s * 0.14, hy + 0.06, hz + 0.36); });
+  if (k === "owl") [-1, 1].forEach(s => add(S(0.13, 10, 8), light, s * 0.14, hy + 0.06, hz + 0.24, [1, 1, 0.4]));
+  const cone = (r, h, m, x, y, z, rx, rz) => { const o = add(new T.ConeGeometry(r, h, 8), m, x, y, z); o.rotation.set(rx || 0, 0, rz || 0); return o; };
+  if (k === "penguin" || k === "owl") cone(0.07, 0.2, M("#F2A33A"), 0, hy - 0.05, hz + 0.38, Math.PI / 2);
+  else if (k === "pig") { add(new T.CylinderGeometry(0.12, 0.12, 0.1, 12), dark, 0, hy - 0.08, hz + 0.36).rotation.x = Math.PI / 2; }
+  else if (k === "elephant") { const t = add(new T.CylinderGeometry(0.07, 0.1, 0.5, 8), main, 0, hy - 0.25, hz + 0.33); t.rotation.x = 0.4; }
+  else add(S(0.06, 8, 8), blk, 0, hy - 0.05, hz + 0.35);
+  if (k === "cat" || k === "fox" || k === "dragon") [-1, 1].forEach(s => cone(0.12, 0.28, k === "fox" ? dark : main, s * 0.2, hy + 0.36, hz, 0, -s * 0.25));
+  if (k === "dog") [-1, 1].forEach(s => { const e = add(new T.BoxGeometry(0.12, 0.32, 0.2), dark, s * 0.36, hy + 0.02, hz); e.rotation.z = s * 0.25; });
+  if (k === "bunny") [-1, 1].forEach(s => add(S(0.09), main, s * 0.13, hy + 0.48, hz - 0.05, [0.8, 3, 0.6]));
+  if (k === "panda" || k === "polar") [-1, 1].forEach(s => add(S(0.1), k === "panda" ? dark : main, s * 0.25, hy + 0.3, hz - 0.05));
+  if (k === "panda") [-1, 1].forEach(s => add(S(0.1, 8, 8), dark, s * 0.14, hy + 0.06, hz + 0.26, [1, 1, 0.5]));
+  if (k === "elephant") [-1, 1].forEach(s => add(S(0.25), dark, s * 0.36, hy + 0.05, hz - 0.08, [0.35, 1, 0.9]));
+  if (k === "reindeer") [-1, 1].forEach(s => { cone(0.05, 0.45, M("#D9C09A"), s * 0.18, hy + 0.48, hz - 0.05, 0, -s * 0.35); cone(0.04, 0.25, M("#D9C09A"), s * 0.3, hy + 0.5, hz - 0.05, 0, -s * 1.0); });
+  if (k === "unicorn") { cone(0.07, 0.45, M("#F2C14E"), 0, hy + 0.48, hz + 0.12, 0.35); add(new T.BoxGeometry(0.1, 0.3, 0.5), M("#C9B8E0"), 0, hy + 0.15, hz - 0.3); }
+  if (k === "dragon") { [-1, 1].forEach(s => { const w = add(new T.BoxGeometry(0.6, 0.05, 0.4), dark, s * 0.5, 0.85, -0.05); w.rotation.z = s * 0.5; }); [0, 1, 2].forEach(i => cone(0.07, 0.18, M("#F4E08A"), 0, 0.88 - i * 0.03, 0.2 - i * 0.25)); }
+  if (!up && k !== "elephant" && k !== "pig") { const t = add(new T.CylinderGeometry(0.05, 0.08, k === "fox" || k === "dragon" ? 0.55 : 0.32, 8), k === "fox" ? light : main, 0, 0.55, -0.6); t.rotation.x = -0.9; }
+  const sc = 0.75 + Math.min(6, stage || 0) * 0.09; G.scale.setScalar(sc); G.userData = { inner: I };
+  return G;
+}
+// thicker garden things: they are cut out like from wood
+var wkStand0e = wkStand;
+wkStand = function (R, G, c, x, y, z, w, h, sh) {
+  const n0 = G.children.length; wkStand0e.apply(this, arguments);
+  try { const T = R.T, th = Math.min(0.5, Math.max(0.14, Math.min(w, h) * 0.16)), made = G.children.slice(n0), fr = made[0], md = made[1], bk = made[2]; if (!fr || !md || !bk) return;
+    const z0 = fr.position.z; bk.position.z = z0 - th; md.position.z = z0 - th / 2; const mat = md.material;
+    for (let i = 1; i <= 5; i++) { const m = new T.Mesh(fr.geometry, mat); m.position.set(fr.position.x, fr.position.y, z0 - th * i / 6); G.add(m); }
+    [fr, md, bk].forEach(m => { m.castShadow = false; });
+    if (made[3]) made[3].position.z = z0 - th / 2;
+  } catch (e) {}
+};
+// you as a 3D figure, on foot, in the car, on the horse or as a bird
+var wk3dInit0e = wk3dInit;
+wk3dInit = async function () {
+  const r = await wk3dInit0e.apply(this, arguments);
+  try { const R = WK && WK.r3; if (R) { const c = await wkImg(avatarSVG(st.av, avLevel(), { full: true, noBg: true }), 120, 226); if (c && WK && WK.r3 === R) { R.fig = wkFig(R.T, c, (AV.skin[avOf(st.av).sk] || null)); R.scene.add(R.fig); }
+    if (st.pet && PETS[st.pet.k] && WK && WK.r3 === R) { R.opF = wkPet3(R.T, st.pet, petStage(st.pet, st.okn)); R.scene.add(R.opF); } } } catch (e) {}
+  return r;
+};
+function wkMount(R, ride, old) {
+  if (old) wkDisp(R, old); if (ride === "horse") { const g = wkHorse3(R.T); R.scene.add(g); return g; } if (ride === "bird") { const g = wkBird3(R.T); R.scene.add(g); return g; } return null;
+}
+var wk3dFrame0e = wk3dFrame;
+wk3dFrame = function (dt) {
+  const R = WK && WK.r3;
+  try { if (R && R.fig) {
+    const p = WK.p, ride = WK.ride || "", al = WK.alt || 0, f = R.fig, lp = R.lp || (R.lp = { x: p.x, z: p.z }), dx = p.x - lp.x, dz = p.z - lp.z, mv = Math.hypot(dx, dz) > 0.002; R.lp = { x: p.x, z: p.z };
+    if (mv) R.hd = Math.atan2(dx, dz); if (R.hd == null) R.hd = WK.yaw + Math.PI;
+    if (R.mk !== ride) { R.mk = ride; R.mount = wkMount(R, ride, R.mount); if (R.mount) R.mount.rotation.y = R.hd; }
+    if (R.me3) R.me3.visible = false;
+    f.visible = ride !== "bird";
+    if (ride === "car" && R.car3) { const u = R.car3.userData, v = new R.T.Vector3(0, u.seat - 1.15, -0.35); R.car3.localToWorld(v); f.position.copy(v); f.rotation.y = R.car3.rotation.y; wkFigPose(f, 0, true); }
+    else if (ride === "horse" && R.mount) { wkTurn(R.mount, R.hd, dt); R.mount.position.set(p.x, 0, p.z); const s = mv ? Math.sin(performance.now() / 110) * 0.5 : 0; R.mount.userData.legs.forEach((l, i) => { l.rotation.x = (i === 0 || i === 3 ? s : -s); });
+      const v = new R.T.Vector3(0, R.mount.userData.seat - 1.05, R.mount.userData.seatZ); R.mount.localToWorld(v); f.position.copy(v); f.rotation.y = R.mount.rotation.y; wkFigPose(f, 0, true); f.userData.legs.forEach((l, i) => { l.rotation.x = -1.2; l.rotation.z = (i ? -1 : 1) * 0.35; }); }
+    else if (ride === "bird" && R.mount) { wkTurn(R.mount, R.hd, dt); R.mount.position.set(p.x, al, p.z); const t = performance.now() / 160; R.mount.userData.wings.forEach((w, i) => { w.rotation.z = (i ? -1 : 1) * Math.sin(t) * 0.7; }); }
+    else { f.userData.legs.forEach(l => { l.rotation.z = 0; }); wkTurn(f, R.hd, dt); f.position.set(p.x, al, p.z); wkFigPose(f, mv ? p.walk : 0, false); }
+    if (R.opF && WK.own) { const o = WK.own, q = R.opP || (R.opP = { x: o.x, z: o.z }), ex = o.x - q.x, ez = o.z - q.z, m2 = Math.hypot(ex, ez) > 0.002; R.opP = { x: o.x, z: o.z }; if (m2) R.opF.userData.hd = Math.atan2(ex, ez);
+      R.opF.position.set(o.x, 0, o.z); wkTurn(R.opF, R.opF.userData.hd, dt); R.opF.userData.inner.position.y = m2 ? Math.abs(Math.sin(performance.now() / 130)) * 0.25 : 0; if (R.op) R.op.visible = false; }
+    WK.pets.forEach(q => { if (!q.sp || q.skip) return; if (!q.f3 && q.l.u.pet && PETS[q.l.u.pet.k]) { q.f3 = wkPet3(R.T, q.l.u.pet, petStage(q.l.u.pet, lj(q.l.u).okn || 0)); R.scene.add(q.f3); }
+      if (!q.f3) return; q.sp.visible = false; const ex = q.x - (q.px == null ? q.x : q.px), ez = q.z - (q.pz == null ? q.z : q.pz), m2 = Math.hypot(ex, ez) > 0.001; q.px = q.x; q.pz = q.z; if (m2) q.f3.userData.hd = Math.atan2(ex, ez);
+      q.f3.position.set(q.x, 0, q.z); wkTurn(q.f3, q.f3.userData.hd, dt); q.f3.userData.inner.position.y = m2 ? Math.abs(Math.sin(performance.now() / 130 + q.l.x)) * 0.22 : 0; });
+  } } catch (e) {}
+  return wk3dFrame0e.apply(this, arguments);
+};
+// the others: 3D figures as well
+var wkOthers30e = wkOthers3;
+wkOthers3 = function (dt) {
+  const r = wkOthers30e.apply(this, arguments);
+  try { const R = WK.r3, net = WK.net || {}; if (!R || !R.others) return r;
+    Object.entries(R.others).forEach(([id, o]) => { const n = net[id] || {}, v = n.v || "";
+      if (!o.fig && !o.figB) { o.figB = 1; const u = (townData || {})[id] || {}; wkImg(avatarSVG(u.av || {}, lvOf(u.xp || 0), { full: true, noBg: true }), 120, 226).then(c => { if (!c || !WK || !WK.r3 || R.others[id] !== o) return; o.fig = wkFig(R.T, c, AV.skin[avOf(u.av).sk] || null); R.scene.add(o.fig); }); }
+      if (!o.fig) return; if (o.sp) o.sp.visible = false;
+      if (o.mk !== v) { o.mk = v; o.mount = wkMount(R, v, o.mount); }
+      const lx = o.lx == null ? o.x : o.lx, lz = o.lz == null ? o.z : o.lz, dx = o.x - lx, dz = o.z - lz, mv = Math.hypot(dx, dz) > 0.003; o.lx = o.x; o.lz = o.z; if (mv) o.hd = Math.atan2(dx, dz); o.wk = (o.wk || 0) + (mv ? dt * 9 : 0);
+      o.fig.visible = v !== "bird";
+      if (v === "car" && o.c3) { const u = o.c3.userData, p = new R.T.Vector3(0, u.seat - 1.15, -0.35); o.c3.localToWorld(p); o.fig.position.copy(p); o.fig.rotation.y = o.c3.rotation.y; wkFigPose(o.fig, 0, true); }
+      else if (v === "horse" && o.mount) { wkTurn(o.mount, o.hd, dt); o.mount.position.set(o.x, 0, o.z); const p = new R.T.Vector3(0, o.mount.userData.seat - 1.05, o.mount.userData.seatZ); o.mount.localToWorld(p); o.fig.position.copy(p); o.fig.rotation.y = o.mount.rotation.y; wkFigPose(o.fig, 0, true); }
+      else if (v === "bird" && o.mount) { wkTurn(o.mount, o.hd, dt); o.mount.position.set(o.x, WK_ALT, o.z); const t = performance.now() / 160; o.mount.userData.wings.forEach((w, i) => { w.rotation.z = (i ? -1 : 1) * Math.sin(t) * 0.7; }); }
+      else { wkTurn(o.fig, o.hd, dt); o.fig.position.set(o.x, 0, o.z); wkFigPose(o.fig, mv ? o.wk : 0, false); }
+    });
+    Object.keys(R.others).length; } catch (e) {}
+  return r;
+};
+// tidy up 3D figures of people who left
+var wkOthers30f = wkOthers3;
+wkOthers3 = function (dt) {
+  const R = WK && WK.r3, before = R && R.others ? Object.assign({}, R.others) : {}; const r = wkOthers30f.apply(this, arguments);
+  try { Object.entries(before).forEach(([id, o]) => { if (!R.others[id]) { if (o.fig) wkDisp(R, o.fig); if (o.mount) wkDisp(R, o.mount); if (o.c3) wkDisp(R, o.c3); } }); } catch (e) {}
+  return r;
 };
 
 $("liveBar").addEventListener("click", () => lessonScreen());
