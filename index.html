@@ -7071,7 +7071,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 112, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 113, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -11330,7 +11330,7 @@ function studyDecor() {
   const tiles = $("tiles");
   if (tiles) {
     const G = [["learn", "Learn", "cards", "Flashcards · word list · growing words", ["cards", "list"], ['[data-x3="mist"]', "#goGrow"]], ["prac", "Practise", "quiz", "Quiz · type it · definitions · more", ["quiz", "type", "defw", "synant", "family", "coll", "gaps"], []], ["test", "Test yourself", "speed", "Mock test · speed round · booster", [], ['[data-x3="mock"]', "#goSpeed", "#goBoost"]]];
-    const wrap = document.createElement("div"); wrap.className = "pgroups"; let prGrid = null; const cur = st.pgo || "prac";
+    const wrap = document.createElement("div"); wrap.className = "pgroups"; let prGrid = null; const cur = st.pgo && st.pgo !== "more" ? st.pgo : "prac";
     const grp = (key, name, ic, sub) => { const d = document.createElement("details"); d.className = "pgd"; d.dataset.pg = key; if (key === cur) d.open = true; d.innerHTML = `<summary><span class="ic">${svg(ic)}</span><span class="pgt"><b>${esc(name)}</b><small>${esc(sub)}</small></span></summary>`; wrap.appendChild(d); return d; };
     G.forEach(([key, name, ic, sub, ms, qs]) => { const d = grp(key, name, ic, sub);
       const g = document.createElement("div"); g.className = "grid cmp"; ms.forEach(id => { const t = tiles.querySelector(`[data-m="${id}"]`); if (t) g.appendChild(t); }); if (key === "prac") prGrid = g; if (g.children.length) d.appendChild(g);
@@ -11338,7 +11338,7 @@ function studyDecor() {
     [...tiles.children].forEach(t => prGrid && prGrid.appendChild(t));
     // use of language and games: one more group
     const kids = [...app.children], bt = kids.find(x => x.classList.contains("sec") && /Use of language/.test(x.textContent)), gt = $("gtiles");
-    if (bt && gt && gt.parentNode === app) { const d = grp("more", "Use of language and games", "type", "B Teil · Word Drop · Match it · more"); let n = bt; while (n) { const nx = n.nextElementSibling; if (n.classList.contains("sec")) n.remove(); else d.appendChild(n); if (n === gt) break; n = nx; } }
+    if (bt && gt && gt.parentNode === app) { let n = bt; while (n) { const nx = n.nextElementSibling; n.remove(); if (n === gt) break; n = nx; } }
     sec.remove(); tiles.replaceWith(wrap);
     app.querySelectorAll(":scope > .qgrid").forEach(q => { if (!q.children.length) q.remove(); });
     wrap.querySelectorAll(".pgd").forEach(d => d.addEventListener("toggle", () => { if (!d.open) return; st.pgo = d.dataset.pg; save(); wrap.querySelectorAll(".pgd").forEach(o => { if (o !== d) o.open = false; }); }));
