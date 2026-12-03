@@ -1767,9 +1767,9 @@ function autoNext(sec) {
 function feedback(ok, answer, explain, xp, kind, dg) {
   $("fb").innerHTML = `<div class="fb ${ok ? "ok" : "no"} pop">${svg(ok ? "ok" : "no")}<div><b>${ok ? rnd(["Nice!", "Great!", "Yes!", "Correct!", "Well done!"]) : "Not quite."}</b>
     ${ok ? `<span class="xp">+${calmOn() ? xp : xpShown(xp)} XP${xpNote(xp)}${!calmOn() && streakX() > 1 ? " (streak ×1.5)" : ""}${kingX() > 1 ? " (King +5 %)" : ""}${!calmOn() && diffX() !== 1 ? " (" + DIFF[diffK()][1] + " ×" + diffX() + ")" : ""}${!calmOn() && xpMult() > 1 ? " (×" + xpMult() + ")" : ""}</span>` : ` Answer: <b>${esc(answer)}</b>`}${explain ? `<div class="note">${esc(explain)}</div>` : ""}${dg ? diagHtml(dg) : ""}</div></div>`;
-  fbAt = Date.now(); $("nx").innerHTML = `<button class="btn go" type="button" id="go">Next</button>`;
+  fbAt = Date.now(); fbTok++; $("nx").innerHTML = `<button class="btn go" type="button" id="go">Next</button>`;
   $("go").addEventListener("click", () => { stopAuto(); RENDER[mode](); }); setTimeout(() => $("go") && $("go").focus(), 40);
-  autoNext(ok ? 3 : kind === "choice" ? 5 : 0);
+  fbNext(ok, kind);
 }
 function others(right, key, n = 3) { return shuffle(WORDS.filter(w => key(w) !== key(right))).slice(0, n).map(key); }
 
@@ -6622,7 +6622,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 66, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 67, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -7015,6 +7015,17 @@ function homeXtra5(h, onoff) {
   it("q_blp", "blp", "10c airship", 1500, () => homeSkySVG({ blp: 1 }), "172 16 78 42");
   it("q_slg", "slg", "Flying sleigh with reindeer", 800, () => homeSkySVG({ slg: 1 }), "38 8 100 40", { until: HOL_END });
 })();
+
+
+// ====================================================================================================
+// v67 · Quiz tasks: right answer = on to the next task at once · wrong answer = the solution stays for 3 seconds
+// ====================================================================================================
+var fbTok = 0, FB_QUICK = 500, FB_WRONG = 3;
+function fbNext(ok, kind) {
+  if (!(ok && kind === "choice")) { autoNext(ok ? 3 : kind === "choice" ? FB_WRONG : 0); return; }
+  const t = ++fbTok, m = mode, b = $("go");
+  setTimeout(() => { try { if (t === fbTok && mode === m && b && document.body.contains(b)) { stopAuto(); b.click(); } } catch (e) {} }, FB_QUICK);
+}
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
