@@ -4209,7 +4209,7 @@ function homeSVG(hh, lv, av, pet, petStg, vb) {
     if (h.sm) { const cx = hs === 1 ? 203 : 206, cy = hs === 1 ? 74 : (hs === 2 ? 60 : hs === 3 ? 82 : 72); o.push([0, 1, 2].map(k => `<circle cx="${cx}" cy="${cy}" r="${4 + k}" fill="#D9DEE5" class="hsm" style="animation-delay:${k * 1.1}s"/>`).join("")); }
     if (h.la) o.push([[168, 196], [196, 196], [172, 182], [192, 182]].map(([x, y]) => `<rect x="${x - 2}" y="${y - 10}" width="4" height="10" fill="#3A3F4A"/><rect x="${x - 3.5}" y="${y - 16}" width="7" height="7" rx="1.5" fill="#FFE7A3" stroke="#3A3F4A" stroke-width="1"/>`).join(""));
     o.push("</g>" + hsExtra(h, HS, "front", sn));
-    o.push(garCars(h, HS));
+    o.push("<!--wkL1-->"); o.push(garCars(h, HS));
   } else {
     o.push(`<path d="M150 176 L182 122 L214 176 Z" fill="#E8792B"/><path d="M182 122 L172 176 L192 176 Z" fill="#2A2220" opacity=".8"/><path d="M182 122 L182 112" stroke="#6B4A2F" stroke-width="2"/><path d="M182 112 l10 4 -10 4 z" fill="#E5484D"/>`);
     if (sn) o.push(`<path d="M166 149 L182 122 L198 149 L194 146 L182 128 L170 146 Z" fill="#FFFFFF" opacity=".9"/>`);
@@ -4217,7 +4217,7 @@ function homeSVG(hh, lv, av, pet, petStg, vb) {
   if (h.tr) o.push(treeSVG(h, 56, 178, tsc));
   if (h.fi) o.push(`<ellipse cx="108" cy="186" rx="26" ry="16" fill="url(#hglow)"/><path d="M96 190 L120 182 M96 182 L120 190" stroke="#6B4A2F" stroke-width="4.5" stroke-linecap="round"/><path d="M108 186 C100 178 104 170 106 166 C108 172 110 170 110 164 C116 170 116 180 108 186 Z" fill="#E8792B" class="hfl"/><path d="M108 186 C104 182 106 176 108 173 C110 177 112 182 108 186 Z" fill="#F2C14E" class="hfl" style="animation-delay:.3s"/>${[90, 98, 118, 126].map((x, i) => `<circle cx="${x}" cy="${191 + (i % 2) * 2}" r="3" fill="#8A939B"/>`).join("")}`);
   if (h.sw) o.push(`<g transform="${swTf(h)}"><circle cx="18" cy="190" r="11" fill="#FFFFFF" stroke="#C9D9E8"/><circle cx="18" cy="172" r="8" fill="#FFFFFF" stroke="#C9D9E8"/><circle cx="15.5" cy="170.5" r="1" fill="#1F1E1D"/><circle cx="20.5" cy="170.5" r="1" fill="#1F1E1D"/><path d="M18 173 l5 1.5 -5 1 z" fill="#E8792B"/><path d="M11 178 Q18 182 25 178 L25 181 Q18 185 11 181 Z" fill="#C8453A"/><path d="M12 164 h12 v-2 h-2 v-6 h-8 v6 h-2 z" fill="#1F1E1D"/>${swExtra(h)}</g>`);
-  o.push(homeSkySVG(h) + homeX2SVG(h) + homeXSVG(h, has) + homeGdSVG(h, has, sn));
+  o.push("<!--wkL2-->"); o.push(homeSkySVG(h) + homeX2SVG(h) + homeXSVG(h, has) + homeGdSVG(h, has, sn));
   if (avIs(av)) o.push(avatarSVG(av, lv, { full: true, noBg: true, cls: "hav" }).replace("<svg ", `<svg x="${has ? 128 : 132}" y="${has ? 128 : 124}" width="${has ? 32 : 34}" height="${has ? 61 : 64}" `));
   if (pet && PETS[pet.k]) o.push(petSVG(pet, petStg | 0, "hpet").replace("<svg ", `<svg x="${has ? 150 : 210}" y="${has ? 166 : 162}" width="26" height="26" `));
   if (pet && pet.b && PETS[pet.b.k]) o.push(petSVG(pet.b, pet.b.s | 0, "hpet").replace("<svg ", `<svg x="${has ? 192 : 232}" y="${has ? 170 : 166}" width="24" height="24" `));
@@ -6885,7 +6885,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 88, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 89, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -8905,7 +8905,7 @@ function wkWorld() {
     ids.forEach((id, i) => {
       const u = townU(id); if (!u) return; const h = homeU(u), stg = Math.min(5, hsStage(0, h)), side = i % 2 ? 1 : -1, slot = Math.floor(i / 2), D = WK_DIM[stg];
       const x = slot * 17 + (side > 0 ? 8.5 : 0) + 6, z = zc + side * 11.5;
-      lots.push({ id, u, h, k, stg, side, x, z, w: 15, d: 1.2, hgt: 9.8, name: u.name || "", lv: lvOf(u.xp || 0),
+      lots.push({ id, u, h, k, stg, side, x, z, w: 15, d: 1.2, zc: z - side * 1.7, dd: 4.4, hgt: 9.8, name: u.name || "", lv: lvOf(u.xp || 0),
         wall: WALLC[h.wc] || WALLC[0], roof: ROOFC[h.rc] || ROOFC[0], door: DOORC[h.dc] || DOORC[0], mine: !!(me && id === me.id) });
       maxX = Math.max(maxX, x + 14);
     });
@@ -8919,17 +8919,17 @@ function wkWorld() {
 }
 function wkStart(W) { const m = W.lots.find(l => l.mine); return m ? { x: m.x + 3, z: m.z - m.side * 10.5 } : { x: -2, z: 0 }; }
 function wkCollide(W, p) {
-  W.lots.forEach(l => { const hw = l.w / 2 + 0.7, hd = l.d / 2 + 0.7, dx = p.x - l.x, dz = p.z - l.z;
-    if (Math.abs(dx) < hw && Math.abs(dz) < hd) { const ox = hw - Math.abs(dx), oz = hd - Math.abs(dz); if (ox < oz) p.x = l.x + Math.sign(dx || 1) * hw; else p.z = l.z + Math.sign(dz || 1) * hd; } });
+  W.lots.forEach(l => { const zc = l.zc == null ? l.z : l.zc, hw = l.w / 2 + 0.5, hd = (l.dd || l.d) / 2 + 0.5, dx = p.x - l.x, dz = p.z - zc;
+    if (Math.abs(dx) < hw && Math.abs(dz) < hd) { const ox = hw - Math.abs(dx), oz = hd - Math.abs(dz); if (ox < oz) p.x = l.x + Math.sign(dx || 1) * hw; else p.z = zc + Math.sign(dz || 1) * hd; } });
   p.x = Math.max(-16, Math.min(W.maxX + 6, p.x)); p.z = Math.max(W.minZ, Math.min(W.maxZ, p.z));
 }
-function wkNear(W, p) { let best = null, bd = 10; W.lots.forEach(l => { const fx = l.x, fz = l.z - l.side * (l.d / 2 + 4), d = Math.hypot(p.x - fx, p.z - fz); if (d < bd) { bd = d; best = l; } }); return best; }
+function wkNear(W, p) { let best = null, bd = 10; W.lots.forEach(l => { const fx = l.x, fz = l.z - l.side * 6.5, d = Math.hypot(p.x - fx, p.z - fz); if (d < bd) { bd = d; best = l; } }); return best; }
 // pets of all homes walk around in front of their houses
-function wkPets(W) { return W.lots.filter(l => l.u.pet && PETS[l.u.pet.k]).map(l => ({ l, x: l.x + 2, z: l.z - l.side * (l.d / 2 + 2), tx: l.x, tz: l.z - l.side * 3, wait: Math.random() * 2 })); }
+function wkPets(W) { return W.lots.filter(l => l.u.pet && PETS[l.u.pet.k]).map(l => ({ l, x: l.x + 2, z: l.z - l.side * 5, tx: l.x, tz: l.z - l.side * 5, wait: Math.random() * 2 })); }
 function wkPetStep(p, dt) {
   const l = p.l; if (p.wait > 0) { p.wait -= dt; return; }
   const dx = p.tx - p.x, dz = p.tz - p.z, d = Math.hypot(dx, dz);
-  if (d < 0.3) { p.tx = l.x + (Math.random() - 0.5) * l.w; p.tz = l.z - l.side * (l.d / 2 + 1.2 + Math.random() * 3.5); p.wait = 0.5 + Math.random() * 2.5; return; }
+  if (d < 0.3) { p.tx = l.x + (Math.random() - 0.5) * l.w; p.tz = l.z - l.side * (4.6 + Math.random() * 2.4); p.wait = 0.5 + Math.random() * 2.5; return; }
   const s = Math.min(d, 1.6 * dt); p.x += dx / d * s; p.z += dz / d * s; p.fl = dx < 0;
 }
 
@@ -9000,7 +9000,7 @@ function wkLoop(t) {
 
 function wkCardHtml(force) {
   const c = $("wkCard"), n = WK && WK.near; if (!c) return; c.hidden = !n; if (!n) return;
-  c.innerHTML = `<span><b>${n.mine ? "Your home" : esc(n.name) + "’s home"}</b><small>Level ${n.lv + 1}${n.stg ? "" : " · tent"}</small></span><button type="button" class="btn small${WK.look ? " go" : ""}" data-wkl="${esc(n.id)}">${WK.look ? "Walk on" : "Look at it"}</button><button type="button" class="btn go small" data-wkv="${esc(n.id)}">${n.mine ? "Go in" : "Visit"}</button>`;
+  c.innerHTML = `<span><b>${n.mine ? "Your home" : esc(n.name) + "’s home"}</b><small>Level ${n.lv + 1}${n.stg ? "" : " · tent"}</small></span><button type="button" class="btn go small" data-wkv="${esc(n.id)}">${n.mine ? "Go in" : "Visit"}</button>`;
 }
 // day and night: sunrise and sunset in Stuttgart, roughly, by month
 const WK_SUN = [[8.1, 16.9], [7.6, 17.6], [6.8, 18.4], [6.7, 20.2], [5.9, 20.9], [5.4, 21.4], [5.7, 21.3], [6.4, 20.6], [7.1, 19.6], [7.9, 18.5], [7.4, 16.9], [8.2, 16.5]];
@@ -9055,8 +9055,9 @@ async function wk3dInit() {
   // every home as a big picture, with all the things in front of it
   const cardG = new T.PlaneGeometry(15, 15 * 210 / 320), dim = new T.Color(1, 1, 1).lerp(new T.Color(0.5, 0.55, 0.72), N);
   W.lots.forEach(l => {
-    const mat = new T.MeshBasicMaterial({ transparent: true, alphaTest: 0.05, side: T.DoubleSide, color: dim.clone() }), card = new T.Mesh(cardG, mat);
-    card.position.set(l.x, 15 * 210 / 320 / 2 - 0.25, l.z); card.rotation.y = l.side > 0 ? Math.PI : 0; card.visible = false; scene.add(card); l.card = card;
+    const mat = new T.MeshBasicMaterial({ transparent: true, alphaTest: 0.05, side: T.FrontSide, color: dim.clone() }), card = new T.Mesh(cardG, mat);
+    const yard = new T.Mesh(new T.PlaneGeometry(15.4, 4.8), M(snow && l.h.sn ? "#F4F7FA" : "#7FBF5A")); yard.rotation.x = -Math.PI / 2; yard.position.set(l.x, 0.03, l.z - l.side * 1.9); scene.add(yard);
+    card.position.set(l.x, (200 - 105) * 15 / 320, l.z); card.rotation.y = l.side > 0 ? Math.PI : 0; card.visible = false; scene.add(card); l.card = card;
     const nm = wkSprite(T, wkText((l.mine ? "You · " : "") + l.name, l.mine ? "#D97757" : "#1F1E1D"), 1.15); nm.position.set(l.x, 10.6, l.z); scene.add(nm);
   });
   const trunkG = new T.CylinderGeometry(0.25, 0.3, 1.6, 6), crownG = new T.ConeGeometry(1.6, 3.4, 7), roundG = new T.SphereGeometry(1.5, 8, 6), trM = M("#6B4426"), crM = M(snow ? "#3F7A55" : "#2E7D4F"), rdM = M("#4F9A44");
@@ -9064,7 +9065,7 @@ async function wk3dInit() {
   const av = await wkImg(avatarSVG(st.av, avLevel(), { full: true, noBg: true }), 120, 226); const me3 = av ? wkSprite(T, av, 2.9, 120 / 226) : null; if (me3) { me3.center.set(0.5, 0); me3.material.depthTest = false; me3.renderOrder = 10; scene.add(me3); }
   const ownPet = st.pet && PETS[st.pet.k] ? await wkImg(petSVG(st.pet, petStage(st.pet, st.okn)), 128, 128) : null; const op = ownPet ? wkSprite(T, ownPet, 1.5, 1) : null; if (op) { op.center.set(0.5, 0.05); op.material.depthTest = false; op.renderOrder = 9; scene.add(op); }
   if (!WK) return;
-  WK.r3 = { T, renderer, scene, cam, me3, op, N, snow: wkSnowOn() ? wkSnow3(T, scene) : null };
+  WK.r3 = { T, renderer, scene, cam, me3, op, N, cardG, dim, snow: wkSnowOn() ? wkSnow3(T, scene) : null };
   WK.resize = () => { const r = S.getBoundingClientRect(); renderer.setSize(r.width, r.height); cam.aspect = r.width / Math.max(1, r.height); cam.fov = cam.aspect < 1 ? 70 : 52; cam.updateProjectionMatrix(); };
   WK.resize();
   // pictures and pets load one after the other, nearest first, so you can start walking at once
@@ -9082,7 +9083,8 @@ function wk3dFrame(dt) {
   WK.pets.forEach(q => { if (q.sp) q.sp.position.set(q.x, Math.abs(Math.sin(performance.now() / 180 + q.l.x)) * (q.wait > 0 ? 0 : 0.2), q.z); });
   const L = WK.look;
   if (L) { const hf = Math.tan(R.cam.fov * Math.PI / 360) * R.cam.aspect, dist = Math.min(40, Math.max(12, 8.4 / Math.max(0.1, hf))), f = -L.side, tx = L.x, tz = L.z + f * dist, c = R.cam.position; c.x += (tx - c.x) * Math.min(1, dt * 3); c.y += (3 - c.y) * Math.min(1, dt * 3); c.z += (tz - c.z) * Math.min(1, dt * 3); R.cam.lookAt(L.x, 2.7, L.z); }
-  else { const tx = p.x + Math.sin(y) * 17, tz = p.z + Math.cos(y) * 17, c = R.cam.position; if (WK.camSet) { c.x += (tx - c.x) * Math.min(1, dt * 5); c.y += (14 - c.y) * Math.min(1, dt * 5); c.z += (tz - c.z) * Math.min(1, dt * 5); } else { c.set(tx, 14, tz); WK.camSet = 1; } R.cam.lookAt(p.x, 1.8, p.z); }
+  else { const tx = p.x + Math.sin(y) * 15, tz = p.z + Math.cos(y) * 15, c = R.cam.position; if (WK.camSet) { c.x += (tx - c.x) * Math.min(1, dt * 5); c.y += (8.5 - c.y) * Math.min(1, dt * 5); c.z += (tz - c.z) * Math.min(1, dt * 5); } else { c.set(tx, 8.5, tz); WK.camSet = 1; } R.cam.lookAt(p.x, 2.8, p.z); }
+  WK.lt = (WK.lt || 0) + dt; if (WK.lt > 0.3) { WK.lt = 0; wkLod(); }
   if (R.snow) wkSnow3Step(R.snow, p, dt);
   R.renderer.render(R.scene, R.cam);
 }
@@ -9205,6 +9207,34 @@ function wkSnowIso(X, cw, ch, d) {
   const I = WK.iso; if (!I.fl) I.fl = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2, v: 0.04 + Math.random() * 0.06, w: Math.random() * 6 }));
   const t = performance.now() / 1000; X.fillStyle = "rgba(255,255,255,.9)";
   I.fl.forEach(f => { f.y += f.v / 60; if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); } const x = (f.x + Math.sin(t * 0.8 + f.w) * 0.012) * cw; X.beginPath(); X.arc(x, f.y * ch, f.r * d, 0, 7); X.fill(); });
+}
+
+// ====================================================================================================
+// v89 · 10c Ville in depth: near homes are built from three layers (house, middle, front garden) with a lawn
+// ====================================================================================================
+async function wkLayerImgs(u) {
+  const s = wkCut(u), head = s.slice(0, s.indexOf(">") + 1), defs = (s.match(/<defs>[\s\S]*?<\/defs>/g) || []).join("");
+  let a = s.slice(head.length).replace(/<defs>[\s\S]*?<\/defs>/g, "").replace(/<\/svg>\s*$/, "").replace(/<rect x="0" y="158" width="320" height="52" fill="[^"]*"\/><path d="M0 158 Q160 152 320 158"[^>]*\/>/, ""), b = "", c = "";
+  const i2 = a.indexOf("<!--wkL2-->"); if (i2 >= 0) { c = a.slice(i2); a = a.slice(0, i2); }
+  const i1 = a.indexOf("<!--wkL1-->"); if (i1 >= 0) { b = a.slice(i1); a = a.slice(0, i1); }
+  const mk = x => x && x.replace(/<!--wkL\d-->/g, "").trim() ? head + defs + x + "</svg>" : null;
+  return Promise.all([a, b, c].map(x => { const v = mk(x); return v ? wkImg(v, 512, 336) : null; }));
+}
+function wkLod() {
+  const R = WK && WK.r3; if (!R || WK.lodBusy) return; const p = WK.p; let best = null, bd = 1e9;
+  WK.W.lots.forEach(l => { const d = Math.hypot(l.x - p.x, l.z - p.z);
+    if (l.lay && d > 75) { l.lay.forEach(m => { R.scene.remove(m); if (m.material.map) m.material.map.dispose(); m.material.dispose(); }); l.lay = null; if (l.card) l.card.visible = !!l.card.material.map; }
+    if (!l.lay && d < 50 && d < bd) { bd = d; best = l; } });
+  if (!best) return; WK.lodBusy = 1; const L = best;
+  wkLayerImgs(L.u).then(cs => {
+    if (!WK) return; WK.lodBusy = 0; if (!WK.r3 || !cs) return; const T = R.T, k = 15 / 320, f = -L.side;
+    L.lay = [];
+    [[0, 176, 0], [1, 189, 1.6], [2, 197, 3.2]].forEach(([i, base, dz]) => { if (!cs[i]) return;
+      const tx = new T.CanvasTexture(cs[i]); tx.anisotropy = 4;
+      const m = new T.Mesh(R.cardG, new T.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: 0.05, side: T.FrontSide, color: R.dim.clone() }));
+      m.position.set(L.x, (base - 105) * k, L.z + f * dz); m.rotation.y = L.side > 0 ? Math.PI : 0; R.scene.add(m); L.lay.push(m); });
+    if (L.card) L.card.visible = false;
+  }).catch(() => { if (WK) WK.lodBusy = 0; });
 }
 
 $("liveBar").addEventListener("click", () => lessonScreen());
