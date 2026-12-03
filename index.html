@@ -944,6 +944,7 @@ html.nofx .petcard.crit { animation: none !important; }
 .tmcard.arme { display: flex; align-items: center; gap: 12px; }
 .tmcard.arme .pet { width: 72px; height: 72px; flex: none; }
 html.nofx .arside .arpet, html.nofx .ardmg { animation-duration: .01s !important; }
+.cctabs.four { flex-wrap: wrap; } .cctabs.four .tab { flex: 1 1 40%; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -6737,7 +6738,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 73, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 74, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -6796,7 +6797,7 @@ function ccPop(kind, c) {
     el.querySelector("p").innerHTML = `Some XP were collected with an old version of the app and its old rules. That is not fair. So the snowman starts again <b>at zero for everybody</b>. From now on only XP you collect with the newest version count. The goal stays: <b>${num(c.goal)} XP</b> together until <b>${ccEnd(c)}</b>.${ccRule(c)}`;
   } catch (e) {}
 }
-function ccTabs() {
+function ccTabs1() {
   const t = tmTab === "duel" ? "duel" : ccShow() ? "class" : "team", b = (id, name) => `<button type="button" class="tab${t === id ? " on" : ""}" data-cc="${id}">${name}</button>`;
   return `<div class="tabs cctabs">${ccCfg() ? b("class", "Class challenge") : ""}${b("team", "Team challenge")}${b("duel", "2 vs 2")}</div>`;
 }
@@ -7876,8 +7877,8 @@ function arScreen() {
   if (ltBlock("arena")) return; if (!me) return joinScreen();
   if (AR && !AR.done && ARENAS[AR.id] && ARENAS[AR.id].st === "run") return arAct("go", AR.id);
   mode = "arena"; stopSpeed(); stopAuto(); offRank();
-  if (calmOn()) { shell("Pet arena", `<p class="note">The arena needs points. Switch off “Just practise” at the bottom of the start page.</p>`); return; }
-  shell("Pet arena", `<div id="arBox"></div>`); arLast = ""; onlBeat(); arLive(); window.scrollTo(0, 0);
+  if (calmOn()) { shell("Pet arena", ccTabs() + `<p class="note">The arena needs points. Switch off “Just practise” at the bottom of the start page.</p>`); return; }
+  shell("Pet arena", ccTabs() + `<div id="arBox"></div>`); arLast = ""; onlBeat(); arLive(); window.scrollTo(0, 0);
 }
 function arPopDraw() {
   const t = arInvites()[0]; let p = $("arPop");
@@ -7900,6 +7901,15 @@ function onlBeat() {
   const T = myTeam(); r.set({ n: who.name, av: avIs(st.av) ? st.av : null, xp: st.xp || 0, tag: st.tag || null, nc: st.nc || null, t: Date.now(), tm: T ? T.id : null, pa }).catch(() => {});
 }
 function arTile() { try { return me && !teacher && !calmOn() && st.pet ? `<button class="tile wide" type="button" data-ar="open"><span class="ic" style="background:var(--coral)">${svg("trophy")}</span><span class="txt"><b>Pet arena</b><span>${arInvites().length ? "You have a challenge!" : "Let your pet fight a classmate, live."}</span></span></button>` : ""; } catch (e) { return ""; } }
+
+
+// ====================================================================================================
+// v74 · The class screen gets a fourth tab: Pet arena
+// ====================================================================================================
+function ccTabs() {
+  const ar = mode === "arena", t = ar ? "arena" : tmTab === "duel" ? "duel" : ccShow() ? "class" : "team", b = (id, name) => `<button type="button" class="tab${t === id ? " on" : ""}" data-cc="${id}">${name}</button>`;
+  return `<div class="tabs cctabs four">${ccCfg() ? b("class", "Class challenge") : ""}${b("team", "Team challenge")}${b("duel", "2 vs 2")}<button type="button" class="tab${ar ? " on" : ""}" data-ar="open">Pet arena${!ar && arInvites().length ? " ●" : ""}</button></div>`;
+}
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
