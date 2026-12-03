@@ -6920,7 +6920,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 94, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 95, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -8792,7 +8792,7 @@ function ranchSVG(h, lv, av, pet, petStg, O) {
     const K = "M222 120 Q222 108 262 108 Q302 108 302 120 Q302 132 262 132 Q222 132 222 120 Z";
     o.push(`<path d="${K}" fill="none" stroke="#4A4F58" stroke-width="12"/><path d="${K}" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="4 4"/><path d="M256 101 h12 v6 h-12 z" fill="#FFFFFF"/><path d="M256 101 h3 v3 h-3 z M262 101 h3 v3 h-3 z M259 104 h3 v3 h-3 z M265 104 h3 v3 h-3 z" fill="#1F1E1D"/>`);
     const kart = c => `<rect x="-6" y="-3" width="12" height="5" rx="2" fill="${c}"/><circle cx="-4" cy="2.4" r="1.6" fill="#1F1E1D"/><circle cx="4" cy="2.4" r="1.6" fill="#1F1E1D"/><circle cx="0" cy="-4.6" r="2.4" fill="#F2C14E"/>`;
-    o.push(still ? `<g transform="translate(240 108)">${kart("#E5484D")}</g>` : [["#E5484D", 0], ["#3D7EC2", 1.7]].map(([c, d]) => `<g>${kart(c)}<animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto" begin="-${d}s" path="${K}"/></g>`).join(""));
+    o.push(still ? `<g transform="translate(240 108)">${kart("#E5484D")}</g>` : [["#E5484D", 0], ["#3D7EC2", 1.7]].map(([c, d]) => `<g><g><animateTransform attributeName="transform" type="scale" calcMode="discrete" values="1 1;-1 1" keyTimes="0;.5" dur="4.5s" repeatCount="indefinite" begin="-${d}s"/>${kart(c)}</g><animateMotion dur="4.5s" repeatCount="indefinite" begin="-${d}s" path="${K}"/></g>`).join(""));
   }
   if (h.rch && h.pond) {
     o.push(`<ellipse cx="54" cy="154" rx="36" ry="13" fill="#4AA3E0"/><ellipse cx="54" cy="152" rx="30" ry="9" fill="#6EC1EE"/><path d="M36 156 q4 -2 8 0 M60 150 q4 -2 8 0" stroke="#FFFFFF" stroke-width="1" fill="none" opacity=".8"/><path d="M20 150 q-2 -8 2 -12 M24 151 q0 -8 4 -10 M86 152 q2 -8 -1 -12" stroke="#3F8F4F" stroke-width="1.4" fill="none"/>`);
@@ -8809,8 +8809,9 @@ function ranchSVG(h, lv, av, pet, petStg, O) {
     o.push(`<path d="${RN_PATH}" fill="none" stroke="#7A5230" stroke-width="7" stroke-dasharray="2 3"/><path d="${RN_PATH}" fill="none" stroke="#8A929C" stroke-width="5"/><path d="${RN_PATH}" fill="none" stroke="${G}" stroke-width="2.6"/>`);
     if (h.brg) o.push(`<g><rect x="226" y="205" width="64" height="5" fill="#4AA3E0"/><path d="M226 204 H290" stroke="#5A6068" stroke-width="3"/>${[226, 242, 258, 274, 290].map(x => `<path d="M${x} 204 v6" stroke="#5A6068" stroke-width="2"/>`).join("")}<path d="M226 200 L242 192 L258 200 L274 192 L290 200 M226 200 H290 M242 192 H274" stroke="#C8453A" stroke-width="1.6" fill="none"/></g>`);
     const cars = [rnLoco(h.loco || 1)].concat(["wg1", "wg2", "wg3"].filter(k => h[k]).map(rnWagon)), go = !still && h.loco && h.trn !== 0, dur = h.tsp ? 9 : 16;
-    if (h.loco) o.push(cars.map((c, i) => go ? `<g>${c}<animateMotion dur="${dur}s" repeatCount="indefinite" rotate="auto" begin="-${(dur * (RN_LEN - i * 27) / RN_LEN).toFixed(2)}s" path="${RN_PATH}"/></g>` : `<g transform="translate(${196 - i * 27} 176)">${c}</g>`).join(""));
-    if (go && (h.loco | 0) !== 2) o.push(`<g>${[0, 1, 2].map(k => `<circle cx="9" cy="${-20 - k * 4}" r="${2 + k}" fill="#E6EAF0" opacity="${0.8 - k * 0.2}"/>`).join("")}<animateMotion dur="${dur}s" repeatCount="indefinite" begin="-${dur.toFixed(2)}s" path="${RN_PATH}"/></g>`);
+    const fl = b => `<animateTransform attributeName="transform" type="scale" calcMode="discrete" values="1 1;-1 1;1 1" keyTimes="0;.4605;.9605" dur="${dur}s" repeatCount="indefinite" begin="${b}"/>`;
+    if (h.loco) o.push(cars.map((c, i) => { const b = `-${(dur * (RN_LEN - i * 27) / RN_LEN).toFixed(2)}s`; return go ? `<g><g>${fl(b)}${c}</g><animateMotion dur="${dur}s" repeatCount="indefinite" begin="${b}" path="${RN_PATH}"/></g>` : `<g transform="translate(${196 - i * 27} 176)">${c}</g>`; }).join(""));
+    if (go && (h.loco | 0) !== 2) o.push(`<g><g>${fl(`-${dur.toFixed(2)}s`)}${[0, 1, 2].map(k => `<circle cx="9" cy="${-20 - k * 4}" r="${2 + k}" fill="#E6EAF0" opacity="${0.8 - k * 0.2}"/>`).join("")}</g><animateMotion dur="${dur}s" repeatCount="indefinite" begin="-${dur.toFixed(2)}s" path="${RN_PATH}"/></g>`);
     if (h.tun) o.push(`<path d="M-4 210 V166 Q14 150 40 160 Q52 168 50 210 Z" fill="#8A8F98"/><path d="M6 210 V188 Q20 176 34 188 V210 Z" fill="#2A2E36"/><path d="M-4 168 Q14 152 40 160" stroke="${sn ? "#FFFFFF" : "#6FA552"}" stroke-width="5" fill="none"/>`);
   }
   if (O.hit) o.push(`<rect class="hit" data-rn="train" x="0" y="168" width="320" height="42" fill="transparent"/>`);
@@ -9380,6 +9381,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [95, "10c Ville: real 3D houses · train no longer upside down"],
   [94, "Practise: tap to open · all exercises · XP status on each tile"],
   [92, "Short tips · explanations as bullet points"],
   [91, "What’s new · shown after every update"],
@@ -9448,6 +9450,124 @@ fillLearnVoc = function () {
   } catch (e) {}
 };
 
+// ====================================================================================================
+// v95 · 10c Ville: near homes are real 3D houses (walls, roof, windows, garage) · the picture stays on the front
+// ====================================================================================================
+// parts of a house in picture units (320 x 210, ground at y 174), d = depth to the back
+function wkHsParts(h) {
+  const HS = hsStage(0, h); if (HS < 1) return null;
+  const kk = [1, 0.7, 0.85, 1, 1, 1][HS] || 1, hs = h.hs | 0, W = WALLC[h.wc] || WALLC[0], P = [];
+  const S = (p) => { const o = Object.assign({}, p); o.x0 = 177 + (p.x0 - 177) * kk; o.x1 = 177 + (p.x1 - 177) * kk; o.y0 = 174 + (p.y0 - 174) * kk; o.y1 = 174 + (p.y1 - 174) * kk; if (p.top != null) o.top = 174 + (p.top - 174) * kk; if (p.xr != null) o.xr = 177 + (p.xr - 177) * kk; o.d = p.d * kk; o.z = (p.z || 0) * kk; return o; };
+  const add = p => P.push(S(p)), M = { c: W, win: 1, pat: hs };
+  if (hs === 1) {
+    add(Object.assign({ t: "box", x0: 124, x1: 230, y0: 98, y1: 174, d: 112 }, M));
+    add({ t: "box", x0: 118, x1: 236, y0: 92, y1: 100, d: 124, z: 2, c: roofCol(h), roof: 1 });
+    add({ t: "box", x0: 200, x1: 207, y0: 78, y1: 94, d: 8, z: 12, c: "#5A6068" });
+  } else {
+    const top = hs === 2 ? 60 : hs === 3 ? 82 : 72, eave = hs === 3 ? 112 : 110;
+    add(Object.assign({ t: "box", x0: 128, x1: 226, y0: eave, y1: 174, d: 112 }, M));
+    add({ t: "gable", x0: 118, x1: 236, xr: 177, y0: eave + 2, top, d: 120, z: 0, c: roofCol(h), e: W });
+    add({ t: "box", x0: 200, x1: 212, y0: top + 6, y1: eave - 4, d: 12, z: 30, c: hs === 2 ? "#9C4A3A" : "#7A6A5A" });
+  }
+  if (HS >= 3 || h.tw) { add({ t: "box", x0: 158, x1: 196, y0: 46, y1: 108, d: 60, z: 6, c: shade(W, -0.06), win: 1, pat: hs }); add({ t: "gable", x0: 151, x1: 203, xr: 177, y0: 48, top: 22, d: 66, z: 3, c: roofCol(h), e: shade(W, -0.06) }); }
+  if (HS >= 5) { add({ t: "box", x0: 214, x1: 238, y0: 58, y1: 130, d: 24, z: 4, c: shade(W, -0.1), win: 1 }); add({ t: "gable", x0: 208, x1: 244, xr: 226, y0: 60, top: 34, d: 30, z: 1, c: roofCol(h), e: shade(W, -0.1) }); }
+  if (HS >= 4) { add({ t: "box", x0: 98, x1: 132, y0: 132, y1: 174, d: 64, c: shade(W, -0.1), win: 1, pat: hs }); add({ t: "box", x0: 95, x1: 135, y0: 127, y1: 133, d: 68, c: roofCol(h), roof: 1 }); }
+  const g = garLv(h, HS), GW = shade(W, -0.08);
+  if (g === 1 && HS >= 2) { P.push({ t: "box", x0: 234, x1: 306, y0: 128, y1: 174, d: 124, z: 0, c: GW }); P.push({ t: "gable", x0: 230, x1: 310, xr: 270, y0: 130, top: 112, d: 128, z: 0, c: roofCol(h), e: GW }); }
+  if (g === 2) { P.push({ t: "box", x0: 222, x1: 320, y0: 128, y1: 174, d: 124, z: 0, c: GW }); P.push({ t: "gable", x0: 218, x1: 324, xr: 271, y0: 130, top: 108, d: 128, z: 0, c: roofCol(h), e: GW }); }
+  P.forEach(p => { if (p.t === "box" && p.y1 >= 170) p.y1 = 176; });
+  return P;
+}
+// a wall with windows (and the window light for the night)
+function wkWallTex(T, c, wM, hM, win, pat, glow) {
+  const px = 48, cw = Math.max(32, Math.min(512, Math.round(wM * px))), chh = Math.max(32, Math.min(512, Math.round(hM * px)));
+  const cv = document.createElement("canvas"); cv.width = cw; cv.height = chh; const x = cv.getContext("2d");
+  x.fillStyle = glow ? "#000000" : c; x.fillRect(0, 0, cw, chh);
+  if (!glow && pat === 2) { x.strokeStyle = shade(c, -0.25); x.lineWidth = 1; for (let r = 0, y = 0; y < chh; y += 8, r++) { x.beginPath(); x.moveTo(0, y); x.lineTo(cw, y); x.stroke(); for (let k = (r % 2) * 9; k < cw; k += 18) { x.beginPath(); x.moveTo(k, y); x.lineTo(k, y + 8); x.stroke(); } } }
+  if (!glow && pat === 3) for (let r = 0, y = 0; y < chh; y += 9, r++) { x.fillStyle = shade(c, r % 2 ? -0.12 : -0.04); x.fillRect(0, y + 1, cw, 7); }
+  if (win) {
+    const n = Math.max(1, Math.floor(wM / 2.2)), ww = 0.9 * px, wh = 0.8 * px, rows = hM > 4.2 ? 2 : 1;
+    for (let r = 0; r < rows; r++) for (let i = 0; i < n; i++) {
+      const cx = (i + 0.5) * cw / n, cy = chh - (1.45 + r * 2.2) * px;
+      if (cy - wh / 2 < 4) continue;
+      x.fillStyle = glow ? "#FFD27A" : "#F7D98A"; x.fillRect(cx - ww / 2, cy - wh / 2, ww, wh);
+      if (!glow) { x.strokeStyle = shade(c, -0.4); x.lineWidth = 3; x.strokeRect(cx - ww / 2, cy - wh / 2, ww, wh); x.beginPath(); x.moveTo(cx, cy - wh / 2); x.lineTo(cx, cy + wh / 2); x.moveTo(cx - ww / 2, cy); x.lineTo(cx + ww / 2, cy); x.stroke(); }
+    }
+  }
+  const t = new T.CanvasTexture(cv); t.anisotropy = 4; return t;
+}
+function wkHouse3(R, l) {
+  const P = wkHsParts(l.h); if (!P) return null;
+  const T = R.T, k = 15 / 320, G = new T.Group(), N = R.N || 0, sn = !!l.h.sn;
+  G.position.set(l.x, 0, l.z); G.rotation.y = l.side > 0 ? Math.PI : 0;
+  const X = sx => (sx - 160) * k, Y = sy => (176 - sy) * k, C = c => new T.Color(c);
+  const lam = (c, map, em) => { const m = new T.MeshLambertMaterial({ color: map ? 0xffffff : C(c), map: map || null }); if (em && N > 0.2) { m.emissive = C("#FFD27A"); m.emissiveMap = em; m.emissiveIntensity = Math.min(1, N * 1.1); } return m; };
+  const roofC = c => sn ? C(c).lerp(C("#FFFFFF"), 0.72) : C(c);
+  P.forEach(p => {
+    const w = (p.x1 - p.x0) * k, d = p.d * k, z0 = -0.05 - (p.z || 0) * k;
+    if (p.t === "box") {
+      const hh = (p.y1 - p.y0) * k, plain = lam(p.c);
+      let side = plain, back = plain;
+      if (p.win || p.pat >= 2) {
+        side = lam(null, wkWallTex(T, p.c, d, hh, p.win, p.pat), p.win ? wkWallTex(T, p.c, d, hh, 1, 0, 1) : null);
+        back = lam(null, wkWallTex(T, p.c, w, hh, p.win, p.pat), p.win ? wkWallTex(T, p.c, w, hh, 1, 0, 1) : null);
+      }
+      if (p.roof) { side = back = plain; plain.color = roofC(p.c); }
+      const m = new T.Mesh(new T.BoxGeometry(w, hh, d), [side, side, plain, plain, plain, back]);
+      m.position.set(X((p.x0 + p.x1) / 2), Y((p.y0 + p.y1) / 2), z0 - d / 2); G.add(m);
+    } else {
+      // roof: the ridge goes from the street to the back, the gable on the front is the picture
+      const xa = X(p.x0), xb = X(p.x1), xr = X(p.xr), yb = Y(p.y0), yt = Y(p.top), zf = z0 + 0.03, zb = z0 - d;
+      const A = [xa, yb, zf], B = [xb, yb, zf], Cc = [xr, yt, zf], A2 = [xa, yb, zb], B2 = [xb, yb, zb], C2 = [xr, yt, zb];
+      const tri = (...v) => v.flat(), pos = [].concat(
+        tri(A, Cc, C2, A, C2, A2),        // left slope
+        tri(B, B2, C2, B, C2, Cc),        // right slope
+        tri(A, B, Cc),                    // front
+        tri(A2, C2, B2));                 // back gable
+      const geo = new T.BufferGeometry(); geo.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals();
+      geo.addGroup(0, 12, 0); geo.addGroup(12, 3, 0); geo.addGroup(15, 3, 1);
+      const rm = new T.MeshLambertMaterial({ color: roofC(p.c), side: T.DoubleSide }), em = new T.MeshLambertMaterial({ color: C(p.e || p.c), side: T.DoubleSide });
+      G.add(new T.Mesh(geo, [rm, em]));
+    }
+  });
+  return G;
+}
+function wkDisp(R, o) {
+  R.scene.remove(o);
+  o.traverse(m => { if (m.geometry && m.geometry !== R.cardG) m.geometry.dispose(); [].concat(m.material || []).forEach(x => { if (x.map) x.map.dispose(); if (x.emissiveMap) x.emissiveMap.dispose(); x.dispose(); }); });
+}
+wkLod = function () {
+  const R = WK && WK.r3; if (!R || WK.lodBusy) return; const p = WK.p; let best = null, bd = 1e9;
+  WK.W.lots.forEach(l => { const d = Math.hypot(l.x - p.x, l.z - p.z);
+    if (l.lay && d > 80) { l.lay.forEach(m => wkDisp(R, m)); l.lay = null; if (l.card) l.card.visible = !!l.card.material.map; }
+    if (!l.lay && d < 56 && d < bd) { bd = d; best = l; } });
+  if (!best) return; WK.lodBusy = 1; const L = best;
+  wkLayerImgs(L.u).then(cs => {
+    if (!WK) return; WK.lodBusy = 0; if (!WK.r3 || !cs) return; const T = R.T, k = 15 / 320, f = -L.side;
+    L.lay = [];
+    [[0, 176, 0], [1, 189, 1.6], [2, 197, 3.2]].forEach(([i, base, dz]) => { if (!cs[i]) return;
+      const tx = new T.CanvasTexture(cs[i]); tx.anisotropy = 4;
+      const m = new T.Mesh(R.cardG, new T.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: 0.05, side: T.FrontSide, color: R.dim.clone() }));
+      m.position.set(L.x, (base - 105) * k, L.z + f * dz); m.rotation.y = L.side > 0 ? Math.PI : 0; R.scene.add(m); L.lay.push(m); });
+    try { const g = wkHouse3(R, L); if (g) { R.scene.add(g); L.lay.push(g); } } catch (e) {}
+    if (L.card) L.card.visible = false;
+  }).catch(() => { if (WK) WK.lodBusy = 0; });
+};
+// nobody walks through a house
+function wkFoot(l) {
+  const P = wkHsParts(l.h); if (!P) return 0; const k = 15 / 320;
+  let a = 1e9, b = -1e9, dm = 0; P.forEach(p => { if (p.t !== "box" || p.y1 < 150) return; a = Math.min(a, (p.x0 - 160) * k); b = Math.max(b, (p.x1 - 160) * k); dm = Math.max(dm, ((p.z || 0) + p.d) * k + 0.05); });
+  if (a > b) return 0;
+  return l.side > 0 ? { x0: l.x - b, x1: l.x - a, z0: l.z, z1: l.z + dm } : { x0: l.x + a, x1: l.x + b, z0: l.z - dm, z1: l.z };
+}
+var wkCollide0 = wkCollide;
+wkCollide = function (W, p) {
+  wkCollide0(W, p); if (!WK || WK.m !== "3d") return;
+  W.lots.forEach(l => { if (l.fp == null) l.fp = wkFoot(l); const f = l.fp, r = 0.5; if (!f) return;
+    if (p.x > f.x0 - r && p.x < f.x1 + r && p.z > f.z0 - r && p.z < f.z1 + r) {
+      const o = [p.x - (f.x0 - r), f.x1 + r - p.x, p.z - (f.z0 - r), f.z1 + r - p.z], i = o.indexOf(Math.min(...o));
+      if (i === 0) p.x = f.x0 - r; else if (i === 1) p.x = f.x1 + r; else if (i === 2) p.z = f.z0 - r; else p.z = f.z1 + r; } });
+};
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
 drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startAuto();
