@@ -1177,6 +1177,29 @@ table.wkrep { width: 100%; border-collapse: collapse; font-size: 13.5px; } .wkre
 .repbox { border-radius: 16px; padding: 10px 14px; margin: 10px 0; background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.08); border-left: 5px solid #ccc; } .repbox ul { margin: 6px 0; padding-left: 18px; line-height: 1.55; }
 .repbox.ok { border-left-color: #2E8B57; } .repbox.up { border-left-color: var(--sky); } .repbox.work { border-left-color: var(--coral); } .repbox.goal { border-left-color: var(--sun); }
 .repbtn { margin-bottom: 10px; }
+.nav4, .area4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 4px 0 14px; }
+.nvb, .arb { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 76px; padding: 8px 2px; border: 0; border-radius: 18px; background: var(--bg2); background: color-mix(in srgb, var(--c) 15%, var(--card)); color: var(--ink); font: 700 14px var(--text); cursor: pointer; box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 35%, transparent); }
+.arb { min-height: 64px; border-radius: 16px; font-size: 13px; }
+.nvb .nvi, .arb .nvi { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--c); color: #FFFFFF; }
+.arb .nvi { width: 30px; height: 30px; border-radius: 10px; }
+.nvb .nvi svg { width: 22px; height: 22px; } .arb .nvi svg { width: 19px; height: 19px; }
+.nvb.on, .arb.on { background: var(--c); color: #FFFFFF; box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 55%, #000000); }
+.nvb.on .nvi, .arb.on .nvi { background: rgba(255,255,255,.22); }
+:root[data-theme="dark"] .nvb.on, :root[data-theme="dark"] .arb.on { color: #1F1E1D; } :root[data-theme="dark"] .nvb.on .nvi, :root[data-theme="dark"] .arb.on .nvi { background: rgba(0,0,0,.15); color: #1F1E1D; }
+.nvb .ondot { position: absolute; top: 8px; right: 10px; margin: 0; }
+.hero .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .hero .stats .chip { justify-content: center; font-size: 13px; padding: 5px 8px; }
+.pgcard { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px; margin: 0 0 16px; box-shadow: var(--shadow); }
+.pghd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .pghd b { font: 700 19px var(--display); } .pghd span { color: var(--soft); font-size: 12.5px; }
+.pgbars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 130px; margin: 12px 0 10px; }
+.pgb { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 3px; }
+.pgb i { width: 70%; border-radius: 7px 7px 3px 3px; background: color-mix(in srgb, var(--sky) 55%, var(--card)); }
+.pgb.t i { background: var(--sky); } .pgb span { font-size: 11.5px; font-weight: 700; color: var(--soft); } .pgb small { font-size: 12px; color: var(--soft); font-weight: 600; } .pgb.t small { color: var(--ink); }
+.pgc { margin: 12px 0 4px; } .pgc > b { display: block; font-size: 14px; margin-bottom: 5px; }
+.pgl { display: grid; grid-template-columns: 74px 1fr 46px; align-items: center; gap: 8px; margin: 4px 0; font-size: 12.5px; color: var(--soft); }
+.pgl .tr { height: 12px; border-radius: 6px; background: var(--bg2); overflow: hidden; } .pgl .tr i { display: block; height: 100%; border-radius: 6px; background: var(--sky); }
+.pgl.last .tr i { background: color-mix(in srgb, var(--soft) 45%, var(--card)); } .pgl em { font-style: normal; font-weight: 700; color: var(--ink); text-align: right; }
+.pgl.acc { grid-template-columns: 110px 1fr 46px; } .pgl.acc.g .tr i { background: var(--lime); } .pgl.acc.m .tr i { background: var(--sun); } .pgl.acc.r .tr i { background: var(--coral); }
+.pgcard .btn { width: 100%; margin-top: 12px; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -4800,7 +4823,7 @@ function tabMe() {
   const lv = avLevel(), has = hsStage(lv, homeMe()) > 0, nb = Object.keys(st.bdg || {}).length;
   const scene = calmOn() ? "" : `<button class="homecard" type="button" data-go="home">${homeSVG(homeMe(), lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0, "0 0 320 210")}<span class="txt"><b>${has ? "My home" : "My camp"}</b><span>${has ? "Decorate your house, your tree and your garage" : `Decorate your tree. ${hsNextTxt()}`}</span></span></button>`;
   return `${scene}${petCard()}
-    <div class="qgrid q2">${qbtn('data-x="av"', "var(--coral)", qi("look"), "My look", "Avatar and clothes")}${calmOn() ? "" : qbtn('data-go="shop"', "var(--sun)", svg("shop"), "XP shop", "Wallet: " + wallet() + " XP")}${qbtn('data-go="me"', "var(--violet)", svg("trophy"), "My progress", nb + " of " + BADGES.length + " trophies")}${calmOn() ? "" : qbtn('data-go="home" data-hv2="tree"', "var(--lime)", qi("tree"), "My tree", "Decorate it")}${calmOn() ? "" : qbtn('data-go="home" data-hv2="ranch"', "#B5462F", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-6 9 6v9H3z" fill="currentColor"/><path d="M9 20v-6h6v6M9 14l6 6M15 14l-6 6" stroke="#B5462F" stroke-width="1.6" fill="none"/></svg>`, "My ranch", "Animals and a railway")}${calmOn() ? "" : qbtn('data-x="walk"', "#2E8B57", `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M10 21l2-6 3 3v3M9 10l3-2 3 3 3 1M12 8l-1 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`, "Walk in 3D", "Through " + TOWN_NAME)}</div>`;
+    <div class="qgrid q2">${qbtn('data-x="av"', "var(--coral)", qi("look"), "My look", "Avatar and clothes")}${calmOn() ? "" : qbtn('data-go="shop"', "var(--sun)", svg("shop"), "XP shop", "Wallet: " + wallet() + " XP")}${qbtn('data-go="me"', "var(--violet)", svg("trophy"), "My trophies", nb + " of " + BADGES.length + " trophies")}${calmOn() ? "" : qbtn('data-go="home" data-hv2="tree"', "var(--lime)", qi("tree"), "My tree", "Decorate it")}${calmOn() ? "" : qbtn('data-go="home" data-hv2="ranch"', "#B5462F", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-6 9 6v9H3z" fill="currentColor"/><path d="M9 20v-6h6v6M9 14l6 6M15 14l-6 6" stroke="#B5462F" stroke-width="1.6" fill="none"/></svg>`, "My ranch", "Animals and a railway")}${calmOn() ? "" : qbtn('data-x="walk"', "#2E8B57", `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M10 21l2-6 3 3v3M9 10l3-2 3 3 3 1M12 8l-1 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`, "Walk in 3D", "Through " + TOWN_NAME)}</div>`;
 }
 function tabClass1() {
   return `${teamCard()}
@@ -6974,7 +6997,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 106, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 107, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9436,6 +9459,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [107, "Clearer start: big coloured tabs · My progress with bars under Me"],
   [106, "New texts, listening and topics every week · Hall of fame: most improved (time and XP), most accurate"],
   [105, "Reading at exam level · My weekly report: what goes well, what got better, what to work on"],
   [104, "Study: Lexis · Grammar · Reading · Speaking · exam texts, listening, Just a Minute, Spin & Speak"],
@@ -10869,6 +10893,62 @@ hofGrowth = function (ok) {
   return h;
 };
 try { wcLoad(); } catch (e) {}
+// ====================================================================================================
+// v107 · clearer start: big coloured tabs and areas · fewer XP notes · word of the day hides when done · progress with bars on the Me tab
+// ====================================================================================================
+Object.assign(QI, {
+  book: '<path d="M3 5c3-1.5 6-1.5 8 .5V20c-2-1.6-5-1.6-8-.4zM21 5c-3-1.5-6-1.5-8 .5V20c2-1.6 5-1.6 8-.4z" fill="currentColor"/>',
+  group: '<circle cx="8" cy="8" r="3.2" fill="currentColor"/><circle cx="16.5" cy="9" r="2.7" fill="currentColor"/><path d="M2 20c0-3.6 2.7-6 6-6s6 2.4 6 6zM14.6 20c0-2.3-.7-4.1-1.9-5.4 1.1-.6 2.4-1 3.8-1 3 0 5.5 2.1 5.5 6.4z" fill="currentColor"/>',
+  gear: '<path fill-rule="evenodd" d="M10.6 2h2.8l.5 2.6 1.6.7 2.2-1.5 2 2-1.5 2.2.7 1.6 2.6.5v2.8l-2.6.5-.7 1.6 1.5 2.2-2 2-2.2-1.5-1.6.7-.5 2.6h-2.8l-.5-2.6-1.6-.7-2.2 1.5-2-2 1.5-2.2-.7-1.6L2 13.4v-2.8l2.6-.5.7-1.6-1.5-2.2 2-2 2.2 1.5 1.6-.7zM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z" fill="currentColor"/>',
+  abc: '<text x="12" y="17.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="14" fill="currentColor">Aa</text>',
+  pen: '<path d="M15.6 3.4l5 5L8.8 20.2 3 21l.8-5.8z" fill="currentColor"/>',
+  doc: '<path fill-rule="evenodd" d="M6 2h8.5L19 6.5V22H6zM9 10.5v1.8h7v-1.8zm0 4v1.8h7v-1.8z" fill="currentColor"/>',
+  mic: '<rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21.5h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+});
+const NAVC = { learn: "var(--coral)", me: "var(--sky)", class: "var(--lime)", set: "var(--violet)" };
+homeTabs = function () {
+  let h = ""; try { h = hofStrip(); } catch (e) {}
+  const n = calmOn() ? 0 : othersOn();
+  return h + `<nav class="nav4" role="tablist">${[["learn", "Study", "book"], ["me", "Me", "person"], ["class", "Class", "group"], ["set", "Settings", "gear"]].map(([k, nm, ic]) =>
+    `<button type="button" role="tab" class="nvb${k === hTab ? " on" : ""}" style="--c:${NAVC[k]}" data-htab="${k}" aria-selected="${k === hTab}"><span class="nvi">${qi(ic)}</span><b>${nm}</b>${k === "class" ? `<i class="ondot" id="clsDot" ${n ? "" : "hidden"}></i>` : ""}</button>`).join("")}</nav>`;
+};
+const AREAC = { voc: "var(--sun)", gram: "var(--violet)", read: "var(--sky)", speak: "var(--lime)" }, AREAI = { voc: "abc", gram: "pen", read: "doc", speak: "mic" };
+areaBar = function () {
+  const a = st.area === "gram" ? "gram" : st.area === "read" ? "read" : st.area === "speak" ? "speak" : "voc";
+  return `<div class="area4" role="tablist">${AREAS.map(([k, n]) => `<button type="button" class="arb${k === a ? " on" : ""}" style="--c:${AREAC[k]}" data-area="${k}"><span class="nvi">${qi(AREAI[k])}</span><b>${n}</b></button>`).join("")}</div>`;
+};
+// word of the day: gone when done, × hides it for today
+var wodCard0n = wodCard;
+wodCard = function () { if (st.wod && st.wod.d === dayStr()) return ""; return hidWrap("wod", wodCard0n.apply(this, arguments), "the word of the day"); };
+// the progress card moves to the Me tab
+grCard = function () { return ""; };
+// fewer XP notes on the tiles
+var prStatus0n = prStatus;
+prStatus = function () { const s = prStatus0n.apply(this, arguments); return /xpst stop/.test(s) ? s : ""; };
+function xpTrim() {
+  document.querySelectorAll("#app .tile > span:last-child, #app .qbtn small, #app .tile small:not(.xpst)").forEach(el => {
+    if (el.classList.contains("ic")) return; const t = el.textContent; if (!/XP|min left/.test(t)) return;
+    const k = t.split(" · ").filter(x => !/XP|min left/.test(x)).join(" · "); if (k.trim()) el.textContent = k; else el.remove(); });
+}
+var mlDecor0n = mlDecor;
+mlDecor = function () { try { mlDecor0n.apply(this, arguments); } catch (e) {} try { xpTrim(); } catch (e) {} };
+// ---------- Me tab: my progress with bars ----------
+function progCard() {
+  if (!me || teacher || calmOn()) return "";
+  let D; try { D = repData(); } catch (e) { return ""; }
+  const days = [6, 5, 4, 3, 2, 1, 0].map(k => { const d = new Date(); d.setDate(d.getDate() - k); return { l: d.toLocaleDateString("en-GB", { weekday: "short" }).slice(0, 2), m: Math.round(((st.act || {})[dayStr(d)] || 0) / 60), t: k === 0 }; });
+  const mx = Math.max(10, ...days.map(x => x.m));
+  const bars = `<div class="pgbars">${days.map(x => `<div class="pgb${x.t ? " t" : ""}"><span>${x.m || ""}</span><i style="height:${Math.max(x.m ? 4 : 0, Math.round(x.m / mx * 100))}%"></i><small>${x.l}</small></div>`).join("")}</div>`;
+  const cmp = (lab, a, b) => { const m = Math.max(1, a || 0, b || 0), w = v => Math.round((v || 0) / m * 100);
+    return `<div class="pgc"><b>${lab}</b><div class="pgl"><span>This week</span><span class="tr"><i style="width:${w(a)}%"></i></span><em>${a || 0}</em></div><div class="pgl last"><span>Last week</span><span class="tr"><i style="width:${w(b)}%"></i></span><em>${b == null ? "–" : b}</em></div></div>`; };
+  const sk = D.skills.filter(s => s.n >= 5).sort((a, b) => b.n - a.n).slice(0, 5);
+  const acc = sk.length ? `<div class="pgc"><b>Right answers this week</b>${sk.map(s => `<div class="pgl acc ${s.a >= 80 ? "g" : s.a >= 60 ? "m" : "r"}"><span>${esc(s.name)}</span><span class="tr"><i style="width:${s.a}%"></i></span><em>${s.a} %</em></div>`).join("")}</div>` : "";
+  return `<div class="pgcard"><div class="pghd"><b>My progress</b><span>active minutes · last 7 days</span></div>${bars}
+    ${cmp("Active minutes", D.m0, D.m1)}${cmp("Right answers", D.ok0, D.ok1)}${cmp("Words learned", D.wl0, D.wl1)}${acc}
+    <button class="btn go" type="button" data-rep="1">Open my weekly report</button></div>`;
+}
+var tabMe0n = tabMe;
+tabMe = function () { const s = tabMe0n.apply(this, arguments).replace(/<button class="tile wide big repbtn"[\s\S]*?<\/span><\/span><\/button>/, ""); return progCard() + s; };
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
 drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startAuto();
