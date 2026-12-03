@@ -6920,7 +6920,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 95, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 96, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9115,11 +9115,11 @@ function wkText(txt, col) { const c = document.createElement("canvas"), x = c.ge
 function wkSprite(T, canvas, h, aspect) { const tex = new T.CanvasTexture(canvas); const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true })); const a = aspect || canvas.width / canvas.height; sp.scale.set(h * a, h, 1); return sp; }
 function wk3dFrame(dt) {
   const R = WK.r3; if (!R) return; const p = WK.p, y = WK.yaw, bob = p.walk ? Math.abs(Math.sin(p.walk)) * 0.18 : 0;
-  if (R.me3) R.me3.position.set(p.x, bob, p.z); if (R.op && WK.own) R.op.position.set(WK.own.x, 0, WK.own.z);
+  if (R.me3) R.me3.position.set(p.x, bob + (WK.alt || 0), p.z); if (R.op && WK.own) R.op.position.set(WK.own.x, 0, WK.own.z);
   WK.pets.forEach(q => { if (q.sp) q.sp.position.set(q.x, Math.abs(Math.sin(performance.now() / 180 + q.l.x)) * (q.wait > 0 ? 0 : 0.2), q.z); });
   const L = WK.look;
   if (L) { const hf = Math.tan(R.cam.fov * Math.PI / 360) * R.cam.aspect, dist = Math.min(40, Math.max(12, 8.4 / Math.max(0.1, hf))), f = -L.side, tx = L.x, tz = L.z + f * dist, c = R.cam.position; c.x += (tx - c.x) * Math.min(1, dt * 3); c.y += (3 - c.y) * Math.min(1, dt * 3); c.z += (tz - c.z) * Math.min(1, dt * 3); R.cam.lookAt(L.x, 2.7, L.z); }
-  else { const tx = p.x + Math.sin(y) * 15, tz = p.z + Math.cos(y) * 15, c = R.cam.position; if (WK.camSet) { c.x += (tx - c.x) * Math.min(1, dt * 5); c.y += (8.5 - c.y) * Math.min(1, dt * 5); c.z += (tz - c.z) * Math.min(1, dt * 5); } else { c.set(tx, 8.5, tz); WK.camSet = 1; } R.cam.lookAt(p.x, 2.8, p.z); }
+  else { const al = WK.alt || 0, cd = 15 + al * 0.45, cy = 8.5 + al * 0.9, tx = p.x + Math.sin(y) * cd, tz = p.z + Math.cos(y) * cd, c = R.cam.position; if (WK.camSet) { c.x += (tx - c.x) * Math.min(1, dt * 5); c.y += (cy - c.y) * Math.min(1, dt * 5); c.z += (tz - c.z) * Math.min(1, dt * 5); } else { c.set(tx, cy, tz); WK.camSet = 1; } R.cam.lookAt(p.x - Math.sin(y) * al * 0.8, 2.8 + al * 0.1, p.z - Math.cos(y) * al * 0.8); }
   WK.lt = (WK.lt || 0) + dt; if (WK.lt > 0.3) { WK.lt = 0; wkLod(); }
   if (R.snow) wkSnow3Step(R.snow, p, dt);
   R.renderer.render(R.scene, R.cam);
@@ -9159,7 +9159,7 @@ function wkIsoFrame() {
   const spr = (img, x, z, h, fl, bob) => { if (!img) return; const [a, b] = P(x, 0, z), H = h * S, w = H * img.width / img.height; X.save(); X.translate(a, b - (bob || 0)); if (fl) X.scale(-1, 1); X.drawImage(img, -w / 2, -H, w, H); X.restore(); };
   WK.pets.forEach(q => { if (!q.skip) items.push({ k: q.x + q.z, f: () => spr(q.img, q.x, q.z, 1.4, q.fl, q.wait > 0 ? 0 : Math.abs(Math.sin(performance.now() / 180 + q.l.x)) * 3 * d) }); });
   if (WK.own) items.push({ k: WK.own.x + WK.own.z, f: () => spr(I.op, WK.own.x, WK.own.z, 1.5, WK.own.fl, 0) });
-  items.push({ k: p.x + p.z, f: () => { const [a, b] = P(p.x, 0, p.z); X.fillStyle = "rgba(0,0,0,.18)"; X.beginPath(); X.ellipse(a, b, 0.9 * S, 0.45 * S, 0, 0, 7); X.fill(); spr(I.av, p.x, p.z, WK.ride ? (WK.ride === "car" ? 2.8 : 3.6) : 2.9, WK.ride ? !!WK.sl : false, p.walk ? Math.abs(Math.sin(p.walk)) * 4 * d : 0); } });
+  items.push({ k: p.x + p.z + ((WK.alt || 0) > 1 ? 1e6 : 0), f: () => { const [a, b] = P(p.x, 0, p.z); X.fillStyle = "rgba(0,0,0,.18)"; X.beginPath(); X.ellipse(a, b, 0.9 * S, 0.45 * S, 0, 0, 7); X.fill(); spr(I.av, p.x, p.z, wkRH(WK.ride), WK.ride ? !!WK.sl : false, (p.walk && WK.ride !== "bird" ? Math.abs(Math.sin(p.walk)) * 4 * d : 0) + (WK.alt || 0) * S); } });
   items.sort((a, b) => a.k - b.k).forEach(it => it.f());
   if (N > 0) {
     X.fillStyle = `rgba(10,18,45,${(0.55 * N).toFixed(3)})`; X.fillRect(0, 0, cw, ch);
@@ -9295,7 +9295,7 @@ async function wkRider(av, lv, ride, car) {
 async function wkSetRide(v) {
   if (!WK) return; WK.ride = v || ""; if (st.wkRide !== WK.ride) { st.wkRide = WK.ride; save(); } const h = homeMe(), can = await wkRider(st.av, avLevel(), WK.ride, { car: h.car, cc: h.cc, cp: h.cp }); if (!WK || !can) return;
   const b = $("wkV"); if (b) b.textContent = (wkRides().find(r => r[0] === WK.ride) || ["", "On foot"])[1];
-  if (WK.r3 && WK.r3.me3) { const T = WK.r3.T, m = WK.r3.me3; if (m.material.map) m.material.map.dispose(); m.material.map = new T.CanvasTexture(can); m.material.needsUpdate = true; const hh = WK.ride ? (WK.ride === "car" ? 2.8 : 3.6) : 2.9; m.userData.w = hh * can.width / can.height; m.scale.set(m.userData.w, hh, 1); }
+  if (WK.r3 && WK.r3.me3) { const T = WK.r3.T, m = WK.r3.me3; if (m.material.map) m.material.map.dispose(); m.material.map = new T.CanvasTexture(can); m.material.needsUpdate = true; const hh = wkRH(WK.ride); m.userData.w = hh * can.width / can.height; m.scale.set(m.userData.w, hh, 1); }
   if (WK.iso) WK.iso.av = can; wkPush(true);
 }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#wkV"); if (b && WK) { const R = wkRides(), i = R.findIndex(r => r[0] === (WK.ride || "")); wkSetRide(R[(i + 1) % R.length][0]); } });
@@ -9321,7 +9321,7 @@ function wkNearOther() { if (!WK || !WK.net) return null; let best = null, bd = 
 function wkHiBar() {
   const b = $("wkHi"); if (!b || !WK) return; const id = wkNearOther(), r = id && WK.net[id];
   if (!r) { b.hidden = true; return; } b.hidden = false; const can = !WK.myHi || Date.now() - WK.myHi.t > 5000;
-  const html = `<span>${esc(r.n || "Someone")} is here${r.v === "car" ? " in the car" : r.v === "horse" ? " on a horse" : ""}</span><button type="button" class="btn go small" data-wkhi="${esc(id)}" ${can ? "" : "disabled"}>Say hi</button>`; if (b.dataset.h !== html) { b.innerHTML = html; b.dataset.h = html; }
+  const html = `<span>${esc(r.n || "Someone")} is here${r.v === "car" ? " in the car" : r.v === "horse" ? " on a horse" : r.v === "bird" ? " as a bird" : ""}</span><button type="button" class="btn go small" data-wkhi="${esc(id)}" ${can ? "" : "disabled"}>Say hi</button>`; if (b.dataset.h !== html) { b.innerHTML = html; b.dataset.h = html; }
 }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-wkhi]"); if (b && WK) { WK.myHi = { to: b.dataset.wkhi, t: Date.now() }; wkPush(true); wkHiBar(); } });
 // others in 3D and from above
@@ -9333,15 +9333,15 @@ function wkOthers3(dt) {
     if (!o) { o = R.others[id] = { x: r.x, z: r.z }; o.lb = wkSprite(T, wkText(r.n || "?", "#2B5E94"), 0.9); R.scene.add(o.lb); }
     if (o.key !== key && !o.busy) { o.busy = 1; const u = (townData || {})[id] || {};
       wkRider(u.av, lvOf(u.xp || 0), r.v, { car: r.car, cc: r.cc, cp: r.cp }).then(c => { o.busy = 0; if (!c || !WK || !WK.r3 || R.others[id] !== o) return; o.key = key; if (o.sp) { R.scene.remove(o.sp); o.sp.material.map.dispose(); o.sp.material.dispose(); }
-        const hh = r.v ? (r.v === "car" ? 2.8 : 3.6) : 2.9; o.sp = wkSprite(T, c, hh, c.width / c.height); o.sp.center.set(0.5, 0); o.w = o.sp.scale.x; R.scene.add(o.sp); }); }
+        const hh = wkRH(r.v); o.sp = wkSprite(T, c, hh, c.width / c.height); o.sp.center.set(0.5, 0); o.w = o.sp.scale.x; R.scene.add(o.sp); }); }
     o.x += (r.x - o.x) * Math.min(1, dt * 4); o.z += (r.z - o.z) * Math.min(1, dt * 4);
-    if (o.sp) { o.sp.position.set(o.x, 0, o.z); o.sp.scale.x = o.w * (r.l ? -1 : 1); }
-    o.lb.position.set(o.x, (r.v === "horse" ? 4.1 : 3.5), o.z);
+    if (o.sp) { o.sp.position.set(o.x, r.v === "bird" ? WK_ALT : 0, o.z); o.sp.scale.x = o.w * (r.l ? -1 : 1); }
+    o.lb.position.set(o.x, (r.v === "horse" ? 4.1 : r.v === "bird" ? WK_ALT + 3 : 3.5), o.z);
     const hiOn = r.hi && Date.now() - r.hi.t < 4500;
     if (hiOn && !o.bb) { o.bb = wkSprite(T, wkText("Hi!", "#D97757"), 1.1); R.scene.add(o.bb); }
-    if (o.bb) { o.bb.visible = !!hiOn; o.bb.position.set(o.x, (r.v === "horse" ? 5.2 : 4.6), o.z); }
+    if (o.bb) { o.bb.visible = !!hiOn; o.bb.position.set(o.x, (r.v === "horse" ? 5.2 : r.v === "bird" ? WK_ALT + 4.1 : 4.6), o.z); }
   });
-  if (R.me3) { const mine = WK.myHi && Date.now() - WK.myHi.t < 4500; if (mine && !R.myBb) { R.myBb = wkSprite(T, wkText("Hi!", "#D97757"), 1.1); R.scene.add(R.myBb); } if (R.myBb) { R.myBb.visible = !!mine; R.myBb.position.set(WK.p.x, WK.ride === "horse" ? 4.8 : 4, WK.p.z); }
+  if (R.me3) { const mine = WK.myHi && Date.now() - WK.myHi.t < 4500; if (mine && !R.myBb) { R.myBb = wkSprite(T, wkText("Hi!", "#D97757"), 1.1); R.scene.add(R.myBb); } if (R.myBb) { R.myBb.visible = !!mine; R.myBb.position.set(WK.p.x, (WK.ride === "horse" ? 4.8 : 4) + (WK.alt || 0), WK.p.z); }
     if (R.me3.userData.w) R.me3.scale.x = R.me3.userData.w * (WK.ride && WK.sl ? -1 : 1); }
 }
 function wkOthersIso() {
@@ -9352,7 +9352,7 @@ function wkOthersIso() {
     if (!o) o = I.oth[id] = { x: r.x, z: r.z };
     if (o.key !== key && !o.busy) { o.busy = 1; const u = (townData || {})[id] || {}; wkRider(u.av, lvOf(u.xp || 0), r.v, { car: r.car, cc: r.cc, cp: r.cp }).then(cv => { o.busy = 0; o.img = cv; o.key = key; }); }
     o.x += (r.x - o.x) * 0.15; o.z += (r.z - o.z) * 0.15;
-    const [a, b] = P(o.x, 0, o.z); if (o.img) { const H = (r.v ? (r.v === "car" ? 2.8 : 3.6) : 2.9) * S, w = H * o.img.width / o.img.height; X.save(); X.translate(a, b); if (r.l) X.scale(-1, 1); X.drawImage(o.img, -w / 2, -H, w, H); X.restore(); }
+    const [a, b] = P(o.x, r.v === "bird" ? WK_ALT : 0, o.z); if (o.img) { const H = wkRH(r.v) * S, w = H * o.img.width / o.img.height; X.save(); X.translate(a, b); if (r.l) X.scale(-1, 1); X.drawImage(o.img, -w / 2, -H, w, H); X.restore(); }
     X.font = `bold ${11 * d}px system-ui, sans-serif`; X.textAlign = "center"; const t = (r.hi && Date.now() - r.hi.t < 4500 ? "Hi! · " : "") + (r.n || "?"), tw = X.measureText(t).width + 10 * d;
     X.fillStyle = "rgba(255,255,255,.92)"; X.fillRect(a - tw / 2, b - 3.6 * S - 13 * d, tw, 16 * d); X.fillStyle = "#2B5E94"; X.fillText(t, a, b - 3.6 * S);
   });
@@ -9381,6 +9381,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [96, "10c Ville: fly as a bird · sleighs, witches and balloons really fly · rockets take off"],
   [95, "10c Ville: real 3D houses · train no longer upside down"],
   [94, "Practise: tap to open · all exercises · XP status on each tile"],
   [92, "Short tips · explanations as bullet points"],
@@ -9567,6 +9568,124 @@ wkCollide = function (W, p) {
     if (p.x > f.x0 - r && p.x < f.x1 + r && p.z > f.z0 - r && p.z < f.z1 + r) {
       const o = [p.x - (f.x0 - r), f.x1 + r - p.x, p.z - (f.z0 - r), f.z1 + r - p.z], i = o.indexOf(Math.min(...o));
       if (i === 0) p.x = f.x0 - r; else if (i === 1) p.x = f.x1 + r; else if (i === 2) p.z = f.z0 - r; else p.z = f.z1 + r; } });
+};
+// ====================================================================================================
+// v96 · 10c Ville: sleighs, witches, balloons and more really fly through the town · rockets take off from the garden
+//       · become a bird and fly over the roofs · in the home picture the sleigh, the pig, the airship and the birds fly past
+// ====================================================================================================
+const WK_ALT = 13;
+const wkRH = v => v === "bird" ? 2.6 : v === "car" ? 2.8 : v ? 3.6 : 2.9;
+WK_SPEED.bird = 15;
+var wkRides0 = wkRides;
+wkRides = function () { return wkRides0().concat([["bird", "Bird"]]); };
+// the bird you turn into (own design, two wing frames)
+function wkBirdSVG(up) {
+  const w = up ? `<path d="M56 46 Q42 8 18 4 Q32 30 44 52 Z" fill="#2B5E94"/>` : `<path d="M56 54 Q46 84 22 90 Q36 68 44 56 Z" fill="#2B5E94"/>`;
+  return `<svg viewBox="0 0 124 96"><path d="M34 50 L8 38 L15 54 L6 66 L36 60 Z" fill="#2B5E94"/><ellipse cx="60" cy="54" rx="30" ry="20" fill="#3D7EC2"/><ellipse cx="66" cy="61" rx="18" ry="10" fill="#EAF4FB"/><circle cx="88" cy="41" r="14" fill="#3D7EC2"/><circle cx="93" cy="38" r="3.6" fill="#FFFFFF"/><circle cx="94" cy="38" r="2" fill="#1F1E1D"/><path d="M101 41 L114 45 L101 49 Z" fill="#F2A33A"/><path d="M54 73 v6 M64 73 v6" stroke="#F2A33A" stroke-width="2.4" stroke-linecap="round"/>${w}</svg>`;
+}
+let wkBirdFr = null;
+async function wkBirdCanvas() {
+  if (!wkBirdFr) wkBirdFr = await Promise.all([wkImg(wkBirdSVG(1), 248, 192), wkImg(wkBirdSVG(0), 248, 192)]);
+  if (!wkBirdFr[0]) return null; const c = document.createElement("canvas"); c.width = 248; c.height = 192; c._fr = wkBirdFr; c.getContext("2d").drawImage(wkBirdFr[0], 0, 0); return c;
+}
+var wkRider0 = wkRider;
+wkRider = function (av, lv, ride, car) { return ride === "bird" ? wkBirdCanvas() : wkRider0(av, lv, ride, car); };
+var wkSetRide1 = wkSetRide;
+wkSetRide = async function (v) { await wkSetRide1(v); try { if (WK && WK.ride !== "bird") wkCollide(WK.W, WK.p); } catch (e) {} };
+var wkCollide1 = wkCollide;
+wkCollide = function (W, p) {
+  if (WK && WK.ride === "bird") { p.x = Math.max(-16, Math.min(W.maxX + 6, p.x)); p.z = Math.max(W.minZ, Math.min(W.maxZ, p.z)); return; }
+  wkCollide1(W, p);
+};
+// ---------- the things that fly ----------
+const WK_FLY = {
+  slg: { s: 2.2, r: 9, H: 8, w: 0.42, t: "o", vb: "38 8 100 40", g: () => homeSkySVG0({ slg: 1 }) },
+  pig: { s: 2.2, r: 7, H: 7, w: 0.5, t: "o", vb: "228 16 56 46", g: () => homeSkySVG0({ pig: 1 }) },
+  blp: { s: 2.6, r: 11, H: 10, w: 0.18, t: "o", vb: "172 16 78 42", g: () => homeSkySVG0({ blp: 1 }) },
+  brd: { s: 1.6, r: 8, H: 7.5, w: 0.55, t: "o", vb: "76 50 72 40", g: () => homeSkySVG0({ brd: 1 }) },
+  wch: { s: 2.2, r: 9, H: 7.5, w: 0.6, t: "o", vb: "118 34 60 40", g: () => homeSkySVG({ wch: 2 }) },
+  ppl: { s: 1.4, r: 5, H: 5.5, w: 0.7, t: "o", vb: "100 54 88 46", g: () => homeSkySVG({ ppl: 1 }) },
+  hel: { s: 2.0, r: 10, H: 8.5, w: 0.35, t: "o", vb: "228 52 76 40", g: () => homeX2SVG({ hel: 1 }) },
+  ufo: { s: 2.6, r: 4, H: 9, w: 0.3, t: "u", vb: "-30 -14 60 64", g: () => ufoSVG(0, 0) },
+  bal: { s: 3.2, r: 6, H: 9, w: 0.07, t: "b", vb: "24 16 80 66", g: () => homeX2SVG({ bal: 1 }) },
+  par: { s: 2.4, t: "p", vb: "262 84 48 46", g: () => homeSkySVG({ par: 1 }) },
+  rkt: { s: 2.8, t: "r", vb: "12 64 44 66", g: () => `<g transform="rotate(35 34 96)">${homeX2SVG({ rkt: 1 })}</g>` }
+};
+const WK_FLYK = Object.keys(WK_FLY);
+function wkFlyList(W) {
+  const L = [];
+  W.lots.forEach((l, i) => WK_FLYK.forEach((k, j) => { if (!l.h[k]) return; const f = WK_FLY[k], q = (i * 7 + j * 3) % 10;
+    const front = { cx: l.x + (q % 3 - 1) * 2.5, cz: l.z - l.side * 4 };
+    L.push(Object.assign({ k, r: (f.r || 0) * (0.8 + q / 25), H: (f.H || 0) + (q % 4) * 0.8, w: (f.w || 0) * (q % 2 ? 1 : -1), ph: i * 1.7 + j, t: f.t, s: f.s }, k === "rkt" ? { cx: l.x + (l.side > 0 ? 5.2 : -5.2), cz: l.z - l.side * 2.6 } : front)); }));
+  if (holOn()) L.push({ k: "slg", t: "o", s: 3.4, cx: W.maxX / 2 - 6, cz: (W.minZ + W.maxZ) / 2, r: Math.max(26, W.maxX / 2 + 4), r2: Math.max(24, (W.maxZ - W.minZ) / 2), H: 12, w: 0.14, ph: 0 });
+  L.push({ k: "brd", t: "o", s: 1.8, cx: W.maxX / 3, cz: -12, r: 22, H: 10, w: -0.2, ph: 2 });
+  return L.slice(0, 40);
+}
+function wkFlyPos(f, T) {
+  if (f.t === "p") { const u = ((T + f.ph * 3) % 16) / 16; return [f.cx + Math.sin(u * 6) * 1.5, 18 - 17 * u, f.cz]; }
+  if (f.t === "r") { const u = (T + f.ph * 2) % 14; return [f.cx, u < 9 ? 0 : (u - 9) * (u - 9) * 2.2, f.cz, u >= 9 ? 1 : 0]; }
+  const a = f.ph + f.w * T, bob = f.t === "b" ? 1 : f.t === "u" ? 0.6 : 0.4;
+  return [f.cx + Math.cos(a) * f.r, f.H + Math.sin(T * 1.3 + f.ph) * bob, f.cz + Math.sin(a) * (f.r2 || f.r)];
+}
+const wkFlyImg = {};
+function wkFlyGet(k) {
+  if (!wkFlyImg[k]) { const f = WK_FLY[k], [, , vw, vh] = f.vb.split(" ").map(Number), h = 160; wkFlyImg[k] = wkImg(`<svg viewBox="${f.vb}">${f.g()}</svg>`, Math.round(h * vw / vh), h); }
+  return wkFlyImg[k];
+}
+function wkFlyInit() {
+  if (!WK || WK.fly) return; WK.fly = lifeOk() ? wkFlyList(WK.W) : [];
+  WK.fly.forEach(f => wkFlyGet(f.k).then(c => { f.img = c; if (c && WK && WK.r3 && !f.sp) { const R = WK.r3, sp = wkSprite(R.T, c, f.s, c.width / c.height); sp.material.color = R.dim.clone(); sp.center.set(0.5, f.t === "r" ? 0 : 0.5); f.sp = sp; f.w0 = sp.scale.x; R.scene.add(sp); } }));
+}
+function wkFly3(T) {
+  const R = WK.r3; if (!R || !WK.fly) return; const v = new R.T.Vector3(), u = new R.T.Vector3();
+  WK.fly.forEach(f => { if (!f.sp) return; const p = wkFlyPos(f, T), q = wkFlyPos(f, T + 0.15);
+    f.sp.position.set(p[0], p[1], p[2]);
+    if (f.t !== "r" && f.t !== "p") { v.set(p[0], p[1], p[2]).project(R.cam); u.set(q[0], q[1], q[2]).project(R.cam); f.sp.scale.x = f.w0 * (u.x < v.x ? -1 : 1); } });
+}
+function wkFlyIso(T) {
+  const I = WK.iso; if (!I || !WK.fly) return; const X = I.x, c = I.c, d = I.d, S = 15 * d, p = WK.p;
+  const P = (x, y, z) => [c.width / 2 + ((x - p.x) - (z - p.z)) * 0.866 * S, c.height * 0.56 + ((x - p.x) + (z - p.z)) * 0.5 * S - y * S];
+  WK.fly.forEach(f => { if (!f.img) return; const a = wkFlyPos(f, T), b = wkFlyPos(f, T + 0.15), [sx, sy] = P(a[0], a[1], a[2]), H = f.s * S, w = H * f.img.width / f.img.height;
+    if (sx < -w || sx > c.width + w || sy < -H || sy > c.height + H) return;
+    const fl = f.t !== "r" && f.t !== "p" && P(b[0], b[1], b[2])[0] < sx;
+    X.save(); X.translate(sx, sy); if (fl) X.scale(-1, 1); X.drawImage(f.img, -w / 2, f.t === "r" ? -H : -H / 2, w, H); X.restore(); });
+}
+// the things in the sky are not painted on the house pictures any more, they fly
+wkCut = function (u) {
+  const h = homeU(u), lv = lvOf(u.xp || 0), okn = lj(u).okn || 0; WK_FLYK.forEach(k => { h[k] = 0; });
+  const s = homeSVG(h, lv, u.av, null, 0, { okn, vb: "0 0 320 210" }), i = s.indexOf('<rect x="0" y="158" width="320" height="52"'); if (i < 0) return s;
+  const defs = (s.match(/<defs>[\s\S]*?<\/defs>/g) || []).join(""), head = s.slice(0, s.indexOf(">") + 1);
+  return head + defs + s.slice(i);
+};
+// wings flap, the bird flies up, the flying things move
+function wkFlap(dt) {
+  WK.flT = (WK.flT || 0) + dt; if (WK.flT < 0.14) return; WK.flT = 0; WK.flK = WK.flK ? 0 : 1;
+  const cs = [];
+  if (WK.r3) { const R = WK.r3; if (R.me3 && R.me3.material.map) cs.push(R.me3.material.map); Object.values(R.others || {}).forEach(o => { if (o.sp && o.sp.material.map) cs.push(o.sp.material.map); }); }
+  if (WK.iso) { if (WK.iso.av) cs.push({ image: WK.iso.av }); Object.values(WK.iso.oth || {}).forEach(o => { if (o.img) cs.push({ image: o.img }); }); }
+  cs.forEach(t => { const cv = t.image; if (!cv || !cv._fr || !cv._fr[WK.flK]) return; const x = cv.getContext("2d"); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(cv._fr[WK.flK], 0, 0); if (t.isTexture) t.needsUpdate = true; });
+}
+var wkLoop1 = wkLoop;
+wkLoop = function (t) {
+  if (WK && mode === "walk") {
+    try {
+      const dt = WK.lb ? Math.min(0.1, (t - WK.lb) / 1000) : 0; WK.lb = t; WK.flyT = (WK.flyT || 0) + dt;
+      WK.alt = (WK.alt || 0) + ((WK.ride === "bird" ? WK_ALT : 0) - (WK.alt || 0)) * Math.min(1, dt * 2.2);
+      if (!WK.fly && (WK.r3 || WK.iso)) wkFlyInit();
+      if (WK.r3) wkFly3(WK.flyT); wkFlap(dt);
+    } catch (e) {}
+  }
+  return wkLoop1(t);
+};
+var wkIsoFrame1 = wkIsoFrame;
+wkIsoFrame = function (dt) { wkIsoFrame1(dt); try { wkFlyIso(WK.flyT || 0); } catch (e) {} };
+// ---------- home picture: the sleigh, the pig, the airship and the birds fly past ----------
+const HFLY = ["slg", "pig", "blp", "brd"];
+var homeSkySVG0b = homeSkySVG0;
+homeSkySVG0 = function (h) {
+  if (!h || !h.pl || !lifeOk() || !HFLY.some(k => h[k])) return homeSkySVG0b(h);
+  const rest = Object.assign({}, h); HFLY.forEach(k => { rest[k] = 0; });
+  return homeSkySVG0b(rest) + HFLY.filter(k => h[k]).map((k, i) => `<g class="flyx" style="animation-duration:${[16, 22, 30, 19][i % 4]}s;animation-delay:-${[3, 11, 7, 15][i % 4]}s">${homeSkySVG0b({ [k]: h[k] })}</g>`).join("");
 };
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
