@@ -1259,36 +1259,21 @@ body { background: var(--bg); background: color-mix(in srgb, var(--mc, var(--bg)
 .wkrep tr.weak td { font-weight: 700; }
 .exn { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 11px; font-size: 12px; margin-right: 4px; }
 .exk { display: block; color: var(--soft); font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
-/* v110 calm look: beige surfaces, black or white symbols, nothing blinking */
-:root { --tile: #F3EEE6; --calmbg: #FBF9F5; }
-:root[data-theme="dark"] { --tile: #1C1B19; --calmbg: #0A0A09; }
-body { background: var(--calmbg) !important; }
-#snow, #lights { display: none !important; }
-.tile, .qbtn, .tpb, .wrb, .apb, .nvb, .arb, .areahd, .hero, .hwcard, .setbox, .pgcard, .today, .newscard, .hofstrip, .hofbig, .repbox, .wrtask, .pgd, .meseg, .cccard, .dccard, .x3c, .grc, .recs > div, .exsec, .exlist .tile, .shopit, .wrcheck, .wrmod {
-  background: var(--tile) !important; border: 1px solid var(--line) !important; box-shadow: none !important; }
-.tile:hover, .tile:active { transform: none !important; }
-html body .ic, html body .tile .ic, html body .qbtn .ic, html body .nvi, html body .wic, html body .nwi, html body .hofic { background: var(--ink) !important; color: var(--calmbg) !important; }
-.ic svg, .nvi svg { color: var(--calmbg); }
-.wre, .tpe, .tile .ic, .qbtn .ic, .rdhead span { filter: grayscale(1); }
-.nvb.on, .arb.on, .apb.on, .chip.on, .spseg .on, .meseg .on, .ans.sel { background: var(--ink) !important; color: var(--calmbg) !important; border-color: var(--ink) !important; }
-.nvb.on .nvi, .arb.on .nvi { background: transparent !important; }
-.apb.on { outline: none !important; }
-.btn { box-shadow: none !important; border: 1px solid var(--line); }
-.btn.go { background: var(--ink) !important; color: var(--calmbg) !important; border-color: var(--ink) !important; }
-.sec, .sec::before { color: var(--soft) !important; }
-.xpbar i, .tdbar i, .tpbar i, .pgl .tr i, .pgb i, .pgb.t i { background: var(--ink) !important; }
-.pgl.last .tr i, .pgb:not(.t) i { background: color-mix(in srgb, var(--ink) 30%, var(--tile)) !important; }
-.pgl.acc .tr i { background: var(--ink) !important; }
-.rdex, .exn { background: var(--ink) !important; color: var(--calmbg) !important; }
-.hofl small, .hofl em { color: var(--soft) !important; } .hofstrip { color: var(--ink) !important; }
-.hero .lvl .name { color: var(--ink); }
-.play { border: 1px solid var(--line) !important; box-shadow: none !important; }
-.playtop .mode, .play h2, .playtop b { color: var(--ink) !important; }
-.avbtn.new .avnew { color: var(--ink) !important; } .hofl svg { color: var(--ink) !important; }
-:root[data-hol] { --g1: var(--ink) !important; --g2: var(--ink) !important; --g3: var(--ink) !important; --g4: var(--ink) !important; }
-:root[data-hol] body, :root[data-hol] .hero { background-image: none !important; }
-:root[data-hol] .sec::before { content: none !important; }
-.pfam { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin: 0 0 6px; } .pfam .chip { cursor: pointer; }
+
+/* v111 voice practice */
+#vcModal { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.45); display: grid; place-items: center; padding: 16px; }
+.vcbox { width: min(420px, 100%); background: var(--card); color: var(--ink); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+.vcbox > b { font: 700 18px var(--display); line-height: 1.3; }
+.vcrw { display: flex; flex-direction: column; gap: 6px; } .vcrw label { display: flex; gap: 8px; align-items: center; font-size: 15px; }
+.vclist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.vchead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 4px 0 10px; } .vchead b { font: 700 19px var(--display); flex: 1; } .vchead span { color: var(--soft); font-size: 14px; }
+#vcTime { font-variant-numeric: tabular-nums; }
+.vcclock { text-align: center; font: 700 18px var(--display); margin: 12px 0 8px; padding: 12px; border-radius: 16px; background: var(--bg2); }
+.vcfb { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; } .vcfb .chip { cursor: pointer; font-size: 14px; padding: 7px 11px; }
+.vcfbl { display: flex; flex-direction: column; gap: 4px; max-height: 140px; overflow: auto; margin-bottom: 12px; } .vcfbi { font-size: 14px; padding: 6px 10px; border-radius: 10px; background: var(--bg2); }
+.vcreps { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; } .vcrep { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; } .vcrep span { color: var(--soft); font-size: 13px; } .vcrep p { margin: 2px 0 4px; }
+#vcPill { position: fixed; left: 50%; transform: translateX(-50%); top: 10px; z-index: 150; border: 0; border-radius: 22px; padding: 9px 16px; background: var(--lime); color: #fff; font: 700 14px var(--text); box-shadow: 0 4px 14px rgba(0,0,0,.25); cursor: pointer; }
+.pplate .wto { margin-left: 4px; }
 
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
@@ -7086,7 +7071,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 110, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 111, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9548,6 +9533,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [111, "Talk together: voice practice for two · tap a home: fly into the 3D town · Christmas music · colours are back"],
   [110, "Writing: comment, emails, mediation · Listening on its own · calmer design · background music"],
   [109, "Listening: once, then once more if you need it"],
   [108, "Reading by topics: the next text opens step by step · change the area on purpose · calmer start page"],
@@ -11384,7 +11370,7 @@ tabSet = function () {
   const s = tabSet0m.apply(this, arguments), parts = s.split('<div class="sec">'), head = parts.shift(), keep = ["After a right answer", "After a wrong answer", "Sound and effects", "Account"];
   const tt = p => p.slice(0, p.indexOf("</div>")).trim(), top = parts.filter(p => keep.includes(tt(p))), more = parts.filter(p => !keep.includes(tt(p)));
   const j = p => p.map(x => '<div class="sec">' + x).join("");
-  const top2 = top.map(p => p.replace(/<button class="setsw[^"]*" type="button" data-go="(?:mus|snow)"[\s\S]*?<\/button>/g, ""));
+  const top2 = top.map(p => p.replace(/<button class="setsw[^"]*" type="button" data-go="mus"[\s\S]*?<\/button>/g, ""));
   return head + muSet() + j(top2) + (more.length ? `<details class="setmore"><summary>More settings</summary>${j(more)}</details>` : "");
 };
 // ---------- one message at a time ----------
@@ -11507,7 +11493,7 @@ const MUSF = {
 function muSet() {
   const on = st.bgm && st.bgm.on, s = (st.bgm && st.bgm.s) || "", v = (st.bgm && st.bgm.v) || 2;
   return `<div class="sec">Background music</div><div class="musset">${[["off", "Off"]].concat(MUSTY).map(([k, n]) => `<button type="button" class="chip${(k === "off" && !on) || (on && k === s) ? " on" : ""}" data-mus="${k}">${k === "off" ? "🔇" : "🎵"} ${n}</button>`).join("")}</div>
-    ${on ? `<div class="musset">${[[1, "Quiet"], [2, "Medium"], [3, "Loud"]].map(([k, n]) => `<button type="button" class="chip${v === k ? " on" : ""}" data-muv="${k}">${n}</button>`).join("")}</div>` : ""}<p class="note">Made in the app. Stops during listening and speaking.</p>`;
+    ${on ? `<div class="musset">${[[1, "Quiet"], [2, "Medium"], [3, "Loud"]].map(([k, n]) => `<button type="button" class="chip${v === k ? " on" : ""}" data-muv="${k}">${n}</button>`).join("")}</div>` : ""}<p class="note">Royalty-free music. Stops during listening, speaking and talks.</p>`;
 }
 function muFab() {
   let f = $("musFab"); const on = st.bgm && st.bgm.on;
@@ -11576,8 +11562,6 @@ let SHOP_RET = null;
 document.addEventListener("click", e => { const sp = e.target.closest && e.target.closest("[data-shop]"); if (sp) SHOP_RET = mode === "avatar" ? "avatar" : mode === "pet" ? "pet" : null; }, true);
 var shopBuy0r = shopBuy;
 shopBuy = function (id) { const had = owns(id), r = shopBuy0r.apply(this, arguments); if (!had && owns(id) && SHOP_RET) { const t = SHOP_RET; SHOP_RET = null; setTimeout(() => { if (mode === "shop") { if (t === "avatar") avScreen(); else if (typeof petScreen === "function") petScreen(); window.scrollTo(0, 0); } }, 900); } return r; };
-// calm: no confetti
-confetti = function () {};
 var tabRead0z = tabRead;
 tabRead = function () { return tabRead0z.apply(this, arguments).replace(/<button type="button" class="tpb"[^>]*>(?:(?!<\/button>)[\s\S])*?>0 of 0 done<[\s\S]*?<\/button>/g, ""); };
 // ---------- pets: a small family for everybody (4 at most) ----------
@@ -11597,6 +11581,213 @@ document.addEventListener("click", e => {
   if (a.dataset.pnew) { if (O.length + 1 >= PFAM_MAX || !st.pet) return; const cur = st.pet; delete cur.b; st.pet = null; pfamSet([cur, ...O]); petScreen(); window.scrollTo(0, 0); return; }
   const i = +a.dataset.pfam, pick = O[i]; if (!pick) return; const cur = st.pet; if (cur) delete cur.b; O.splice(i, 1); st.pet = pick; pfamSet(cur ? [cur, ...O] : O); petScreen(); window.scrollTo(0, 0);
 }, true);
+// ====================================================================================================
+// v111 · voice practice for two (WebRTC, both agree, leave · block · report, teacher switch and reports)
+//        background music: real recordings from music/list.json if there are any (e.g. royalty-free Christmas songs)
+// ====================================================================================================
+// ---------- music files ----------
+let MUF = null, MUA = null, MUI = 0;
+fetch("music/list.json?d=" + dayStr(), { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { MUF = j && typeof j === "object" ? j : {}; if (st.bgm && st.bgm.on && MU.ctx && (MUF[st.bgm.s] || []).length) muStart(); }).catch(() => { MUF = {}; });
+const muFiles = s => (MUF && Array.isArray(MUF[s]) ? MUF[s].filter(x => typeof x === "string" && /\.(mp3|m4a|ogg)$/i.test(x)) : []);
+const muFileVol = () => [0, .25, .5, .8][(st.bgm && st.bgm.v) || 2];
+var muStart0f = muStart;
+muStart = function () {
+  try { if (MUA) { MUA.pause(); MUA = null; } } catch (e) {}
+  const L = st.bgm && st.bgm.on ? muFiles(st.bgm.s || "lounge") : [];
+  if (!L.length) return muStart0f.apply(this, arguments);
+  muStop0f(); MUI = Math.floor(Math.random() * L.length);
+  const a = new Audio(); MUA = a; a.preload = "auto"; a.volume = MU.duck ? 0 : muFileVol();
+  let bad = 0; const next = () => { if (MUA !== a) return; a.src = "music/" + encodeURIComponent(L[MUI % L.length]); MUI++; a.play().catch(() => {}); };
+  a.addEventListener("playing", () => { bad = 0; });
+  a.addEventListener("ended", next); a.addEventListener("error", () => { if (MUA !== a) return; if (++bad >= L.length) { MUA = null; MUF[st.bgm.s] = []; return muStart0f(); } setTimeout(next, 800); }); next(); muFab();
+};
+var muStop0f = muStop;
+muStop = function () { try { if (MUA) { MUA.pause(); MUA = null; } } catch (e) {} return muStop0f.apply(this, arguments); };
+var muDuck0f = muDuck;
+muDuck = function (on) { on = on || !!VC; muDuck0f.call(this, on); try { if (MUA) { MUA.volume = on ? 0 : muFileVol(); } } catch (e) {} };
+// ---------- voice practice for two ----------
+let VC = null, VCREQ = null, VC_CFG = null, VC_LIS = false;
+const VC_ICE = { iceServers: [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }] };
+const VC_MAX = 20 * 60000;
+const vcOn = () => !(VC_CFG && VC_CFG.on === 0);
+const vcBlocked = id => !!((st.vcb || {})[id]);
+function vcCfgLoad() { try { const d = getDb(); if (!d || VC_CFG !== null) return; VC_CFG = {}; d.ref(ROOT + "/config/vc").on("value", s => { VC_CFG = s.val() || {}; }, () => {}); } catch (e) {} }
+// listen for requests addressed to me
+function vcListen() {
+  try { const d = getDb(); if (!d || !me || teacher || VC_LIS) return; VC_LIS = me.id;
+    d.ref(ROOT + "/vc/req/" + me.id).on("child_added", s => { const r = s.val() || {}, from = s.key; try { s.ref.remove().catch(() => {}); } catch (e) {}
+      if (!r.room || Date.now() - (r.t || 0) > 90000 || vcBlocked(from) || !vcOn()) { if (r.room) d.ref(ROOT + "/vc/room/" + r.room + "/acc").set(0).catch(() => {}); return; }
+      if (VC || VCREQ) { d.ref(ROOT + "/vc/room/" + r.room + "/acc").set(-1).catch(() => {}); return; }
+      vcAsk(from, r); }, () => {}); } catch (e) {}
+}
+setInterval(() => { try { vcCfgLoad(); if (me && VC_LIS !== me.id) { VC_LIS = false; vcListen(); } } catch (e) {} }, 3000);
+function vcModal(html) { let m = $("vcModal"); if (!m) { m = document.createElement("div"); m.id = "vcModal"; document.body.appendChild(m); } m.innerHTML = `<div class="vcbox">${html}</div>`; return m; }
+function vcModalOff() { const m = $("vcModal"); if (m) m.remove(); }
+function vcAsk(from, r) {
+  VCREQ = { from, r }; const d = getDb();
+  vcModal(`<b>🎧 ${esc(r.n || "Somebody")} wants to practise speaking with you.</b><p class="note">Voice only. Nothing is recorded. You can leave at any time.</p>
+    <div class="row center"><button class="btn go" type="button" id="vcY">Accept</button><button class="btn" type="button" id="vcN">No, thanks</button></div><div class="row center"><button class="btn small" type="button" id="vcB">Block ${esc(r.n || "")}</button></div>`);
+  const done = v => { VCREQ = null; vcModalOff(); d.ref(ROOT + "/vc/room/" + r.room + "/acc").set(v).catch(() => {}); };
+  $("vcY").addEventListener("click", () => { done(1); vcGo(r.room, from, r.n || "?", false); });
+  $("vcN").addEventListener("click", () => done(0));
+  $("vcB").addEventListener("click", () => { vcBlock(from, r.n); done(0); });
+  setTimeout(() => { if (VCREQ && VCREQ.r === r) done(0); }, 60000);
+}
+function vcBlock(id, n) { st.vcb = Object.assign({}, st.vcb || {}, { [id]: n || 1 }); save(); try { getDb().ref(ROOT + "/vc/blk/" + me.id + "/" + id).set(1).catch(() => {}); } catch (e) {} toast(`<b>Blocked</b><span>${esc(n || "")} cannot ask you any more.</span>`); }
+// list of classmates
+function vcScreen() {
+  if (!me) return; mode = "vcl"; vcCfgLoad(); vcListen();
+  if (!vcOn()) { shell("Talk together", `<p class="note center">Your teacher has switched this off at the moment.</p>`); return; }
+  const on = onlNow().filter(u => u.id !== me.id && !vcBlocked(u.id) && u.id !== ADMIN_ID);
+  shell("Talk together", `<p class="sphow">🎧 Practise speaking with a classmate.<br>Both must agree. Voice only.</p>
+    <details class="exhow"><summary>Rules</summary><ul><li>English only. Be kind.</li><li>Nothing is recorded.</li><li>Your teacher can see who talked with whom and when.</li><li>You can leave, block and report at any time.</li></ul></details>
+    <div class="sec">Online now</div>${on.length ? `<div class="vclist">${on.map(u => `<button type="button" class="tile wide" data-vcask="${esc(u.id)}" data-vcn="${esc(u.n)}"><span class="ic" style="background:var(--lime)">${qi("person")}</span><span class="txt"><b>${esc(u.n)}</b><span>Tap to ask</span></span></button>`).join("")}</div>` : `<p class="note">Nobody else is online right now. Try again later or arrange a time in class.</p>`}
+    ${Object.keys(st.vcb || {}).length ? `<details class="exhow"><summary>Blocked · ${Object.keys(st.vcb).length}</summary>${Object.entries(st.vcb).map(([id, n]) => `<div class="row"><span>${esc(typeof n === "string" ? n : id)}</span><button class="btn small" type="button" data-vcunb="${esc(id)}">Unblock</button></div>`).join("")}</details>` : ""}`);
+  document.querySelectorAll("[data-vcask]").forEach(b => b.addEventListener("click", () => vcRequest(b.dataset.vcask, b.dataset.vcn)));
+  document.querySelectorAll("[data-vcunb]").forEach(b => b.addEventListener("click", () => { const x = Object.assign({}, st.vcb || {}); delete x[b.dataset.vcunb]; st.vcb = x; save(); try { getDb().ref(ROOT + "/vc/blk/" + me.id + "/" + b.dataset.vcunb).remove(); } catch (e) {} vcScreen(); }));
+  window.scrollTo(0, 0);
+}
+async function vcRequest(to, n) {
+  const d = getDb(); if (!d || VC) return;
+  try { const b = (await d.ref(ROOT + "/vc/blk/" + to + "/" + me.id).get()).val(); if (b) { toast(`<b>Not possible</b><span>${esc(n)} does not want to talk right now.</span>`); return; } } catch (e) {}
+  const room = [me.id, to].sort().join("_") + "_" + Date.now().toString(36), R = d.ref(ROOT + "/vc/room/" + room);
+  await R.set({ a: me.id, b: to, an: me.name, bn: n, t: Date.now() }).catch(() => {});
+  await d.ref(ROOT + "/vc/req/" + to + "/" + me.id).set({ n: me.name, room, t: Date.now() }).catch(() => {});
+  vcModal(`<b>Waiting for ${esc(n)} …</b><p class="note">${esc(n)} has to accept.</p><div class="row center"><button class="btn" type="button" id="vcC">Cancel</button></div>`);
+  let fin = false; const stop = msg => { if (fin) return; fin = true; R.child("acc").off(); vcModalOff(); if (msg) toast(msg); };
+  $("vcC").addEventListener("click", () => { stop(); d.ref(ROOT + "/vc/req/" + to + "/" + me.id).remove().catch(() => {}); R.remove().catch(() => {}); });
+  R.child("acc").on("value", s => { const v = s.val(); if (v == null) return;
+    if (v === 1) { stop(); vcGo(room, to, n, true); } else { stop(v === -1 ? `<b>${esc(n)} is busy</b><span>Try again later.</span>` : `<b>${esc(n)} said no</b><span>Maybe another time.</span>`); R.remove().catch(() => {}); } });
+  setTimeout(() => { if (!fin) { stop(`<b>No answer</b><span>${esc(n)} did not answer.</span>`); d.ref(ROOT + "/vc/req/" + to + "/" + me.id).remove().catch(() => {}); R.remove().catch(() => {}); } }, 60000);
+}
+async function vcGo(room, other, otherN, caller) {
+  const d = getDb(), R = d.ref(ROOT + "/vc/room/" + room);
+  let stream = null; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+  catch (e) { toast(`<b>No microphone</b><span>Allow the microphone for this page and try again.</span>`); R.child("end").set(me.id).catch(() => {}); return; }
+  const pc = new RTCPeerConnection(VC_ICE), au = new Audio(); au.autoplay = true;
+  VC = { room, other, otherN, caller, pc, stream, au, R, t0: Date.now(), mute: false, me: caller ? "a" : "b" };
+  try { muDuck(true); } catch (e) {}
+  stream.getTracks().forEach(t => pc.addTrack(t, stream));
+  pc.ontrack = e => { au.srcObject = e.streams[0]; au.play().catch(() => {}); };
+  const mine = caller ? "a" : "b", theirs = caller ? "b" : "a";
+  pc.onicecandidate = e => { if (e.candidate) R.child("ice/" + mine).push(JSON.stringify(e.candidate)).catch(() => {}); };
+  R.child("ice/" + theirs).on("child_added", s => { try { pc.addIceCandidate(JSON.parse(s.val())).catch(() => {}); } catch (e) {} });
+  pc.onconnectionstatechange = () => { const s = pc.connectionState, el = $("vcSt"); if (el) el.textContent = s === "connected" ? "connected ✓" : s === "failed" ? "no connection" : s === "disconnected" ? "connection lost …" : "connecting …";
+    if (s === "failed") toast(`<b>No connection</b><span>Some networks (e.g. school Wi-Fi) block calls. Try mobile data.</span>`); };
+  if (caller) { const off = await pc.createOffer(); await pc.setLocalDescription(off); await R.child("offer").set(JSON.stringify(off)).catch(() => {});
+    R.child("answer").on("value", async s => { const v = s.val(); if (v && !pc.currentRemoteDescription) { try { await pc.setRemoteDescription(JSON.parse(v)); } catch (e) {} } }); }
+  else R.child("offer").on("value", async s => { const v = s.val(); if (!v || pc.currentRemoteDescription) return; try { await pc.setRemoteDescription(JSON.parse(v)); const ans = await pc.createAnswer(); await pc.setLocalDescription(ans); await R.child("answer").set(JSON.stringify(ans)); } catch (e) {} });
+  R.child("end").on("value", s => { const v = s.val(); if (v && VC && VC.room === room) vcEnd(v === me.id ? "" : `<b>${esc(otherN)} has left</b><span>The talk has ended.</span>`); });
+  R.child("topic").on("value", s => { const el = $("vcTop"); if (el && s.val()) el.textContent = s.val(); });
+  R.child("clock").on("value", s => { if (VC) { VC.clock = s.val(); vcClockDraw(); } });
+  R.child("fb").on("child_added", s => { const v = s.val() || {}, L = $("vcFbL"); if (L) L.insertAdjacentHTML("afterbegin", `<div class="vcfbi"><b>${esc(v.n || "")}</b> ${esc(v.x || "")}</div>`); });
+  vcCall(); VC.iv = setInterval(() => { vcClockDraw(); vcPill(); if (VC && Date.now() - VC.t0 > VC_MAX) { toast(`<b>20 minutes are over</b><span>Well done! Take a break.</span>`); vcLeave(); } }, 500);
+}
+const VC_FB = ["👍 Clear", "🐢 Slower, please", "🔗 Good linking words", "➕ Give an example", "🙋 Give your opinion", "⏸️ Long pause", "🇩🇪 German word", "⭐ Great!"];
+function vcCall() {
+  if (!VC) return; mode = "vcall";
+  const cs = VC.pc.connectionState;
+  shell("Talk together", `<div class="vchead"><b>🎧 ${esc(VC.otherN)}</b><span id="vcSt">${cs === "connected" ? "connected ✓" : "connecting …"}</span><span id="vcTime">0:00</span></div>
+    <div class="sptopic" id="vcTop"><span>Tap “New topic”</span></div>
+    <div class="row center"><button class="btn" type="button" id="vcNew">🎲 New topic</button></div>
+    <div class="vcclock" id="vcClock">Who speaks first?</div>
+    <div class="row center"><button class="btn go" type="button" id="vcMe">▶ I speak · 1 min</button></div>
+    <div class="sec">Feedback for the speaker</div><div class="vcfb">${VC_FB.map((f, i) => `<button type="button" class="chip" data-vcf="${i}">${f}</button>`).join("")}</div><div id="vcFbL" class="vcfbl"></div>
+    <div class="row center"><button class="btn" type="button" id="vcMute">🎙️ Mute</button><button class="btn go" type="button" id="vcOut">Leave</button></div>
+    <div class="row center"><button class="btn small" type="button" id="vcBl">Block</button><button class="btn small" type="button" id="vcRp">Report</button></div>
+    <p class="note center">Nothing is recorded. Your teacher can see who talked with whom and when.</p>`);
+  $("vcNew").addEventListener("click", () => { const t = typeof wcTopic === "function" ? wcTopic(false) : rnd(SPK_TOPICS); VC.R.child("topic").set(t).catch(() => {}); });
+  $("vcMe").addEventListener("click", () => VC.R.child("clock").set({ who: me.id, n: me.name, t: Date.now(), s: 60 }).catch(() => {}));
+  document.querySelectorAll("[data-vcf]").forEach(b => b.addEventListener("click", () => VC.R.child("fb").push({ n: me.name, x: VC_FB[+b.dataset.vcf], t: Date.now() }).catch(() => {})));
+  $("vcMute").addEventListener("click", () => { VC.mute = !VC.mute; VC.stream.getAudioTracks().forEach(t => t.enabled = !VC.mute); $("vcMute").textContent = VC.mute ? "🔇 Unmute" : "🎙️ Mute"; });
+  $("vcOut").addEventListener("click", vcLeave);
+  $("vcBl").addEventListener("click", () => { const o = VC.other, n = VC.otherN; vcLeave(); vcBlock(o, n); });
+  $("vcRp").addEventListener("click", vcReport);
+  { const bk = $("back"), nb = bk.cloneNode(true); bk.replaceWith(nb); nb.addEventListener("click", vcLeave); }
+  try { VC.R.child("topic").get().then(s => { if (s.val() && $("vcTop")) $("vcTop").textContent = s.val(); }); } catch (e) {}
+  window.scrollTo(0, 0);
+}
+function vcPill() { let p = $("vcPill"); const want = VC && mode !== "vcall"; if (!want) { if (p) p.remove(); return; }
+  if (!p) { p = document.createElement("button"); p.type = "button"; p.id = "vcPill"; p.addEventListener("click", () => { if (VC) { try { walkClose(true); } catch (e) {} vcCall(); } }); document.body.appendChild(p); }
+  p.textContent = "🎧 " + VC.otherN + " · back to the talk"; }
+function vcClockDraw() {
+  if (!VC) return; const tm = $("vcTime"); if (tm) { const s = Math.floor((Date.now() - VC.t0) / 1000); tm.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  const el = $("vcClock"), c = VC.clock; if (!el || !c) return; const left = Math.max(0, Math.ceil((c.t + c.s * 1000 - Date.now()) / 1000));
+  el.textContent = left > 0 ? `${c.who === me.id ? "You speak" : esc(c.n) + " speaks"} · ${left} s` : `Time is up · ${c.who === me.id ? "now listen and give feedback" : "now give feedback, then it's your turn"}`;
+}
+function vcEnd(msg) {
+  if (!VC) return; const v = VC; VC = null; clearInterval(v.iv);
+  try { v.stream.getTracks().forEach(t => t.stop()); } catch (e) {} try { v.pc.close(); } catch (e) {} try { v.au.srcObject = null; } catch (e) {}
+  try { v.R.off(); ["ice/a", "ice/b", "answer", "offer", "end", "topic", "clock", "fb", "acc"].forEach(k => v.R.child(k).off()); } catch (e) {}
+  try { if (v.caller) { getDb().ref(ROOT + "/vc/log").push({ a: me.id, an: me.name, b: v.other, bn: v.otherN, t0: v.t0, t1: Date.now() }).catch(() => {}); setTimeout(() => v.R.remove().catch(() => {}), 3000); } } catch (e) {}
+  try { muDuck(false); } catch (e) {}
+  vcPill(); if (msg) toast(msg); if (mode === "vcall") { st.area = "speak"; hTab = "learn"; home(); }
+}
+function vcLeave() { if (!VC) return; try { VC.R.child("end").set(me.id).catch(() => {}); } catch (e) {} vcEnd(""); }
+function vcReport() {
+  if (!VC) return; const o = VC.other, n = VC.otherN, room = VC.room, why = ["Rude or mean", "Not appropriate", "Not speaking English", "Something else"];
+  vcModal(`<b>Report ${esc(n)}</b><p class="note">Your teacher will get this message.</p><div class="vcrw">${why.map((w, i) => `<label><input type="radio" name="vcw" value="${i}"> ${w}</label>`).join("")}</div>
+    <textarea class="wrta" id="vcRt" rows="3" maxlength="300" placeholder="What happened? (optional)" style="min-height:80px"></textarea>
+    <label><input type="checkbox" id="vcRb" checked> Also block ${esc(n)} and leave</label>
+    <div class="row center"><button class="btn go" type="button" id="vcRs">Send</button><button class="btn" type="button" id="vcRx">Cancel</button></div>`);
+  $("vcRx").addEventListener("click", vcModalOff);
+  $("vcRs").addEventListener("click", () => { const w = document.querySelector('input[name="vcw"]:checked'); if (!w) return;
+    getDb().ref(ROOT + "/vc/rep").push({ from: me.id, fn: me.name, about: o, an: n, why: why[+w.value], x: ($("vcRt").value || "").slice(0, 300), room, t: Date.now() }).catch(() => {});
+    const bl = $("vcRb").checked; vcModalOff(); toast(`<b>Thank you</b><span>Your teacher will look at it.</span>`); if (bl) { vcLeave(); vcBlock(o, n); } });
+}
+// entry on the Speaking tab
+var tabSpeak0v = tabSpeak;
+tabSpeak = function () { const s = tabSpeak0v.apply(this, arguments); if (!me || teacher || calmOn() || !vcOn()) return s;
+  return s.replace('<p class="note">+15 XP', `<button type="button" class="tile wide big" data-vcl="1"><span class="ic" style="background:var(--lime)">🎧</span><span class="txt"><b>Talk together</b><span>Voice practice with a classmate · both agree</span></span></button><p class="note">+15 XP`); };
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-vcl]"); if (b) vcScreen(); });
+// teacher: switch, reports, log
+var teacherHome0v = teacherHome;
+teacherHome = function () { const r = teacherHome0v.apply(this, arguments);
+  try { const a = $("tRdB") || $("tAiB"); if (a && !$("tVcB")) { a.insertAdjacentHTML("afterend", `<button class="tile wide big" type="button" id="tVcB"><span class="ic" style="background:var(--lime)">🎧</span><span class="txt"><b>Voice practice</b><span>${vcOn() ? "On" : "Off"} · reports · who talked with whom</span></span></button>`); $("tVcB").addEventListener("click", tVcScreen); } } catch (e) {} return r; };
+async function tVcScreen() {
+  mode = "tvc"; vcCfgLoad(); const d = getDb(); shell("Voice practice", `<p class="note center">Loading …</p>`);
+  let rep = {}, log = {}; try { rep = (await d.ref(ROOT + "/vc/rep").get()).val() || {}; log = (await d.ref(ROOT + "/vc/log").limitToLast(40).get()).val() || {}; } catch (e) {}
+  if (mode !== "tvc") return; const R = Object.entries(rep).sort((a, b) => (b[1].t || 0) - (a[1].t || 0)), Lg = Object.values(log).sort((a, b) => (b.t0 || 0) - (a.t0 || 0));
+  const dt = t => new Date(t).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  shell("Voice practice", `${setSw("vcsw", vcOn(), "Voice practice for students", "Two students talk (voice only) after both agree. Nothing is recorded.")}
+    <div class="sec">Reports · ${R.length}</div>${R.length ? `<div class="vcreps">${R.map(([k, v]) => `<div class="vcrep"><b>${esc(v.fn)} → ${esc(v.an)}</b><span>${dt(v.t)} · ${esc(v.why || "")}</span>${v.x ? `<p>${esc(v.x)}</p>` : ""}<button class="btn small" type="button" data-vcrd="${esc(k)}">Done, delete</button></div>`).join("")}</div>` : `<p class="note">No reports.</p>`}
+    <div class="sec">Talks (last ${Lg.length})</div>${Lg.length ? `<table class="wkrep"><tr><th>When</th><th>Who</th><th>Min</th></tr>${Lg.map(v => `<tr><td>${dt(v.t0)}</td><td>${esc(v.an)} · ${esc(v.bn)}</td><td>${Math.max(1, Math.round(((v.t1 || v.t0) - v.t0) / 60000))}</td></tr>`).join("")}</table>` : `<p class="note">No talks yet.</p>`}
+    <div class="row"><button class="btn go" type="button" id="tvBack">Back</button></div>`);
+  const sw = document.querySelector('[data-go="vcsw"]'); if (sw) sw.addEventListener("click", e => { e.stopPropagation(); e.preventDefault(); d.ref(ROOT + "/config/vc").set({ on: vcOn() ? 0 : 1 }).then(() => { VC_CFG = { on: vcOn() ? 0 : 1 }; tVcScreen(); }); }, true);
+  document.querySelectorAll("[data-vcrd]").forEach(b => b.addEventListener("click", () => d.ref(ROOT + "/vc/rep/" + b.dataset.vcrd).remove().then(tVcScreen)));
+  $("tvBack").addEventListener("click", teacherHome);
+}
+// ---------- v111 · tap a home: fly into the 3D town and stand in front of that home ----------
+let WK_TO = null;
+function walkTo(id) { WK_TO = { id, t: Date.now() }; walkScreen(); }
+const wkToLot = W => (WK_TO && Date.now() - WK_TO.t < 30000 && W ? W.lots.find(l => l.id === WK_TO.id) : null);
+var wkStart0t = wkStart;
+wkStart = function (W) { const l = wkToLot(W); if (!l) return wkStart0t.apply(this, arguments); return { x: l.x, z: l.z - l.side * 8.5 }; };
+var wkInput0t = wkInput;
+wkInput = function (box) {
+  const r = wkInput0t.apply(this, arguments);
+  try { const l = WK && wkToLot(WK.W); if (l) { WK.yaw = WK.yawT = l.side > 0 ? Math.PI : 0; WK.alt = 70; WK.camSet = 0; WK.own = { x: l.x + 1.6, z: l.z - l.side * 9.6 }; WK.arrive = l; } } catch (e) {}
+  return r;
+};
+var walkClose0t = walkClose;
+walkClose = function (q) { if (!q) WK_TO = null; return walkClose0t.apply(this, arguments); };
+// town: tap a home → into the 3D town (the profile is one tap away: "Visit")
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("[data-th]"); if (!t || mode === "walk" || $("walk")) return;
+  e.stopPropagation(); e.preventDefault(); walkTo(t.dataset.th);
+}, true);
+// profile of a classmate: "Walk there"
+var profileScreen0t = profileScreen;
+profileScreen = function (id) {
+  const r = profileScreen0t.apply(this, arguments);
+  try { if (me && id !== me.id && townData && townU(id)) { const pl = document.querySelector(".pplate"); if (pl && !pl.querySelector("[data-wto]")) pl.insertAdjacentHTML("beforeend", `<button type="button" class="btn small wto" data-wto="${esc(id)}">🚶 Walk there</button>`); } } catch (e) {}
+  return r;
+};
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-wto]"); if (b) { e.stopPropagation(); walkTo(b.dataset.wto); } }, true);
+// music: two styles with real recordings (Christmas · Elevator)
+MUSTY.length = 0; MUSTY.push(["xmas", "Christmas"], ["lounge", "Elevator"]);
+try { if (st.bgm && !["xmas", "lounge"].includes(st.bgm.s)) { st.bgm.s = "lounge"; save(); } } catch (e) {}
+
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
 drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startAuto();
