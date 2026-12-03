@@ -1088,6 +1088,11 @@ body.walking { overflow: hidden; }
 :root[data-theme="dark"] .wktop { background: rgba(22, 22, 22, .9); color: #F5F3F0; }
 :root[data-theme="dark"] .wkx, :root[data-theme="dark"] .wkm { background: #2A2A2A; color: #F5F3F0; border-color: #3A3A3A; }
 :root[data-theme="dark"] .wkmini { background: #1A1A1A; }
+.wktop b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wkm { padding: 7px 10px; font-size: 14px; white-space: nowrap; }
+.wkhi { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 236px); display: flex; align-items: center; gap: 10px; background: #2B5E94; color: #FFFFFF; border-radius: 16px; padding: 8px 10px 8px 14px; z-index: 46; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); max-width: calc(100% - 32px); font-weight: 700; }
+.wkhi[hidden] { display: none; }
+.wkhi .btn { flex: none; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -6885,7 +6890,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 89, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 90, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -8940,10 +8945,10 @@ async function walkScreen(force) {
   if (ltBlock("town")) return; if (!me && !teacher) return joinScreen();
   walkClose(true); mode = "walk"; stopSpeed(); stopAuto(); offRank();
   const box = document.createElement("div"); box.id = "walk"; box.className = "walk";
-  box.innerHTML = `<div class="wktop"><button type="button" class="wkx" id="wkX" aria-label="Back">${svg("back")}</button><b>${esc(TOWN_NAME)}</b><button type="button" class="wkm" id="wkM"></button></div>
+  box.innerHTML = `<div class="wktop"><button type="button" class="wkx" id="wkX" aria-label="Back">${svg("back")}</button><b>${esc(TOWN_NAME)}</b><button type="button" class="wkm" id="wkV">On foot</button><button type="button" class="wkm" id="wkM"></button></div>
     <div class="wkstage" id="wkStage"><p class="wkload">${esc(TOWN_NAME)} is loading …</p></div>
     <div class="wkjoy" id="wkJoy"><i></i></div><div class="wkrot" id="wkRot"><button type="button" data-rot="-1" aria-label="Turn left">⟲</button><button type="button" data-rot="1" aria-label="Turn right">⟳</button><button type="button" data-rot="4" class="wkside" aria-label="Look at the other side of the street">Other side</button></div><canvas class="wkmini" id="wkMini" width="240" height="240"></canvas>
-    <div class="wkcard" id="wkCard" hidden></div><p class="wkhint" id="wkHint">Move with the stick${matchMedia("(pointer:fine)").matches ? " or the arrow keys" : ""}. Walk to a home to look at it. All the things people bought are there.</p>`;
+    <div class="wkcard" id="wkCard" hidden></div><div class="wkhi" id="wkHi" hidden></div><p class="wkhint" id="wkHint">Move with the stick${matchMedia("(pointer:fine)").matches ? " or the arrow keys" : ""}. Walk to a home to look at it. All the things people bought are there.</p>`;
   document.body.appendChild(box); document.body.classList.add("walking");
   $("wkX").addEventListener("click", () => { walkClose(); townScreen(); });
   const ok = await townLoad(); if (!document.getElementById("walk")) return;
@@ -8985,7 +8990,7 @@ function wkLoop(t) {
   if (mag > 0.08) {
     const y = WK.m === "3d" ? WK.yaw : 0, fx = -Math.sin(y), fz = -Math.cos(y), rx = Math.cos(y), rz = -Math.sin(y);
     let mx = rx * jx - fx * jy, mz = rz * jx - fz * jy; if (WK.m !== "3d") { const a = jx, b = jy; mx = (a + b) * 0.7071; mz = (b - a) * 0.7071; }
-    const l = Math.hypot(mx, mz) || 1, sp = 7.5 * mag * dt; p.x += mx / l * sp; p.z += mz / l * sp; p.fl = mx < 0; p.walk = (p.walk || 0) + dt * 9;
+    const l = Math.hypot(mx, mz) || 1, sp = wkSpeed() * mag * dt; p.x += mx / l * sp; p.z += mz / l * sp; p.fl = mx < 0; WK.sl = jx < -0.05 ? true : jx > 0.05 ? false : WK.sl; p.walk = (p.walk || 0) + dt * 9;
     wkCollide(WK.W, p);
   }
   const own = WK.own || (WK.own = { x: p.x + 1.5, z: p.z + 1.5 }), od = Math.hypot(p.x - own.x, p.z - own.z);
@@ -9123,7 +9128,7 @@ function wkIsoFrame() {
   const spr = (img, x, z, h, fl, bob) => { if (!img) return; const [a, b] = P(x, 0, z), H = h * S, w = H * img.width / img.height; X.save(); X.translate(a, b - (bob || 0)); if (fl) X.scale(-1, 1); X.drawImage(img, -w / 2, -H, w, H); X.restore(); };
   WK.pets.forEach(q => { if (!q.skip) items.push({ k: q.x + q.z, f: () => spr(q.img, q.x, q.z, 1.4, q.fl, q.wait > 0 ? 0 : Math.abs(Math.sin(performance.now() / 180 + q.l.x)) * 3 * d) }); });
   if (WK.own) items.push({ k: WK.own.x + WK.own.z, f: () => spr(I.op, WK.own.x, WK.own.z, 1.5, WK.own.fl, 0) });
-  items.push({ k: p.x + p.z, f: () => { const [a, b] = P(p.x, 0, p.z); X.fillStyle = "rgba(0,0,0,.18)"; X.beginPath(); X.ellipse(a, b, 0.9 * S, 0.45 * S, 0, 0, 7); X.fill(); spr(I.av, p.x, p.z, 2.9, false, p.walk ? Math.abs(Math.sin(p.walk)) * 4 * d : 0); } });
+  items.push({ k: p.x + p.z, f: () => { const [a, b] = P(p.x, 0, p.z); X.fillStyle = "rgba(0,0,0,.18)"; X.beginPath(); X.ellipse(a, b, 0.9 * S, 0.45 * S, 0, 0, 7); X.fill(); spr(I.av, p.x, p.z, WK.ride ? (WK.ride === "car" ? 2.8 : 3.6) : 2.9, WK.ride ? !!WK.sl : false, p.walk ? Math.abs(Math.sin(p.walk)) * 4 * d : 0); } });
   items.sort((a, b) => a.k - b.k).forEach(it => it.f());
   if (N > 0) {
     X.fillStyle = `rgba(10,18,45,${(0.55 * N).toFixed(3)})`; X.fillRect(0, 0, cw, ch);
@@ -9236,6 +9241,110 @@ function wkLod() {
     if (L.card) L.card.visible = false;
   }).catch(() => { if (WK) WK.lodBusy = 0; });
 }
+
+// ====================================================================================================
+// v90 · 10c Ville live: ride your car or your horse, see who else is walking or driving, say hi (only hi)
+// ====================================================================================================
+const WK_SPEED = { "": 7.5, horse: 12, car: 16 };
+function wkSpeed() { return WK_SPEED[(WK && WK.ride) || ""] || 7.5; }
+function wkRides() { const h = homeMe(), o = [["", "On foot"]]; if (h.car != null && h.car >= 0 && CARS[h.car]) o.push(["car", "Car"]); if (owns("r_pdk")) o.push(["horse", "Horse"]); return o; }
+async function wkRider(av, lv, ride, car) {
+  const A = await wkImg(avatarSVG(av || {}, lv, { full: true, noBg: true }), 120, 226); if (!ride || !A) return A;
+  const c = document.createElement("canvas"), x = c.getContext("2d");
+  if (ride === "car" && car && CARS[car.car]) {
+    const C = await wkImg(`<svg viewBox="-2 0 84 38">${carSVG(car.car, car.cc | 0, car.cp | 0)}</svg>`, 336, 152); c.width = 336; c.height = 250;
+    x.drawImage(A, 120, 4, 104, 196); if (C) x.drawImage(C, 0, 98, 336, 152); return c;
+  }
+  if (ride === "horse") {
+    const H = await wkImg(`<svg viewBox="-14 -14 32 26">${rnHorse("#8A5A3B", "#3A2414")}</svg>`, 320, 260); c.width = 320; c.height = 360;
+    x.drawImage(A, 92, 74, 112, 210); if (H) x.drawImage(H, 0, 100, 320, 260); return c;
+  }
+  return A;
+}
+async function wkSetRide(v) {
+  if (!WK) return; WK.ride = v || ""; if (st.wkRide !== WK.ride) { st.wkRide = WK.ride; save(); } const h = homeMe(), can = await wkRider(st.av, avLevel(), WK.ride, { car: h.car, cc: h.cc, cp: h.cp }); if (!WK || !can) return;
+  const b = $("wkV"); if (b) b.textContent = (wkRides().find(r => r[0] === WK.ride) || ["", "On foot"])[1];
+  if (WK.r3 && WK.r3.me3) { const T = WK.r3.T, m = WK.r3.me3; if (m.material.map) m.material.map.dispose(); m.material.map = new T.CanvasTexture(can); m.material.needsUpdate = true; const hh = WK.ride ? (WK.ride === "car" ? 2.8 : 3.6) : 2.9; m.userData.w = hh * can.width / can.height; m.scale.set(m.userData.w, hh, 1); }
+  if (WK.iso) WK.iso.av = can; wkPush(true);
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#wkV"); if (b && WK) { const R = wkRides(), i = R.findIndex(r => r[0] === (WK.ride || "")); wkSetRide(R[(i + 1) % R.length][0]); } });
+// ---------- who is out in the town right now ----------
+let wkRef = null, wkHiSeen = {};
+function wkNetOn() {
+  const d = getDb(); if (!d || !me) return;
+  try { d.ref(ROOT + "/walk/" + me.id).onDisconnect().remove(); } catch (e) {}
+  if (wkRef) wkRef.off(); wkRef = d.ref(ROOT + "/walk");
+  wkRef.on("value", s => { if (!WK) return; const all = s.val() || {}, now = Date.now(); WK.net = {};
+    Object.entries(all).forEach(([id, r]) => { if (!r || id === me.id || now - (r.t || 0) > 60000) return; WK.net[id] = r;
+      if (r.hi && r.hi.to === me.id && r.hi.t > (wkHiSeen[id] || 0) && now - r.hi.t < 20000) { wkHiSeen[id] = r.hi.t; toast(`<b>${esc(r.n || "Someone")} says hi!</b><span>${esc(TOWN_NAME)}</span>`); try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} } }); }, () => {});
+}
+function wkNetOff() { try { if (wkRef) wkRef.off(); wkRef = null; const d = getDb(); if (d && me) d.ref(ROOT + "/walk/" + me.id).remove().catch(() => {}); } catch (e) {} }
+function wkPush(force) {
+  if (!WK || !me) return; const d = getDb(); if (!d) return; const p = WK.p, now = Date.now();
+  const moved = !WK.lastPush || Math.hypot(p.x - WK.lastPush.x, p.z - WK.lastPush.z) > 0.5;
+  if (!force && !(moved && now - WK.lastPush.t > 900) && now - (WK.lastPush ? WK.lastPush.t : 0) < 8000) return;
+  const h = homeMe(); WK.lastPush = { x: p.x, z: p.z, t: now };
+  d.ref(ROOT + "/walk/" + me.id).set({ n: me.name, x: Math.round(p.x * 10) / 10, z: Math.round(p.z * 10) / 10, v: WK.ride || "", car: h.car == null ? -1 : h.car, cc: h.cc | 0, cp: h.cp | 0, l: WK.sl ? 1 : 0, t: now, hi: WK.myHi || null }).catch(() => {});
+}
+function wkNearOther() { if (!WK || !WK.net) return null; let best = null, bd = 9; Object.entries(WK.net).forEach(([id, r]) => { const d = Math.hypot(r.x - WK.p.x, r.z - WK.p.z); if (d < bd) { bd = d; best = id; } }); return best; }
+function wkHiBar() {
+  const b = $("wkHi"); if (!b || !WK) return; const id = wkNearOther(), r = id && WK.net[id];
+  if (!r) { b.hidden = true; return; } b.hidden = false; const can = !WK.myHi || Date.now() - WK.myHi.t > 5000;
+  const html = `<span>${esc(r.n || "Someone")} is here${r.v === "car" ? " in the car" : r.v === "horse" ? " on a horse" : ""}</span><button type="button" class="btn go small" data-wkhi="${esc(id)}" ${can ? "" : "disabled"}>Say hi</button>`; if (b.dataset.h !== html) { b.innerHTML = html; b.dataset.h = html; }
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-wkhi]"); if (b && WK) { WK.myHi = { to: b.dataset.wkhi, t: Date.now() }; wkPush(true); wkHiBar(); } });
+// others in 3D and from above
+function wkOthers3(dt) {
+  const R = WK.r3; if (!R) return; const T = R.T, net = WK.net || {}; R.others = R.others || {};
+  Object.keys(R.others).forEach(id => { if (!net[id]) { const o = R.others[id]; [o.sp, o.lb, o.bb].forEach(s => { if (s) { R.scene.remove(s); if (s.material.map) s.material.map.dispose(); s.material.dispose(); } }); delete R.others[id]; } });
+  Object.entries(net).forEach(([id, r]) => {
+    let o = R.others[id]; const key = (r.v || "") + ":" + r.car + ":" + r.cc + ":" + r.cp;
+    if (!o) { o = R.others[id] = { x: r.x, z: r.z }; o.lb = wkSprite(T, wkText(r.n || "?", "#2B5E94"), 0.9); R.scene.add(o.lb); }
+    if (o.key !== key && !o.busy) { o.busy = 1; const u = (townData || {})[id] || {};
+      wkRider(u.av, lvOf(u.xp || 0), r.v, { car: r.car, cc: r.cc, cp: r.cp }).then(c => { o.busy = 0; if (!c || !WK || !WK.r3 || R.others[id] !== o) return; o.key = key; if (o.sp) { R.scene.remove(o.sp); o.sp.material.map.dispose(); o.sp.material.dispose(); }
+        const hh = r.v ? (r.v === "car" ? 2.8 : 3.6) : 2.9; o.sp = wkSprite(T, c, hh, c.width / c.height); o.sp.center.set(0.5, 0); o.w = o.sp.scale.x; R.scene.add(o.sp); }); }
+    o.x += (r.x - o.x) * Math.min(1, dt * 4); o.z += (r.z - o.z) * Math.min(1, dt * 4);
+    if (o.sp) { o.sp.position.set(o.x, 0, o.z); o.sp.scale.x = o.w * (r.l ? -1 : 1); }
+    o.lb.position.set(o.x, (r.v === "horse" ? 4.1 : 3.5), o.z);
+    const hiOn = r.hi && Date.now() - r.hi.t < 4500;
+    if (hiOn && !o.bb) { o.bb = wkSprite(T, wkText("Hi!", "#D97757"), 1.1); R.scene.add(o.bb); }
+    if (o.bb) { o.bb.visible = !!hiOn; o.bb.position.set(o.x, (r.v === "horse" ? 5.2 : 4.6), o.z); }
+  });
+  if (R.me3) { const mine = WK.myHi && Date.now() - WK.myHi.t < 4500; if (mine && !R.myBb) { R.myBb = wkSprite(T, wkText("Hi!", "#D97757"), 1.1); R.scene.add(R.myBb); } if (R.myBb) { R.myBb.visible = !!mine; R.myBb.position.set(WK.p.x, WK.ride === "horse" ? 4.8 : 4, WK.p.z); }
+    if (R.me3.userData.w) R.me3.scale.x = R.me3.userData.w * (WK.ride && WK.sl ? -1 : 1); }
+}
+function wkOthersIso() {
+  const I = WK.iso; if (!I || !WK.net) return; const X = I.x, c = I.c, d = I.d, S = 15 * d, p = WK.p; I.oth = I.oth || {};
+  const P = (x, y, z) => [c.width / 2 + ((x - p.x) - (z - p.z)) * 0.866 * S, c.height * 0.56 + ((x - p.x) + (z - p.z)) * 0.5 * S - y * S];
+  Object.entries(WK.net).forEach(([id, r]) => {
+    let o = I.oth[id]; const key = (r.v || "") + ":" + r.car + ":" + r.cc + ":" + r.cp;
+    if (!o) o = I.oth[id] = { x: r.x, z: r.z };
+    if (o.key !== key && !o.busy) { o.busy = 1; const u = (townData || {})[id] || {}; wkRider(u.av, lvOf(u.xp || 0), r.v, { car: r.car, cc: r.cc, cp: r.cp }).then(cv => { o.busy = 0; o.img = cv; o.key = key; }); }
+    o.x += (r.x - o.x) * 0.15; o.z += (r.z - o.z) * 0.15;
+    const [a, b] = P(o.x, 0, o.z); if (o.img) { const H = (r.v ? (r.v === "car" ? 2.8 : 3.6) : 2.9) * S, w = H * o.img.width / o.img.height; X.save(); X.translate(a, b); if (r.l) X.scale(-1, 1); X.drawImage(o.img, -w / 2, -H, w, H); X.restore(); }
+    X.font = `bold ${11 * d}px system-ui, sans-serif`; X.textAlign = "center"; const t = (r.hi && Date.now() - r.hi.t < 4500 ? "Hi! · " : "") + (r.n || "?"), tw = X.measureText(t).width + 10 * d;
+    X.fillStyle = "rgba(255,255,255,.92)"; X.fillRect(a - tw / 2, b - 3.6 * S - 13 * d, tw, 16 * d); X.fillStyle = "#2B5E94"; X.fillText(t, a, b - 3.6 * S);
+  });
+  if (WK.myHi && Date.now() - WK.myHi.t < 4500) { const [a, b] = P(p.x, 0, p.z); X.font = `bold ${13 * d}px system-ui, sans-serif`; X.textAlign = "center"; X.fillStyle = "#FFFFFF"; X.fillRect(a - 20 * d, b - 3.6 * S - 14 * d, 40 * d, 18 * d); X.fillStyle = "#D97757"; X.fillText("Hi!", a, b - 3.6 * S); }
+}
+var wkMini0 = wkMini;
+wkMini = function () {
+  wkMini0(); const c = $("wkMini"); if (!c || !WK || !WK.net) return; const x = c.getContext("2d"), W = WK.W, s = c.width;
+  const x0 = -16, x1 = W.maxX + 6, z0 = W.minZ, z1 = W.maxZ, sc = Math.min(s / (x1 - x0), s / (z1 - z0)) * 0.94, ox = (s - (x1 - x0) * sc) / 2, oz = (s - (z1 - z0) * sc) / 2;
+  Object.values(WK.net).forEach(r => { x.fillStyle = "#3D7EC2"; x.strokeStyle = "#FFFFFF"; x.lineWidth = 2; x.beginPath(); x.arc(ox + (r.x - x0) * sc, oz + (r.z - z0) * sc, 6, 0, 7); x.fill(); x.stroke(); });
+};
+var wkLoop0 = wkLoop;
+wkLoop = function (t) {
+  if (WK && mode === "walk") {
+    if (!WK.netOn) { WK.netOn = 1; wkNetOn(); setTimeout(() => wkSetRide(st.wkRide && wkRides().some(r => r[0] === st.wkRide) ? st.wkRide : ""), 0); }
+    try { wkPush(); WK.ht = (WK.ht || 0) + 1; if (WK.ht % 10 === 0) wkHiBar(); if (WK.r3) wkOthers3(Math.min(0.1, (t - WK.last) / 1000)); } catch (e) {}
+  }
+  return wkLoop0(t);
+};
+var wkIsoFrame0 = wkIsoFrame;
+wkIsoFrame = function (dt) { wkIsoFrame0(dt); try { wkOthersIso(); } catch (e) {} };
+var walkClose0 = walkClose;
+walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
