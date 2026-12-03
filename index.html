@@ -1200,6 +1200,25 @@ table.wkrep { width: 100%; border-collapse: collapse; font-size: 13.5px; } .wkre
 .pgl.last .tr i { background: color-mix(in srgb, var(--soft) 45%, var(--card)); } .pgl em { font-style: normal; font-weight: 700; color: var(--ink); text-align: right; }
 .pgl.acc { grid-template-columns: 110px 1fr 46px; } .pgl.acc.g .tr i { background: var(--lime); } .pgl.acc.m .tr i { background: var(--sun); } .pgl.acc.r .tr i { background: var(--coral); }
 .pgcard .btn { width: 100%; margin-top: 12px; }
+body { background: var(--bg); background: color-mix(in srgb, var(--mc, var(--bg)) 14%, var(--bg)); transition: background-color .3s; }
+.hero { padding: 10px 14px; gap: 12px; border-radius: 20px; }
+.hero .avbtn, .hero .avbtn .avatar { width: 58px; height: 72px; } .hero .avbtn.new small { display: none; } .hero .avbtn.new .avnew { font-size: 28px; }
+.hero .lvl .name { font-size: 19px; } .hero .lvl .meta { font-size: 12.5px; } .hero .xpbar { height: 8px; margin: 5px 0 6px; }
+.hero .stats { display: flex; } .hero .stats .chip:not(:first-child) { display: none; } .hero .stats .chip { font-size: 12.5px; padding: 3px 10px; }
+.hofstrip { padding: 6px 10px; margin: 0 0 10px; border-radius: 14px; border-width: 1.5px; box-shadow: 0 2px 0 #E2B33C; }
+.hofl svg { width: 20px; height: 20px; } .hofl small { font-size: 10px; } .hofl b { font-size: 13.5px; } .hofl em { display: none; }
+.hoff .avmini, .hoff .avmini:first-child { width: 28px; height: 28px; }
+.tpgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 14px; }
+.tpb { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 14px; border: 0; border-radius: 18px; background: var(--card); color: var(--ink); text-align: left; font: inherit; box-shadow: 0 3px 0 color-mix(in srgb, var(--sky) 30%, transparent); cursor: pointer; }
+.tpb .tpe { font-size: 28px; line-height: 1; } .tpb b { font-size: 15px; line-height: 1.2; } .tpb small { color: var(--soft); font-size: 12.5px; }
+.tpbar { width: 100%; height: 7px; border-radius: 4px; background: var(--bg2); overflow: hidden; margin-top: 4px; } .tpbar i { display: block; height: 100%; background: var(--sky); border-radius: 4px; }
+.rdhead { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 8px; } .rdhead span { font-size: 26px; } .rdhead b { font: 700 20px var(--display); } .rdhead small { margin-left: auto; color: var(--soft); }
+.rdex { font-style: normal; font-size: 11px; font-weight: 700; color: #FFFFFF; background: var(--sky); border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+.areahd { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: var(--bg2); background: color-mix(in srgb, var(--c) 16%, var(--card)); margin: 4px 0 14px; }
+.areahd b { font: 700 19px var(--display); flex: 1; } .areahd .nvi, .apb .nvi { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--c); color: #FFFFFF; flex: none; } .areahd .nvi svg { width: 21px; height: 21px; }
+.apick { display: grid; gap: 12px; margin: 10px 0; } .apb { display: flex; align-items: center; gap: 14px; min-height: 86px; padding: 14px 16px; border: 0; border-radius: 20px; background: var(--bg2); background: color-mix(in srgb, var(--c) 15%, var(--card)); color: var(--ink); font: inherit; text-align: left; cursor: pointer; box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 35%, transparent); }
+.apb .nvi { width: 52px; height: 52px; border-radius: 16px; } .apb .nvi svg { width: 30px; height: 30px; } .apb b { display: block; font: 700 20px var(--display); } .apb small { color: var(--soft); font-size: 13.5px; } .apb.on { outline: 3px solid var(--c); }
+.rdlock { opacity: .55; } .rdback { margin: 2px 0 0; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -3213,7 +3232,6 @@ function uolVocTiles() {
   UMODES.filter(m => m.area !== "gram").forEach(m => box.appendChild(uolTile(m)));
   const sw = document.createElement("button"); sw.type = "button"; sw.className = "btn"; sw.textContent = "Switch to grammar";
   sw.addEventListener("click", () => { st.area = "gram"; save(); drawTop(); home(); });
-  box.after(sw);
 }
 
 // ---- exam originals (encrypted) ----
@@ -4813,7 +4831,7 @@ function fillLearnVoc() {
   });
 }
 function tabLearnGram() {
-  return `${hidWrap("hw", hwCard(), "the homework")}${testCard()}${fcCard()}<div class="sec">Use of language</div><div class="grid cmp" id="gtiles2"></div><button class="btn" type="button" id="toVoc">Switch to lexis</button>`;
+  return `${hidWrap("hw", hwCard(), "the homework")}${testCard()}${fcCard()}<div class="sec">Use of language</div><div class="grid cmp" id="gtiles2"></div><span id="toVoc" hidden></span>`;
 }
 function fillLearnGram() {
   UMODES.filter(m => m.area !== "voc").forEach(m => $("gtiles2").appendChild(uolTile(m)));
@@ -6997,7 +7015,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 107, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 108, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9459,6 +9477,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [108, "Reading by topics: the next text opens step by step · change the area on purpose · calmer start page"],
   [107, "Clearer start: big coloured tabs · My progress with bars under Me"],
   [106, "New texts, listening and topics every week · Hall of fame: most improved (time and XP), most accurate"],
   [105, "Reading at exam level · My weekly report: what goes well, what got better, what to work on"],
@@ -10076,7 +10095,7 @@ addXP = function (n) {
     if ((st.days || 0) > (r.s || 0)) r.s = st.days; } catch (e) {}
 };
 var payload0x = payload;
-payload = function () { const p = payload0x.apply(this, arguments); return Object.assign(p, { wod: st.wod || null, wok: st.wok || null, mock: st.mock || null, rec: st.rec || null, rdn: st.rdn || null }); };
+payload = function () { const p = payload0x.apply(this, arguments); return Object.assign(p, { wod: st.wod || null, wok: st.wok || null, mock: st.mock || null, rec: st.rec || null, rdn: st.rdn || null, rdb: st.rdb || null }); };
 // ---------- catch-up bonus: far behind the class → ×1.3 XP ----------
 function cuMed() { const a = x3All().map(([, u]) => u.xp || 0).sort((x, y) => x - y); return a.length >= 6 ? a[Math.floor(a.length / 2)] : 0; }
 function cuX() { try { if (!me || teacher || calmOn()) return 1; const m = cuMed(); return m > 2000 && (st.xp || 0) < m * 0.5 ? 1.3 : 1; } catch (e) { return 1; } }
@@ -10163,7 +10182,7 @@ const READS = [
 ];
 let RDX = null;
 function readList() {
-  mode = "read"; const done = st.rdn || {};
+  mode = "read"; const done = st.rdb || {};
   shell("Reading", `<p class="note">Short texts · 4 questions each · +15 XP per right answer (once a day per text)</p>
     <div class="rdlist">${READS.map(r => `<button type="button" class="tile wide" data-rd="${r.id}"><span class="txt"><b>${esc(r.t)}</b><span>${done[r.id] ? "Your best: " + done[r.id] + " of 4" : "new"}</span></span></button>`).join("")}</div>`);
   document.querySelectorAll("[data-rd]").forEach(b => b.addEventListener("click", () => readText(b.dataset.rd)));
@@ -10179,7 +10198,7 @@ function readText(id) {
   $("rdDone").addEventListener("click", () => {
     if (RDX.end) return readList(); if (Object.keys(RDX.a).length < r.q.length) { $("rdFb").textContent = "Answer all questions first."; return; }
     RDX.end = 1; let ok = 0; r.q.forEach((q, i) => { const right = RDX.a[i] === q[2]; if (right) ok++; document.querySelectorAll(`.rdq .ans[data-q="${i}"]`).forEach(x => { const j = +x.dataset.o; x.disabled = true; if (j === q[2]) x.classList.add("right"); else if (j === RDX.a[i]) x.classList.add("wrong"); }); });
-    const td = dayStr(), k = "rd_" + r.id, first = !(st.rdd && st.rdd[k] === td); st.rdd = Object.assign({}, st.rdd || {}, { [k]: td }); st.rdn = Object.assign({}, st.rdn || {}, { [r.id]: Math.max((st.rdn || {})[r.id] || 0, ok) });
+    const td = dayStr(), k = "rd_" + r.id, first = !(st.rdd && st.rdd[k] === td); st.rdd = Object.assign({}, st.rdd || {}, { [k]: td }); st.rdb = Object.assign({}, st.rdb || {}, { [r.id]: Math.max((st.rdb || {})[r.id] || 0, ok) });
     if (first && ok) addXP(ok * 15); save(); try { scheduleSync(); } catch (e) {}
     $("rdFb").textContent = `${ok} of ${r.q.length} right${first && ok ? ` · +${ok * 15} XP` : ""}`; $("rdDone").textContent = "All texts"; if (ok === r.q.length) confetti();
   });
@@ -10466,7 +10485,7 @@ areaPick = function (next, calmOpt) {
 // ---------- Reading area ----------
 const exShort = () => (typeof READS !== "undefined" ? READS : []).map(r => ({ id: r.id, t: r.t, p: [r.x], q: r.q.map(q => ["m", q[0], q[1], q[2]]).concat(READS_T[r.id] || []) }));
 const exQN = it => (it.q || []).length + (it.h ? it.p.length : 0);
-function exBest(id) { const v = (st.rdn || {})[id]; return v == null ? "" : `${v}`; }
+function exBest(id) { const v = (st.rdb || {})[id]; return v == null ? "" : `${v}`; }
 function tabRead() {
   const row = (it, k) => { const b = exBest(it.id), n = exQN(it); return `<button type="button" class="tile wide extile" data-ex="${k}:${it.id}"><span class="txt"><b>${esc(it.t)}</b><span>${n} tasks${b !== "" ? ` · your best: ${b} of ${n}` : " · new"}</span></span></button>`; };
   return `<details class="exhow"><summary>How it works</summary><ul><li>Exam practice: match headings, true / false / not in the text, multiple choice, short answers</li><li>Listening: the text is read aloud twice. Read the tasks first.</li><li>+10 XP per right answer · once a day per text</li></ul></details>
@@ -10517,7 +10536,7 @@ function exCheck() {
     const want = q[0] === "t" ? q[2] : String(q[3]), got = EXS.a[i], right = got === want; if (right) ok++;
     box.querySelectorAll(".ans").forEach(b => { b.disabled = true; if (b.dataset.v === want) b.classList.add("right"); else if (b.dataset.v === got) b.classList.add("wrong"); }); });
   EXS.end = 1; try { exWeek(ok, n, EXS.k); } catch (e) {} const td = dayStr(), key = "ex_" + it.id, first = !(st.rdd && st.rdd[key] === td);
-  st.rdd = Object.assign({}, st.rdd || {}, { [key]: td }); st.rdn = Object.assign({}, st.rdn || {}, { [it.id]: Math.max((st.rdn || {})[it.id] || 0, ok) });
+  st.rdd = Object.assign({}, st.rdd || {}, { [key]: td }); st.rdb = Object.assign({}, st.rdb || {}, { [it.id]: Math.max((st.rdb || {})[it.id] || 0, ok) });
   if (first && ok) addXP(ok * 10); save(); try { scheduleSync(); } catch (e) {}
   $("exFb").innerHTML = `<b>${ok} of ${n} right</b>${first && ok ? ` · +${ok * 10} XP` : " · XP only once a day per text"}`; $("exDone").textContent = "All texts";
   if (EXS.k === "l") $("exTr").innerHTML = `<details class="exhow"><summary>Show the text</summary><p>${EXS.it.x.map(esc).join("<br>")}</p></details>`;
@@ -10823,7 +10842,7 @@ function wcMerge(d, isNew) {
   const has = (arr, id) => arr.some(x => x.id === id), ids = [];
   (d.r || []).forEach(it => { if (wcOkR(it) && !has(EXR, it.id)) { EXR.unshift(it); ids.push(it.id); } });
   (d.l || []).forEach(it => { if (wcOkL(it) && !has(EXL, it.id)) { EXL.unshift(it); ids.push(it.id); } });
-  (d.s || []).forEach(it => { if (wcOkS(it) && typeof READS !== "undefined" && !has(READS, it.id)) { READS.unshift({ id: it.id, t: it.t, x: it.x, q: it.q }); if (it.tf) READS_T[it.id] = it.tf; ids.push(it.id); } });
+  (d.s || []).forEach(it => { if (wcOkS(it) && typeof READS !== "undefined" && !has(READS, it.id)) { READS.unshift({ id: it.id, t: it.t, x: it.x, q: it.q, tp: it.tp }); if (it.tf) READS_T[it.id] = it.tf; ids.push(it.id); } });
   const sp = (d.spk || []).filter(x => typeof x === "string" && x.trim() && !SPK_TOPICS.includes(x)), jm = (d.jam || []).filter(x => typeof x === "string" && x.trim() && !JAM_TOPICS.includes(x));
   SPK_TOPICS.push(...sp); JAM_TOPICS.push(...jm);
   if (isNew) WK_NEW = { wk: d.wk || "", ids: Object.fromEntries(ids.map(i => [i, 1])), spk: sp, jam: jm };
@@ -10949,6 +10968,74 @@ function progCard() {
 }
 var tabMe0n = tabMe;
 tabMe = function () { const s = tabMe0n.apply(this, arguments).replace(/<button class="tile wide big repbtn"[\s\S]*?<\/span><\/span><\/button>/, ""); return progCard() + s; };
+// ====================================================================================================
+// v108 · calmer start: small profile card, small hall of fame, pastel background per area,
+//        Reading by topics (the next text opens when you have done one), Me: you first, progress at the bottom
+// ====================================================================================================
+// reading results get their own key (st.rdn is also the dragon fight counter)
+function rdMig() { try {
+  const v = st.rdn;
+  if (v && typeof v === "object") { st.rdb = Object.assign({}, v, st.rdb || {}); st.rdn = 0; save(); }
+  else if (typeof v === "string") { st.rdn = ((v.match(/1+$/) || [""])[0]).length; save(); }
+} catch (e) {} }
+rdMig();
+var exBest0m = exBest;
+exBest = function () { rdMig(); return exBest0m.apply(this, arguments); };
+// ---------- Me: you first, progress at the bottom ----------
+tabMe = function () { const s = tabMe0n.apply(this, arguments).replace(/<button class="tile wide big repbtn"[\s\S]*?<\/span><\/span><\/button>/, ""); return s + progCard(); };
+// ---------- pastel background for each area and tab ----------
+function modeColor() { if (hTab !== "learn" && NAVC[hTab]) return NAVC[hTab]; return AREAC[st.area === "gram" ? "gram" : st.area === "read" ? "read" : st.area === "speak" ? "speak" : "voc"]; }
+function paintBg() { try { document.documentElement.style.setProperty("--mc", modeColor()); } catch (e) {} }
+try { new MutationObserver(paintBg).observe($("app"), { childList: true }); } catch (e) {}
+paintBg();
+// ---------- Reading: topics, one after the other ----------
+const RTOPICS = [["env", "🌍", "Environment"], ["tech", "📱", "Technology and media"], ["work", "🏫", "School and work"], ["place", "✈️", "Places and cultures"], ["life", "🤝", "People and everyday life"]];
+const TPMAP = { e1: "work", e2: "env", e3: "place", e4: "place", e5: "tech", e6: "env", e7: "env", e8: "work", e9: "life", e10: "place",
+  l1: "place", l2: "place", l3: "env", l4: "life", l5: "place", l6: "life", x1: "tech", x2: "place", x3: "work", x4: "env", lx1: "work", lx2: "env",
+  r1: "work", r2: "env", r3: "work", r4: "tech", r5: "life", r6: "place", w2649r1: "life", w2649r2: "env", w2649l1: "place", w2649l2: "place", w2649s1: "life", w2649s2: "env" };
+const tpOf = it => (it.tp && RTOPICS.some(t => t[0] === it.tp)) ? it.tp : TPMAP[it.id] || "life";
+function rdItems() {
+  const L = [];
+  try { exShort().forEach(it => { const src = (typeof READS !== "undefined" ? READS : []).find(r => r.id === it.id); L.push({ k: "s", it: Object.assign({}, it, { tp: src && src.tp }), rk: 0 }); }); } catch (e) {}
+  EXL.forEach(it => L.push({ k: "l", it, rk: it.lv ? 3 : 1 })); EXR.forEach(it => L.push({ k: "r", it, rk: it.lv ? 4 : 2 }));
+  return L;
+}
+const rdDone = it => { const b = exBest(it.id); return b !== "" && +b >= Math.ceil(exQN(it) / 2); };
+function rdTopic(tp) {
+  let prev = true;
+  return rdItems().filter(x => tpOf(x.it) === tp).sort((a, b) => a.rk - b.rk).map(x => { const open = prev || teacher || exBest(x.it.id) !== "" || !!WK_NEW.ids[x.it.id]; prev = rdDone(x.it); return Object.assign(x, { open }); });
+}
+function rdRow(x) {
+  const it = x.it, b = exBest(it.id), n = exQN(it), ic = x.k === "l" ? "🎧" : x.k === "s" ? "📄" : "📰", ex = it.lv ? `<i class="rdex">Exam level</i>` : "";
+  if (!x.open) return `<button type="button" class="tile wide extile rdlock" disabled><span class="txt"><b>🔒 ${esc(it.t)}</b><span>Finish the text before</span></span></button>`;
+  return `<button type="button" class="tile wide extile" data-ex="${x.k}:${it.id}"><span class="txt"><b>${ic} ${esc(it.t)}${ex}</b><span>${n} tasks${b !== "" ? ` · your best: ${b} of ${n}` : " · new"}</span></span></button>`;
+}
+tabRead = function () {
+  const nw = Object.keys(WK_NEW.ids), all = rdItems();
+  const newSec = nw.length ? `<div class="sec">🆕 New this week</div><div class="exlist">${nw.map(id => all.find(x => x.it.id === id)).filter(Boolean).map(x => rdRow(Object.assign({}, x, { open: true }))).join("")}</div>` : "";
+  const cur = RTOPICS.find(t => t[0] === st.rtp);
+  if (cur) {
+    const L = rdTopic(cur[0]), d = L.filter(x => rdDone(x.it)).length;
+    return `<button class="btn small rdback" type="button" data-rtp="">← All topics</button><div class="rdhead"><span>${cur[1]}</span><b>${esc(cur[2])}</b><small>${d} of ${L.length} done</small></div>
+      <div class="exlist">${L.map(rdRow).join("")}</div><p class="note">🔒 The next text opens when you have half of the tasks right.</p>`;
+  }
+  return newSec + `<div class="sec">Topics</div><div class="tpgrid">${RTOPICS.map(([k, e, n]) => { const L = rdTopic(k), d = L.filter(x => rdDone(x.it)).length;
+      return `<button type="button" class="tpb" data-rtp="${k}"><span class="tpe">${e}</span><b>${esc(n)}</b><small>${d} of ${L.length} done</small><span class="tpbar"><i style="width:${L.length ? Math.round(d / L.length * 100) : 0}%"></i></span></button>`; }).join("")}</div>
+    <details class="exhow"><summary>How it works</summary><ul><li>Choose a topic. Start with the first text.</li><li>Half of the tasks right: the next text opens.</li><li>📄 short text · 🎧 listening · 📰 long text</li></ul></details>`;
+};
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-rtp]"); if (!b) return; st.rtp = b.dataset.rtp || ""; save(); home(); window.scrollTo(0, 0); });
+// ---------- areas: change on purpose, on a separate screen ----------
+const curArea = () => st.area === "gram" ? "gram" : st.area === "read" ? "read" : st.area === "speak" ? "speak" : "voc";
+const AREAD = { voc: "Words and phrases", gram: "Tenses and sentences", read: "Texts and listening", speak: "Talk and discuss" };
+areaBar = function () { const a = curArea(), n = (AREAS.find(x => x[0] === a) || ["", ""])[1];
+  return `<div class="areahd" style="--c:${AREAC[a]}"><span class="nvi">${qi(AREAI[a])}</span><b>${esc(n)}</b><button type="button" class="btn small" data-apick="1">Change area</button></div>`; };
+function areaScreen() {
+  mode = "apick"; try { stopSpeed(); } catch (e) {} const a = curArea();
+  shell("Choose your area", `<p class="note">Stay with one area for a while. That helps you to concentrate.</p><div class="apick">${AREAS.map(([k, n]) =>
+    `<button type="button" class="apb${k === a ? " on" : ""}" style="--c:${AREAC[k]}" data-area="${k}"><span class="nvi">${qi(AREAI[k])}</span><span><b>${esc(n)}</b><small>${AREAD[k]}${k === a ? " · you are here" : ""}</small></span></button>`).join("")}</div>`);
+  window.scrollTo(0, 0);
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-apick]"); if (b) areaScreen(); });
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
 drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startAuto();
