@@ -1145,6 +1145,33 @@ ul.howlist li { margin: 4px 0; line-height: 1.4; }
 .rdq .ans.sel { outline: 3px solid var(--sky); }
 .nycard { margin: 10px 0; } .nycard svg { width: 100%; height: auto; display: block; border-radius: 18px; }
 table.wkrep { width: 100%; border-collapse: collapse; font-size: 13.5px; } .wkrep th, .wkrep td { padding: 6px 4px; border-bottom: 1px solid rgba(0,0,0,.08); text-align: right; } .wkrep th:first-child, .wkrep td:first-child { text-align: left; } .wkrep tr.idle td { color: var(--coral); }
+.areabar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: rgba(127,127,127,.12); border-radius: 14px; padding: 4px; margin: 4px 0 12px; }
+.areabar button { border: 0; background: transparent; border-radius: 10px; padding: 9px 2px; font: 600 13.5px system-ui, sans-serif; color: inherit; }
+.areabar button.on { background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.12); color: var(--coral); }
+.exhow { background: rgba(127,127,127,.08); border-radius: 14px; padding: 10px 14px; margin: 10px 0; } .exhow summary { font-weight: 700; cursor: pointer; } .exhow ul { margin: 8px 0 2px; padding-left: 18px; line-height: 1.5; }
+.exlist { display: flex; flex-direction: column; gap: 8px; } .extile .txt span { opacity: .75; }
+.extext p { line-height: 1.6; font-size: 16px; margin: 0 0 12px; } .exL { display: inline-block; min-width: 22px; height: 22px; border-radius: 6px; background: var(--sky); color: #fff; text-align: center; font-size: 13px; line-height: 22px; margin-right: 4px; }
+.exsec { margin: 16px 0; display: flex; flex-direction: column; gap: 10px; } .exsec > b { font-size: 16px; }
+.exq { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 14px; background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.extf { display: flex; gap: 6px; flex-wrap: wrap; } .extf .ans { flex: 1 1 0; min-width: 0; padding: 8px 6px; font-size: 14px; }
+.exq .ans.sel, .spcheck .ans.sel { outline: 3px solid var(--sky); }
+.exh { display: flex; align-items: center; gap: 8px; } .exh select { flex: 1; font-size: 15px; padding: 8px 10px; }
+.exsec .inp.right, .exh select.right { border-color: #2E8B57; } .exsec .inp.wrong, .exh select.wrong { border-color: var(--coral); }
+.exin { font-size: 16px !important; padding: 8px 10px !important; flex: 0 0 auto !important; } .exright { color: #2E8B57; font-weight: 700; }
+.explay { display: flex; align-items: center; gap: 10px; margin: 6px 0 10px; }
+.spset { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; } .spseg { display: flex; gap: 6px; flex-wrap: wrap; }
+.spseg button { border: 2px solid var(--line); background: var(--card); color: inherit; border-radius: 99px; padding: 6px 12px; font: 600 13.5px system-ui, sans-serif; } .spseg button.on { border-color: var(--coral); color: var(--coral); }
+.spt { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: -2px 0 14px; font-size: 13px; opacity: .9; }
+.spsr { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; margin-top: 4px; } .spsr input { margin-top: 3px; width: 18px; height: 18px; }
+.sptopic { background: linear-gradient(135deg, #3B1E78, #D0348A); color: #fff; border-radius: 22px; padding: 22px 16px; text-align: center; display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+.sptopic span { font-size: 24px; font-weight: 800; line-height: 1.25; } .sptopic small { font-size: 15px; background: rgba(255,255,255,.18); border-radius: 12px; padding: 6px 10px; } .sptopic.small span { font-size: 18px; } .sptopic.spin { opacity: .85; }
+.spclock { --p: 0; width: 190px; height: 190px; margin: 18px auto; border-radius: 50%; background: conic-gradient(var(--coral) calc(var(--p) * 1%), rgba(127,127,127,.18) 0); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+.spclock::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: var(--card); } .spclock b, .spclock small { position: relative; } .spclock b { font-size: 56px; } .spclock small { text-transform: uppercase; letter-spacing: 1px; opacity: .7; }
+.spclock.hurry b { color: var(--coral); } .spchal { background: rgba(127,127,127,.08); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 6px; text-align: center; }
+.spnames { display: flex; gap: 8px; } .spnames .inp { flex: 1 1 0 !important; font-size: 15px !important; padding: 8px 10px !important; }
+.spcheck { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; } .spcheck .exq { flex-direction: row; align-items: center; justify-content: space-between; } .spcheck .ans { font-size: 20px; padding: 6px 12px; }
+.spfb { background: var(--card); border-radius: 16px; padding: 12px 14px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin: 10px 0; } .spfb ul { padding-left: 18px; line-height: 1.55; margin: 8px 0; }
+.row.center { justify-content: center; } .note.center { text-align: center; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -6942,7 +6969,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 103, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 104, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9405,6 +9432,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [104, "Study: Lexis · Grammar · Reading · Speaking · exam texts, listening, Just a Minute, Spin & Speak"],
   [103, "Word of the day · my mistakes · mock test · reading · progress bonus · duel · records"],
   [102, "4 new frames up to 2 million XP · endless levels · 3 new trophies"],
   [101, "My home: the picture again (no 3D)"],
@@ -10053,7 +10081,7 @@ BADGES.push(["jan500", "Snow champion", "500 right answers in January", s => !!(
 // ---------- mistakes training ----------
 function mistWords() { const set = new Set((typeof topWrong === "function" ? topWrong(40) : []).filter(([, ok, no]) => no > 0 && no >= ok / 3).map(x => x[0])); return ALLW.filter(w => set.has(w.en)).slice(0, 25); }
 RENDER.mist = function () { const L = mistWords(); if (L.length < 4) { FOCUS = null; return home(); } FOCUS = L; return RENDER[rnd(["quiz", "type", "defw"])](); };
-function startMist() { const L = mistWords(); if (L.length < 4) { toast(`<b>Not enough mistakes yet</b><span>Practise more, then your difficult words come here.</span>`); return; } FOCUS = L; mode = "mist"; combo = 0; RENDER.mist(); window.scrollTo(0, 0); }
+function startMist() { const L = mistWords(); if (L.length < 4) { toast(`<b>No growing words yet</b><span>Practise more, then your difficult words come here.</span>`); return; } FOCUS = L; mode = "mist"; combo = 0; RENDER.mist(); window.scrollTo(0, 0); }
 // ---------- mock test: 20 tasks, 10 minutes, a mark ----------
 let MK = null;
 const mkMark = p => p >= 92 ? 1 : p >= 81 ? 2 : p >= 67 ? 3 : p >= 50 ? 4 : p >= 30 ? 5 : 6;
@@ -10132,7 +10160,7 @@ var tabLearnVoc0x = tabLearnVoc;
 tabLearnVoc = function () {
   let s = tabLearnVoc0x.apply(this, arguments); x3Load();
   const nm = mistWords().length, mk = st.mock && st.mock.last ? `Last mark: ${st.mock.last}` : "20 tasks · 10 min · mark";
-  const extra = `<div class="qgrid">${qbtn('data-x3="mist"', "var(--coral)", svg("type"), "My mistakes", nm >= 4 ? nm + " difficult words" : "comes after some practice")}${qbtn('data-x3="mock"', "var(--violet)", svg("list"), "Mock test", mk)}${qbtn('data-x3="read"', "var(--sky)", svg("cards"), "Reading", READS.length + " texts")}</div>`;
+  const extra = `<div class="qgrid">${qbtn('data-x3="mist"', "var(--coral)", svg("type"), "My growing words", nm >= 4 ? nm + " words to practise" : "comes after some practice")}${qbtn('data-x3="mock"', "var(--violet)", svg("list"), "Mock test", mk)}</div>`;
   s = s.replace('<div class="sec">Practise</div>', cuCard() + wodCard() + janCard() + '<div class="sec">Practise</div>').replace('<div class="grid cmp" id="tiles"></div>', '<div class="grid cmp" id="tiles"></div>' + extra);
   setTimeout(wodBind, 0); return s;
 };
@@ -10205,7 +10233,7 @@ award = function (en, ok, xp, rank) {
     if (l0 < 3 && level(w) === 3) { if (!st.wl || st.wl.wk !== wk) st.wl = { wk, n: 0 }; st.wl.n++; }
     // a word that went wrong before: three right answers later it counts as fixed
     if (r0[1] > 0) { st.fixc = st.fixc || {}; if (ok) { st.fixc[en] = (st.fixc[en] || 0) + 1; if (st.fixc[en] === 3) { if (!st.wfx || st.wfx.wk !== wk) st.wfx = { wk, n: 0 }; st.wfx.n++; const g = grDay();
-      if (grOk() && g.fix < 8) { g.fix++; addXP(25); toast(`<b>Mistake fixed: ${esc(en)} ✓</b><span>+25 XP for getting better</span>`); } } } else st.fixc[en] = 0; }
+      if (grOk() && g.fix < 8) { g.fix++; addXP(25); toast(`<b>Word grown: ${esc(en)} ✓</b><span>+25 XP for getting better</span>`); } } } else st.fixc[en] = 0; }
   } catch (e) {}
   return res;
 };
@@ -10226,8 +10254,8 @@ function grCard() {
   const wl = st.wl && st.wl.wk === wk ? st.wl.n : 0, fx = st.wfx && st.wfx.wk === wk ? st.wfx.n : 0, d = a - b;
   const msg = d >= 30 ? "Great: much more than last week." : d > 0 ? "A bit more than last week. Keep going." : a === 0 ? "A new week, a new start." : "Try to beat last week.";
   return `<div class="hwcard x3c grc"><div class="hwtop"><b>My progress this week</b><span>${esc(msg)}</span></div>
-    <div class="recs"><div><b>${a} min</b><span>this week${b ? ` · last ${b}` : ""}</span></div><div><b>${wl}</b><span>words learned</span></div><div><b>${fx}</b><span>mistakes fixed</span></div></div>
-    ${grOk() ? `<span class="note">Bonus XP: fixed mistake +25 · 10 min a day +50 (3 days in a row +100) · more than last week +300</span>` : ""}</div>`;
+    <div class="recs"><div><b>${a} min</b><span>this week${b ? ` · last ${b}` : ""}</span></div><div><b>${wl}</b><span>words learned</span></div><div><b>${fx}</b><span>words grown</span></div></div>
+    ${grOk() ? `<span class="note">Bonus XP: word grown +25 · 10 min a day +50 (3 days in a row +100) · more than last week +300</span>` : ""}</div>`;
 }
 var tabLearnVoc1g = tabLearnVoc;
 tabLearnVoc = function () { return tabLearnVoc1g.apply(this, arguments).replace('<div class="sec">Practise</div>', grCard() + '<div class="sec">Practise</div>'); };
@@ -10238,9 +10266,374 @@ function hofGrowth(ok) {
   const wl = mid.map(([id, u]) => [id, u, (u.wl && u.wl.wk === wk ? u.wl.n : 0) + (u.wfx && u.wfx.wk === wk ? u.wfx.n : 0)]).filter(x => x[2] > 0).sort((a, b) => b[2] - a[2]).slice(0, 3);
   let h = "";
   if (imp.length) h += `<div class="sec">Most improved this week</div><ol class="rank hofl2">${imp.map(([id, u, a, b]) => `<li data-u="${esc(id)}">${avMini(u.av, u.xp, u.name, id)}<span class="nm">${esc(u.name)}</span><span class="vl">+${a - b} min</span></li>`).join("")}</ol>`;
-  if (wl.length) h += `<div class="sec">Learned and fixed the most words</div><ol class="rank hofl2">${wl.map(([id, u, v]) => `<li data-u="${esc(id)}">${avMini(u.av, u.xp, u.name, id)}<span class="nm">${esc(u.name)}</span><span class="vl">${v} words</span></li>`).join("")}</ol>`;
+  if (wl.length) h += `<div class="sec">Learned and grown the most words</div><ol class="rank hofl2">${wl.map(([id, u, v]) => `<li data-u="${esc(id)}">${avMini(u.av, u.xp, u.name, id)}<span class="nm">${esc(u.name)}</span><span class="vl">${v} words</span></li>`).join("")}</ol>`;
   return h ? h + `<p class="note center">Only for the progress of everybody outside the top quarter.</p>` : "";
 }
+// ---------- reading and listening material (exam style) ----------
+// task kinds: t = true / false / not in the text ("T","F","N") · m = multiple choice [question, options, right index] · s = short answer [question, [accepted answers]] · h = headings (paragraph → heading)
+const EXR = [
+ { id: "e1", t: "Teenagers with part-time jobs", p: [
+  "In Britain, about one in three teenagers between 14 and 16 has a part-time job. The most popular jobs are delivering newspapers, babysitting and working in cafés or shops. Most teenagers work at the weekend or for a few hours after school.",
+  "There are strict rules for young workers. Children under 13 are not allowed to work at all, and 14-year-olds may only work up to five hours on a Saturday. During school time, they must not work more than twelve hours a week. Many parents do not know these rules.",
+  "Most young people say they work because they want their own money. They spend it on clothes, going out and mobile phone contracts. But some also save money for a driving licence or for university. A survey showed that teenagers with jobs often learn to manage money better.",
+  "Not everybody thinks part-time jobs are a good idea. Some teachers say that students who work too much are tired in class and do less homework. Experts therefore recommend that teenagers should not work more than eight hours a week during term time."],
+  h: ["What the law says", "Why teenagers work", "Popular jobs for young people", "Possible problems", "How to find a job"], ha: [2, 0, 1, 3],
+  q: [["t", "About a third of British teenagers aged 14 to 16 have a job.", "T"], ["t", "Most teenagers work in factories.", "F"], ["t", "Teenagers under 13 may work two hours a day.", "F"], ["t", "Many parents know all the rules for young workers.", "F"], ["t", "Teenagers with jobs earn more than adults.", "N"],
+   ["m", "What do most teenagers spend their money on?", ["books and school things", "clothes, going out and phone contracts", "holidays abroad"], 1],
+   ["s", "How many hours a week may students work during school time? (number)", ["12", "twelve"]], ["s", "How many hours a week do experts recommend as a maximum? (number)", ["8", "eight"]]] },
+ { id: "e2", t: "Plastic in the ocean", p: [
+  "Every year, around eight million tonnes of plastic end up in the world's oceans. Much of it comes from rivers that carry rubbish from cities to the sea. Plastic does not disappear: it breaks into smaller and smaller pieces, called microplastics.",
+  "Sea animals often think plastic is food. Turtles eat plastic bags because they look like jellyfish, and seabirds feed small pieces of plastic to their chicks. Scientists have found microplastics in fish that people buy in supermarkets.",
+  "Some countries have started to fight the problem. Kenya, for example, banned plastic bags in 2017, and people who use them can get a high fine. The European Union has banned single-use products like plastic straws and cutlery.",
+  "Young people are also taking action. In many towns, school classes organise beach clean-ups. A Dutch teenager, Boyan Slat, started a project at the age of 18 to collect plastic from the ocean with large floating barriers."],
+  h: ["Animals in danger", "What countries are doing", "Where the plastic comes from", "Young people help", "Plastic in our homes"], ha: [2, 0, 1, 3],
+  q: [["t", "Most plastic in the ocean comes from ships.", "F"], ["t", "Microplastics are very small pieces of plastic.", "T"], ["t", "Turtles mistake plastic bags for jellyfish.", "T"], ["t", "Kenya banned plastic bottles in 2017.", "F"], ["t", "The EU wants to ban all plastic by 2030.", "N"], ["t", "Boyan Slat was a teenager when he started his project.", "T"],
+   ["m", "What happens to plastic in the sea?", ["It disappears after a few years.", "It breaks into very small pieces.", "It sinks and turns into sand."], 1],
+   ["s", "How many tonnes of plastic go into the oceans every year? (number in words or figures)", ["8 million", "eight million", "8000000", "8,000,000"]]] },
+ { id: "e3", t: "A gap year abroad", p: [
+  "After finishing school, more and more young Germans spend a year abroad before they start working or studying. This is called a gap year. Popular destinations are Australia, New Zealand, Canada and countries in South America.",
+  "Many young people choose 'work and travel'. They travel around a country and take short jobs, for example on farms, in hostels or in restaurants. With a working holiday visa, they are allowed to work for up to twelve months.",
+  "Others prefer volunteering. They help in social or environmental projects, for example in schools, hospitals or national parks. Some organisations pay for the flight and give the volunteers a small amount of pocket money.",
+  "A gap year can be expensive and sometimes lonely, especially in the first weeks. But most people who do it say it was the best year of their life. They come back more independent, speak a foreign language much better and often know what they want to do in the future."],
+  h: ["Working while travelling", "Helping others", "What a gap year is", "Problems and advantages", "Learning at university"], ha: [2, 0, 1, 3],
+  q: [["t", "A gap year usually takes place after school.", "T"], ["t", "With a working holiday visa you may work for up to two years.", "F"], ["t", "Volunteers always have to pay for their own flight.", "F"], ["t", "Most young people in Germany do a gap year.", "N"], ["t", "Some people feel lonely at the beginning.", "T"],
+   ["m", "Where do people on 'work and travel' often work?", ["in banks and offices", "on farms, in hostels or restaurants", "at schools as teachers"], 1],
+   ["m", "According to the text, what do people learn during a gap year?", ["to be more independent", "to drive a car", "to cook for large groups"], 0],
+   ["s", "Name one popular destination for a gap year.", ["australia", "new zealand", "canada", "south america"]]] },
+ { id: "e4", t: "The London Underground", p: [
+  "The London Underground, often called 'the Tube', is the oldest underground railway in the world. The first line opened in 1863. At that time the trains were pulled by steam engines, so the tunnels were full of smoke.",
+  "Today the Tube has eleven lines and more than 270 stations. Up to five million passengers use it every day. Each line has its own colour on the famous Tube map, which was designed by Harry Beck in 1931.",
+  "During the Second World War, many Londoners used Tube stations as shelters. At night, thousands of people slept on the platforms to be safe from the bombs.",
+  "Some stations are no longer used. These 'ghost stations' are sometimes used for films and TV series. Since 2019 a new line, the Elizabeth line, has made travelling across London faster."],
+  h: ["A safe place in the war", "The beginning", "Stations without passengers", "The Tube today", "Ticket prices"], ha: [1, 3, 0, 2],
+  q: [["t", "The first Tube line opened in the 19th century.", "T"], ["t", "The first trains were electric.", "F"], ["t", "The Tube map was designed by Harry Beck.", "T"], ["t", "Tickets for the Tube are cheaper at weekends.", "N"], ["t", "People slept in Tube stations during the Second World War.", "T"],
+   ["m", "What are 'ghost stations'?", ["stations where people say they saw ghosts", "stations that are not used any more", "stations that only open at night"], 1],
+   ["s", "How many lines does the Tube have today? (number)", ["11", "eleven"]], ["s", "In which year did the first line open?", ["1863"]]] },
+ { id: "e5", t: "Too much screen time?", p: [
+  "A study from 2023 shows that 16-year-olds in Germany spend on average more than four hours a day on their smartphones. Most of this time is spent on social media, videos and games, not on phone calls.",
+  "Doctors warn that too much screen time can lead to sleep problems. The blue light of screens makes it harder to fall asleep, and many teenagers check their phones in bed. As a result, they are often tired at school.",
+  "On the other hand, smartphones also have advantages. Teenagers use them to stay in contact with friends, to learn with apps and to find information quickly. For some young people, online groups are an important place to find support.",
+  "Experts recommend simple rules: no phones during meals, no screens one hour before going to bed and phone-free times during homework. Some apps also show how long you have used your phone each day."],
+  h: ["Tips for a healthy balance", "Good sides of smartphones", "How much time teenagers spend online", "Effects on sleep", "Phones in other countries"], ha: [2, 3, 1, 0],
+  q: [["t", "Teenagers mostly use their phones for phone calls.", "F"], ["t", "Blue light can make it harder to fall asleep.", "T"], ["t", "Doctors say smartphones cause bad marks.", "N"], ["t", "Some young people find support in online groups.", "T"],
+   ["m", "How much time do 16-year-olds spend on their phones on average?", ["about two hours a day", "more than four hours a day", "eight hours a day"], 1],
+   ["m", "Which rule is NOT mentioned in the text?", ["no phones during meals", "no screens one hour before bed", "no phones at the weekend"], 2],
+   ["s", "Name one thing teenagers use their phones for (text, paragraph C).", ["friends", "contact", "learn", "apps", "information"]]] },
+ { id: "e6", t: "Fast fashion", p: [
+  "Fast fashion means clothes that are cheap, follow the latest trends and are produced very quickly. Some big shops bring new collections into their stores every week. Many people buy more clothes than they need and wear them only a few times.",
+  "The production of clothes uses huge amounts of water. To make one cotton T-shirt, about 2,700 litres of water are needed. Many clothes are also dyed with chemicals that pollute rivers in the countries where they are made.",
+  "The workers in clothing factories, for example in Bangladesh, often earn very little money. In 2013 a factory building called Rana Plaza collapsed and more than 1,100 people died. After that, many people started to ask questions about where their clothes come from.",
+  "There are alternatives. You can buy second-hand clothes, swap clothes with friends or repair them instead of throwing them away. Some young people also choose brands with fair trade labels."],
+  h: ["The price for the workers", "What you can do", "What fast fashion is", "The cost for the environment", "Famous designers"], ha: [2, 3, 0, 1],
+  q: [["t", "Fast fashion clothes are usually expensive.", "F"], ["t", "Some shops have new collections every week.", "T"], ["t", "One cotton T-shirt needs about 2,700 litres of water.", "T"], ["t", "The Rana Plaza factory was in India.", "N"], ["t", "Repairing clothes is one alternative to fast fashion.", "T"],
+   ["m", "Why did people start to ask where their clothes come from?", ["because prices went up", "because of an accident in a factory", "because of a new law"], 1],
+   ["s", "How many people died when Rana Plaza collapsed? (number)", ["1100", "1,100", "more than 1100", "more than 1,100"]]] },
+ { id: "e7", t: "The Great Barrier Reef", p: [
+  "The Great Barrier Reef lies off the coast of Queensland in north-east Australia. It is the largest coral reef in the world – more than 2,300 kilometres long – and it can even be seen from space.",
+  "The reef is home to thousands of species: about 1,500 kinds of fish, turtles, sharks, dolphins and whales. Corals are actually tiny animals that build their homes from limestone.",
+  "Rising sea temperatures are the biggest danger. When the water becomes too warm, the corals lose their colour and can die. This is called coral bleaching. Since 2016 there have been several big bleaching events.",
+  "Tourism brings about two million visitors to the reef every year and creates many jobs. To protect the reef, there are rules for boats and divers, and some parts are closed to visitors."],
+  h: ["Life on the reef", "The danger of warm water", "Where the reef is", "Visitors and protection", "Fishing in Australia"], ha: [2, 0, 1, 3],
+  q: [["t", "The Great Barrier Reef is in the west of Australia.", "F"], ["t", "You can see the reef from space.", "T"], ["t", "Corals are plants.", "F"], ["t", "Whales can be found at the reef.", "T"], ["t", "Divers must pay a special tax.", "N"],
+   ["m", "What is coral bleaching?", ["when corals grow very fast", "when corals lose their colour in warm water", "when tourists break corals"], 1],
+   ["s", "How long is the reef? (in kilometres)", ["2300", "2,300", "more than 2300", "more than 2,300"]], ["s", "How many visitors come every year?", ["2 million", "two million", "2000000"]]] },
+ { id: "e8", t: "Young entrepreneurs", p: [
+  "When Lena from Hamburg was 15, she started selling handmade earrings online. At first she only wanted to earn some pocket money. Two years later, she has more than 3,000 customers and a small team of friends who help her.",
+  "Lena does most of her marketing on social media. She posts short videos that show how the earrings are made. 'People like to see the work behind a product,' she says. Her biggest success was a video that was watched 400,000 times.",
+  "Running a business while going to school is not easy. Lena works on her shop every evening and at weekends. Her parents help her with taxes, because young people under 18 need the permission of their parents and a court to run a business in Germany.",
+  "Lena's advice for other teenagers: 'Start small, learn from your mistakes and don't give up when it gets difficult.' After school, she wants to study business management."],
+  h: ["Marketing with videos", "Lena's tips", "How it all started", "School and business", "Selling in a real shop"], ha: [2, 0, 3, 1],
+  q: [["t", "Lena started her business when she was 15.", "T"], ["t", "Lena sells handmade necklaces.", "F"], ["t", "Lena's most successful video was watched 400,000 times.", "T"], ["t", "Lena earns more money than her parents.", "N"], ["t", "In Germany, teenagers need permission to run a business.", "T"],
+   ["m", "Why do people like Lena's videos?", ["They are very funny.", "They show how the earrings are made.", "They are made by famous people."], 1],
+   ["m", "What does Lena want to do after school?", ["become a teacher", "study business management", "open a café"], 1],
+   ["s", "When does Lena work on her shop? (one answer)", ["every evening", "evening", "evenings", "at weekends", "weekends", "weekend"]]] },
+ { id: "e9", t: "Volunteering in your town", p: [
+  "Not everybody has to travel far to help others. In Germany, about a third of all teenagers do voluntary work in their free time. They work in sports clubs, help older people or volunteer at the local fire brigade.",
+  "Tom, 16, has been a member of the youth fire brigade for three years. Every Tuesday he trains with other young people. 'We learn first aid and how to use the equipment. It's exciting, and we are a real team,' he says.",
+  "Sara, 15, visits a care home twice a month. She plays cards with the residents and listens to their stories. 'At first I was nervous, but now I look forward to it. Some of them tell me what life was like when they were young.'",
+  "Volunteering does not only help other people. Studies show that volunteers are often happier and more self-confident. Many employers also like to see voluntary work on a CV, because it shows responsibility."],
+  h: ["Why volunteering is good for you", "Helping older people", "How many teenagers volunteer", "Training as a team", "Money for volunteers"], ha: [2, 3, 1, 0],
+  q: [["t", "About one in three teenagers in Germany does voluntary work.", "T"], ["t", "Tom trains with the fire brigade every Thursday.", "F"], ["t", "Sara was nervous at the beginning.", "T"], ["t", "Sara is paid for her work at the care home.", "N"], ["t", "Volunteers are often more self-confident.", "T"],
+   ["m", "What does Tom learn at the youth fire brigade?", ["first aid and how to use the equipment", "how to drive a fire engine", "how to repair houses"], 0],
+   ["s", "How often does Sara visit the care home?", ["twice a month", "two times a month"]], ["s", "Why do employers like voluntary work on a CV? (one word from the text)", ["responsibility"]]] },
+ { id: "e10", t: "Life in a big city: New York", p: [
+  "New York City has more than eight million inhabitants and is the largest city in the USA. It consists of five boroughs: Manhattan, Brooklyn, Queens, the Bronx and Staten Island. More than 200 languages are spoken in the city.",
+  "Many tourists visit famous sights such as the Statue of Liberty, Times Square and Central Park. Central Park is bigger than the country of Monaco and is visited by about 40 million people every year.",
+  "Living in New York is very expensive. A small flat in Manhattan can cost more than 4,000 dollars a month. That is why many people live in the other boroughs or outside the city and travel to work by subway.",
+  "The city never sleeps: many shops, restaurants and the subway are open 24 hours a day. For young people, New York offers jobs in finance, fashion, media and technology – but competition is hard."],
+  h: ["Expensive homes", "A city of many languages", "Open day and night", "Famous places", "The history of the city"], ha: [1, 3, 0, 2],
+  q: [["t", "New York is the capital of the USA.", "N"], ["t", "New York has five boroughs.", "T"], ["t", "Central Park is smaller than Monaco.", "F"], ["t", "Many people live outside Manhattan because it is so expensive.", "T"],
+   ["m", "How many languages are spoken in New York?", ["about 50", "more than 200", "exactly 100"], 1],
+   ["m", "What is NOT open 24 hours a day according to the text?", ["the subway", "many shops and restaurants", "Central Park"], 2],
+   ["s", "How many people visit Central Park every year?", ["40 million", "forty million", "40000000"]]] }
+];
+// listening: the phone reads the text aloud (two plays). Lines starting with "A:" and "B:" are two speakers.
+const EXL = [
+ { id: "l1", t: "At the train station", x: ["Good morning, ladies and gentlemen. This is an announcement for passengers travelling to Manchester.", "The 9.15 train to Manchester will now leave from platform 7, not from platform 4.", "Because of works on the line, the train is running about 20 minutes late.", "Passengers for Liverpool should change at Crewe.", "The café on platform 1 is closed today, but you can buy drinks and snacks from the trolley on the train.", "We apologise for any inconvenience. Thank you."],
+  q: [["m", "Where does the train go?", ["Manchester", "London", "Leeds"], 0], ["m", "Which platform does the train leave from now?", ["4", "7", "1"], 1], ["m", "Why is the train late?", ["bad weather", "works on the line", "a problem with the driver"], 1], ["t", "The train is about 20 minutes late.", "T"], ["m", "Where should passengers for Liverpool change?", ["in Crewe", "in Manchester", "in Chester"], 0], ["t", "The café on platform 1 is open as usual.", "F"]] },
+ { id: "l2", t: "Booking a hostel", x: ["A: Hello, Seaview Hostel, how can I help you?", "B: Hi, I'd like to book a bed for three nights, from Friday the 12th of July.", "A: Let me check. Yes, we have a bed in a six-bed room. It costs 28 pounds per night, breakfast included.", "B: Great. Is there a kitchen I can use?", "A: Yes, there's a kitchen on the ground floor. And we have free Wi-Fi, but towels are extra: two pounds.", "B: OK. And how do I get to you from the station?", "A: Take bus number 15 and get off at Harbour Road. It takes about ten minutes.", "B: Perfect. My name is Jonas Weber, that's W-E-B-E-R."],
+  q: [["m", "How many nights does Jonas want to stay?", ["two", "three", "four"], 1], ["m", "How much is one night?", ["18 pounds", "28 pounds", "38 pounds"], 1], ["t", "Breakfast is included in the price.", "T"], ["t", "Towels are free.", "F"], ["m", "Which bus goes to the hostel?", ["number 5", "number 15", "number 50"], 1], ["m", "Where is the kitchen?", ["on the ground floor", "on the first floor", "in the garden"], 0]] },
+ { id: "l3", t: "A radio interview", x: ["A: Today in our studio is Mia, 16, who started a climate group at her school. Mia, how did it all start?", "B: Two years ago we watched a documentary about plastic in the ocean in our biology lesson. After that, some friends and I wanted to do something.", "A: What does your group do?", "B: We meet every Wednesday after school. We organised a second-hand market for clothes and we collected money for solar panels on the school roof.", "A: Was it difficult?", "B: Yes, at first the head teacher wasn't sure about the solar panels. But we wrote a letter to the town council, and now the panels produce about a third of the school's electricity.", "A: What's your next project?", "B: We want to start a school garden with vegetables for the canteen."],
+  q: [["t", "Mia is 16 years old.", "T"], ["t", "The idea came from a film in a geography lesson.", "F"], ["m", "When does the group meet?", ["every Monday", "every Wednesday", "every Friday"], 1], ["t", "The head teacher liked the idea of solar panels from the start.", "F"], ["m", "How much of the school's electricity do the panels produce?", ["about a third", "about half", "all of it"], 0], ["m", "What is the next project?", ["a clothes market", "a school garden", "a bike repair shop"], 1]] },
+ { id: "l4", t: "A message from a friend", x: ["Hi Sam, it's Leonie. I hope you're OK!", "So, about Saturday: the concert in the park starts at seven, not at eight like I told you.", "Let's meet at six thirty at the bus stop in front of the cinema.", "Please bring your student card, because then the ticket is only 15 euros instead of 25.", "It might rain, so take a jacket. I'll bring some sandwiches for both of us.", "Oh, and my brother Max is coming too. Call me back if you can't make it. Bye!"],
+  q: [["m", "When does the concert start?", ["at six thirty", "at seven", "at eight"], 1], ["m", "Where do they meet?", ["at the cinema entrance", "at the bus stop in front of the cinema", "at the park gate"], 1], ["m", "How much is the ticket with a student card?", ["15 euros", "25 euros", "50 euros"], 0], ["t", "Leonie will bring sandwiches.", "T"], ["t", "Leonie's sister is coming too.", "F"], ["t", "The concert takes place in a hall.", "F"]] },
+ { id: "l5", t: "A school trip to London", x: ["A: Good morning, everyone. Here is some information about our school trip to London.", "We leave on Monday the 3rd of June at six o'clock in the morning from the school car park.", "The journey by coach takes about 14 hours, including the ferry from Calais to Dover.", "We will stay with host families in Greenwich. Two students will stay with each family.", "On Tuesday we will visit the British Museum, and on Wednesday we go on a boat trip on the Thames.", "Please bring your passport, your European health insurance card and some English money, about 50 pounds.", "Mobile phones are allowed, but not during the museum tours."],
+  q: [["m", "When does the trip start?", ["Monday, 3rd June", "Tuesday, 3rd June", "Monday, 13th June"], 0], ["m", "How long does the journey take?", ["about 4 hours", "about 14 hours", "about 24 hours"], 1], ["t", "The students will stay in a hotel.", "F"], ["m", "What will they do on Wednesday?", ["visit the British Museum", "go on a boat trip", "go shopping"], 1], ["m", "How much English money should they bring?", ["about 15 pounds", "about 50 pounds", "about 500 pounds"], 1], ["t", "Phones are not allowed during the museum tours.", "T"]] },
+ { id: "l6", t: "At the doctor's", x: ["A: Good afternoon. What's the problem?", "B: I've had a headache and a sore throat since Sunday, and last night I had a temperature.", "A: Let me have a look. Hmm, your throat is quite red. Have you taken anything?", "B: Just some tea with honey.", "A: OK. I think it's a cold, nothing serious. Take one of these tablets three times a day after meals, and drink a lot of water.", "B: Can I go to football training on Thursday?", "A: Better not. Stay at home for two or three days and rest. If you still have a temperature on Friday, come back and see me."],
+  q: [["m", "Since when has the patient been ill?", ["since Saturday", "since Sunday", "since Monday"], 1], ["t", "The patient had a temperature last night.", "T"], ["m", "What has the patient taken so far?", ["tablets", "tea with honey", "nothing"], 1], ["m", "How often should the patient take the tablets?", ["once a day", "twice a day", "three times a day"], 2], ["t", "The doctor says the patient can go to football training.", "F"], ["m", "When should the patient come back if the temperature stays?", ["on Thursday", "on Friday", "next week"], 1]] }
+];
+// more questions for the short texts of version 103 (true / false / not in the text)
+const READS_T = {
+ r1: [["t", "Mia worked at a campsite in Spain.", "F"], ["t", "It was Mia's first real job.", "T"], ["t", "Mia earned a lot of money.", "F"], ["t", "Mia's parents worked at the campsite too.", "N"]],
+ r2: [["t", "Wolves came back to Germany in 2000.", "T"], ["t", "There are now fewer than 100 wolf packs in Germany.", "F"], ["t", "All farmers are happy about the wolves.", "F"], ["t", "Wolves often attack people in the forest.", "F"]],
+ r3: [["t", "Jonas practised with his older sister.", "T"], ["t", "Jonas arrived late for the interview.", "F"], ["t", "Jonas had repaired bikes with his uncle.", "T"], ["t", "Jonas had three interviews.", "N"]],
+ r4: [["t", "All schools in Europe have the same phone rules.", "F"], ["t", "Some people think a total phone ban is old-fashioned.", "T"], ["t", "Phones can be used for research.", "T"], ["t", "Phones were banned in Germany in 2020.", "N"]],
+ r5: [["t", "The village is in Kenya.", "T"], ["t", "The girls walked one hour every day.", "F"], ["t", "The well is five minutes from every house.", "T"], ["t", "The charity also built a new school.", "N"]],
+ r6: [["t", "The city was found in Egypt.", "T"], ["t", "The walls of the houses were up to three metres high.", "T"], ["t", "The archaeologists found gold coins.", "N"], ["t", "The work will be finished in a few months.", "F"]]
+};
+// ---------- speaking (level M only) ----------
+const SPK_TOPICS = ["📵 Should phones be banned at school?", "🌍 Living abroad for a year", "🤝 Volunteering", "🏫 The perfect school", "💰 Can money make you happy?", "💻 Technology in the classroom", "📅 A four-day school week", "💼 Teenagers and part-time jobs", "♻️ Going green at school", "🚆 Train or plane?", "💡 The best invention ever", "🧑‍🤝‍🧑 Online friends vs. real friends", "⭐ Being famous – dream or nightmare?", "🚗 Life without a car", "📖 Books or screens?", "🗳️ Voting at 16", "🍔 Healthy eating at school", "🏙️ My town in 20 years", "🏃 Sport – a must for everyone?", "🌐 Why learning English matters", "🏡 Moving out at 18", "🎒 School trips – waste of time or great experience?"];
+const SPK_CH = [
+ ["😲 Start with a surprising idea or question", "Begin with something unexpected, e.g. “Did you know that …?” or “Imagine a world without …”. It makes people listen."],
+ ["💬 Use 5 phrases from your list", "Open the phrase list and use five different phrases in your talk, e.g. “On the one hand …”, “A good example of this is …”."],
+ ["⚖️ Give one pro and one con", "Say one advantage (pro) and one disadvantage (con): “One advantage is … However, a disadvantage is …”."],
+ ["👤 Include a personal experience", "Tell something that really happened to you or your family: “Last summer I …”. Real examples make a talk strong."],
+ ["🧭 Start with an outline sentence", "Say first what your talk looks like: “First I'll talk about …, then … and finally …”."],
+ ["🪜 Climb the ladder: statement – reason – example – opinion", "Four steps: 1. say your point, 2. why (“because …”), 3. an example (“For example …”), 4. your opinion (“In my opinion …”)."],
+ ["📖 Tell a mini-story from your life", "A short story with a beginning, a middle and an end. Use past tense: “Two years ago I …, then …, in the end …”."],
+ ["🔄 Use “However, …” and “In my opinion, …”", "Use “However” to show the other side and “In my opinion” to say what you think. Both phrases must be in your talk."],
+ ["🎯 End with a final thought", "Finish with one strong sentence, e.g. “All in all, …” or “The most important thing is …”. Don't just stop."],
+ ["🎤 Speak without looking at your notes", "No notes, no phone text. Look up and speak freely, like in the exam."],
+ ["❓ End with a question for your audience", "Your last sentence is a question for the listeners, e.g. “What do you think?” or “Would you do the same?”."],
+ ["🙋 Add a personal opinion", "Say clearly what YOU think and why: “Personally, I believe … because …”. One reason at least."],
+ ["🃏 Joker: choose a challenge yourself", "You choose one of the other challenges. In pair mode your partner chooses for you."]
+];
+const SPK_PH = [["🧭", "I've divided my talk into three parts."], ["➡️", "Now I'd like to move on to …"], ["🔍", "A good example of this is …"], ["⚖️", "On the one hand …, on the other hand …"], ["🙋", "In my opinion, … · Personally, I believe …"], ["😲", "What surprised me most was …"], ["🏁", "All in all, … · The most important thing is …"], ["➕", "What's more, … · Another point is …"]];
+const JAM_TOPICS = ["🍳 Breakfast", "🌧️ Rainy days", "👟 Shoes", "🎒 My school bag", "🍕 Pizza", "🐱 Cats", "🐶 Dogs", "⚽ Football", "🎵 Music festivals", "🏖️ The beach", "❄️ Snow", "🎂 Birthdays", "🎃 Halloween", "🎄 Christmas", "🛌 Sleep", "🍫 Chocolate", "🚆 Trains", "🚗 Learning to drive", "🏕️ Camping", "🤖 Robots", "💸 Pocket money", "📺 TV series", "🎮 Computer games", "📱 Smartphones", "🗽 New York", "💂 London", "🦸 Superheroes", "🍔 Fast food", "🧑‍🍳 Cooking", "🌍 Travelling", "🏫 My school", "👫 Friendship", "📚 Homework", "🧥 Fashion", "🏋️ Keeping fit", "🌳 Nature", "🐝 Insects", "🌞 Summer holidays", "🚲 Bikes", "🧁 Baking", "🎤 Singing", "🎨 Art", "✉️ Messages and chats", "☕ Coffee and tea", "🛒 Shopping", "🧳 Packing a suitcase", "🏰 Castles", "🌙 The night", "🎁 Presents", "🍦 Ice cream", "🚀 Space", "🐘 Zoos", "🏆 Winning and losing", "⏰ Getting up early"];
+const JAM_RULES = [["⏸️ Hesitation", "A long pause (about 3 seconds) or lots of “ähm …”."], ["🔁 Repetition", "Saying the same sentence or idea again. Small words like “and” or “the” are fine."], ["🧭 Off topic", "Talking about something that has nothing to do with the topic."], ["🇩🇪 German", "Using a German word. Describe it in English instead."]];
+// ====================================================================================================
+// v104 · Four areas on the Study tab: Lexis · Grammar · Reading · Speaking
+//        Reading: exam-style texts (headings, true/false/not in the text, multiple choice, short answers) and listening
+//        Speaking: Just a Minute and Spin & Speak (level M), solo or in pairs, think time max. 15 s, voluntary listening feedback
+// ====================================================================================================
+const AREAS = [["voc", "Lexis"], ["gram", "Grammar"], ["read", "Reading"], ["speak", "Speaking"]];
+function areaBar() { const a = st.area === "gram" ? "gram" : st.area === "read" ? "read" : st.area === "speak" ? "speak" : "voc"; return `<div class="areabar" role="tablist">${AREAS.map(([k, n]) => `<button type="button" class="${k === a ? "on" : ""}" data-area="${k}">${n}</button>`).join("")}</div>`; }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-area]"); if (!b) return; st.area = b.dataset.area; save(); drawTop(); hTab = "learn"; home(); });
+var tabLearnVoc0r = tabLearnVoc;
+tabLearnVoc = function () { if (st.area === "read") return areaBar() + tabRead(); if (st.area === "speak") return areaBar() + tabSpeak(); return areaBar() + tabLearnVoc0r.apply(this, arguments); };
+var tabLearnGram0r = tabLearnGram;
+tabLearnGram = function () { return areaBar() + tabLearnGram0r.apply(this, arguments); };
+var fillLearnVoc0r = fillLearnVoc;
+fillLearnVoc = function () { if (st.area === "read" || st.area === "speak") { try { drawTop(); } catch (e) {} } if (st.area === "read") return bindRead(); if (st.area === "speak") return bindSpeak(); return fillLearnVoc0r.apply(this, arguments); };
+var drawTop0r = drawTop;
+drawTop = function () { drawTop0r.apply(this, arguments); try { if (st.area === "read" || st.area === "speak") { $("unitName").classList.remove("pick"); $("unitName").textContent = "English App · " + (st.area === "read" ? "Reading" : "Speaking"); } } catch (e) {} };
+var areaPick0r = areaPick;
+areaPick = function (next, calmOpt) {
+  areaPick0r.apply(this, arguments);
+  try { const sec = document.querySelector("#app section"); sec.insertAdjacentHTML("beforeend", `<button class="tile wide big" type="button" data-ap="read"><span class="ic" style="background:var(--sky)">${svg("list")}</span><span class="txt"><b>Reading</b><span>Texts and listening like in the exam</span></span></button><button class="tile wide big" type="button" data-ap="speak"><span class="ic" style="background:var(--violet)">${svg("live")}</span><span class="txt"><b>Speaking</b><span>Just a Minute · Spin & Speak</span></span></button>`);
+    sec.querySelectorAll("[data-ap]").forEach(b => b.addEventListener("click", () => { st.area = b.dataset.ap; save(); drawTop(); next(); })); } catch (e) {}
+};
+// ---------- Reading area ----------
+const exShort = () => (typeof READS !== "undefined" ? READS : []).map(r => ({ id: r.id, t: r.t, p: [r.x], q: r.q.map(q => ["m", q[0], q[1], q[2]]).concat(READS_T[r.id] || []) }));
+const exQN = it => (it.q || []).length + (it.h ? it.p.length : 0);
+function exBest(id) { const v = (st.rdn || {})[id]; return v == null ? "" : `${v}`; }
+function tabRead() {
+  const row = (it, k) => { const b = exBest(it.id), n = exQN(it); return `<button type="button" class="tile wide extile" data-ex="${k}:${it.id}"><span class="txt"><b>${esc(it.t)}</b><span>${n} tasks${b !== "" ? ` · your best: ${b} of ${n}` : " · new"}</span></span></button>`; };
+  return `<details class="exhow"><summary>How it works</summary><ul><li>Exam practice: match headings, true / false / not in the text, multiple choice, short answers</li><li>Listening: the text is read aloud twice. Read the tasks first.</li><li>+10 XP per right answer · once a day per text</li></ul></details>
+    <div class="sec">Exam practice</div><div class="exlist">${EXR.map(it => row(it, "r")).join("")}</div>
+    <div class="sec">Listening</div><div class="exlist">${EXL.map(it => row(it, "l")).join("")}</div>
+    <div class="sec">Short texts</div><div class="exlist">${exShort().map(it => row(it, "s")).join("")}</div>`;
+}
+function bindRead() { document.querySelectorAll("[data-ex]").forEach(b => b.addEventListener("click", () => { const [k, id] = b.dataset.ex.split(":"); exOpen(k, id); })); }
+let EXS = null;
+function exOpen(k, id) {
+  const it = (k === "r" ? EXR : k === "l" ? EXL : exShort()).find(x => x.id === id); if (!it) return home();
+  try { speechSynthesis.cancel(); } catch (e) {}
+  EXS = { k, it, a: {}, h: {}, end: 0, plays: 0 }; mode = "exam";
+  const L = "ABCDEFG", tf = it.q.map((q, i) => [q, i]).filter(([q]) => q[0] === "t"), mc = it.q.map((q, i) => [q, i]).filter(([q]) => q[0] === "m"), sa = it.q.map((q, i) => [q, i]).filter(([q]) => q[0] === "s");
+  const text = k === "l" ? `<div class="explay"><button class="btn go" type="button" id="exPlay">▶ Listen</button><span class="note" id="exPl">2 times · read the tasks first</span></div>`
+    : `<div class="extext">${it.p.map((p, i) => `<p>${it.h ? `<b class="exL">${L[i]}</b> ` : ""}${esc(p)}</p>`).join("")}</div>`;
+  const hd = it.h ? `<div class="exsec"><b>Task: Which heading fits which paragraph?</b><span class="note">One heading is not needed.</span>${it.p.map((_, i) => `<label class="exh"><b>${L[i]}</b><select class="inp" data-hp="${i}"><option value="">choose …</option>${it.h.map((h, j) => `<option value="${j}">${esc(h)}</option>`).join("")}</select></label>`).join("")}</div>` : "";
+  const tfh = tf.length ? `<div class="exsec"><b>True, false or not in the text?</b>${tf.map(([q, i]) => `<div class="exq" data-qi="${i}"><span>${esc(q[1])}</span><div class="extf">${[["T", "true"], ["F", "false"], ["N", "not in the text"]].map(([v, n]) => `<button type="button" class="ans" data-v="${v}">${n}</button>`).join("")}</div></div>`).join("")}</div>` : "";
+  const mch = mc.length ? `<div class="exsec"><b>Choose the right answer.</b>${mc.map(([q, i]) => `<div class="exq" data-qi="${i}"><span>${esc(q[1])}</span><div class="answers">${q[2].map((o, j) => `<button type="button" class="ans" data-v="${j}">${esc(o)}</button>`).join("")}</div></div>`).join("")}</div>` : "";
+  const sah = sa.length ? `<div class="exsec"><b>Answer in a few words.</b>${sa.map(([q, i]) => `<div class="exq" data-qi="${i}"><span>${esc(q[1])}</span><input class="inp exin" data-si="${i}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`).join("")}</div>` : "";
+  shell(k === "l" ? "Listening" : "Reading", `<h3 class="rdt">${esc(it.t)}</h3>${text}${hd}${tfh}${mch}${sah}
+    <div class="row"><button class="btn go" type="button" id="exDone">Check</button><button class="btn" type="button" id="exBack">All texts</button></div><p class="note" id="exFb"></p><div id="exTr"></div>`);
+  $("back").onclick = null; $("back").addEventListener("click", () => { try { speechSynthesis.cancel(); } catch (e) {} });
+  document.querySelectorAll(".exq .ans").forEach(b => b.addEventListener("click", () => { if (EXS.end) return; const q = b.closest(".exq"); EXS.a[q.dataset.qi] = b.dataset.v; q.querySelectorAll(".ans").forEach(x => x.classList.toggle("sel", x === b)); }));
+  document.querySelectorAll("[data-hp]").forEach(s => s.addEventListener("change", () => { EXS.h[s.dataset.hp] = s.value; }));
+  $("exBack").addEventListener("click", () => { try { speechSynthesis.cancel(); } catch (e) {} st.area = "read"; home(); });
+  if (k === "l") $("exPlay").addEventListener("click", exPlay);
+  $("exDone").addEventListener("click", exCheck);
+  window.scrollTo(0, 0);
+}
+function exVoices() { try { const v = speechSynthesis.getVoices().filter(x => /^en/i.test(x.lang)); const gb = v.filter(x => /GB/i.test(x.lang)); const a = gb[0] || v[0] || null, b = v.find(x => x !== a && /GB|US/i.test(x.lang)) || null; return [a, b]; } catch (e) { return [null, null]; } }
+function exPlay() {
+  if (!EXS || EXS.k !== "l") return; if (EXS.plays >= 2 && !EXS.end) { $("exPl").textContent = "You have listened twice."; return; }
+  try { speechSynthesis.cancel(); const [va, vb] = exVoices(); EXS.plays++; $("exPl").textContent = `Playing ${EXS.plays} of 2 …`;
+    EXS.it.x.forEach((line, i) => { const m = line.match(/^([AB]):\s*(.*)$/), who = m ? m[1] : "A", u = new SpeechSynthesisUtterance(m ? m[2] : line); u.lang = "en-GB"; u.rate = 0.92;
+      const v = who === "B" ? (vb || va) : va; if (v) u.voice = v; if (who === "B" && !vb) u.pitch = 1.35; if (i === EXS.it.x.length - 1) u.onend = () => { if ($("exPl")) $("exPl").textContent = EXS.plays >= 2 ? "Done. Now answer the tasks." : "Listen once more if you want."; }; speechSynthesis.speak(u); });
+  } catch (e) { $("exPl").textContent = "Your phone cannot read texts aloud."; }
+}
+const exNum = s => String(s).replace(/[,.\s]/g, "");
+function exShortOk(v, acc) { const raw = String(v).toLowerCase().trim(); if (!raw) return false; const n = norm(raw), dr = raw.replace(/\D/g, "");
+  return acc.some(a => { const al = String(a).toLowerCase(), da = al.replace(/\D/g, ""); if (da) return dr === da || (da.length >= 3 && dr.includes(da)); const x = norm(al); return !!x && (n === x || (x.length > 3 && n.includes(x))); }); }
+function exCheck() {
+  if (!EXS) return; if (EXS.end) { st.area = "read"; return home(); }
+  const it = EXS.it; let ok = 0, n = 0;
+  if (it.h) it.p.forEach((_, i) => { n++; const s = document.querySelector(`[data-hp="${i}"]`), right = +EXS.h[i] === it.ha[i] && EXS.h[i] !== "" && EXS.h[i] != null; if (right) ok++; s.disabled = true; s.classList.add(right ? "right" : "wrong"); if (!right) s.insertAdjacentHTML("afterend", `<small class="exright">${esc(it.h[it.ha[i]])}</small>`); });
+  it.q.forEach((q, i) => { n++; const box = document.querySelector(`.exq[data-qi="${i}"]`); if (!box) return;
+    if (q[0] === "s") { const inp = box.querySelector("input"), right = exShortOk(inp.value, q[2]); if (right) ok++; inp.disabled = true; inp.classList.add(right ? "right" : "wrong"); if (!right) inp.insertAdjacentHTML("afterend", `<small class="exright">${esc(q[2][0])}</small>`); return; }
+    const want = q[0] === "t" ? q[2] : String(q[3]), got = EXS.a[i], right = got === want; if (right) ok++;
+    box.querySelectorAll(".ans").forEach(b => { b.disabled = true; if (b.dataset.v === want) b.classList.add("right"); else if (b.dataset.v === got) b.classList.add("wrong"); }); });
+  EXS.end = 1; const td = dayStr(), key = "ex_" + it.id, first = !(st.rdd && st.rdd[key] === td);
+  st.rdd = Object.assign({}, st.rdd || {}, { [key]: td }); st.rdn = Object.assign({}, st.rdn || {}, { [it.id]: Math.max((st.rdn || {})[it.id] || 0, ok) });
+  if (first && ok) addXP(ok * 10); save(); try { scheduleSync(); } catch (e) {}
+  $("exFb").innerHTML = `<b>${ok} of ${n} right</b>${first && ok ? ` · +${ok * 10} XP` : " · XP only once a day per text"}`; $("exDone").textContent = "All texts";
+  if (EXS.k === "l") $("exTr").innerHTML = `<details class="exhow"><summary>Show the text</summary><p>${EXS.it.x.map(esc).join("<br>")}</p></details>`;
+  if (ok === n) confetti(); $("exFb").scrollIntoView({ block: "center" });
+}
+// ---------- Speaking area ----------
+const SRC = window.SpeechRecognition || window.webkitSpeechRecognition;
+const spMode = () => st.spm === "pair" ? "pair" : "solo";
+const spThink = () => [5, 10, 15].includes(st.spt) ? st.spt : 15;
+const spSpeak = g => { const v = (st.sps || {})[g]; return [30, 45, 60, 90, 120].includes(v) ? v : g === "jam" ? 60 : 90; };
+function tabSpeak() {
+  const m = spMode(), seg = (k, list, cur) => `<div class="spseg">${list.map(([v, n]) => `<button type="button" class="${String(v) === String(cur) ? "on" : ""}" data-sp="${k}" data-v="${v}">${n}</button>`).join("")}</div>`;
+  return `<div class="spset"><b>Mode</b>${seg("m", [["solo", "Solo"], ["pair", "Pair (2 players)"]], m)}
+    <b>Think time</b>${seg("t", [[5, "5 s"], [10, "10 s"], [15, "15 s"]], spThink())}
+    ${SRC && m === "solo" ? `<label class="spsr"><input type="checkbox" id="spSr" ${st.spr ? "checked" : ""}> <span><b>Listen and give feedback</b> · voluntary. Your phone's speech recognition writes along (Google or Apple process the sound). Nothing is saved.</span></label>` : ""}</div>
+    <button type="button" class="tile wide big" data-spg="jam"><span class="ic" style="background:var(--coral)">⏱️</span><span class="txt"><b>Just a Minute</b><span>Talk about a topic · no hesitation, no repetition, no German</span></span></button>
+    <div class="spt">Speaking time ${seg("sj", [[30, "30 s"], [45, "45 s"], [60, "1 min"], [90, "1.5 min"], [120, "2 min"]], spSpeak("jam"))}</div>
+    <button type="button" class="tile wide big" data-spg="ss"><span class="ic" style="background:var(--violet)">🎤</span><span class="txt"><b>Spin & Speak</b><span>Topic + challenge · like the presentation in the exam</span></span></button>
+    <div class="spt">Speaking time ${seg("ss", [[30, "30 s"], [45, "45 s"], [60, "1 min"], [90, "1.5 min"], [120, "2 min"]], spSpeak("ss"))}</div>
+    <p class="note">${m === "pair" ? "Pair: one phone, two players. One speaks, the other listens and checks." : "Solo: you speak, the timer runs, then you check yourself."} +15 XP per talk (up to 8 a day).</p>`;
+}
+function bindSpeak() {
+  document.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.sp, v = b.dataset.v;
+    if (k === "m") st.spm = v; else if (k === "t") st.spt = +v; else { st.sps = Object.assign({}, st.sps || {}, { [k === "sj" ? "jam" : "ss"]: +v }); } save(); const y = window.scrollY; home(); window.scrollTo(0, y); }));
+  const sr = $("spSr"); if (sr) sr.addEventListener("change", () => { st.spr = sr.checked ? 1 : 0; save(); });
+  document.querySelectorAll("[data-spg]").forEach(b => b.addEventListener("click", () => spStart(b.dataset.spg)));
+}
+// speech recognition (voluntary, solo only, nothing is stored)
+function srStart() {
+  if (!SRC || !st.spr || spMode() !== "solo") return null; let r; try { r = new SRC(); } catch (e) { return null; }
+  r.lang = "en-GB"; r.continuous = true; r.interimResults = true; const S = { r, acc: "", fin: "", inter: "", last: Date.now(), gaps: 0, on: true, err: "" };
+  r.onresult = e => { const now = Date.now(); if (now - S.last > 3000 && (S.acc || S.fin)) S.gaps++; S.last = now; let f = "", i = ""; for (let k = 0; k < e.results.length; k++) { const x = e.results[k]; if (x.isFinal) f += x[0].transcript + " "; else i += x[0].transcript; } S.fin = f; S.inter = i; };
+  r.onend = () => { S.acc += S.fin + " " + S.inter + " "; S.fin = ""; S.inter = ""; if (S.on) try { r.start(); } catch (e) {} };
+  r.onerror = e => { S.err = e && e.error || "error"; if (S.err === "not-allowed") S.on = false; };
+  try { r.start(); } catch (e) { return null; } return S;
+}
+function srStop(S) { if (!S) return null; S.on = false; try { S.r.stop(); } catch (e) {} return { text: (S.acc + " " + S.fin + " " + S.inter).replace(/\s+/g, " ").trim(), gaps: S.gaps, err: S.err }; }
+const SP_FILL = ["um", "uh", "erm", "er", "ähm", "äh", "hm", "hmm", "like", "you know"], SP_STOP = new Set("the a an and or but to of in on at for with is are was were be it this that i you he she we they my your our their have has had do does did not so very just there here what which who also can will would because about from as if then than when".split(" "));
+const SP_CON = [["because", "because"], ["for example", "for example"], ["however", "however"], ["in my opinion", "in my opinion"], ["personally", "personally"], ["on the one hand", "on the one hand"], ["on the other hand", "on the other hand"], ["first", "first"], ["finally", "finally"], ["all in all", "all in all"], ["what's more", "what s more"], ["another point", "another point"], ["a good example", "a good example"], ["i've divided", "i ve divided"], ["move on", "move on"], ["what surprised me", "what surprised me"], ["the most important thing", "the most important thing"]];
+function spFeedback(R, secs, ch) {
+  if (!R) return ""; if (R.err === "not-allowed") return `<p class="note">The microphone was not allowed. You can switch it on in the browser settings.</p>`;
+  const t = norm(R.text.replace(/'/g, " ")), w = t ? t.split(" ") : [], n = w.length; if (n < 3) return `<p class="note">The phone did not understand enough. Speak louder or switch the listening off.</p>`;
+  const wpm = Math.round(n / Math.max(10, secs) * 60), fill = ((" " + t + " ").match(new RegExp("(?<= )(" + SP_FILL.join("|") + ")(?= )", "g")) || []).length;
+  const cnt = {}; w.filter(x => x.length > 3 && !SP_STOP.has(x)).forEach(x => cnt[x] = (cnt[x] || 0) + 1); const rep = Object.entries(cnt).filter(([, c]) => c >= 4).sort((a, b) => b[1] - a[1]).slice(0, 4);
+  const used = SP_CON.filter(([, k]) => (" " + t + " ").includes(" " + k + " ")).map(x => x[0]), de = w.filter(x => /[äöüß]/.test(x) || ["und", "ich", "das", "ist", "nicht", "aber", "oder", "auch", "dann"].includes(x)).length;
+  const L = [];
+  L.push(`<li><b>${n} words</b> · about ${wpm} words per minute ${wpm < 70 ? "(try to speak a bit more)" : wpm > 170 ? "(a bit slower is easier to follow)" : "(good speed)"}</li>`);
+  L.push(`<li><b>Long pauses:</b> ${R.gaps} ${R.gaps ? "(pauses of more than 3 seconds)" : "· great, no long pauses"}</li>`);
+  L.push(`<li><b>Fillers</b> (um, uh, like …): ${fill}${fill > 4 ? " · try to replace them with a short pause" : ""}</li>`);
+  if (rep.length) L.push(`<li><b>Often repeated:</b> ${rep.map(([x, c]) => `${esc(x)} (${c}×)`).join(", ")} · try other words</li>`);
+  L.push(`<li><b>Linking phrases:</b> ${used.length ? used.map(esc).join(", ") : "none · use “because”, “for example”, “however” …"}</li>`);
+  if (de) L.push(`<li><b>German words:</b> ${de} · describe them in English</li>`);
+  if (ch != null) { const c = SPK_CH[ch] ? SPK_CH[ch][0] : ""; let r = null;
+    if (/5 phrases/.test(c)) r = used.length >= 5; else if (/pro and one con/.test(c)) r = /advantage|pro\b|good thing|positive/.test(t) && /disadvantage|con\b|bad thing|negative|however/.test(t);
+    else if (/However/.test(c)) r = used.includes("however") && used.includes("in my opinion"); else if (/ladder/.test(c)) r = t.includes("because") && t.includes("for example") && /in my opinion|i think|personally/.test(t);
+    else if (/opinion/.test(c)) r = /in my opinion|personally|i think|i believe/.test(t) && t.includes("because"); else if (/outline/.test(c)) r = /first/.test(t) && /then|finally|after that/.test(t);
+    else if (/final thought/.test(c)) r = /all in all|to sum up|the most important thing|in conclusion/.test(t); else if (/personal experience|mini-story/.test(c)) r = /\b(i|we) (was|were|went|had|saw|did|visited|played|made)\b/.test(t);
+    if (r != null) L.push(`<li><b>Challenge:</b> ${r ? "done ✓" : "not heard clearly · try again"}</li>`); }
+  return `<div class="spfb"><b>What your phone heard</b><ul>${L.join("")}</ul><details class="exhow"><summary>Show the text</summary><p>${esc(R.text)}</p></details>${spAiBtn(R.text, ch)}</div>`;
+}
+// optional: a link to an AI tool for feedback (the teacher sets the address)
+let SP_AI = null;
+function spAiLoad() { if (SP_AI !== null) return; SP_AI = ""; try { const d = getDb(); if (d) d.ref(ROOT + "/config/aiUrl").get().then(s => { SP_AI = s.val() || ""; }).catch(() => {}); } catch (e) {} }
+function spAiBtn(text, ch) { return `<div class="row"><button class="btn small" type="button" data-spai="${ch == null ? "" : ch}">Copy for AI feedback</button>${SP_AI ? `<a class="btn small go" href="${esc(SP_AI)}" target="_blank" rel="noopener">Open the AI tool</a>` : ""}</div><span class="note" id="spAiFb"></span>`; }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-spai]"); if (!b || !SP) return;
+  const ch = b.dataset.spai === "" ? null : +b.dataset.spai, task = SP.g === "jam" ? `Talk for ${SP.secs} seconds about “${SP.topic}” without hesitation, repetition or going off topic.` : `Talk for ${SP.secs} seconds about “${SP.topic}”. Challenge: ${SPK_CH[ch] ? SPK_CH[ch][0] : ""}.`;
+  const p = `I am a student in Year 10 (level B1) and practise speaking English for my exam.\nTask: ${task}\nThis is what I said (written by speech recognition, so there can be mistakes):\n"${SP.last || ""}"\nPlease give me short feedback in simple English: 2 things that were good, 2 things I can improve (grammar, words, structure) and 3 useful phrases for this topic. Do not rewrite my whole text.`;
+  try { navigator.clipboard.writeText(p).then(() => { $("spAiFb").textContent = "Copied. Paste it into the AI tool your teacher allows."; }, () => { $("spAiFb").textContent = "Copy did not work on this phone."; }); } catch (x) {} });
+// one game
+let SP = null;
+function spStop() { if (SP) { clearInterval(SP.iv); if (SP.sr) srStop(SP.sr); } }
+function spStart(g) {
+  spStop(); spAiLoad(); const pair = spMode() === "pair";
+  SP = { g, pair, secs: spSpeak(g), think: spThink(), p: [st.spn1 || "Player 1", st.spn2 || "Player 2"], who: 0, pts: [0, 0], topic: "", ch: null, iv: 0, sr: null, last: "" };
+  mode = "spk"; spNew();
+}
+function spNames() { return SP.pair ? `<div class="spnames">${SP.p.map((n, i) => `<input class="inp" data-pn="${i}" value="${esc(n)}" maxlength="14">`).join("")}</div>` : ""; }
+function spNew(keep) {
+  if (!SP) return; spStop(); const jam = SP.g === "jam";
+  if (!keep || !SP.topic) { SP.topic = rnd(jam ? JAM_TOPICS : SPK_TOPICS); SP.ch = jam ? null : Math.floor(Math.random() * SPK_CH.length); }
+  const how = jam ? `<details class="exhow" open><summary>What you have to do</summary><ul><li>Talk for ${spTxt(SP.secs)} about the topic.</li><li>Not allowed:</li>${JAM_RULES.map(([n, d]) => `<li><b>${n}</b> · ${esc(d)}</li>`).join("")}<li>Tips: slow down, use “What's more, …”, “For example, …”. Don't know a word? Describe it.</li>${SP.pair ? "<li>Pair: the listener taps Challenge when they hear a mistake.</li>" : ""}</ul></details>`
+    : `<details class="exhow" open><summary>What you have to do</summary><ul><li>Talk for ${spTxt(SP.secs)} about the topic.</li><li><b>${esc(SPK_CH[SP.ch][0])}</b><br>${esc(SPK_CH[SP.ch][1])}</li></ul></details>
+       <details class="exhow"><summary>Useful phrases</summary><ul>${SPK_PH.map(([e, p]) => `<li>${e} ${esc(p)}</li>`).join("")}</ul></details>`;
+  shell(jam ? "Just a Minute" : "Spin & Speak", `${spNames()}${SP.pair ? `<p class="note center"><b>${esc(SP.p[SP.who])}</b> speaks · <b>${esc(SP.p[1 - SP.who])}</b> listens${jam ? ` · points ${SP.pts[0]} : ${SP.pts[1]}` : ""}</p>` : ""}
+    <div class="sptopic" id="spTop"><span>${esc(SP.topic)}</span>${jam ? "" : `<small id="spCh">${esc(SPK_CH[SP.ch][0])}</small>`}</div>
+    <div class="row center"><button class="btn" type="button" id="spSpin">${jam ? "🎲 New topic" : "🎡 Spin again"}</button><button class="btn go" type="button" id="spGo">▶ Start</button></div>${how}`);
+  if (SP.pair) document.querySelectorAll("[data-pn]").forEach(i => i.addEventListener("change", () => { const k = +i.dataset.pn; SP.p[k] = i.value.trim().slice(0, 14) || "Player " + (k + 1); st["spn" + (k + 1)] = SP.p[k]; save(); }));
+  $("spSpin").addEventListener("click", () => spSpinAnim());
+  $("spGo").addEventListener("click", spThinkGo);
+  if (!jam && !SP.spun) { SP.spun = 1; spSpinAnim(); }
+}
+const spTxt = s => s >= 60 ? (s % 60 ? (s / 60).toFixed(1) + " minutes" : s / 60 + (s === 60 ? " minute" : " minutes")) : s + " seconds";
+function spSpinAnim() {
+  if (!SP) return; const jam = SP.g === "jam", top = $("spTop"); if (!top) return; let k = 0; top.classList.add("spin");
+  const iv = setInterval(() => { k++; const t = rnd(jam ? JAM_TOPICS : SPK_TOPICS), c = jam ? null : Math.floor(Math.random() * SPK_CH.length); if (!$("spTop")) return clearInterval(iv); top.querySelector("span").textContent = t; if (!jam && $("spCh")) $("spCh").textContent = SPK_CH[c][0];
+    if (k >= 16) { clearInterval(iv); SP.topic = t; SP.ch = c; SP.spun = 1; spNew(true); } }, 80);
+}
+function spClock(label, total, onEnd, extra) {
+  const t0 = Date.now(); let paused = 0, pAt = 0;
+  shell(SP.g === "jam" ? "Just a Minute" : "Spin & Speak", `<div class="sptopic small"><span>${esc(SP.topic)}</span>${SP.ch != null ? `<small>${esc(SPK_CH[SP.ch][0])}</small>` : ""}</div>
+    <div class="spclock" id="spClk"><b id="spNum">${total}</b><small>${label}</small></div>${extra || ""}<div class="row center"><button class="btn" type="button" id="spEnd">${label === "think" ? "Start speaking now" : "Finish"}</button></div>`);
+  const draw = () => { if (!SP || !$("spNum")) { clearInterval(SP && SP.iv); return; } if (mode !== "spk") { spStop(); return; } if (SP.paused) return;
+    const left = Math.max(0, total - (Date.now() - t0 - SP.pauseMs) / 1000); $("spNum").textContent = Math.ceil(left); $("spClk").style.setProperty("--p", (100 - left / total * 100).toFixed(1));
+    if (left <= 5 && left > 0 && label === "speak") $("spClk").classList.add("hurry"); if (left <= 0) { clearInterval(SP.iv); try { navigator.vibrate && navigator.vibrate(200); } catch (e) {} onEnd(true); } };
+  SP.pauseMs = 0; SP.paused = false; clearInterval(SP.iv); SP.iv = setInterval(draw, 200); draw();
+  $("spEnd").addEventListener("click", () => { clearInterval(SP.iv); onEnd(label === "think"); });
+}
+function spThinkGo() { spClock("think", SP.think, () => spSpeakGo()); }
+function spSpeakGo() {
+  const pair = SP.pair, jam = SP.g === "jam";
+  SP.sr = srStart(); SP.t0 = Date.now();
+  const extra = pair && jam ? `<div class="spchal"><b>${esc(SP.p[1 - SP.who])}: heard a mistake?</b><div class="row center">${JAM_RULES.map(([n], i) => `<button class="btn small" type="button" data-jr="${i}">${n}</button>`).join("")}</div></div>` : (SP.sr ? `<p class="note center">🎙️ Listening …</p>` : "");
+  spClock("speak", SP.secs, full => spDone(full), extra);
+  document.querySelectorAll("[data-jr]").forEach(b => b.addEventListener("click", () => spChallenge(+b.dataset.jr)));
+}
+function spChallenge(i) {
+  if (!SP) return; SP.paused = true; const pAt = Date.now(), box = document.querySelector(".spchal");
+  box.innerHTML = `<b>Challenge: ${esc(JAM_RULES[i][0])}</b><span class="note">${esc(JAM_RULES[i][1])}</span><span class="note">Was it right? Decide together.</span><div class="row center"><button class="btn go small" type="button" id="jrY">Right · +1 ${esc(SP.p[1 - SP.who])}</button><button class="btn small" type="button" id="jrN">Wrong · +1 ${esc(SP.p[SP.who])}</button></div>`;
+  const back = k => { SP.pts[k]++; SP.pauseMs += Date.now() - pAt; SP.paused = false; box.innerHTML = `<b>${esc(SP.p[1 - SP.who])}: heard a mistake?</b><div class="row center">${JAM_RULES.map(([n], j) => `<button class="btn small" type="button" data-jr="${j}">${n}</button>`).join("")}</div>`; box.querySelectorAll("[data-jr]").forEach(b => b.addEventListener("click", () => spChallenge(+b.dataset.jr))); };
+  $("jrY").addEventListener("click", () => back(1 - SP.who)); $("jrN").addEventListener("click", () => back(SP.who));
+}
+function spDone(full) {
+  if (!SP) return; const R = srStop(SP.sr); SP.sr = null; const secs = Math.round((Date.now() - SP.t0) / 1000), jam = SP.g === "jam", pair = SP.pair;
+  SP.last = R ? R.text : "";
+  let xp = ""; const td = dayStr(); if (!st.spx || st.spx.d !== td) st.spx = { d: td, n: 0 };
+  if (secs >= Math.min(25, SP.secs * 0.8) && st.spx.n < 8) { st.spx.n++; addXP(15); xp = " · +15 XP"; } save();
+  if (pair && jam && full) SP.pts[SP.who] += 2;
+  const qs = jam ? ["No long pauses (hesitation)", "No repetition", "Stayed on topic", "No German words"] : ["Kept talking until the time was up", "Met the challenge", "Spoke freely – looked at notes only now and then"];
+  shell(jam ? "Just a Minute" : "Spin & Speak", `<div class="mkres"><b>${full ? "Time's up!" : "Finished"}</b><span>${secs} seconds${xp}</span></div>
+    ${pair ? `<p class="note center"><b>${esc(SP.p[1 - SP.who])}</b>, check ${esc(SP.p[SP.who])}:</p>` : `<p class="note center">Check yourself:</p>`}
+    <div class="spcheck">${qs.map((q, i) => `<div class="exq"><span>${esc(q)}</span><span class="extf"><button type="button" class="ans" data-sc="${i}" data-v="1">👍</button><button type="button" class="ans" data-sc="${i}" data-v="0">👎</button></span></div>`).join("")}</div>
+    ${pair && jam ? `<p class="note center">Points: ${esc(SP.p[0])} ${SP.pts[0]} : ${SP.pts[1]} ${esc(SP.p[1])}</p>` : ""}
+    ${spFeedback(R, secs, SP.ch)}
+    <div class="row"><button class="btn go" type="button" id="spNext">${pair ? `Next: ${esc(SP.p[1 - SP.who])} speaks` : "Next topic"}</button><button class="btn" type="button" id="spOut">Done</button></div>`);
+  document.querySelectorAll("[data-sc]").forEach(b => b.addEventListener("click", () => { b.parentNode.querySelectorAll(".ans").forEach(x => x.classList.toggle("sel", x === b)); }));
+  $("spNext").addEventListener("click", () => { if (pair) SP.who = 1 - SP.who; SP.spun = 0; SP.topic = ""; spNew(); });
+  $("spOut").addEventListener("click", () => { spStop(); SP = null; st.area = "speak"; home(); });
+}
+// teacher: address of an AI tool students may use for feedback
+var teacherHome0ai = teacherHome;
+teacherHome = function () { const r = teacherHome0ai.apply(this, arguments); try { const a = $("tWeekB"); if (a && !$("tAiB")) { a.insertAdjacentHTML("afterend", `<button class="tile wide big" type="button" id="tAiB"><span class="ic" style="background:var(--sky)">${svg("live")}</span><span class="txt"><b>AI tool for speaking feedback</b><span>Link that students see after speaking (optional)</span></span></button>`);
+  $("tAiB").addEventListener("click", async () => { const d = getDb(); if (!d) return; let cur = ""; try { cur = (await d.ref(ROOT + "/config/aiUrl").get()).val() || ""; } catch (e) {}
+    shell("AI tool", `<p class="note">Students can copy their text and a ready-made question and paste it into this tool. Only use a tool that your school allows for students.</p><label class="fld"><span>Address (https://…)</span><input class="inp" id="aiU" value="${esc(cur)}" placeholder="https://"></label><div class="row"><button class="btn go" type="button" id="aiS">Save</button><button class="btn" type="button" id="aiX">Remove</button><button class="btn" type="button" id="aiB">Back</button></div><p class="note" id="aiF"></p>`);
+    $("aiS").addEventListener("click", () => { const v = $("aiU").value.trim(); if (v && !/^https:\/\//.test(v)) { $("aiF").textContent = "The address must start with https://"; return; } d.ref(ROOT + "/config/aiUrl").set(v || null).then(() => { SP_AI = null; $("aiF").textContent = "Saved."; }); });
+    $("aiX").addEventListener("click", () => d.ref(ROOT + "/config/aiUrl").set(null).then(() => { SP_AI = null; $("aiU").value = ""; $("aiF").textContent = "Removed."; }));
+    $("aiB").addEventListener("click", teacherHome); }); } } catch (e) {} return r; };
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
 drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startAuto();
