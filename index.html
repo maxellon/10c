@@ -1273,7 +1273,7 @@ body { background: var(--bg); background: color-mix(in srgb, var(--mc, var(--bg)
 .vcfbl { display: flex; flex-direction: column; gap: 4px; max-height: 140px; overflow: auto; margin-bottom: 12px; } .vcfbi { font-size: 14px; padding: 6px 10px; border-radius: 10px; background: var(--bg2); }
 .vcreps { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; } .vcrep { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; } .vcrep span { color: var(--soft); font-size: 13px; } .vcrep p { margin: 2px 0 4px; }
 #vcPill { position: fixed; left: 50%; transform: translateX(-50%); top: 10px; z-index: 150; border: 0; border-radius: 22px; padding: 9px 16px; background: var(--lime); color: #fff; font: 700 14px var(--text); box-shadow: 0 4px 14px rgba(0,0,0,.25); cursor: pointer; }
-.pplate .wto { margin-left: 4px; }
+.prof .wto { display: block; width: 100%; margin: 10px 0 6px; }
 
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
@@ -7071,7 +7071,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 111, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 112, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9533,6 +9533,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [112, "Profile: fly into the 3D town in front of the home · real background music"],
   [111, "Talk together: voice practice for two · tap a home: fly into the 3D town · Christmas music · colours are back"],
   [110, "Writing: comment, emails, mediation · Listening on its own · calmer design · background music"],
   [109, "Listening: once, then once more if you need it"],
@@ -11588,6 +11589,7 @@ document.addEventListener("click", e => {
 // ---------- music files ----------
 let MUF = null, MUA = null, MUI = 0;
 fetch("music/list.json?d=" + dayStr(), { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { MUF = j && typeof j === "object" ? j : {}; if (st.bgm && st.bgm.on && MU.ctx && (MUF[st.bgm.s] || []).length) muStart(); }).catch(() => { MUF = {}; });
+const muUrl = x => x.includes("/") ? x.split("/").map(encodeURIComponent).join("/") : "music/" + encodeURIComponent(x);
 const muFiles = s => (MUF && Array.isArray(MUF[s]) ? MUF[s].filter(x => typeof x === "string" && /\.(mp3|m4a|ogg)$/i.test(x)) : []);
 const muFileVol = () => [0, .25, .5, .8][(st.bgm && st.bgm.v) || 2];
 var muStart0f = muStart;
@@ -11597,7 +11599,7 @@ muStart = function () {
   if (!L.length) return muStart0f.apply(this, arguments);
   muStop0f(); MUI = Math.floor(Math.random() * L.length);
   const a = new Audio(); MUA = a; a.preload = "auto"; a.volume = MU.duck ? 0 : muFileVol();
-  let bad = 0; const next = () => { if (MUA !== a) return; a.src = "music/" + encodeURIComponent(L[MUI % L.length]); MUI++; a.play().catch(() => {}); };
+  let bad = 0; const next = () => { if (MUA !== a) return; a.src = muUrl(L[MUI % L.length]); MUI++; a.play().catch(() => {}); };
   a.addEventListener("playing", () => { bad = 0; });
   a.addEventListener("ended", next); a.addEventListener("error", () => { if (MUA !== a) return; if (++bad >= L.length) { MUA = null; MUF[st.bgm.s] = []; return muStart0f(); } setTimeout(next, 800); }); next(); muFab();
 };
@@ -11780,7 +11782,8 @@ document.addEventListener("click", e => {
 var profileScreen0t = profileScreen;
 profileScreen = function (id) {
   const r = profileScreen0t.apply(this, arguments);
-  try { if (me && id !== me.id && townData && townU(id)) { const pl = document.querySelector(".pplate"); if (pl && !pl.querySelector("[data-wto]")) pl.insertAdjacentHTML("beforeend", `<button type="button" class="btn small wto" data-wto="${esc(id)}">🚶 Walk there</button>`); } } catch (e) {}
+  try { const fr = document.querySelector(".prof .pfr"); if (fr && !document.querySelector("[data-wto]")) { const mine = !!(me && id === me.id), u = rankData[id] || {};
+      fr.insertAdjacentHTML("afterend", `<button type="button" class="btn go wto" data-wto="${esc(id)}">✈️ ${mine ? "Fly to my home in 3D" : "Fly to " + esc(u.name || "this") + "’s home in 3D"}</button>`); } } catch (e) {}
   return r;
 };
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-wto]"); if (b) { e.stopPropagation(); walkTo(b.dataset.wto); } }, true);
