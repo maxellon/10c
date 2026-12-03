@@ -38,6 +38,11 @@
     ],
     [
      "t",
+     "Leon's mum is a teacher.",
+     "N"
+    ],
+    [
+     "t",
      "Teenagers' brains produce melatonin later than children's brains.",
      "T"
     ],
@@ -45,11 +50,6 @@
      "t",
      "Experts say teenagers need at least ten hours of sleep.",
      "F"
-    ],
-    [
-     "t",
-     "Leon's mum is a teacher.",
-     "N"
     ],
     [
      "t",
@@ -88,20 +88,20 @@
     ],
     [
      "s",
-     "How many minutes longer did the students in Seattle sleep on average? (number)",
-     [
-      "34",
-      "thirty-four",
-      "thirty four"
-     ]
-    ],
-    [
-     "s",
      "Before what time are many teenagers not tired?",
      [
       "11",
       "11 p.m.",
       "eleven"
+     ]
+    ],
+    [
+     "s",
+     "How many minutes longer did the students in Seattle sleep on average? (number)",
+     [
+      "34",
+      "thirty-four",
+      "thirty four"
      ]
     ],
     [
@@ -127,7 +127,8 @@
       "complain"
      ]
     ]
-   ]
+   ],
+   "tp": "life"
   },
   {
    "id": "w2649r2",
@@ -216,18 +217,18 @@
     ],
     [
      "s",
-     "How many volunteers help with the fridges? (number)",
-     [
-      "40",
-      "forty"
-     ]
-    ],
-    [
-     "s",
      "How often do the volunteers check the temperature?",
      [
       "twice a day",
       "two times a day"
+     ]
+    ],
+    [
+     "s",
+     "How many volunteers help with the fridges? (number)",
+     [
+      "40",
+      "forty"
      ]
     ],
     [
@@ -252,7 +253,8 @@
       "embarrassed"
      ]
     ]
-   ]
+   ],
+   "tp": "env"
   }
  ],
  "l": [
@@ -350,7 +352,8 @@
      ],
      1
     ]
-   ]
+   ],
+   "tp": "place"
   },
   {
    "id": "w2649l2",
@@ -415,7 +418,8 @@
      "The passenger has to pay for toothpaste and clothes herself.",
      "F"
     ]
-   ]
+   ],
+   "tp": "place"
   }
  ],
  "s": [
@@ -482,7 +486,8 @@
      "The town council paid for the bike.",
      "N"
     ]
-   ]
+   ],
+   "tp": "life"
   },
   {
    "id": "w2649s2",
@@ -529,13 +534,8 @@
    "tf": [
     [
      "t",
-     "You need a telescope to see the Milky Way on Sark.",
-     "F"
-    ],
-    [
-     "t",
-     "Some hotels on Sark have telescopes.",
-     "T"
+     "More than 5,000 people live on Sark.",
+     "N"
     ],
     [
      "t",
@@ -544,10 +544,16 @@
     ],
     [
      "t",
-     "More than 5,000 people live on Sark.",
-     "N"
+     "You need a telescope to see the Milky Way on Sark.",
+     "F"
+    ],
+    [
+     "t",
+     "Some hotels on Sark have telescopes.",
+     "T"
     ]
-   ]
+   ],
+   "tp": "env"
   }
  ],
  "spk": [
