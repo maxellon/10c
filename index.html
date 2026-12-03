@@ -6920,7 +6920,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 96, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 97, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9381,6 +9381,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [97, "Practise: always open again · XP status stays on each tile"],
   [96, "10c Ville: fly as a bird · sleighs, witches and balloons really fly · rockets take off"],
   [95, "10c Ville: real 3D houses · train no longer upside down"],
   [94, "Practise: tap to open · all exercises · XP status on each tile"],
@@ -9442,12 +9443,6 @@ fillLearnVoc = function () {
   try {
     const box = $("tiles"); if (!box) return; const tiles = [...box.querySelectorAll(".tile[data-m]")];
     tiles.forEach(b => { const s = prStatus(b.dataset.m); if (s) b.insertAdjacentHTML("beforeend", s); });
-    const half = tiles.filter(b => b.querySelector(".xpst.half, .xpst.stop")).length;
-    const d = document.createElement("details"); d.className = "morepr"; d.open = PR_OPEN;
-    d.innerHTML = `<summary>Practise <small>${tiles.length} exercises${half ? ` · ${half} with less XP` : ""}<span class="tto"> · tap to open</span></small></summary>`;
-    d.addEventListener("toggle", () => { PR_OPEN = d.open; });
-    box.before(d); d.appendChild(box);
-    const sec = d.previousElementSibling; if (sec && sec.classList.contains("sec") && /^Practi/.test(sec.textContent)) sec.remove();
   } catch (e) {}
 };
 
