@@ -1002,6 +1002,13 @@ details.howto > p.note { margin: 0 0 10px; }
 .thouse { width: 188px; }
 .thouse .tpic { aspect-ratio: 320 / 210; }
 .names .tt { flex-wrap: wrap; justify-content: flex-end; }
+.lvrw { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; margin: 6px 0 12px; }
+.lvrwi { display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 8px; color: var(--ink); font: inherit; cursor: pointer; text-align: center; }
+.lvrwi svg { width: 100%; height: 72px; border-radius: 10px; }
+.lvrwi b { font-size: 14px; }
+.lvrwi small { font-size: 12px; line-height: 1.25; }
+.lvrwi .soft { color: var(--soft); }
+.ranchsvg .hit { cursor: pointer; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -1493,7 +1500,7 @@ function shopScreen(focus) {
   if (focus) { const fi = SHOP.find(x => x.id === focus); if (fi && shopTab !== "all") shopTab = shopCat(fi); }
   const items = SHOP.filter(shopCatOk).filter(it => (shopLive(it) || owns(it.id)) && !(it.hide && it.hide())).sort((a, b) => a.p - b.p || a.n.localeCompare(b.n));
   shell("XP shop", `<div class="hwcard wallet"><span class="wic">${WALI}</span><div class="wmain"><small>Your wallet</small><b>${wallet()} XP</b></div><div class="wsum"><span>Collected: ${st.xp} XP</span><span>Spent: ${st.spent || 0} XP</span>${giftIn() ? `<span>Gifts: +${giftIn()} XP</span>` : ""}</div></div>
-    <p class="note">Shopping costs XP from your wallet. Your ranking and your level keep all your XP.</p>${nyNote()}
+    <p class="note">Shopping costs XP from your wallet. Your ranking and your level keep all your XP.</p>${nyNote()}${lvRwHtml(3)}
     <details class="shophelp"><summary>More about the shop</summary><ul><li>The cheapest things come first.</li><li>Limited items are only here for a short time. What you buy stays yours.</li><li>Many things are free when you reach a higher level.</li><li>Locked clothes, frames and pet things can be unlocked early: look for the price on them.</li><li>${hobTxt()}</li></ul></details>
     ${shopTabs()}<div class="shopgrid">${items.map(it => { const own = owns(it.id), can = wallet() >= it.p && !(it.need > lvOf(st.xp)) && !shopLock(it);
       return `<div class="shopit${own ? " own" : ""}${focus === it.id ? " focus" : ""}" id="si_${it.id}">${shopPic(it)}<b>${esc(it.n)}</b>${it.until ? `<span class="ltd">Limited · until ${dueTxt(it.until)}</span>` : ""}${it.lv != null && !own ? `<span class="ltd free">Free from level ${it.lv + 1}</span>` : ""}${!own && it.need > lvOf(st.xp) ? `<span class="ltd need">From level ${it.need + 1}</span>` : ""}${it.g ? `<span class="ltd">${it.g}</span>` : ""}${shopLock(it) ? `<span class="ltd need">${esc(shopLock(it))}</span>` : ""}${it.rep && partyOn(st) ? `<span class="ltd free">Running until ${dueTxt(st.party)}, ${clockTxt(st.party)}</span>` : ""}${it.th && it.th.includes(myTh()) ? `<span class="ltd hob">For ${esc(hobNm())} fans</span>` : ""}
@@ -4537,7 +4544,7 @@ function myProfile() {
   profileScreen(me.id, home);
 }
 function myLinks() {
-  return `<div class="mylinks"><button class="btn small" type="button" data-x="av">Change my look</button><button class="btn small" type="button" data-go="home">My home</button><button class="btn small" type="button" data-go="home" data-hv2="tree">Decorate my tree</button><button class="btn small" type="button" data-go="pet">My pet</button><button class="btn small" type="button" data-go="me">Progress, tags, name colour</button><button class="btn small" type="button" data-go="shop">XP shop</button><button class="btn small" type="button" data-x="town">${TOWN_NAME}</button><button class="btn small" type="button" data-nmchg="1">Change my name</button>${calmOn() ? "" : `<button class="btn small" type="button" data-x="team">Team challenge</button>`}</div>`;
+  return `<div class="mylinks"><button class="btn small" type="button" data-x="av">Change my look</button><button class="btn small" type="button" data-go="home">My home</button><button class="btn small" type="button" data-go="home" data-hv2="tree">Decorate my tree</button><button class="btn small" type="button" data-go="home" data-hv2="ranch">My ranch</button><button class="btn small" type="button" data-go="pet">My pet</button><button class="btn small" type="button" data-go="me">Progress, tags, name colour</button><button class="btn small" type="button" data-go="shop">XP shop</button><button class="btn small" type="button" data-x="town">${TOWN_NAME}</button><button class="btn small" type="button" data-nmchg="1">Change my name</button>${calmOn() ? "" : `<button class="btn small" type="button" data-x="team">Team challenge</button>`}</div>`;
 }
 
 document.addEventListener("click", e => {
@@ -4820,7 +4827,7 @@ function homeScreen() {
   const swh = (k, arr) => arr.map((c, i) => `<button type="button" class="avopt${h[k] === i ? " on" : ""}" data-hk="${k}" data-hv="${i}" aria-label="Colour ${i + 1}"><span class="sw" style="background:${c}"></span></button>`).join("");
   const onoff = (k, label) => `<button type="button" class="avopt txt${h[k] ? " on" : ""}" data-hk="${k}" data-hv="${h[k] ? 0 : 1}">${esc(label)}: ${h[k] ? "on" : "off"}</button>`;
   const cars = SHOP.filter(it => it.k === "car"), ts = treeStage(st.okn), nx = TREE_ST[ts + 1];
-  const tabs = [["all", "Everything"], ["house", has ? "House" : "Tent"], ["tree", "Tree"], ["garden", "Garden"]].concat(has ? [["garage", "Garage"]] : [], [["me", "Me"], ["troph", "Trophies"]]);
+  const tabs = [["all", "Everything"], ["house", has ? "House" : "Tent"], ["tree", "Tree"], ["garden", "Garden"]].concat(has ? [["garage", "Garage"]] : [], [["ranch", "Ranch"], ["me", "Me"], ["troph", "Trophies"]]);
   const views = `<div class="tabs hviews">${tabs.map(([k, n]) => `<button type="button" class="tab${k === v ? " on" : ""}" data-hview="${k}">${n}</button>`).join("")}</div>`;
   const P = {
     all: `<p class="note">Tap something in the picture to change it: your ${has ? "house, the garage" : "tent"}, the tree, the garden or yourself.</p>
@@ -5374,6 +5381,7 @@ function profTiles(u, lv) {
   return `<div class="pach">${o.join("")}</div>`;
 }
 function profCap(u, v, lv, has, mine) {
+  if (v === "ranch") { const hr = homeU(u), n = RANCH.filter(r => r[1] !== "rch" && hr[r[1]]).length; return `Ranch in the hinterland${n ? ` with ${n} ${n === 1 ? "thing" : "things"}` : ""}${hr.rail && hr.loco ? ". The train is running" : ""}.`; }
   const h = homeU(u), okn = lj(u).okn || 0, who = mine ? "You" : esc(u.name);
   if (v === "house") return has ? `${HS_NM[hsStage(lv, h)]}: ${(HSTYLES[h.hs] || "House").toLowerCase()} in the ${(PLACES.find(p => p[0] === h.pl) || ["", "countryside"])[1].toLowerCase()}.` : `${who} still ${mine ? "live" : "lives"} in a tent. A hut comes after ${num(Math.max(0, HS_XP[1] - (h.hxp || 0)))} more XP.`;
   if (v === "tree") return `${TREE_ST[treeStage(okn)][1]}. It has grown with ${num(okn)} right answers.`;
@@ -5396,12 +5404,13 @@ function profileScreen(id, bk, keep) {
   if (u.calm && !mine && !teacher) body = head + `<p class="note center">${esc(u.name)} is practising without ranking right now.</p>`;
   else {
     const h = homeU(u), has = hsStage(lv, h) > 0, pstg = u.pet ? petStage(u.pet, okn) : 0, f = frameUse(u);
-    let v = pView; if (v === "garage" && garLv(h) < 1) v = "house"; if (!["house", "tree", "garden", "garage", "me", "troph"].includes(v)) v = "all";
+    let v = pView; if (v === "garage" && garLv(h) < 1) v = "house"; if (v === "ranch" && !h.rch) v = "all"; if (!["house", "tree", "garden", "garage", "me", "troph", "ranch"].includes(v)) v = "all";
     const nb = Object.keys(u.bdg || {}).filter(k => BADGES.some(b => b[0] === k)).length;
     let pic;
     if (v === "troph") pic = troomSVG(u, pSel);
+    else if (v === "ranch") pic = ranchSVG(h, lv, u.av, u.pet, pstg);
     else pic = homeSVG(h, lv, u.av, u.pet, pstg, { okn, vb: sceneVB(v, has) }).replace(/<\/svg>$/, homeHits(h, has).replace(/data-hview/g, "data-pv") + "</svg>");
-    const tabs = [["all", "Everything"], ["house", has ? "House" : "Tent"], ["tree", "Tree"], ["garden", "Garden"]].concat(garLv(h) > 0 ? [["garage", "Garage"]] : [], [["me", mine ? "Me" : esc(u.name)], ["troph", "Trophy room"]]);
+    const tabs = [["all", "Everything"], ["house", has ? "House" : "Tent"], ["tree", "Tree"], ["garden", "Garden"]].concat(garLv(h) > 0 ? [["garage", "Garage"]] : [], (h.rch ? [["ranch", "Ranch"]] : []).concat([["me", mine ? "Me" : esc(u.name)], ["troph", "Trophy room"]]));
     const scene = `<div class="pfr${FRC[f] ? "" : " plain"}" style="${frameCss(f)}"><div class="phome">${pic}${v !== "troph" ? `<button type="button" class="ptroph" data-pv="troph" aria-label="Trophy room">${pi("cup")}<b>${nb}</b></button>` : ""}</div>
       <div class="pplate"><b>${v === "troph" ? "Trophy room" : mine ? (has ? "My home" : "My camp") : esc(u.name) + (has ? "’s home" : "’s camp")}</b>${FRC[f] ? `<span>${FRAMES[f].n} frame</span>` : ""}</div></div>
       <div class="tabs pviews">${tabs.map(([k, n]) => `<button type="button" class="tab${k === v ? " on" : ""}" data-pv="${k}">${n}</button>`).join("")}</div>
@@ -5815,7 +5824,7 @@ function petTwoRow() {
 // ---- shop groups ----
 var shopTab = "all";
 const SHOP_CAT = [["all", "Everything"], ["look", "Look"], ["gadget", "Gadgets"], ["pet", "Pets"], ["home", "Home"], ["car", "Cars"], ["fun", "Fun"]];
-const shopCat = it => ({ tp: "look", sh: "look", bg: "look", br: "look", av: "look", nc: "look", tagx: "look", gd: "gadget", pet: "pet", hat: "pet", sc: "pet", wp: "pet", ar: "pet", pset: "pet", chr: "pet", chrp: "pet", p2: "pet", hm: "home", key: "home", car: "car", ck: "car", joke: "fun", party: "fun" })[it.k] || "fun";
+const shopCat = it => it.cat || ({ tp: "look", sh: "look", bg: "look", br: "look", av: "look", nc: "look", tagx: "look", gd: "gadget", pet: "pet", hat: "pet", sc: "pet", wp: "pet", ar: "pet", pset: "pet", chr: "pet", chrp: "pet", p2: "pet", hm: "home", key: "home", car: "car", ck: "car", joke: "fun", party: "fun" })[it.k] || "fun";
 const shopCatOk = it => shopTab === "all" || shopCat(it) === shopTab;
 function shopTabs() {
   const live = SHOP.filter(it => (shopLive(it) || owns(it.id)) && !(it.hide && it.hide()));
@@ -6797,7 +6806,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 81, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 82, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -8597,6 +8606,150 @@ function petLife() {
   }, 2200);
 }
 petLife();
+
+// ====================================================================================================
+// v82 · Ranch in the hinterland with a railway · level rewards: many things come free with a higher level
+// ====================================================================================================
+// [id, home key, value, name, price, level index (free from level+1), needs]
+var RANCH = [
+  ["r_land", "rch", 1, "Land in the hinterland: your own ranch", 5000, 11, ""],
+  ["r_chk", "chk", 1, "Chicken yard for your ranch", 2500, 13, "land"],
+  ["r_orch", "orch", 1, "Orchard with apple trees for your ranch", 3000, 15, "land"],
+  ["r_pond", "pond", 1, "Pond with ducks for your ranch", 4000, 17, "land"],
+  ["r_thse", "thse", 1, "Tree house for your ranch", 5000, 19, "land"],
+  ["r_rail", "rail", 1, "Railway: tracks around your ranch", 6000, 21, "land"],
+  ["r_loco1", "loco", 1, "Steam locomotive for your railway", 4000, 22, "rail"],
+  ["r_wg1", "wg1", 1, "Passenger wagon for your train", 2000, 23, "rail"],
+  ["r_pdk", "pdk", 1, "Paddock with two horses", 6000, 25, "land"],
+  ["r_stn", "stn", 1, "Railway station for your ranch", 5000, 26, "rail"],
+  ["r_stb", "stb", 1, "Stable for your ranch", 8000, 27, "land"],
+  ["r_wg2", "wg2", 1, "Present wagon for your train", 2500, 28, "rail"],
+  ["r_loco2", "loco", 2, "Electric locomotive for your railway", 7000, 29, "rail"],
+  ["r_tun", "tun", 1, "Tunnel for your railway", 4000, 30, "rail"],
+  ["r_brg", "brg", 1, "Bridge for your railway", 3500, 31, "rail"],
+  ["r_kart", "kart", 1, "Kart track for your ranch", 15000, 32, "land"],
+  ["r_wg3", "wg3", 1, "Animal wagon for your train", 3000, 33, "rail"],
+  ["r_loco3", "loco", 3, "Golden locomotive for your railway", 12000, 34, "rail"]
+];
+var LOCO_NM = ["", "Steam locomotive", "Electric locomotive", "Golden locomotive"];
+const rnOwn = id => owns(id);
+const rnLock = need => () => need === "land" && !rnOwn("r_land") ? "You need land in the hinterland first" : need === "rail" && !rnOwn("r_rail") ? (rnOwn("r_land") ? "You need the railway tracks first" : "You need land and tracks first") : "";
+const RN_VB = { rch: "0 0 320 210", chk: "214 134 96 46", orch: "86 60 76 50", pond: "14 132 84 44", thse: "254 20 66 96", rail: "0 150 320 60", loco: "120 160 120 50", wg1: "120 160 120 50", wg2: "120 160 120 50", wg3: "120 160 120 50", pdk: "90 92 116 62", stn: "150 132 72 50", stb: "8 44 88 74", tun: "0 150 90 60", brg: "200 160 110 50", kart: "210 92 104 48" };
+RANCH.forEach(([id, k, v, n, p, lv, need]) => SHOP.push({ id, k: "hm", v: k, hv: v, n, p, lv, cat: "ranch", lock: need ? rnLock(need) : undefined,
+  pic: () => { const h = { rch: 1, [k]: v }; if (["loco", "wg1", "wg2", "wg3", "stn", "tun", "brg"].includes(k)) Object.assign(h, { rail: 1, loco: k === "loco" ? v : 1, trn: 0 }); return ranchSVG(h, 0, null, null, 0, { vb: RN_VB[k], still: 1, cls: "cl" }); } }));
+SHOP_CAT.splice(SHOP_CAT.findIndex(c => c[0] === "home") + 1, 0, ["ranch", "Ranch"]);
+
+// ---------- drawing ----------
+const rnHorse = (c, m) => `<path d="M-7 2 v7 M-4 3 v7 M4 3 v7 M7 2 v7" stroke="${shade(c, -0.35)}" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="0" cy="0" rx="9" ry="5" fill="${c}"/><path d="M6 -2 L10 -9 L14 -8 L12 -2 Z" fill="${c}"/><ellipse cx="14" cy="-8" rx="4" ry="2.6" fill="${c}"/><path d="M7 -3 L10 -10" stroke="${m}" stroke-width="2.2" stroke-linecap="round"/><path d="M-9 -1 q-5 2 -4 8" stroke="${m}" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="15" cy="-9" r=".7" fill="#1F1E1D"/>`;
+const rnHen = c => `<ellipse cx="0" cy="0" rx="4.4" ry="3.4" fill="${c}"/><circle cx="3.6" cy="-3" r="2.2" fill="${c}"/><path d="M5.4 -3 l2 .6 l-2 .8 z" fill="#F2A33A"/><path d="M3 -5.4 l.8 -1.4 l.8 1.4" fill="#E5484D"/><path d="M-1 3 v2.4 M1 3 v2.4" stroke="#F2A33A" stroke-width=".8"/>`;
+const rnDuck = () => `<ellipse cx="0" cy="0" rx="4.6" ry="2.4" fill="#FFFFFF"/><circle cx="3.6" cy="-2.6" r="1.9" fill="#3F8F4F"/><path d="M5.3 -2.6 l2 .6 l-2 .6 z" fill="#F2A33A"/>`;
+const rnTree = (x, y, s, fr) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-1.6" y="-4" width="3.2" height="10" fill="#7A5230"/><circle cx="0" cy="-10" r="8" fill="#4F9A44"/><circle cx="-5" cy="-7" r="5" fill="#5BAA4E"/><circle cx="5" cy="-7" r="5" fill="#468C3C"/>${fr ? [[-3, -11], [3, -8], [0, -5], [5, -13], [-6, -6]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.4" fill="#E5484D"/>`).join("") : ""}</g>`;
+function rnLoco(k) {
+  if (k === 2) return `<rect x="-12" y="-13" width="24" height="10" rx="3" fill="#E5484D"/><path d="M12 -13 q6 0 6 6 v4 h-6 z" fill="#E5484D"/><rect x="-10" y="-11" width="5" height="4" rx="1" fill="#CFEFFF"/><rect x="-3" y="-11" width="5" height="4" rx="1" fill="#CFEFFF"/><rect x="13" y="-11" width="4" height="4" rx="1" fill="#CFEFFF"/><path d="M-12 -7 h30" stroke="#FFFFFF" stroke-width="1.4"/><path d="M-2 -13 l3 -5 l3 5 M1 -18 h6" stroke="#3A3F4A" stroke-width="1" fill="none"/><circle cx="-7" cy="-2" r="2.6" fill="#2A2220"/><circle cx="8" cy="-2" r="2.6" fill="#2A2220"/>`;
+  const gold = k === 3, B = gold ? "#F2C14E" : "#2A2E36", C = gold ? "#B88A12" : "#C8453A";
+  return `<rect x="-13" y="-16" width="9" height="12" rx="1.5" fill="${C}"/><rect x="-12" y="-14" width="7" height="4" rx="1" fill="#CFEFFF"/><path d="M-14 -17 h11" stroke="${B}" stroke-width="2"/><rect x="-5" y="-11" width="19" height="8" rx="4" fill="${B}"/><rect x="7" y="-17" width="4" height="7" fill="${B}"/><path d="M6 -17 h6" stroke="${C}" stroke-width="1.6"/><path d="M14 -4 l4 3 h-6 z" fill="${C}"/><circle cx="-8" cy="-2" r="3.2" fill="${C}" stroke="${B}" stroke-width="1"/><circle cx="1" cy="-2" r="2.6" fill="${C}" stroke="${B}" stroke-width="1"/><circle cx="9" cy="-2" r="2.6" fill="${C}" stroke="${B}" stroke-width="1"/>`
+    + (gold ? `<path d="M0 -14 l.8 1.8 1.8 .8 -1.8 .8 -.8 1.8 -.8 -1.8 -1.8 -.8 1.8 -.8 z" fill="#FFFFFF" class="hbl"/>` : "");
+}
+function rnWagon(k) {
+  const base = c => `<rect x="-12" y="-11" width="24" height="9" rx="2" fill="${c}"/><circle cx="-7" cy="-1.6" r="2.4" fill="#2A2220"/><circle cx="7" cy="-1.6" r="2.4" fill="#2A2220"/><path d="M-15 -4 h3 M12 -4 h3" stroke="#3A3F4A" stroke-width="1.2"/>`;
+  if (k === "wg1") return base("#3D7EC2") + `<rect x="-12" y="-15" width="24" height="5" rx="2" fill="#3D7EC2"/><path d="M-13 -15 h26" stroke="#2B5E94" stroke-width="1.6"/>` + [-8, -2, 4].map(x => `<rect x="${x}" y="-13" width="4" height="4" rx="1" fill="#CFEFFF"/><circle cx="${x + 2}" cy="-10.8" r="1.1" fill="#E8B58A"/>`).join("");
+  if (k === "wg2") return base("#8A5A3B") + `<rect x="-10" y="-17" width="6" height="6" fill="#E5484D"/><path d="M-7 -17 v6 M-10 -14 h6" stroke="#F2C14E" stroke-width="1"/><rect x="-3" y="-19" width="7" height="8" fill="#3FA36B"/><path d="M.5 -19 v8 M-3 -15 h7" stroke="#FFFFFF" stroke-width="1"/><rect x="5" y="-16" width="6" height="5" fill="#4AA3E0"/><path d="M8 -16 v5" stroke="#F2C14E" stroke-width="1"/>`;
+  return base("#C9A27A") + `<path d="M-12 -11 v-6 M-6 -11 v-6 M0 -11 v-6 M6 -11 v-6 M12 -11 v-6 M-12 -17 h24" stroke="#8A5A3B" stroke-width="1.2"/><g transform="translate(-4 -14)"><circle cx="0" cy="0" r="3.6" fill="#FFFFFF" stroke="#D5DCE3" stroke-width=".5"/><ellipse cx="3.4" cy="0" rx="1.8" ry="2.2" fill="#2A2220"/></g><g transform="translate(6 -14)"><ellipse cx="0" cy="0" rx="3.2" ry="2.6" fill="#FFFFFF"/><path d="M-2 -1 h2 v2 h-2z M1 0 h2 v1.6 h-2z" fill="#2A2220"/><ellipse cx="2.6" cy="1" rx="1.6" ry="1" fill="#F7B8C8"/></g>`;
+}
+const RN_PATH = "M30 176 H290 Q306 176 306 190 Q306 204 290 204 H30 Q14 204 14 190 Q14 176 30 176 Z", RN_LEN = 640;
+function ranchSVG(h, lv, av, pet, petStg, O) {
+  O = O || {}; h = h || {}; const sn = !!h.sn, still = O.still || !lifeOk(), o = [];
+  const G = sn ? "#E9F1F8" : "#86C25F", Gd = sn ? "#CFDCE8" : "#6FAE4F";
+  const mv = (r, d) => still ? "" : walkAnim(r, d);
+  o.push(`<rect width="320" height="210" fill="${sn ? "#CFE3F2" : "#BFE6F7"}"/><rect y="40" width="320" height="60" fill="${sn ? "#DCEAF5" : "#D6F0FA"}" opacity=".7"/>`);
+  o.push(`<circle cx="44" cy="30" r="12" fill="#FFD86B"/><circle cx="44" cy="30" r="18" fill="#FFD86B" opacity=".25"/>`);
+  o.push([[90, 26, 1], [200, 18, 1.3], [270, 40, .9]].map(([x, y, s], i) => `<g transform="translate(${x} ${y}) scale(${s})">${still ? "" : `<animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;${18 + i * 6} 0;0 0" dur="${30 + i * 8}s" repeatCount="indefinite"/>`}<ellipse cx="0" cy="0" rx="14" ry="5" fill="#FFFFFF"/><ellipse cx="-6" cy="-4" rx="8" ry="5" fill="#FFFFFF"/><ellipse cx="6" cy="-3" rx="7" ry="4" fill="#FFFFFF"/></g>`).join(""));
+  o.push(`<path d="M0 78 Q50 46 110 70 Q160 50 220 68 Q270 44 320 66 L320 100 L0 100 Z" fill="${sn ? "#C9D9E8" : "#5E9C4A"}"/><path d="M0 92 Q80 70 160 88 Q240 72 320 86 L320 110 L0 110 Z" fill="${sn ? "#DCE7F1" : "#73B055"}"/>`);
+  o.push(`<rect y="100" width="320" height="110" fill="${G}"/><path d="M0 100 Q160 94 320 100" fill="none" stroke="${Gd}" stroke-width="2"/>`);
+  if (!h.rch) { o.push(`<path d="M120 150 h80 M140 150 v-30 M180 150 v-30 M136 124 h48" stroke="#8A5A3B" stroke-width="3"/><rect x="128" y="104" width="64" height="20" rx="3" fill="#F3E9D8" stroke="#8A5A3B" stroke-width="1.6"/><text x="160" y="118" font-size="9" font-weight="700" text-anchor="middle" fill="#6B4426">FOR SALE</text>`); }
+  if (h.rch && h.orch) o.push(rnTree(100, 98, 1, 1) + rnTree(122, 94, 1.1, 1) + rnTree(146, 98, 1, 1));
+  if (h.rch && h.thse) o.push(`<g><rect x="281" y="56" width="10" height="56" fill="#7A5230"/><circle cx="286" cy="44" r="22" fill="#4F9A44"/><circle cx="270" cy="54" r="12" fill="#5BAA4E"/><circle cx="302" cy="54" r="12" fill="#468C3C"/><rect x="266" y="62" width="40" height="5" fill="#8A5A3B"/><rect x="270" y="46" width="30" height="17" fill="#C99A5B"/><path d="M266 47 L285 34 L304 47 Z" fill="#C8453A"/><rect x="280" y="52" width="8" height="11" fill="#6B4426"/><rect x="292" y="50" width="6" height="6" fill="#CFEFFF"/><path d="M270 67 V112 M276 67 V112 M270 74 h6 M270 82 h6 M270 90 h6 M270 98 h6 M270 106 h6" stroke="#6B4426" stroke-width="1.4"/><path d="M300 63 v6 l4 4" stroke="#E5484D" stroke-width="1.4" fill="none"/></g>`);
+  if (h.rch && h.stb) o.push(`<g><rect x="20" y="70" width="64" height="40" fill="#B5462F"/><path d="M14 72 L52 50 L90 72 Z" fill="#6E2E22"/><path d="M14 72 L52 50 L90 72" stroke="#FFFFFF" stroke-width="1.6" fill="none"/><rect x="40" y="84" width="24" height="26" fill="#8A3424" stroke="#FFFFFF" stroke-width="1.6"/><path d="M40 84 L64 110 M64 84 L40 110" stroke="#FFFFFF" stroke-width="1.4"/><rect x="46" y="58" width="12" height="9" fill="#FFFFFF"/><path d="M52 58 v9 M46 62.5 h12" stroke="#B5462F" stroke-width="1"/><rect x="24" y="80" width="10" height="8" fill="#F7D98A"/><rect x="70" y="80" width="10" height="8" fill="#F7D98A"/><path d="M76 110 q4 -6 8 0" fill="#E2C46B"/></g>`);
+  if (h.rch && h.pdk) {
+    o.push(`<g><rect x="98" y="106" width="104" height="40" fill="${sn ? "#DDE8F1" : "#9BCB6A"}"/>${[98, 124, 150, 176, 202].map(x => `<rect x="${x - 1.5}" y="102" width="3" height="46" fill="#8A5A3B"/>`).join("")}<path d="M96 108 H204 M96 118 H204 M96 136 H204 M96 146 H204" stroke="#A9783F" stroke-width="2"/><path d="M98 106 V146 M202 106 V146" stroke="#A9783F" stroke-width="2"/></g>`);
+    o.push(`<g transform="translate(130 128)">${mv(16, 13)}${rnHorse("#8A5A3B", "#3A2414")}</g><g transform="translate(172 132) scale(-1 1)">${mv(12, 17)}${rnHorse("#F3E9D8", "#9AA3AD")}</g>`);
+  }
+  if (h.rch && h.kart) {
+    const K = "M222 120 Q222 108 262 108 Q302 108 302 120 Q302 132 262 132 Q222 132 222 120 Z";
+    o.push(`<path d="${K}" fill="none" stroke="#4A4F58" stroke-width="12"/><path d="${K}" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="4 4"/><path d="M256 101 h12 v6 h-12 z" fill="#FFFFFF"/><path d="M256 101 h3 v3 h-3 z M262 101 h3 v3 h-3 z M259 104 h3 v3 h-3 z M265 104 h3 v3 h-3 z" fill="#1F1E1D"/>`);
+    const kart = c => `<rect x="-6" y="-3" width="12" height="5" rx="2" fill="${c}"/><circle cx="-4" cy="2.4" r="1.6" fill="#1F1E1D"/><circle cx="4" cy="2.4" r="1.6" fill="#1F1E1D"/><circle cx="0" cy="-4.6" r="2.4" fill="#F2C14E"/>`;
+    o.push(still ? `<g transform="translate(240 108)">${kart("#E5484D")}</g>` : [["#E5484D", 0], ["#3D7EC2", 1.7]].map(([c, d]) => `<g>${kart(c)}<animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto" begin="-${d}s" path="${K}"/></g>`).join(""));
+  }
+  if (h.rch && h.pond) {
+    o.push(`<ellipse cx="54" cy="154" rx="36" ry="13" fill="#4AA3E0"/><ellipse cx="54" cy="152" rx="30" ry="9" fill="#6EC1EE"/><path d="M36 156 q4 -2 8 0 M60 150 q4 -2 8 0" stroke="#FFFFFF" stroke-width="1" fill="none" opacity=".8"/><path d="M20 150 q-2 -8 2 -12 M24 151 q0 -8 4 -10 M86 152 q2 -8 -1 -12" stroke="#3F8F4F" stroke-width="1.4" fill="none"/>`);
+    o.push(`<g transform="translate(44 152)">${mv(12, 16)}${rnDuck()}</g><g transform="translate(64 156)">${mv(10, 21)}${rnDuck()}</g>`);
+  }
+  if (h.rch && h.chk) {
+    o.push(`<g><rect x="264" y="150" width="30" height="20" fill="#E8C268"/><path d="M260 152 L279 140 L298 152 Z" fill="#B5462F"/><rect x="275" y="158" width="8" height="12" fill="#6B4426"/><path d="M226 170 H302" stroke="#C9A27A" stroke-width="1.6"/>${[226, 240, 254].map(x => `<rect x="${x - 1}" y="160" width="2" height="12" fill="#A9783F"/>`).join("")}</g>`);
+    o.push([[236, 160, "#FFFFFF"], [250, 165, "#C9773A"], [242, 168, "#F3E9D8"]].map(([x, y, c], i) => `<g transform="translate(${x} ${y})">${mv(6, 7 + i * 3)}${rnHen(c)}</g>`).join(""));
+  }
+  if (h.rch && h.stn && h.rail) o.push(`<g><rect x="160" y="168" width="58" height="6" fill="#B9C2CC"/><rect x="170" y="148" width="40" height="20" fill="#F3E9D8"/><path d="M164 150 L190 136 L216 150 Z" fill="#3D5A80"/><rect x="186" y="156" width="8" height="12" fill="#6B4426"/><rect x="174" y="153" width="8" height="7" fill="#CFEFFF"/><rect x="198" y="153" width="8" height="7" fill="#CFEFFF"/><circle cx="190" cy="145" r="3" fill="#FFFFFF" stroke="#3A3F4A" stroke-width=".8"/><path d="M190 143.4 v1.6 h1.2" stroke="#3A3F4A" stroke-width=".6" fill="none"/></g>`);
+  if (av && avIs(av)) o.push(avatarSVG(av, lv, { full: true, noBg: true, cls: "hav" }).replace("<svg ", `<svg x="120" y="118" width="30" height="57" `));
+  if (pet && PETS[pet.k]) o.push(`<g>${mv(18)}${petSVG(pet, petStg | 0, "hpet").replace("<svg ", `<svg x="142" y="150" width="24" height="24" `)}</g>`);
+  if (h.rch && h.rail) {
+    o.push(`<path d="${RN_PATH}" fill="none" stroke="#7A5230" stroke-width="7" stroke-dasharray="2 3"/><path d="${RN_PATH}" fill="none" stroke="#8A929C" stroke-width="5"/><path d="${RN_PATH}" fill="none" stroke="${G}" stroke-width="2.6"/>`);
+    if (h.brg) o.push(`<g><rect x="226" y="205" width="64" height="5" fill="#4AA3E0"/><path d="M226 204 H290" stroke="#5A6068" stroke-width="3"/>${[226, 242, 258, 274, 290].map(x => `<path d="M${x} 204 v6" stroke="#5A6068" stroke-width="2"/>`).join("")}<path d="M226 200 L242 192 L258 200 L274 192 L290 200 M226 200 H290 M242 192 H274" stroke="#C8453A" stroke-width="1.6" fill="none"/></g>`);
+    const cars = [rnLoco(h.loco || 1)].concat(["wg1", "wg2", "wg3"].filter(k => h[k]).map(rnWagon)), go = !still && h.loco && h.trn !== 0, dur = h.tsp ? 9 : 16;
+    if (h.loco) o.push(cars.map((c, i) => go ? `<g>${c}<animateMotion dur="${dur}s" repeatCount="indefinite" rotate="auto" begin="-${(dur * (RN_LEN - i * 27) / RN_LEN).toFixed(2)}s" path="${RN_PATH}"/></g>` : `<g transform="translate(${196 - i * 27} 176)">${c}</g>`).join(""));
+    if (go && (h.loco | 0) !== 2) o.push(`<g>${[0, 1, 2].map(k => `<circle cx="9" cy="${-20 - k * 4}" r="${2 + k}" fill="#E6EAF0" opacity="${0.8 - k * 0.2}"/>`).join("")}<animateMotion dur="${dur}s" repeatCount="indefinite" begin="-${dur.toFixed(2)}s" path="${RN_PATH}"/></g>`);
+    if (h.tun) o.push(`<path d="M-4 210 V166 Q14 150 40 160 Q52 168 50 210 Z" fill="#8A8F98"/><path d="M6 210 V188 Q20 176 34 188 V210 Z" fill="#2A2E36"/><path d="M-4 168 Q14 152 40 160" stroke="${sn ? "#FFFFFF" : "#6FA552"}" stroke-width="5" fill="none"/>`);
+  }
+  if (O.hit) o.push(`<rect class="hit" data-rn="train" x="0" y="168" width="320" height="42" fill="transparent"/>`);
+  return `<svg viewBox="${O.vb || "0 0 320 210"}" class="homesvg ranchsvg ${O.cls || ""}" role="img" aria-label="Ranch">${o.join("")}</svg>`;
+}
+
+// ---------- the ranch screen ----------
+function ranchScreen() {
+  mode = "ranch"; stopSpeed(); stopAuto(); offRank();
+  const h = homeMe(), lv = avLevel(), own = RANCH.filter(r => owns(r[0]));
+  const onoff = (k, label) => `<button type="button" class="avopt txt${h[k] ? " on" : ""}" data-rk="${k}" data-rv="${h[k] ? 0 : 1}">${esc(label)}: ${h[k] ? "on" : "off"}</button>`;
+  const nx = RANCH.filter(r => !owns(r[0]) && r[5] > lvOf(st.xp)).sort((a, b) => a[5] - b[5])[0];
+  const items = own.filter(r => !["rch", "loco", "rail"].includes(r[1])).map(r => onoff(r[1], r[3].replace(/ for your (ranch|railway|train)$/, "").replace(/^Paddock with two horses$/, "Paddock")));
+  const locos = own.filter(r => r[1] === "loco");
+  let body;
+  if (!owns("r_land")) body = `<p class="note"><b>Here you can have your own ranch.</b> Buy land in the hinterland, then a chicken yard, a pond, a paddock with horses, a stable, a kart track and a railway with locomotives and wagons. Many of these things come for free when you reach a higher level.</p><div class="row"><button class="btn go" type="button" data-shop="r_land">Land in the XP shop</button></div>`;
+  else body = `<p class="note">Your ranch in the hinterland. ${own.length - 1 ? `You have ${own.length - 1} ${own.length - 1 === 1 ? "thing" : "things"} here.` : "It is still empty."}</p>
+    ${items.length ? `<div class="avsec">On your ranch</div><div class="avrow">${items.join("")}</div>` : ""}
+    ${owns("r_rail") ? `<div class="avsec">Railway</div>${locos.length ? `<div class="avrow">${locos.map(r => `<button type="button" class="avopt txt${(h.loco | 0) === r[2] ? " on" : ""}" data-rk="loco" data-rv="${r[2]}">${LOCO_NM[r[2]]}</button>`).join("")}</div>
+      <div class="row"><button class="btn${h.trn === 0 ? " go" : ""}" type="button" data-rk="trn" data-rv="${h.trn === 0 ? 1 : 0}">${h.trn === 0 ? "Let the train run" : "Stop the train"}</button><button class="btn" type="button" data-rk="tsp" data-rv="${h.tsp ? 0 : 1}">${h.tsp ? "Slower" : "Faster"}</button></div>` : `<p class="note">You have tracks. Now you need a locomotive.</p>`}` : ""}
+    <div class="row"><button class="btn small" type="button" data-shc2="ranch">More for your ranch in the XP shop</button></div>`;
+  shell("My ranch", `<div class="homestage pfr${FRC[frameUse(myU())] ? "" : " plain"}" style="${frameCss(frameUse(myU()))}">${ranchSVG(h, lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0, { hit: 1 })}</div>
+    ${body}${lvRwHtml(4)}
+    <div class="row"><button class="btn" type="button" id="rnHome">My home</button><button class="btn go" type="button" id="rnDone">Done</button></div>`);
+  document.querySelectorAll("[data-rk]").forEach(b => b.addEventListener("click", () => { const n = homeOf(st.home); n[b.dataset.rk] = +b.dataset.rv; st.home = n; save(); const y = window.scrollY; ranchScreen(); window.scrollTo(0, y); }));
+  const sc = document.querySelector("[data-shc2]"); if (sc) sc.addEventListener("click", () => { shopTab = "ranch"; shopScreen(); });
+  $("rnHome").addEventListener("click", () => { hView = "all"; homeScreen(); window.scrollTo(0, 0); });
+  $("rnDone").addEventListener("click", () => { hView = "all"; hTab = "me"; home(); });
+  const tr = document.querySelector('[data-rn="train"]'); if (tr) tr.addEventListener("click", () => { if (!h.loco) return; const n = homeOf(st.home); n.trn = n.trn === 0 ? 1 : 0; st.home = n; save(); ranchScreen(); });
+}
+var homeScreen0r = homeScreen;
+homeScreen = function () { if (hView === "ranch") return ranchScreen(); return homeScreen0r.apply(this, arguments); };
+
+// ---------- level rewards ----------
+function lvRwHtml(n) {
+  const L = lvOf(st.xp), up = SHOP.filter(it => it.lv != null && it.lv > L && shopLive(it) && !(st.own && st.own[it.id])).sort((a, b) => a.lv - b.lv).slice(0, n || 3);
+  if (!up.length) return "";
+  return `<div class="sec">Coming with your next levels</div><div class="lvrw">${up.map(it => `<button type="button" class="lvrwi" data-shop="${it.id}">${shopPic(it)}<b>Level ${it.lv + 1}</b><small>${esc(it.n)}</small><small class="soft">${num(Math.max(0, LVXP[it.lv] - (st.xp || 0)))} XP to go</small></button>`).join("")}</div>`;
+}
+function lvRwCheck() {
+  try {
+    if (!st || st.xp == null) return; const L = lvOf(st.xp);
+    const got = SHOP.filter(it => it.cat === "ranch" && it.lv != null && it.lv <= L && !(st.own && st.own[it.id]));
+    const first = st.lvrw == null, fresh = first ? [] : got.filter(it => it.lv > st.lvrw);
+    if (!first && L <= st.lvrw) return;
+    const n = homeOf(st.home); let ch = false;
+    got.forEach(it => { if (first || it.lv > st.lvrw) { if (it.v === "loco") { if ((n.loco | 0) < it.hv) { n.loco = it.hv; ch = true; } } else if (n[it.v] == null) { n[it.v] = it.hv || 1; ch = true; } } });
+    if (ch) st.home = n; st.lvrw = L; save();
+    if (fresh.length) toast(`<b>Level ${L + 1}: new for your ranch!</b><span>${fresh.map(it => esc(it.n)).join(", ")}</span>`);
+    else if (first && got.length) toast(`<b>Level rewards</b><span>${got.length} ${got.length === 1 ? "thing" : "things"} for your ranch came with your level. Look under My home → Ranch.</span>`);
+  } catch (e) {}
+}
+setInterval(lvRwCheck, 5000); setTimeout(lvRwCheck, 2500);
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
