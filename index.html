@@ -1093,6 +1093,19 @@ body.walking { overflow: hidden; }
 .wkhi { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 236px); display: flex; align-items: center; gap: 10px; background: #2B5E94; color: #FFFFFF; border-radius: 16px; padding: 8px 10px 8px 14px; z-index: 46; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); max-width: calc(100% - 32px); font-weight: 700; }
 .wkhi[hidden] { display: none; }
 .wkhi .btn { flex: none; }
+.newscard { margin: 0 0 12px; border-radius: 18px; background: var(--card); border: 2px solid var(--coral); box-shadow: 0 3px 0 var(--coral); overflow: hidden; }
+.newscard summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 12px; cursor: pointer; }
+.newscard summary::-webkit-details-marker { display: none; }
+.nwi { width: 34px; height: 34px; border-radius: 10px; background: var(--coral); color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none; font-size: 18px; }
+.nwi svg { width: 20px; height: 20px; }
+.nwt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.nwt b { font-size: 17px; }
+.nwt small { color: var(--soft); font-size: 13px; }
+.nwx { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--bg2); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+.newscard ul { margin: 0; padding: 0 16px 4px 34px; }
+.newscard li { margin: 6px 0; line-height: 1.4; }
+.newscard .row { padding: 0 12px 12px; }
+.nwv { display: block; font-size: 11px; font-weight: 800; color: var(--coral); text-transform: uppercase; letter-spacing: .05em; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -6890,7 +6903,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 90, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 91, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9345,6 +9358,32 @@ var wkIsoFrame0 = wkIsoFrame;
 wkIsoFrame = function (dt) { wkIsoFrame0(dt); try { wkOthersIso(); } catch (e) {} };
 var walkClose0 = walkClose;
 walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
+
+// ====================================================================================================
+// v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
+// ====================================================================================================
+var NEWS = [
+  [91, "After every update you see here what is new since your last visit."],
+  [90, "Ride your car or your horse in 10c Ville. You see who else is out in the town and you can say hi."],
+  [89, "The homes in 10c Ville now have depth. Walk past them and look at everything people have put out."],
+  [88, "It snows in 10c Ville. The app gets dark after sunset and light again at sunrise."],
+  [87, "Street lamps come on in the evening. A small map in the corner shows where you are."],
+  [86, "Hall of fame: see who is God today, who is leading today and who is King of the hill."],
+  [85, "The tab “Learn” is now called “Study”."],
+  [84, "Walk through 10c Ville in 3D (or from above on older phones) with your avatar and your pet."],
+  [83, "Topics change earlier when you know the words. Tap the topic at the top of a task to choose the next one."],
+  [82, "Your own ranch with animals, a kart track and a railway. Many things come for free with your level."],
+  [80, "Armour sets for your pet with a matching weapon, cheaper as a bundle, in five colours."]
+];
+// patch notes since the last visit: the version of the last visit is kept on the phone
+var NEWS_FROM = (function () { try { const prev = st.lastV; st.lastV = APPV; save(); return prev == null ? 83 : +prev; } catch (e) { return APPV; } })(), newsShut = false;
+function newsCard() {
+  if (teacher || newsShut) return ""; const list = NEWS.filter(n => n[0] > NEWS_FROM && n[0] <= APPV); if (!list.length) return "";
+  return `<details class="newscard" id="newsCard"><summary><span class="nwi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.6z" fill="currentColor"/></svg></span><span class="nwt"><b>What’s new since your last visit</b><small>${list.length} ${list.length === 1 ? "update" : "updates"} · tap to read</small></span><button type="button" class="nwx" data-newsx="1" aria-label="Close">×</button></summary><ul>${list.map(n => `<li><small class="nwv">Update ${n[0]}</small>${esc(n[1])}</li>`).join("")}</ul><div class="row"><button type="button" class="btn small" data-newsx="1">Got it</button></div></details>`;
+}
+var topToggles0n = topToggles;
+topToggles = function () { return newsCard() + topToggles0n.apply(this, arguments); };
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-newsx]"); if (!b) return; e.preventDefault(); e.stopPropagation(); newsShut = true; const c = $("newsCard"); if (c) c.remove(); }, true);
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
