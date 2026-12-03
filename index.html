@@ -1128,6 +1128,23 @@ ul.howlist li { margin: 4px 0; line-height: 1.4; }
 .h3box canvas { display: block; width: 100% !important; height: auto !important; touch-action: pan-y; }
 .h3sw { position: absolute; left: 17px; top: 17px; z-index: 3; border: 0; border-radius: 99px; padding: 5px 12px; font: 600 13px system-ui, sans-serif; background: rgba(255,255,255,.92); color: #1F1E1D; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
 .homestage:not(.pfr) .h3sw { left: 8px; top: 8px; }
+.x3c { margin: 10px 0; }
+.x3c .hwtop span { font-size: 12.5px; }
+.wodw { margin: 2px 0 0; font-size: 18px; }
+.x3c textarea.inp { width: 100%; flex: 0 0 auto !important; height: 72px !important; min-height: 0 !important; resize: vertical; font: inherit; font-size: 16px; padding: 10px 12px; }
+.recs { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; margin: 6px 0 10px; }
+.recs > div { background: var(--card); border-radius: 14px; padding: 8px 10px; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.recs b { font-size: 18px; } .recs span { font-size: 12px; opacity: .75; }
+.grc .recs > div { background: rgba(127,127,127,.12); box-shadow: none; }
+.duel { display: flex; align-items: center; justify-content: space-around; gap: 8px; text-align: center; }
+.duel > div { display: flex; flex-direction: column; } .duel b { font-size: 15px; } .duel span { font-size: 18px; font-weight: 700; } .duel i { font-style: normal; opacity: .6; }
+.mkres { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 14px 0; } .mkres b { font-size: 34px; } 
+.mklist { margin: 6px 0 12px; padding-left: 20px; line-height: 1.6; }
+.rdlist { display: flex; flex-direction: column; gap: 8px; }
+.rdt { margin: 4px 0 8px; } .rdx { line-height: 1.6; font-size: 16px; } .rdq { margin: 14px 0; } .rdq .answers { margin-top: 6px; }
+.rdq .ans.sel { outline: 3px solid var(--sky); }
+.nycard { margin: 10px 0; } .nycard svg { width: 100%; height: auto; display: block; border-radius: 18px; }
+table.wkrep { width: 100%; border-collapse: collapse; font-size: 13.5px; } .wkrep th, .wkrep td { padding: 6px 4px; border-bottom: 1px solid rgba(0,0,0,.08); text-align: right; } .wkrep th:first-child, .wkrep td:first-child { text-align: left; } .wkrep tr.idle td { color: var(--coral); }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -6925,7 +6942,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 102, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 103, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9217,6 +9234,7 @@ async function hofScreen() {
   if (kids.length) h += `<div class="hofrow">${kids.map(id => big(id, all[id], "king", "King of the hill", "Most XP yesterday: +5 % XP today", `<span class="hofic">${CROWNI}</span>`)).join("")}</div>`;
   const top = ok.map(([id, u]) => [id, u, dayXp(u)]).filter(x => x[2] > 0).sort((a, b) => b[2] - a[2]).slice(0, 3);
   if (top.length) h += `<div class="sec">Most XP today</div><div class="hofpod">${[1, 0, 2].filter(i => top[i]).map(i => { const [id, u, v] = top[i]; return `<div class="hofp p${i + 1}" data-u="${esc(id)}">${avMini(u.av, u.xp, u.name, id)}<b>${esc(u.name)}</b><small>${num(v)} XP</small><span class="hofst">${i + 1}</span></div>`; }).join("")}</div>`;
+  try { h += hofGrowth(ok); } catch (e) {}
   const sk = ok.map(([id, u]) => [id, u, streakNow(u)]).filter(x => x[2] > 1).sort((a, b) => b[2] - a[2]).slice(0, 3);
   if (sk.length) h += `<div class="sec">Longest streak</div><ol class="rank hofl2">${sk.map(([id, u, v]) => `<li data-u="${esc(id)}">${avMini(u.av, u.xp, u.name, id)}<span class="nm">${esc(u.name)}</span><span class="vl">${v} days</span></li>`).join("")}</ol>`;
   shell("Hall of fame", `<p class="note center">Today, ${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })} · God day: 13:00 to 13:00</p>${h}<div class="row"><button class="btn" type="button" data-x="rank">Ranking</button><button class="btn go" type="button" data-x="home">Back to start</button></div>`);
@@ -9387,6 +9405,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [103, "Word of the day · my mistakes · mock test · reading · progress bonus · duel · records"],
   [102, "4 new frames up to 2 million XP · endless levels · 3 new trophies"],
   [101, "My home: the picture again (no 3D)"],
   [99, "Ranch: football pitch with goals and a ball"],
@@ -9974,6 +9993,254 @@ var hobbyRank0e = hobbyRank;
 hobbyRank = function (i, th) { return i >= 45 ? LEVELS[i] : hobbyRank0e(i, th); };
 // trophies for the very top
 BADGES.push(["xp500k", "Half a million", "500,000 XP", s => (st.xp || 0) >= 500000, 2], ["xp1m", "Millionaire", "1,000,000 XP", s => (st.xp || 0) >= 1000000, 3], ["d50", "Fifty days", "50 days in a row", s => s.days >= 50, 3]);
+// ====================================================================================================
+// v103 · Mistakes training · word of the day · mock test with a mark · reading texts · catch-up bonus · records · duel
+//        · weekly report for the teacher · homework countdown · New Year and January challenge · pets visit each other
+// ====================================================================================================
+// ---------- the class from the server (cached, for duel and catch-up bonus) ----------
+let x3T = 0;
+function x3Load() { if (!me || Date.now() - x3T < 120000) return; x3T = Date.now(); townLoad().then(() => { try { if (mode === "home") { const y = window.scrollY; home(); window.scrollTo(0, y); } } catch (e) {} }).catch(() => {}); }
+const x3All = () => Object.entries(townData || {}).filter(([id, u]) => u && u.name && id !== ADMIN_ID && !u.calm && !badName(u.name) && !(NAMES[id] && ["no", "gone", "alias"].includes(NAMES[id].st)));
+const x3Wxp = u => u && u.wk === weekKey() ? u.wxp || 0 : 0;
+// ---------- counting: right answers this week, January, records ----------
+var learnTick0x = learnTick;
+learnTick = function (cat, ok) {
+  try { if (ok) { const wk = weekKey(); if (!st.wok || st.wok.wk !== wk) st.wok = { wk, n: 0 }; st.wok.n++;
+    const d = new Date(); if (d.getMonth() === 0) { const y = d.getFullYear(); if (!st.jan || st.jan.y !== y) st.jan = { y, n: 0 }; st.jan.n++; } } } catch (e) {}
+  return learnTick0x.apply(this, arguments);
+};
+var addXP0x = addXP;
+addXP = function (n) {
+  addXP0x.apply(this, arguments);
+  try { if (calmOn() || teacher) return; const r = st.rec || (st.rec = {}), day = (st.dx || {})[dayStr()] || 0, wk = st.wxp || 0, td = dayStr();
+    if (day > (r.d || 0)) { if ((r.d || 0) >= 500 && r.td !== td) { r.td = td; toast(`<b>New record!</b><span>Your best day ever: ${num(day)} XP</span>`); } r.d = day; r.dd = td; }
+    if (wk > (r.w || 0)) { if ((r.w || 0) >= 2000 && r.tw !== st.wk) { r.tw = st.wk; toast(`<b>New record!</b><span>Your best week ever: ${num(wk)} XP</span>`); } r.w = wk; r.ww = st.wk; }
+    if ((st.days || 0) > (r.s || 0)) r.s = st.days; } catch (e) {}
+};
+var payload0x = payload;
+payload = function () { const p = payload0x.apply(this, arguments); return Object.assign(p, { wod: st.wod || null, wok: st.wok || null, mock: st.mock || null, rec: st.rec || null, rdn: st.rdn || null }); };
+// ---------- catch-up bonus: far behind the class → ×1.3 XP ----------
+function cuMed() { const a = x3All().map(([, u]) => u.xp || 0).sort((x, y) => x - y); return a.length >= 6 ? a[Math.floor(a.length / 2)] : 0; }
+function cuX() { try { if (!me || teacher || calmOn()) return 1; const m = cuMed(); return m > 2000 && (st.xp || 0) < m * 0.5 ? 1.3 : 1; } catch (e) { return 1; } }
+var xpMulAll0x = xpMulAll;
+xpMulAll = function () { const b = xpMulAll0x(), c = cuX(); return c > 1 ? Math.min(b * c, Math.max(b, XP_CAP)) : b; };
+function cuCard() { const c = cuX(); if (c <= 1) return ""; const goal = Math.round(cuMed() * 0.5); return `<div class="hwcard x3c"><div class="hwtop"><b>Catch-up bonus ×1.3 XP</b><span>until ${num(goal)} XP</span></div><span class="note">You are far behind the class. Every task gives more XP now.</span></div>`; }
+// ---------- word of the day ----------
+function wodWord() { const d = dayStr(); let h = 0; for (const c of d + "10c") h = (h * 31 + c.charCodeAt(0)) >>> 0; const L = ALLW.filter(w => /^[a-z]/i.test(w.en) && w.en.length > 3); return L[h % L.length]; }
+function wodStem(w) { const t = norm(w.en).split(" ").filter(x => x.length > 2); const m = t.sort((a, b) => b.length - a.length)[0] || norm(w.en); return m.length > 5 ? m.slice(0, m.length - 2) : m; }
+function wodCard() {
+  if (!me || teacher || calmOn()) return ""; const w = wodWord(); if (!w) return ""; const done = st.wod && st.wod.d === dayStr();
+  return `<div class="hwcard x3c" id="wodCard"><div class="hwtop"><b>Word of the day</b><span>${done ? "done ✓" : "+100 XP"}</span></div>
+    <p class="wodw"><b>${esc(w.en)}</b> · ${esc(w.de)}</p><span class="note">${esc(w.def || "")}</span>
+    ${done ? `<span class="note">Your sentence: „${esc(st.wod.s)}“</span>` : `<textarea class="inp" id="wodIn" rows="2" maxlength="200" placeholder="Write your own sentence with this word"></textarea><div class="row"><button class="btn go small" type="button" id="wodGo">Check</button></div><span class="note" id="wodFb"></span>`}</div>`;
+}
+function wodBind() {
+  const b = $("wodGo"); if (!b) return;
+  b.addEventListener("click", () => {
+    const w = wodWord(), s = ($("wodIn").value || "").trim().replace(/\s+/g, " "), n = norm(s), words = n.split(" ").filter(Boolean);
+    const fb = m => { $("wodFb").textContent = m; };
+    if (words.length < 6) return fb("At least 6 words, please.");
+    if (!n.includes(wodStem(w))) return fb(`Use the word “${w.en}” in your sentence.`);
+    if (badName(s)) return fb("Please write a friendly sentence.");
+    st.wod = { d: dayStr(), s: s.slice(0, 200), w: w.en }; addXP(100); save(); try { scheduleSync(); } catch (e) {}
+    toast(`<b>Word of the day: +100 XP</b><span>Nice sentence!</span>`); const y = window.scrollY; home(); window.scrollTo(0, y);
+  });
+}
+// ---------- January challenge ----------
+function janCard() { const d = new Date(); if (d.getMonth() !== 0 || !me || teacher || calmOn()) return ""; const n = st.jan && st.jan.y === d.getFullYear() ? st.jan.n : 0, done = n >= 500;
+  return `<div class="hwcard x3c"><div class="hwtop"><b>January challenge</b><span>${done ? "won ✓" : Math.min(n, 500) + " / 500"}</span></div><div class="xpbar"><i style="width:${Math.min(100, n / 5)}%"></i></div><span class="note">500 right answers in January · trophy “Snow champion”</span></div>`; }
+BADGES.push(["jan500", "Snow champion", "500 right answers in January", s => !!(st.jan && st.jan.n >= 500), 2]);
+// ---------- mistakes training ----------
+function mistWords() { const set = new Set((typeof topWrong === "function" ? topWrong(40) : []).filter(([, ok, no]) => no > 0 && no >= ok / 3).map(x => x[0])); return ALLW.filter(w => set.has(w.en)).slice(0, 25); }
+RENDER.mist = function () { const L = mistWords(); if (L.length < 4) { FOCUS = null; return home(); } FOCUS = L; return RENDER[rnd(["quiz", "type", "defw"])](); };
+function startMist() { const L = mistWords(); if (L.length < 4) { toast(`<b>Not enough mistakes yet</b><span>Practise more, then your difficult words come here.</span>`); return; } FOCUS = L; mode = "mist"; combo = 0; RENDER.mist(); window.scrollTo(0, 0); }
+// ---------- mock test: 20 tasks, 10 minutes, a mark ----------
+let MK = null;
+const mkMark = p => p >= 92 ? 1 : p >= 81 ? 2 : p >= 67 ? 3 : p >= 50 ? 4 : p >= 30 ? 5 : 6;
+function mockStart() {
+  const pool = shuffle(WORDS.length >= 20 ? WORDS : ALLW).slice(0, 20);
+  MK = { q: pool.map((w, i) => ({ w, k: i % 3 === 0 ? "type" : rnd(["def", "de", "en"]) })), i: 0, ok: 0, wrong: [], t0: Date.now(), lim: 600000 };
+  mode = "mock"; mockQ(); window.scrollTo(0, 0);
+}
+function mockLeft() { return Math.max(0, MK.lim - (Date.now() - MK.t0)); }
+function mockQ() {
+  if (!MK) return home(); if (MK.i >= MK.q.length || mockLeft() <= 0) return mockEnd();
+  const Q = MK.q[MK.i], w = Q.w, head = `<p class="note">Task ${MK.i + 1} of ${MK.q.length} · <span id="mkT"></span></p>`;
+  if (Q.k === "type") {
+    shell("Mock test", `${head}<p class="prompt">${esc(w.de)}</p><p class="note">Write it in English.</p><input class="inp" id="mkIn" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="btn go" type="button" id="mkGo">Next</button></div>`);
+    const go = () => { const v = norm($("mkIn").value || ""), ok = !!v && wAns(w).some(a => norm(a) === v); mockAns(ok, w.en); };
+    $("mkGo").addEventListener("click", go); $("mkIn").addEventListener("keydown", e => { if (e.key === "Enter") go(); }); setTimeout(() => { try { $("mkIn").focus(); } catch (e) {} }, 50);
+  } else {
+    const prompt = Q.k === "def" ? w.def : Q.k === "de" ? w.de : w.en, ans = Q.k === "en" ? w.de : w.en, opts = shuffle([ans, ...others(w, x => Q.k === "en" ? x.de : x.en)]);
+    shell("Mock test", `${head}<p class="prompt">${esc(prompt)}</p><p class="note">${Q.k === "def" ? "What’s the word?" : Q.k === "de" ? "In English?" : "In German?"}</p><div class="answers">${opts.map((o, i) => `<button type="button" class="ans" data-mk="${i}">${esc(o)}</button>`).join("")}</div>`);
+    document.querySelectorAll("[data-mk]").forEach(b => b.addEventListener("click", () => mockAns(opts[+b.dataset.mk] === ans, w.en + " · " + w.de)));
+  }
+  const tick = () => { const e = $("mkT"); if (!e || !MK) return; const s = Math.ceil(mockLeft() / 1000); e.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} left`; if (s <= 0) return mockEnd(); setTimeout(tick, 500); }; tick();
+}
+function mockAns(ok, show) { if (!MK) return; if (ok) MK.ok++; else MK.wrong.push(show); MK.i++; mockQ(); }
+function mockEnd() {
+  if (!MK || MK.end) return; MK.end = 1; const n = MK.q.length, p = Math.round(MK.ok / n * 100), m = mkMark(p), td = dayStr();
+  const first = !(st.mock && st.mock.xd === td); st.mock = Object.assign({}, st.mock || {}, { last: m, lp: p, d: td, best: Math.min((st.mock && st.mock.best) || 6, m), n: ((st.mock && st.mock.n) || 0) + 1, xd: td });
+  if (first) addXP(50); save(); try { scheduleSync(); } catch (e) {}
+  shell("Mock test", `<div class="mkres"><b>Mark ${m}</b><span>${MK.ok} of ${n} right · ${p} %</span></div>
+    <p class="note">Marks: 92 % = 1 · 81 % = 2 · 67 % = 3 · 50 % = 4 · 30 % = 5. Only practice, your teacher’s test can be different.${first ? " +50 XP (once a day)." : ""}</p>
+    ${MK.wrong.length ? `<div class="sec">Learn these</div><ul class="mklist">${MK.wrong.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="note">No mistakes. Excellent!</p>`}
+    <div class="row"><button class="btn" type="button" id="mkAgain">New test</button><button class="btn go" type="button" id="mkHome">Done</button></div>`);
+  $("mkAgain").addEventListener("click", mockStart); $("mkHome").addEventListener("click", () => { MK = null; home(); }); if (m <= 2) confetti();
+}
+// ---------- reading texts ----------
+const READS = [
+  { id: "r1", t: "A summer job at the campsite", x: "Last summer, Mia worked at a campsite near Lake Garda in Italy. She was sixteen, and it was her first real job. Every morning she cleaned the showers and helped at the reception desk. Most guests were families from Germany and the Netherlands, so she often had to speak English with them. At first she was nervous, but after two weeks she felt much more confident. In the afternoons she organised games for the children. The pay was not very high, but she got free accommodation and could swim in the lake every evening. “The best thing was meeting people from so many countries,” she says. Next year she wants to work at the campsite again, but this time as a team leader.",
+    q: [["Where was the campsite?", ["near a lake in Italy", "at the sea in Spain", "in the mountains in Austria"], 0], ["Why did Mia speak English?", ["Her boss wanted it.", "Many guests came from other countries.", "She had an English test."], 1], ["What did she get for free?", ["food", "a bike", "a place to sleep"], 2], ["What does Mia want to do next year?", ["work there again with more responsibility", "travel to the Netherlands", "start school earlier"], 0]] },
+  { id: "r2", t: "The wolves are back", x: "For more than 150 years there were no wild wolves in Germany. Hunters had killed them because people were afraid of them and because wolves attacked sheep. In 2000, a wolf family moved from Poland to Saxony. Today there are more than 180 wolf packs in Germany. Scientists say this is a success for nature protection, because the wolf was an endangered species. But not everybody is happy. Some farmers have lost sheep, and they want the government to do more. The state pays money when a wolf kills an animal, and it helps farmers to buy electric fences and dogs that protect their animals. Experts say that wolves are usually shy and avoid people, so walkers in the forest do not need to be afraid.",
+    q: [["Why were there no wolves for a long time?", ["They had no food.", "People killed them.", "It was too cold."], 1], ["Where did the first wolf family come from?", ["Poland", "Austria", "France"], 0], ["How does the state help farmers?", ["It sends hunters.", "It pays money and helps with fences and dogs.", "It moves the wolves to a zoo."], 1], ["What do experts say about wolves?", ["They often attack walkers.", "They usually stay away from people.", "They only live in cities."], 1]] },
+  { id: "r3", t: "My first job interview", x: "When Jonas applied for an apprenticeship as a car mechanic, he was invited to a job interview. He prepared well: he read about the company on its website and practised answers with his older sister. On the day of the interview he arrived ten minutes early and wore a clean shirt. The manager asked him why he wanted the job and what his strengths were. Jonas explained that he had repaired bikes and mopeds with his uncle for years. Then he had to do a short practical task. He made one mistake, but he stayed calm and found the problem. Two weeks later he got a phone call: the company offered him the apprenticeship. “Good preparation is half the job,” Jonas says.",
+    q: [["What job did Jonas apply for?", ["bike seller", "car mechanic", "office clerk"], 1], ["How did he prepare?", ["He watched films about cars.", "He read about the company and practised answers.", "He asked the manager for the questions."], 1], ["What happened in the practical task?", ["He made a mistake but solved the problem.", "He refused to do it.", "He finished first of all applicants."], 0], ["How did Jonas hear that he got the place?", ["by letter", "by email", "by a phone call"], 2]] },
+  { id: "r4", t: "Phones in the classroom", x: "Should students be allowed to use their phones at school? Many schools in Europe have made strict rules. In some countries, phones must stay in lockers during the whole school day. Supporters of these rules say that students concentrate better and talk to each other more in the breaks. They also hope that there will be less cyberbullying. Other people think that a total ban is old-fashioned. They say that phones can be useful tools, for example for research, dictionaries or learning apps. They believe that young people should learn how to use their phones in a responsible way instead of simply leaving them at home. Many teachers choose a middle way: phones stay in the bag, but the class uses them for special tasks.",
+    q: [["What happens in some countries?", ["Students get free phones.", "Phones stay in lockers all day.", "Phones are only allowed in breaks."], 1], ["What do supporters of strict rules hope?", ["less cyberbullying", "more homework", "longer breaks"], 0], ["Why do others think a ban is old-fashioned?", ["Phones are cheap.", "Phones can be useful for learning.", "Teachers like games."], 1], ["What is the “middle way”?", ["Phones are used only for special tasks.", "Phones are allowed all the time.", "Only teachers have phones."], 0]] },
+  { id: "r5", t: "Water for a village", x: "In many developing countries, getting clean water is hard work. In a small village in Kenya, girls used to walk two hours every day to fetch water from a river. Because of this, many of them missed school. During droughts the river was often almost empty, and the water made people ill. Three years ago, a charity built a well in the village together with the people who live there. Now there is clean water only five minutes from every house. The number of girls who go to school has doubled, and fewer children suffer from diseases. The villagers look after the well themselves, and a small fee from every family pays for repairs.",
+    q: [["Why did many girls miss school?", ["They had to fetch water.", "The school was closed.", "They worked on farms."], 0], ["What was the problem during droughts?", ["The river was full of fish.", "There was very little water and it was dirty.", "The well was broken."], 1], ["Who built the well?", ["the government alone", "a charity with the villagers", "a company from Europe"], 1], ["How are repairs paid for?", ["Every family pays a little money.", "The charity pays everything.", "Tourists pay for them."], 0]] },
+  { id: "r6", t: "A city under the sand", x: "In 2021, archaeologists in Egypt made an exciting discovery: a city that had been hidden under the sand for more than 3,000 years. They found streets, houses with walls up to three metres high and workshops where people had made tools and jewellery. The workers also found pots with food, rings and even the remains of animals. Experts call it one of the most important finds since the tomb of Tutankhamun. The city shows how ordinary people lived in ancient times, not only kings and queens. Because the site is so large, the work will take many years. Egypt hopes that the discovery will attract more tourists and help the country's economy.",
+    q: [["How old is the city?", ["about 300 years", "more than 3,000 years", "exactly 1,000 years"], 1], ["What did the archaeologists find?", ["only a king's tomb", "streets, houses and workshops", "a modern hotel"], 1], ["Why is the city so important?", ["It shows the life of normal people.", "It was built by Tutankhamun.", "It is under the sea."], 0], ["What does Egypt hope?", ["that more tourists come", "that the work ends next week", "that the sand covers it again"], 0]] }
+];
+let RDX = null;
+function readList() {
+  mode = "read"; const done = st.rdn || {};
+  shell("Reading", `<p class="note">Short texts · 4 questions each · +15 XP per right answer (once a day per text)</p>
+    <div class="rdlist">${READS.map(r => `<button type="button" class="tile wide" data-rd="${r.id}"><span class="txt"><b>${esc(r.t)}</b><span>${done[r.id] ? "Your best: " + done[r.id] + " of 4" : "new"}</span></span></button>`).join("")}</div>`);
+  document.querySelectorAll("[data-rd]").forEach(b => b.addEventListener("click", () => readText(b.dataset.rd)));
+  window.scrollTo(0, 0);
+}
+function readText(id) {
+  const r = READS.find(x => x.id === id); if (!r) return readList(); RDX = { r, a: {} }; mode = "read";
+  shell("Reading", `<h3 class="rdt">${esc(r.t)}</h3><p class="rdx">${esc(r.x)}</p>
+    ${r.q.map((q, i) => `<div class="rdq"><b>${i + 1}. ${esc(q[0])}</b><div class="answers">${q[1].map((o, j) => `<button type="button" class="ans" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join("")}</div></div>`).join("")}
+    <div class="row"><button class="btn go" type="button" id="rdDone">Check</button><button class="btn" type="button" id="rdBack">All texts</button></div><p class="note" id="rdFb"></p>`);
+  document.querySelectorAll(".rdq .ans").forEach(b => b.addEventListener("click", () => { if (RDX.end) return; const q = +b.dataset.q; RDX.a[q] = +b.dataset.o; document.querySelectorAll(`.rdq .ans[data-q="${q}"]`).forEach(x => x.classList.toggle("sel", x === b)); }));
+  $("rdBack").addEventListener("click", readList);
+  $("rdDone").addEventListener("click", () => {
+    if (RDX.end) return readList(); if (Object.keys(RDX.a).length < r.q.length) { $("rdFb").textContent = "Answer all questions first."; return; }
+    RDX.end = 1; let ok = 0; r.q.forEach((q, i) => { const right = RDX.a[i] === q[2]; if (right) ok++; document.querySelectorAll(`.rdq .ans[data-q="${i}"]`).forEach(x => { const j = +x.dataset.o; x.disabled = true; if (j === q[2]) x.classList.add("right"); else if (j === RDX.a[i]) x.classList.add("wrong"); }); });
+    const td = dayStr(), k = "rd_" + r.id, first = !(st.rdd && st.rdd[k] === td); st.rdd = Object.assign({}, st.rdd || {}, { [k]: td }); st.rdn = Object.assign({}, st.rdn || {}, { [r.id]: Math.max((st.rdn || {})[r.id] || 0, ok) });
+    if (first && ok) addXP(ok * 15); save(); try { scheduleSync(); } catch (e) {}
+    $("rdFb").textContent = `${ok} of ${r.q.length} right${first && ok ? ` · +${ok * 15} XP` : ""}`; $("rdDone").textContent = "All texts"; if (ok === r.q.length) confetti();
+  });
+  window.scrollTo(0, 0);
+}
+// ---------- the study tab: word of the day, catch-up, January, three new tiles ----------
+var tabLearnVoc0x = tabLearnVoc;
+tabLearnVoc = function () {
+  let s = tabLearnVoc0x.apply(this, arguments); x3Load();
+  const nm = mistWords().length, mk = st.mock && st.mock.last ? `Last mark: ${st.mock.last}` : "20 tasks · 10 min · mark";
+  const extra = `<div class="qgrid">${qbtn('data-x3="mist"', "var(--coral)", svg("type"), "My mistakes", nm >= 4 ? nm + " difficult words" : "comes after some practice")}${qbtn('data-x3="mock"', "var(--violet)", svg("list"), "Mock test", mk)}${qbtn('data-x3="read"', "var(--sky)", svg("cards"), "Reading", READS.length + " texts")}</div>`;
+  s = s.replace('<div class="sec">Practise</div>', cuCard() + wodCard() + janCard() + '<div class="sec">Practise</div>').replace('<div class="grid cmp" id="tiles"></div>', '<div class="grid cmp" id="tiles"></div>' + extra);
+  setTimeout(wodBind, 0); return s;
+};
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-x3]"); if (!b) return; const k = b.dataset.x3; if (k === "mist") startMist(); else if (k === "mock") mockStart(); else if (k === "read") readList(); });
+// ---------- records on the Me tab ----------
+var tabMe0x = tabMe;
+tabMe = function () {
+  const s = tabMe0x.apply(this, arguments); if (calmOn() || !me) return s; const r = st.rec || {};
+  return s + `<div class="sec">My records</div><div class="recs"><div><b>${num(r.d || 0)}</b><span>best day (XP)</span></div><div><b>${num(r.w || 0)}</b><span>best week (XP)</span></div><div><b>${Math.max(r.s || 0, st.days || 0)}</b><span>days in a row</span></div><div><b>${st.mock && st.mock.best ? st.mock.best : "–"}</b><span>best mock test</span></div></div>`;
+};
+// ---------- duel: every week a partner with about the same XP ----------
+function duelPair() {
+  if (!me || teacher || calmOn()) return null; const all = x3All().filter(([, u]) => (u.xp || 0) > 0); if (!all.some(([id]) => id === me.id)) all.push([me.id, payload()]);
+  all.sort((a, b) => (b[1].xp || 0) - (a[1].xp || 0) || (a[0] < b[0] ? -1 : 1)); const wn = +String(weekKey()).split("W")[1] || 0, off = wn % 2, i = all.findIndex(([id]) => id === me.id); if (i < 0) return null;
+  let j = ((i - off) % 2 === 0) ? i + 1 : i - 1; if (j < 0 || j >= all.length) j = i === all.length - 1 ? i - 1 : i + 1; if (j < 0 || j >= all.length || j === i) return null;
+  return all[j];
+}
+function duelCard() {
+  const p = duelPair(); if (!p) return ""; const mine = st.wk === weekKey() ? st.wxp || 0 : 0, his = x3Wxp(p[1]), lead = mine > his ? "You lead" : mine < his ? esc(p[1].name) + " leads" : "Draw";
+  return `<div class="hwcard x3c"><div class="hwtop"><b>Duel this week</b><span>${lead}</span></div><div class="duel"><div><b>You</b><span>${num(mine)} XP</span></div><i>vs</i><div><b>${esc(p[1].name)}</b><span>${num(his)} XP</span></div></div><span class="note">Partner with about the same XP · new partner every Monday</span></div>`;
+}
+var tabClass0x = tabClass;
+tabClass = function () { x3Load(); let d = ""; try { d = duelCard(); } catch (e) {} return d + tabClass0x.apply(this, arguments); };
+// ---------- homework: countdown ----------
+var hwCard0x = hwCard;
+hwCard = function () { const s = hwCard0x.apply(this, arguments); if (!s || !HW) return s; const ms = HW.due - Date.now(), h = Math.floor(ms / 3600000), left = ms <= 0 ? "" : h >= 48 ? Math.floor(h / 24) + " days left" : h >= 1 ? h + " h left" : Math.max(1, Math.ceil(ms / 60000)) + " min left"; return left ? s.replace(`<span>until ${dueTxt(HW.due)}</span>`, `<span>until ${dueTxt(HW.due)} · <b>${left}</b></span>`) : s; };
+// ---------- New Year ----------
+function nyCard() { const d = new Date(), on = (d.getMonth() === 11 && d.getDate() === 31 && d.getHours() >= 16) || (d.getMonth() === 0 && d.getDate() <= 2); if (!on || calmOn()) return "";
+  const y = d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear();
+  return `<div class="nycard"><svg viewBox="0 0 320 90" aria-hidden="true"><rect width="320" height="90" rx="18" fill="#101433"/>${fwBurst(50, 34, 18, FWC[0], 0) + fwBurst(140, 24, 14, FWC[1], 0.8) + fwBurst(250, 30, 20, FWC[2], 0.4) + fwBurst(300, 60, 12, FWC[3], 1.4)}<text x="160" y="66" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF" font-family="inherit">Happy New Year ${y}!</text></svg></div>`; }
+var topToggles0x = topToggles;
+topToggles = function () { return topToggles0x.apply(this, arguments) + nyCard(); };
+// ---------- 10c Ville: pets visit each other ----------
+wkPetStep = function (p, dt) {
+  const l = p.l; if (p.wait > 0) { p.wait -= dt; return; }
+  const dx = p.tx - p.x, dz = p.tz - p.z, d = Math.hypot(dx, dz);
+  if (d < 0.3) {
+    let to = l; if (!p.away && Math.random() < 0.22 && WK && WK.W) { const nb = WK.W.lots.filter(o => o !== l && Math.abs(o.x - l.x) < 60 && Math.abs(o.z - l.z) < 30); if (nb.length) to = rnd(nb); }
+    p.away = to !== l; p.tx = to.x + (Math.random() - 0.5) * to.w * 0.7; p.tz = to.z - to.side * (4.6 + Math.random() * 2.4); p.wait = (p.away ? 3 : 0.5) + Math.random() * 2.5; return;
+  }
+  const s = Math.min(d, 1.8 * dt); p.x += dx / d * s; p.z += dz / d * s; p.fl = dx < 0;
+};
+// ---------- weekly report for the teacher ----------
+async function weekReport() {
+  if (!teacher) return; mode = "tWeek"; stopSpeed(); offRank(); shell("Weekly report", `<p class="note">Loading …</p>`); await townLoad(true); if (mode !== "tWeek") return;
+  const rows = x3All().map(([id, u]) => { const L = lj(u); return { id, n: u.name, wx: x3Wxp(u), min: wkMin(u), ok: u.wok && u.wok.wk === weekKey() ? u.wok.n : null, hw: !!(u.hw && HW && u.hw.id === HW.id && u.hw.done), wod: u.wod, mock: u.mock }; }).sort((a, b) => b.min - a.min || b.wx - a.wx);
+  const idle = rows.filter(r => r.min === 0), W = {}; x3All().forEach(([, u]) => (lj(u).w || []).forEach(([en, ok, no]) => { if (no > 0) { const c = W[en] || (W[en] = [0, 0]); c[0] += ok; c[1] += no; } }));
+  const hard = Object.entries(W).sort((a, b) => b[1][1] - a[1][1]).slice(0, 12), wods = rows.filter(r => r.wod && r.wod.s).sort((a, b) => String(b.wod.d).localeCompare(String(a.wod.d))).slice(0, 12);
+  shell("Weekly report", `<p class="note">${esc(weekKey())} · ${rows.length} students · active minutes of the last 7 days</p>
+    ${idle.length ? `<div class="hwcard"><b>Not active for 7 days (${idle.length})</b><span class="note">${idle.map(r => esc(r.n)).join(", ")}</span></div>` : ""}
+    <div class="sec">Students</div><table class="wkrep"><tr><th>Name</th><th>Min</th><th>XP week</th><th>Right</th>${HW ? "<th>HW</th>" : ""}<th>Test</th></tr>
+    ${rows.map(r => `<tr${r.min === 0 ? ' class="idle"' : ""}><td>${esc(r.n)}</td><td>${r.min}</td><td>${num(r.wx)}</td><td>${r.ok == null ? "–" : r.ok}</td>${HW ? `<td>${r.hw ? "✓" : "–"}</td>` : ""}<td>${r.mock && r.mock.last ? r.mock.last : "–"}</td></tr>`).join("")}</table>
+    <div class="sec">Most difficult words of the class</div><p class="note">${hard.map(([en, c]) => `<b>${esc(en)}</b> (${c[1]}× wrong)`).join(" · ") || "No data yet."}</p>
+    <div class="sec">Words of the day: sentences</div>${wods.length ? `<ul class="mklist">${wods.map(r => `<li><b>${esc(r.n)}</b> (${esc(r.wod.w || "")}): ${esc(r.wod.s)}</li>`).join("")}</ul>` : `<p class="note">No sentences yet.</p>`}
+    <div class="row"><button class="btn" type="button" id="wrBack">Back</button></div>`);
+  $("wrBack").addEventListener("click", teacherHome);
+}
+var teacherHome0x = teacherHome;
+teacherHome = function () { const r = teacherHome0x.apply(this, arguments); try { const a = $("tStatB"); if (a && !$("tWeekB")) { a.insertAdjacentHTML("beforebegin", `<button class="tile wide big" type="button" id="tWeekB"><span class="ic" style="background:var(--violet)">${svg("list")}</span><span class="txt"><b>Weekly report</b><span>Who was active, difficult words, sentences of the word of the day</span></span></button>`); $("tWeekB").addEventListener("click", weekReport); } } catch (e) {} return r; };
+// ---------- growth: reward staying on and getting better (for the middle and the weaker, not for the top quarter) ----------
+const grMin = (u, a, b) => { const A = (lj(u).act || {}); let s = 0; for (let i = a; i <= b; i++) s += A[dayBack(i)] || 0; return Math.round(s / 60); };
+function grTop() { const a = x3All().sort((x, y) => (y[1].xp || 0) - (x[1].xp || 0)); return new Set(a.slice(0, Math.ceil(a.length / 4)).map(x => x[0])); }
+function grOk() { try { if (!me || teacher || calmOn()) return false; if (!townData) return (st.xp || 0) < 30000; return !grTop().has(me.id); } catch (e) { return false; } }
+function grDay() { const t = dayStr(); if (!st.gr || st.gr.d !== t) st.gr = { d: t, fix: 0, eff: 0 }; return st.gr; }
+var award0g = award;
+award = function (en, ok, xp, rank) {
+  const w = ALLW.find(x => x.en === en), l0 = w ? level(w) : 0, r0 = ((st.wst || {})[en] || [0, 0]).slice();
+  const res = award0g.apply(this, arguments);
+  try { if (!w || rank === false || calmOn()) return res; const wk = weekKey();
+    if (l0 < 3 && level(w) === 3) { if (!st.wl || st.wl.wk !== wk) st.wl = { wk, n: 0 }; st.wl.n++; }
+    // a word that went wrong before: three right answers later it counts as fixed
+    if (r0[1] > 0) { st.fixc = st.fixc || {}; if (ok) { st.fixc[en] = (st.fixc[en] || 0) + 1; if (st.fixc[en] === 3) { if (!st.wfx || st.wfx.wk !== wk) st.wfx = { wk, n: 0 }; st.wfx.n++; const g = grDay();
+      if (grOk() && g.fix < 8) { g.fix++; addXP(25); toast(`<b>Mistake fixed: ${esc(en)} ✓</b><span>+25 XP for getting better</span>`); } } } else st.fixc[en] = 0; }
+  } catch (e) {}
+  return res;
+};
+var learnTick1g = learnTick;
+learnTick = function () {
+  const r = learnTick1g.apply(this, arguments);
+  try { if (!grOk()) return r; const g = grDay(), me7 = Object.assign({}, payload()), today = ((st.act || {})[dayStr()] || 0);
+    if (!g.eff && today >= 600) { g.eff = 1; const run = [1, 2].every(i => ((st.act || {})[dayBack(i)] || 0) >= 600); const x = run ? 100 : 50; addXP(x); toast(`<b>Keep going: +${x} XP</b><span>${run ? "10 minutes every day, three days in a row" : "10 active minutes today"}</span>`); }
+    const wk = weekKey(); if (st.grw !== wk) { const a = grMin(me7, 0, 6), b = grMin(me7, 7, 13); if (a >= 30 && a - b >= 30 && b > 0) { st.grw = wk; addXP(300); toast(`<b>More than last week: +300 XP</b><span>${a} active minutes instead of ${b}</span>`); } }
+  } catch (e) {}
+  return r;
+};
+var payload1g = payload;
+payload = function () { return Object.assign(payload1g.apply(this, arguments), { wl: st.wl || null, wfx: st.wfx || null }); };
+// my progress this week: feedback for everybody
+function grCard() {
+  if (!me || teacher || calmOn()) return ""; const u = Object.assign({}, payload()), a = grMin(u, 0, 6), b = grMin(u, 7, 13), wk = weekKey();
+  const wl = st.wl && st.wl.wk === wk ? st.wl.n : 0, fx = st.wfx && st.wfx.wk === wk ? st.wfx.n : 0, d = a - b;
+  const msg = d >= 30 ? "Great: much more than last week." : d > 0 ? "A bit more than last week. Keep going." : a === 0 ? "A new week, a new start." : "Try to beat last week.";
+  return `<div class="hwcard x3c grc"><div class="hwtop"><b>My progress this week</b><span>${esc(msg)}</span></div>
+    <div class="recs"><div><b>${a} min</b><span>this week${b ? ` · last ${b}` : ""}</span></div><div><b>${wl}</b><span>words learned</span></div><div><b>${fx}</b><span>mistakes fixed</span></div></div>
+    ${grOk() ? `<span class="note">Bonus XP: fixed mistake +25 · 10 min a day +50 (3 days in a row +100) · more than last week +300</span>` : ""}</div>`;
+}
+var tabLearnVoc1g = tabLearnVoc;
+tabLearnVoc = function () { return tabLearnVoc1g.apply(this, arguments).replace('<div class="sec">Practise</div>', grCard() + '<div class="sec">Practise</div>'); };
+// hall of fame: who has grown the most (top quarter not included)
+function hofGrowth(ok) {
+  const srt = ok.slice().sort((x, y) => (y[1].xp || 0) - (x[1].xp || 0)), top = new Set(srt.slice(0, Math.ceil(srt.length / 4)).map(x => x[0])), mid = ok.filter(([id]) => !top.has(id)), wk = weekKey();
+  const imp = mid.map(([id, u]) => [id, u, grMin(u, 0, 6), grMin(u, 7, 13)]).filter(x => x[2] >= 20 && x[2] > x[3]).sort((a, b) => (b[2] - b[3]) - (a[2] - a[3])).slice(0, 3);
+  const wl = mid.map(([id, u]) => [id, u, (u.wl && u.wl.wk === wk ? u.wl.n : 0) + (u.wfx && u.wfx.wk === wk ? u.wfx.n : 0)]).filter(x => x[2] > 0).sort((a, b) => b[2] - a[2]).slice(0, 3);
+  let h = "";
+  if (imp.length) h += `<div class="sec">Most improved this week</div><ol class="rank hofl2">${imp.map(([id, u, a, b]) => `<li data-u="${esc(id)}">${avMini(u.av, u.xp, u.name, id)}<span class="nm">${esc(u.name)}</span><span class="vl">+${a - b} min</span></li>`).join("")}</ol>`;
+  if (wl.length) h += `<div class="sec">Learned and fixed the most words</div><ol class="rank hofl2">${wl.map(([id, u, v]) => `<li data-u="${esc(id)}">${avMini(u.av, u.xp, u.name, id)}<span class="nm">${esc(u.name)}</span><span class="vl">${v} words</span></li>`).join("")}</ol>`;
+  return h ? h + `<p class="note center">Only for the progress of everybody outside the top quarter.</p>` : "";
+}
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
 drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startAuto();
