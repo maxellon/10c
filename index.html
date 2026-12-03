@@ -1219,6 +1219,77 @@ body { background: var(--bg); background: color-mix(in srgb, var(--mc, var(--bg)
 .apick { display: grid; gap: 12px; margin: 10px 0; } .apb { display: flex; align-items: center; gap: 14px; min-height: 86px; padding: 14px 16px; border: 0; border-radius: 20px; background: var(--bg2); background: color-mix(in srgb, var(--c) 15%, var(--card)); color: var(--ink); font: inherit; text-align: left; cursor: pointer; box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 35%, transparent); }
 .apb .nvi { width: 52px; height: 52px; border-radius: 16px; } .apb .nvi svg { width: 30px; height: 30px; } .apb b { display: block; font: 700 20px var(--display); } .apb small { color: var(--soft); font-size: 13.5px; } .apb.on { outline: 3px solid var(--c); }
 .rdlock { opacity: .55; } .rdback { margin: 2px 0 0; }
+/* v110 writing, today card, groups, music */
+.wrgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 12px; }
+.wrb { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+.wrb .wre { font-size: 26px; line-height: 1; } .wrb b { font-size: 15px; line-height: 1.2; } .wrb small { color: var(--soft); font-size: 12.5px; }
+.linkbtn { border: 0; background: none; padding: 0; color: var(--ink); text-decoration: underline; font: inherit; cursor: pointer; }
+.wrtask { border-radius: 16px; padding: 12px 14px; margin: 4px 0 10px; border: 1px solid var(--line); } .wrtask small { color: var(--soft); display: block; } .wrtask > b { display: block; font-size: 16px; margin: 4px 0 8px; line-height: 1.35; }
+.wrde { background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; margin: 6px 0 8px; font-size: 14.5px; line-height: 1.45; }
+.wrsteps { margin: 6px 0; padding-left: 20px; line-height: 1.5; }
+.wrparts { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 6px; } .wrparts .chip { cursor: pointer; font-size: 13px; padding: 5px 10px; }
+.wrst { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; min-height: 22px; }
+.wrs { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 6px 9px; font: 500 13.5px var(--text); text-align: left; cursor: pointer; }
+.wrta { width: 100%; min-height: 230px; border: 1px solid var(--line); border-radius: 14px; padding: 12px; font: 16px/1.5 var(--text); background: var(--card); color: var(--ink); resize: vertical; }
+.wrcount { font-size: 13.5px; color: var(--soft); margin: 4px 2px 10px; }
+.wrcheck { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; } .wrcheck label { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
+.wrauto { display: flex; flex-direction: column; gap: 3px; margin: 6px 0; font-size: 14px; } .wrauto .no { color: var(--bad); }
+.wrmod { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin: 10px 0; } .wrmod p { margin: 6px 0 0; line-height: 1.55; }
+.sphow { font-size: 16px; line-height: 1.5; text-align: center; margin: 8px 0 12px; }
+.today { border: 1px solid var(--line); border-radius: 20px; padding: 14px; margin: 0 0 16px; display: flex; flex-direction: column; gap: 10px; }
+.tdhd { display: flex; justify-content: space-between; align-items: baseline; } .tdhd b { font: 700 20px var(--display); } .tdhd span { color: var(--soft); font-size: 13.5px; }
+.tdbar { display: block; height: 8px; border-radius: 4px; background: var(--bg2); overflow: hidden; } .tdbar i { display: block; height: 100%; border-radius: 4px; }
+.tdgo { width: 100%; }
+.tdrow { text-align: left; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 14px; padding: 10px 12px; font: inherit; cursor: pointer; }
+.tdmore > summary, .setmore > summary { cursor: pointer; font-weight: 700; color: var(--soft); padding: 4px 2px; }
+.tdmore[open] > summary { margin-bottom: 8px; } .tdmore > * + * { margin-top: 10px; }
+.pgroups { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 14px; }
+.pgd { border: 1px solid var(--line); border-radius: 18px; padding: 0; overflow: hidden; }
+.pgd > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px; cursor: pointer; } .pgd > summary::-webkit-details-marker { display: none; }
+.pgd > summary .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; } .pgd > summary .ic svg { width: 22px; height: 22px; }
+.pgt { display: flex; flex-direction: column; flex: 1; } .pgt b { font: 700 17px var(--display); } .pgt small { color: var(--soft); font-size: 12.5px; }
+.pgd > summary::after { content: "▾"; color: var(--soft); font-size: 18px; transition: transform .2s; } .pgd[open] > summary::after { transform: rotate(180deg); }
+.pgd > .grid, .pgd > .qgrid, .pgd > p, .pgd > button { margin: 0 12px 12px; }
+.meseg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 14px; padding: 4px; border-radius: 14px; border: 1px solid var(--line); }
+.meseg button { border: 0; border-radius: 10px; padding: 10px 4px; font: 700 14px var(--text); background: transparent; color: var(--ink); cursor: pointer; }
+.musset { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; } .musset .chip { cursor: pointer; }
+#musFab { position: fixed; left: 12px; bottom: 14px; z-index: 60; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 19px; box-shadow: 0 2px 8px rgba(0,0,0,.15); cursor: pointer; }
+#musPan { position: fixed; left: 12px; bottom: 64px; z-index: 61; display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0,0,0,.18); } #musPan .chip { cursor: pointer; justify-content: flex-start; }
+.rhrow { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; }
+.wkrep tr.weak td { font-weight: 700; }
+.exn { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 11px; font-size: 12px; margin-right: 4px; }
+.exk { display: block; color: var(--soft); font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+/* v110 calm look: beige surfaces, black or white symbols, nothing blinking */
+:root { --tile: #F3EEE6; --calmbg: #FBF9F5; }
+:root[data-theme="dark"] { --tile: #1C1B19; --calmbg: #0A0A09; }
+body { background: var(--calmbg) !important; }
+#snow, #lights { display: none !important; }
+.tile, .qbtn, .tpb, .wrb, .apb, .nvb, .arb, .areahd, .hero, .hwcard, .setbox, .pgcard, .today, .newscard, .hofstrip, .hofbig, .repbox, .wrtask, .pgd, .meseg, .cccard, .dccard, .x3c, .grc, .recs > div, .exsec, .exlist .tile, .shopit, .wrcheck, .wrmod {
+  background: var(--tile) !important; border: 1px solid var(--line) !important; box-shadow: none !important; }
+.tile:hover, .tile:active { transform: none !important; }
+html body .ic, html body .tile .ic, html body .qbtn .ic, html body .nvi, html body .wic, html body .nwi, html body .hofic { background: var(--ink) !important; color: var(--calmbg) !important; }
+.ic svg, .nvi svg { color: var(--calmbg); }
+.wre, .tpe, .tile .ic, .qbtn .ic, .rdhead span { filter: grayscale(1); }
+.nvb.on, .arb.on, .apb.on, .chip.on, .spseg .on, .meseg .on, .ans.sel { background: var(--ink) !important; color: var(--calmbg) !important; border-color: var(--ink) !important; }
+.nvb.on .nvi, .arb.on .nvi { background: transparent !important; }
+.apb.on { outline: none !important; }
+.btn { box-shadow: none !important; border: 1px solid var(--line); }
+.btn.go { background: var(--ink) !important; color: var(--calmbg) !important; border-color: var(--ink) !important; }
+.sec, .sec::before { color: var(--soft) !important; }
+.xpbar i, .tdbar i, .tpbar i, .pgl .tr i, .pgb i, .pgb.t i { background: var(--ink) !important; }
+.pgl.last .tr i, .pgb:not(.t) i { background: color-mix(in srgb, var(--ink) 30%, var(--tile)) !important; }
+.pgl.acc .tr i { background: var(--ink) !important; }
+.rdex, .exn { background: var(--ink) !important; color: var(--calmbg) !important; }
+.hofl small, .hofl em { color: var(--soft) !important; } .hofstrip { color: var(--ink) !important; }
+.hero .lvl .name { color: var(--ink); }
+.play { border: 1px solid var(--line) !important; box-shadow: none !important; }
+.playtop .mode, .play h2, .playtop b { color: var(--ink) !important; }
+.avbtn.new .avnew { color: var(--ink) !important; } .hofl svg { color: var(--ink) !important; }
+:root[data-hol] { --g1: var(--ink) !important; --g2: var(--ink) !important; --g3: var(--ink) !important; --g4: var(--ink) !important; }
+:root[data-hol] body, :root[data-hol] .hero { background-image: none !important; }
+:root[data-hol] .sec::before { content: none !important; }
+.pfam { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin: 0 0 6px; } .pfam .chip { cursor: pointer; }
+
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -7015,7 +7086,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 109, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 110, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9477,6 +9548,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [110, "Writing: comment, emails, mediation · Listening on its own · calmer design · background music"],
   [109, "Listening: once, then once more if you need it"],
   [108, "Reading by topics: the next text opens step by step · change the area on purpose · calmer start page"],
   [107, "Clearer start: big coloured tabs · My progress with bars under Me"],
@@ -10618,9 +10690,8 @@ function spNames() { return SP.pair ? `<div class="spnames">${SP.p.map((n, i) =>
 function spNew(keep) {
   if (!SP) return; spStop(); const jam = SP.g === "jam";
   if (!keep || !SP.topic) { SP.topic = wcTopic(jam); SP.ch = jam ? null : Math.floor(Math.random() * SPK_CH.length); }
-  const how = jam ? `<details class="exhow" open><summary>What you have to do</summary><ul><li>Talk for ${spTxt(SP.secs)} about the topic.</li><li>Not allowed:</li>${JAM_RULES.map(([n, d]) => `<li><b>${n}</b> · ${esc(d)}</li>`).join("")}<li>Tips: slow down, use “What's more, …”, “For example, …”. Don't know a word? Describe it.</li>${SP.pair ? "<li>Pair: the listener taps Challenge when they hear a mistake.</li>" : ""}</ul></details>`
-    : `<details class="exhow" open><summary>What you have to do</summary><ul><li>Talk for ${spTxt(SP.secs)} about the topic.</li><li><b>${esc(SPK_CH[SP.ch][0])}</b><br>${esc(SPK_CH[SP.ch][1])}</li></ul></details>
-       <details class="exhow"><summary>Useful phrases</summary><ul>${SPK_PH.map(([e, p]) => `<li>${e} ${esc(p)}</li>`).join("")}</ul></details>`;
+  const how = jam ? `<p class="sphow">Talk ${spTxt(SP.secs)} · no long pauses · no repeating · no German${SP.pair ? "<br>Listener: tap Challenge for a mistake." : ""}</p>`
+    : `<p class="sphow">Talk ${spTxt(SP.secs)} · do the challenge</p><details class="exhow"><summary>The challenge</summary><p>${esc(SPK_CH[SP.ch][1])}</p></details><details class="exhow"><summary>Useful phrases</summary><ul>${SPK_PH.map(([e, p]) => `<li>${e} ${esc(p)}</li>`).join("")}</ul></details>`;
   shell(jam ? "Just a Minute" : "Spin & Speak", `${spNames()}${SP.pair ? `<p class="note center"><b>${esc(SP.p[SP.who])}</b> speaks · <b>${esc(SP.p[1 - SP.who])}</b> listens${jam ? ` · points ${SP.pts[0]} : ${SP.pts[1]}` : ""}</p>` : ""}
     <div class="sptopic" id="spTop"><span>${esc(SP.topic)}</span>${jam ? "" : `<small id="spCh">${esc(SPK_CH[SP.ch][0])}</small>`}</div>
     <div class="row center"><button class="btn" type="button" id="spSpin">${jam ? "🎲 New topic" : "🎡 Spin again"}</button><button class="btn go" type="button" id="spGo">▶ Start</button></div>${how}`);
@@ -11054,6 +11125,478 @@ exPlay = function () {
 };
 var exCheck0p = exCheck;
 exCheck = function () { const id = EXS && EXS.k === "l" && EXS.it ? EXS.it.id : null; const r = exCheck0p.apply(this, arguments); try { if (id && EXS && EXS.end) lplSet(id, 0); } catch (e) {} return r; };
+// ---------- v110 · Writing: comment, email of application, email of complaint, mediation ----------
+const WR_TYPES = {
+ com: { n: "Comment", ic: "💬", min: 90, max: 130, goal: "about 100 words",
+  how: "Discuss the pros and cons of a statement and give your opinion.",
+  parts: [
+   ["Introduction", "The topic and your opinion.", ["Many teenagers …", "Nowadays, many people …", "The statement says that …", "It is often said that …", "Some people think …, while others disagree.", "In my opinion, …"]],
+   ["The other side", "One argument against your opinion.", ["It is true that …", "Of course, …", "Some people say that …", "On the one hand, …"]],
+   ["My first argument", "One argument for your opinion + reason or example.", ["However, …", "On the other hand, …", "First of all, …", "For example, …"]],
+   ["My second argument", "Your strongest argument + reason or example.", ["In addition, …", "Furthermore, …", "Another point is that …", "What is more, …"]],
+   ["Conclusion", "Your opinion again, in other words.", ["All in all, I believe that …", "To sum up, …", "That is why I think that …", "In the end, …"]]],
+  check: ["about 100 words", "1 con, 2 pros", "a reason or an example for each argument", "linking words", "a clear opinion at the end", "spelling checked"],
+  link: ["however", "in addition", "furthermore", "first of all", "on the one hand", "on the other hand", "for example", "for instance", "what is more", "another point", "all in all", "to sum up", "that is why", "because", "therefore", "it is true that", "of course"],
+  tasks: [
+   ["Having a part-time job is important for teenagers.", "m1"], ["Every teenager should have a part-time job.", "m1"], ["Social media does more harm than good.", "m2"],
+   ["Mobile phones should be banned at school.", "m3"], ["Tourists should pay an entrance fee to visit popular cities.", "m4"], ["School should start later in the morning.", ""],
+   ["Students should wear school uniforms.", ""], ["Homework should be abolished.", ""], ["Life in a big city is better than life in the countryside.", ""],
+   ["Every student should learn to cook at school.", ""], ["Young people should spend a year abroad after school.", ""], ["People should eat less meat to protect the climate.", ""],
+   ["Teenagers should be allowed to vote at 16.", ""], ["Online friends are as important as real friends.", ""]],
+  models: {
+   m1: ["Model: I agree (105 words)", "Many teenagers deliver newspapers or work in a supermarket to earn their own money. In my opinion, having a part-time job is important for young people.\nIt is true that a job takes a lot of time. If you work too much, you have less time for homework.\nHowever, a part-time job teaches you to be responsible because you have to be on time and work carefully.\nIn addition, you get your first work experience, which helps you to choose the right job after school.\nAll in all, I believe that teenagers should have a part-time job, but only for a few hours a week.",
+    "Model: I disagree (102 words)", "Nowadays, more and more teenagers work after school. The statement says that a part-time job is important for them, but I disagree.\nOf course, it is nice to earn your own money and to buy things without asking your parents.\nHowever, school is already a full-time job. After six or eight lessons, students still have to do homework and study for tests.\nFurthermore, teenagers need free time for friends, sports and hobbies. If they work at the weekend, they are tired and stressed on Monday.\nTo sum up, I think that school and free time are more important than a part-time job."],
+   m2: ["Model: I partly agree (104 words)", "Nowadays, almost every teenager uses social media every day. Some people think it is dangerous, while others see it as a useful tool.\nIt is true that social media can be a problem. Many young people spend hours on their phones and compare themselves with others.\nHowever, social media helps us to stay in contact with friends and family who live far away.\nWhat is more, you can find a lot of useful information and learn new things, for example with videos for school.\nAll in all, I believe that social media is not harmful in general, but we should use it wisely."],
+   m3: ["Model: I disagree (103 words)", "Many schools discuss whether students should be allowed to use their phones. The statement says that phones should be banned, but I disagree.\nOf course, phones can be a distraction. Some students play games or chat during lessons instead of listening.\nHowever, a phone is a useful tool for learning. For example, students can look up words or do quick research for a project.\nIn addition, parents feel safer when their children can call them in an emergency.\nThat is why I think that phones should be allowed at school, but only with clear rules, for example only in the breaks."],
+   m4: ["Model: I agree (101 words)", "Cities like Venice and Barcelona are full of tourists, especially in summer. In my opinion, tourists should pay an entrance fee to visit these places.\nIt is true that travelling is already expensive, and families with little money might not be able to visit.\nHowever, a fee can reduce the number of day visitors, so the streets are less crowded.\nFurthermore, the money can be used to protect old buildings and to keep the city clean.\nAll in all, I believe that a small entrance fee is fair, because it helps both the city and the people who live there."]
+  } },
+ app: { n: "Email of application", ic: "📨", min: 100, max: 160, goal: "about 120 words",
+  how: "Apply for a job: say why you want it, what you can do and when you are available.",
+  parts: [
+   ["Subject and greeting", "Subject line, then a formal greeting with a comma.", ["Subject: application for the weekend job", "Dear Ms …,", "Dear Mr …,", "Dear Sir or Madam,"]],
+   ["Opening", "Which job? Where did you see the advert?", ["I am writing to apply for the … position at …, which I saw on …", "With this email, I would like to apply for the advertised … position.", "After reading your job advertisement, I would like to apply for …"]],
+   ["About me", "Who are you? Why do you want the job?", ["I am currently a Year 10 student at …", "As a 16-year-old student, I am highly motivated to …", "I would like to gain practical experience in …"]],
+   ["Strengths and example", "Two strengths and a concrete example.", ["I am punctual, responsible and able to work well in a team.", "My teachers describe me as organised and reliable.", "Last year, I helped organise a school event where I …", "During a group project at school, I was responsible for …"]],
+   ["Link to the job", "Why do your skills fit this job?", ["I believe these experiences have prepared me well for …", "These skills are important when dealing with customers …", "I am confident that my reliability would make me a valuable member of your team."]],
+   ["Availability", "When can you work?", ["I am available every Saturday and during the school holidays.", "I can work from … to …", "I am flexible if additional help is needed."]],
+   ["Final sentence and closing", "Polite last sentence, closing formula, full name.", ["I look forward to hearing from you.", "I would appreciate the opportunity to introduce myself in person.", "Thank you for considering my application.", "Yours sincerely,"]]],
+  check: ["subject line", "formal greeting (Dear …,)", "which job and where you saw it", "two strengths with a concrete example", "availability", "polite final sentence", "formal closing (Yours sincerely,) and full name", "no short forms (I'm, don't), no emojis"],
+  link: ["dear", "yours sincerely", "subject", "available", "experience", "i am writing", "i would like", "look forward", "responsible", "reliable"],
+  tasks: [
+   ["Harbour Fresh Supermarket, Sydney: weekend helper wanted. Saturdays 8 am to 2 pm. Friendly, punctual, good with numbers. Contact: Ms Laura Grant.", "a1"],
+   ["Seaview Campsite, Cornwall: summer job for students (July and August). Help at the reception and with the kids' club. Good English and a friendly manner. Contact: Mr Tom Walsh.", ""],
+   ["Happy Paws Animal Shelter, Brighton: young volunteers wanted for the holidays. Walk dogs, clean cages, help visitors. Must love animals and be reliable. Contact: Ms Amy Fox.", ""],
+   ["City Sports Camp, Manchester: assistant coaches (16+) for a two-week summer camp for children aged 8 to 12. Sporty, patient, team player. Contact: Mr Ben Carter.", ""],
+   ["The Corner Café, Edinburgh: part-time waiter or waitress for Saturdays. Serve customers, take orders, clear tables. Experience is a plus but not necessary. Contact: Ms Sophie Reid.", ""],
+   ["Museum of Science, London: young guides for the summer holidays. Show families around and help with experiments. Interest in science, good communication skills. Contact: Dr James Hill.", ""]],
+  models: { a1: ["Model (126 words)", "Subject: application for the weekend helper position\n\nDear Ms Grant,\n\nI am writing to apply for the weekend helper position at Harbour Fresh Supermarket, which I saw on your website.\nI am currently a Year 10 student and I would like to gain my first practical experience in a busy shop.\nI am punctual, responsible and able to work well in a team. Last year, I helped organise a school event where I welcomed visitors and handled simple payments at the entrance.\nI believe these experiences have prepared me well for working at the checkout and assisting customers.\nI am available every Saturday from 8 am to 2 pm and during the school holidays.\nI look forward to hearing from you.\n\nYours sincerely,\nLena Weber"] } },
+ cmp: { n: "Email of complaint", ic: "📮", min: 100, max: 160, goal: "about 120 words",
+  how: "Complain politely but firmly: what went wrong and what you want now.",
+  parts: [
+   ["Subject and greeting", "Subject line with the order or booking number, formal greeting.", ["Subject: complaint about order number …", "Subject: complaint about my stay at …", "Dear Sir or Madam,", "Dear Ms …,"]],
+   ["Reason for writing", "What did you buy or book? When and where?", ["I am writing to complain about …", "On … I bought / ordered / booked …", "I am writing because I am very disappointed with …"]],
+   ["Problems", "Two or three problems with details.", ["First of all, …", "Unfortunately, …", "In addition, …", "What is more, …", "When I …, I found out that …"]],
+   ["Consequence", "What did the problems cause? How do you feel?", ["As a result, …", "Because of this, I had to …", "This was very annoying, because …"]],
+   ["What you want", "Refund, replacement or discount. Give a deadline.", ["I would like a full refund.", "Please send me a new … as soon as possible.", "I would be grateful if you could give me a discount of …", "Please reply by …"]],
+   ["Final sentence and closing", "Polite last sentence, closing formula, full name.", ["I look forward to hearing from you soon.", "I hope that you will solve this problem quickly.", "Yours sincerely,", "Yours faithfully,"]]],
+  check: ["subject line with number or date", "formal greeting (Dear …,)", "what, when and where", "two or three problems with details", "a clear demand (refund, replacement, discount)", "polite but firm tone, no insults", "formal closing and full name", "no short forms, no emojis"],
+  link: ["dear", "yours", "subject", "complain", "unfortunately", "first of all", "in addition", "as a result", "refund", "replacement", "look forward", "disappointed"],
+  tasks: [
+   ["You ordered wireless headphones online (order number 48213) for £59. After two days the left side stopped working and the charging cable was missing.", "c1"],
+   ["You stayed three nights at the Sunrise Hotel in Brighton with your family. The room was dirty, the shower was cold and there was no breakfast, although you paid for it.", ""],
+   ["You booked a one-week English course in Dublin. Your class had 20 students instead of 8, the teacher changed every day and the trip to the Cliffs of Moher was cancelled.", ""],
+   ["You bought a concert ticket for £45. The concert started two hours late, the sound was bad and you missed your last bus home.", ""],
+   ["You ordered football boots in size 42 from an online shop (order number 7731). You got size 40 in the wrong colour, and the shop does not answer your emails.", ""],
+   ["You celebrated your birthday at a restaurant. You had booked a table for eight, but there was only a table for six, the food was cold and you waited one hour.", ""]],
+  models: { c1: ["Model (124 words)", "Subject: complaint about order number 48213\n\nDear Sir or Madam,\n\nI am writing to complain about the wireless headphones which I ordered from your online shop on 2nd December for £59.\nUnfortunately, the headphones did not work properly. After only two days, the left side stopped working. In addition, the charging cable was missing in the box.\nAs a result, I could not use the headphones on my school trip, which was very annoying.\nI would like a full refund or new headphones with a charging cable. Please reply by 20th December.\nI look forward to hearing from you soon.\n\nYours sincerely,\nJonas Keller"] } },
+ med: { n: "Mediation", ic: "🔁", min: 50, max: 120, goal: "about 60 to 80 words",
+  how: "Give the important information from a German text in English. Do not translate word for word.",
+  parts: [
+   ["Read the task", "Who needs the information? What exactly does the person want to know?", ["You want to know …, so here is the most important information:", "Hi …, I have found out …"]],
+   ["Only what is important", "Only the information the task asks for. Leave out the rest.", ["The most important thing is that …", "You have to …", "You can …", "Don't forget to …"]],
+   ["Simple English", "Short sentences. Explain German words you cannot translate.", ["This is a kind of …", "It means that …", "In Germany, … is …"]],
+   ["End", "A friendly last sentence if it is an email or a message.", ["See you soon!", "I hope this helps.", "Let me know if you have any questions."]]],
+  check: ["all points from the task", "no unimportant details", "no word-for-word translation", "simple, correct English", "German words explained", "about the right length"],
+  link: ["you", "can", "have to", "important", "it means", "don't forget"],
+  tasks: [
+   ["Your exchange partner Emma wants to go swimming in your town. What does she need to know (opening times, price, rules)? Write her a message in English.", "md1", "Freibad Remstal\nGeöffnet vom 15. Mai bis 15. September, täglich 8 bis 20 Uhr, bei Gewitter wird das Bad geschlossen.\nEintritt: Erwachsene 4,50 €, Schüler mit Ausweis 2,50 €, Zehnerkarte 20 €.\nKostenlose Schließfächer (Pfand 1 €).\nIm Becken ist das Tragen von Badeshorts verboten, nur enge Badehosen sind erlaubt.\nDer Kiosk hat bis 19 Uhr geöffnet."],
+   ["Your English friend Sam wants to come to your school party. Tell him the most important information in English (when, where, what to bring, price).", "", "Schulfest der Realschule\nFreitag, 26. Juni, 15 bis 20 Uhr, auf dem Schulhof (bei Regen in der Sporthalle).\nProgramm: Schulband, Theater der Klasse 8, Fußballturnier Lehrer gegen Schüler um 17 Uhr.\nEssen: Grillstand und Kuchenbuffet. Wer möchte, bringt bitte einen Kuchen mit.\nEintritt frei, Tombola-Lose 1 € pro Los. Der Erlös geht an ein Schulprojekt in Kenia."],
+   ["You are on a train with an English tourist. There is an announcement in German. Tell her in English what is happening and what she has to do.", "", "Sehr geehrte Fahrgäste, wegen einer Signalstörung endet dieser Zug heute in Waiblingen.\nFahrgäste in Richtung Schorndorf steigen bitte in die Ersatzbusse um. Die Busse fahren vor dem Bahnhof ab, die Fahrt dauert etwa 25 Minuten länger.\nFahrräder können in den Bussen leider nicht mitgenommen werden.\nWir bitten um Entschuldigung."],
+   ["Your exchange partner Leo wants to rent a bike in your town. Write him a short email in English with the important information.", "", "Fahrradverleih am Bahnhof\nMontag bis Samstag 9 bis 18 Uhr, sonntags geschlossen.\nPreise: halber Tag 8 €, ganzer Tag 12 €, E-Bike 25 € pro Tag.\nBitte Personalausweis oder Reisepass mitbringen. Unter 16 Jahren nur mit Unterschrift der Eltern.\nHelme gibt es kostenlos dazu. Wer das Rad zu spät zurückbringt, zahlt 5 € pro Stunde extra."]],
+  models: { md1: ["Model (71 words)", "Hi Emma,\nthe open-air pool is open every day from 8 am to 8 pm until 15th September, but it closes when there is a thunderstorm. As a student, you pay 2.50 euros if you show your student card. You can use a locker for free, you only need a 1-euro coin. Important: board shorts are not allowed, you need tight swimming trunks or a swimsuit.\nSee you soon!"] } }
+};
+// ====================================================================================================
+// v110 · Writing area (comment, email of application, email of complaint, mediation) · "Today" card · practise in groups
+//        Me: "Me and my world" / "My learning" · settings: the rest under "More" · one message at a time
+//        teacher: class overview and reading homework · growing words come back after 1, 3, 7 days
+//        speaking: choose the game first, short rules · background music made in the app (no files, no licences)
+// ====================================================================================================
+Object.assign(QI, { mail: '<path fill-rule="evenodd" d="M3 5h18v14H3zm2 2.2v.4l7 4.6 7-4.6v-.4zm0 2.8V17h14V10l-7 4.6z" fill="currentColor"/>' });
+AREAS.push(["write", "Writing"]); AREAC.write = "var(--coral)"; AREAI.write = "mail"; AREAD.write = "Comment, emails, mediation";
+const curArea2 = () => ["gram", "read", "speak", "write"].includes(st.area) ? st.area : "voc";
+modeColor = function () { if (hTab !== "learn" && NAVC[hTab]) return NAVC[hTab]; return AREAC[curArea2()]; };
+areaBar = function () { const a = curArea2(), n = (AREAS.find(x => x[0] === a) || ["", ""])[1];
+  return `<div class="areahd" style="--c:${AREAC[a]}"><span class="nvi">${qi(AREAI[a])}</span><b>${esc(n)}</b><button type="button" class="btn small" data-apick="1">Change area</button></div>`; };
+areaScreen = function () {
+  mode = "apick"; try { stopSpeed(); } catch (e) {} const a = curArea2();
+  shell("Choose your area", `<p class="note">Stay with one area for a while. That helps you to concentrate.</p><div class="apick">${AREAS.map(([k, n]) =>
+    `<button type="button" class="apb${k === a ? " on" : ""}" style="--c:${AREAC[k]}" data-area="${k}"><span class="nvi">${qi(AREAI[k])}</span><span><b>${esc(n)}</b><small>${AREAD[k]}${k === a ? " · you are here" : ""}</small></span></button>`).join("")}</div>`);
+  window.scrollTo(0, 0);
+};
+var tabLearnVoc0w = tabLearnVoc;
+tabLearnVoc = function () { if (st.area === "write") return areaBar() + tabWrite(); return tabLearnVoc0w.apply(this, arguments); };
+var fillLearnVoc0w = fillLearnVoc;
+fillLearnVoc = function () { if (st.area === "write") { try { drawTop(); } catch (e) {} return; } return fillLearnVoc0w.apply(this, arguments); };
+var drawTop0w = drawTop;
+drawTop = function () { drawTop0w.apply(this, arguments); try { if (st.area === "write") { $("unitName").classList.remove("pick"); $("unitName").textContent = "English App · Writing"; } } catch (e) {} };
+// ---------- Writing ----------
+let WR = null;
+const wrKey = (k, i) => k + i;
+const wrWords = s => (String(s).match(/[A-Za-zÀ-ÿ0-9'’-]+/g) || []).length;
+function wrDone(k) { return Object.keys(st.wrok || {}).filter(x => x.indexOf(k) === 0).length; }
+function tabWrite() {
+  const dr = Object.entries(st.wrd || {}).filter(([, v]) => v && v.trim()).map(([key]) => key);
+  return `<div class="wrgrid">${Object.entries(WR_TYPES).map(([k, T]) => `<button type="button" class="wrb" data-wr="${k}"><span class="wre">${T.ic}</span><b>${esc(T.n)}</b><small>${esc(T.goal)}${wrDone(k) ? ` · ${wrDone(k)} done` : ""}</small></button>`).join("")}</div>
+    ${dr.length ? `<p class="note">✏️ Draft: ${dr.slice(0, 3).map(key => { const k = key.replace(/\d+$/, ""), T = WR_TYPES[k]; return T ? `<button type="button" class="linkbtn" data-wr="${k}" data-wi="${key.slice(k.length)}">${esc(T.n)}</button>` : ""; }).join(" · ")}</p>` : ""}
+    <details class="exhow"><summary>How it works</summary><ul><li>Choose a text type and a task.</li><li>Step by step: tap a part, then a sentence starter.</li><li>Check list, then "Check my text": +50 XP (3 texts a day).</li></ul></details>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-wr]"); if (!b) return; wrOpen(b.dataset.wr, b.dataset.wi != null ? +b.dataset.wi : null); });
+function wrOpen(k, i) {
+  const T = WR_TYPES[k]; if (!T) return home(); st.wrt = Object.assign({}, st.wrt || {});
+  if (i == null || !T.tasks[i]) i = st.wrt[k] != null && T.tasks[st.wrt[k]] ? st.wrt[k] : Math.floor(Math.random() * T.tasks.length);
+  st.wrt[k] = i; save(); WR = { k, i, part: -1 }; mode = "write"; try { stopSpeed(); spAiLoad(); } catch (e) {} wrRender(); window.scrollTo(0, 0);
+}
+function wrRender() {
+  const { k, i } = WR, T = WR_TYPES[k], task = T.tasks[i], key = wrKey(k, i), txt = (st.wrd || {})[key] || "", ck = (st.wrc || {})[key] || {};
+  shell(T.n, `<div class="wrtask"><small>Task ${i + 1} of ${T.tasks.length}</small><b>${k === "com" ? "Write a comment: " : ""}${esc(task[0])}</b>${task[2] ? `<div class="wrde">${esc(task[2]).replace(/\n/g, "<br>")}</div>` : ""}
+      <div class="row"><button class="btn small" type="button" id="wrOther">Other task</button></div></div>
+    <details class="exhow"><summary>Step by step</summary><ol class="wrsteps">${T.parts.map(([n, d]) => `<li><b>${esc(n)}</b> · ${esc(d)}</li>`).join("")}</ol></details>
+    <div class="wrparts">${T.parts.map(([n], j) => `<button type="button" class="chip${WR.part === j ? " on" : ""}" data-wp="${j}">${j + 1} ${esc(n)}</button>`).join("")}</div>
+    <div id="wrSt" class="wrst">${WR.part >= 0 ? T.parts[WR.part][2].map(s => `<button type="button" class="wrs" data-ws="${esc(s)}">${esc(s)}</button>`).join("") : `<span class="note">Tap a part for sentence starters.</span>`}</div>
+    <textarea class="wrta" id="wrT" rows="12" placeholder="Write here …">${esc(txt)}</textarea>
+    <div class="wrcount" id="wrN"></div>
+    <div class="wrcheck"><b>Check list</b>${T.check.map((c, j) => `<label><input type="checkbox" data-wc="${j}" ${ck[j] ? "checked" : ""}> ${esc(c)}</label>`).join("")}</div>
+    <div id="wrFb"></div>
+    <div class="row"><button class="btn go" type="button" id="wrGo">Check my text</button><button class="btn" type="button" id="wrMod">Show model</button></div>
+    <div class="row"><button class="btn small" type="button" id="wrAi">Copy for AI feedback</button>${SP_AI ? `<a class="btn small go" href="${esc(SP_AI)}" target="_blank" rel="noopener">Open the AI tool</a>` : ""}</div>
+    <div id="wrM"></div>`);
+  const ta = $("wrT"), upd = () => { const n = wrWords(ta.value); $("wrN").innerHTML = `<b>${n} words</b> · goal: ${esc(T.goal)}${n >= T.min && n <= T.max ? " ✓" : ""}`; };
+  let sv = 0; ta.addEventListener("input", () => { upd(); clearTimeout(sv); sv = setTimeout(() => { st.wrd = Object.assign({}, st.wrd || {}, { [key]: ta.value }); save(); }, 600); }); upd();
+  document.querySelectorAll("[data-wp]").forEach(b => b.addEventListener("click", () => { wrSave(); WR.part = WR.part === +b.dataset.wp ? -1 : +b.dataset.wp; const y = window.scrollY; wrRender(); window.scrollTo(0, y); }));
+  document.querySelectorAll("[data-ws]").forEach(b => b.addEventListener("click", () => { const s = b.dataset.ws.replace(/\s*…$/, " ").replace(/ …,$/, " ,"), p = ta.selectionStart != null ? ta.selectionStart : ta.value.length, pre = ta.value.slice(0, p), sep = !pre || /\s$/.test(pre) ? "" : (WR.part >= 0 && /Subject|greeting|closing/i.test(T.parts[WR.part][0]) ? "\n" : " ");
+    ta.value = pre + sep + s + ta.value.slice(p); ta.focus(); const q = (pre + sep + s).length; try { ta.setSelectionRange(q, q); } catch (e) {} ta.dispatchEvent(new Event("input")); }));
+  document.querySelectorAll("[data-wc]").forEach(c => c.addEventListener("change", () => { st.wrc = Object.assign({}, st.wrc || {}); st.wrc[key] = Object.assign({}, st.wrc[key] || {}, { [c.dataset.wc]: c.checked ? 1 : 0 }); save(); }));
+  $("wrOther").addEventListener("click", () => { wrSave(); WR.i = (WR.i + 1) % T.tasks.length; st.wrt[k] = WR.i; save(); WR.part = -1; wrRender(); window.scrollTo(0, 0); });
+  $("wrGo").addEventListener("click", wrCheck);
+  $("wrMod").addEventListener("click", () => { const m = T.models[task[1]] || T.models[Object.keys(T.models)[0]], own = !!T.models[task[1]];
+    let h = own ? "" : `<p class="note">Model for another task. Look at the structure and the phrases.</p>`; for (let j = 0; j < m.length; j += 2) h += `<div class="wrmod"><b>${esc(m[j])}</b><p>${esc(m[j + 1]).replace(/\n/g, "<br>")}</p></div>`; $("wrM").innerHTML = h; });
+  $("wrAi").addEventListener("click", () => { const t = `Please give feedback on my English text (level B1, final exam Realschule Baden-Württemberg).\nText type: ${T.n}\nTask: ${task[0]}${task[2] ? "\nGerman text:\n" + task[2] : ""}\nCriteria: ${T.check.join("; ")}.\nPlease give me 3 things that are good, 3 things I can improve and correct my mistakes with a short explanation. Do not rewrite the whole text.\n\nMy text:\n${ta.value}`;
+    try { navigator.clipboard.writeText(t).then(() => toast("<b>Copied</b><span>Paste it into the AI tool.</span>"), () => toast("<b>Copy did not work</b><span>Select the text and copy it.</span>")); } catch (e) {} });
+}
+function wrSave() { try { const ta = $("wrT"); if (ta && WR) { st.wrd = Object.assign({}, st.wrd || {}, { [wrKey(WR.k, WR.i)]: ta.value }); save(); } } catch (e) {} }
+function wrAuto(k, s) {
+  const T = WR_TYPES[k], n = wrWords(s), low = s.toLowerCase(), R = [];
+  R.push([n >= T.min && n <= T.max, `${n} words (goal: ${T.goal})`]);
+  const lk = T.link.filter(w => low.includes(w));
+  if (k === "com") { R.push([lk.length >= 4, `${lk.length} linking words${lk.length ? ": " + lk.slice(0, 5).join(", ") : ""}`]); R.push([/(all in all|to sum up|that is why|in the end|in conclusion)/.test(low), "a conclusion"]); }
+  if (k === "app" || k === "cmp") { R.push([/^\s*subject\s*:/im.test(s), "subject line"]); R.push([/\bdear\b/i.test(s), "greeting (Dear …,)"]); R.push([/yours (sincerely|faithfully)/i.test(s), "closing (Yours sincerely,)"]);
+    R.push([!/\b(i'm|i’m|don't|don’t|can't|can’t|won't|isn't|it's|i've|i'd|that's|wanna|gonna)\b/i.test(s), "no short forms"]); R.push([!/[\u{1F300}-\u{1FAFF}☀-➿]/u.test(s), "no emojis"]); }
+  if (k === "cmp") R.push([/(refund|replacement|discount|money back|new one)/i.test(s), "a clear demand"]);
+  if (k === "app") R.push([/(available|saturday|weekend|holiday)/i.test(s), "availability"]);
+  if (k === "med") R.push([!/\b(und|der|die|das|nicht|ist|mit|für|wir)\b/i.test(s), "no German words"]);
+  return R;
+}
+function wrCheck() {
+  wrSave(); const { k, i } = WR, T = WR_TYPES[k], key = wrKey(k, i), s = (st.wrd || {})[key] || "", R = wrAuto(k, s), ck = (st.wrc || {})[key] || {}, allCk = T.check.every((_, j) => ck[j]), okAll = R.every(r => r[0]);
+  let msg = "";
+  if (okAll && allCk) { const d = dayStr(); st.wrx = st.wrx && st.wrx.d === d ? st.wrx : { d, n: 0, ids: {} };
+    if (!st.wrx.ids[key] && st.wrx.n < 3) { st.wrx.ids[key] = 1; st.wrx.n++; st.wrok = Object.assign({}, st.wrok || {}, { [key]: d }); try { addXP(50); } catch (e) {} msg = `<p class="xp">+50 XP · well done!</p>`; }
+    else msg = `<p class="note">Well done! XP: once a day per task, 3 texts a day.</p>`; save(); }
+  else if (!allCk) msg = `<p class="note">Tick the check list when your text has everything.</p>`;
+  $("wrFb").innerHTML = `<div class="wrauto">${R.map(([o, t]) => `<div class="${o ? "ok" : "no"}">${o ? "✓" : "✗"} ${esc(t)}</div>`).join("")}</div>${msg}`;
+}
+// ---------- Speaking: choose the game first, short rules ----------
+tabSpeak = function () {
+  return `<button type="button" class="tile wide big" data-spg="jam"><span class="ic" style="background:var(--coral)">⏱️</span><span class="txt"><b>Just a Minute</b><span>Talk without stopping</span></span></button>
+    <button type="button" class="tile wide big" data-spg="ss"><span class="ic" style="background:var(--violet)">🎤</span><span class="txt"><b>Spin & Speak</b><span>Spin a topic · talk</span></span></button>
+    <p class="note">+15 XP per talk (8 a day)</p>`;
+};
+bindSpeak = function () { document.querySelectorAll("[data-spg]").forEach(b => b.addEventListener("click", () => spSetup(b.dataset.spg))); };
+function spSetup(g) {
+  mode = "spset"; const jam = g === "jam", m = spMode();
+  const seg = (k, list, cur) => `<div class="spseg">${list.map(([v, n]) => `<button type="button" class="${String(v) === String(cur) ? "on" : ""}" data-sq="${k}" data-v="${v}">${n}</button>`).join("")}</div>`;
+  shell(jam ? "Just a Minute" : "Spin & Speak", `<p class="sphow">${jam ? "⏱️ Talk about a topic without stopping.<br>✗ long pauses · ✗ repeating · ✗ German" : "🎡 Spin: a topic and a challenge.<br>🎤 Talk and do the challenge."}</p>
+    <div class="spset"><b>Mode</b>${seg("m", [["solo", "Solo"], ["pair", "Pair"]], m)}
+      <b>Think time</b>${seg("t", [[5, "5 s"], [10, "10 s"], [15, "15 s"]], spThink())}
+      <b>Speaking time</b>${seg("s", [[30, "30 s"], [45, "45 s"], [60, "1 min"], [90, "1.5 min"], [120, "2 min"]], spSpeak(g))}
+      ${SRC && m === "solo" ? `<label class="spsr"><input type="checkbox" id="spSr" ${st.spr ? "checked" : ""}> <span>🎙️ Feedback by speech recognition (voluntary, nothing saved)</span></label>` : ""}</div>
+    ${m === "pair" ? `<p class="note">Pair: one phone. One talks, one listens${jam ? " and taps Challenge" : ""}.</p>` : ""}
+    <div class="row center"><button class="btn go" type="button" id="spSet">▶ Let's go</button></div>`);
+  document.querySelectorAll("[data-sq]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.sq, v = b.dataset.v;
+    if (k === "m") st.spm = v; else if (k === "t") st.spt = +v; else st.sps = Object.assign({}, st.sps || {}, { [g]: +v }); save(); spSetup(g); }));
+  const sr = $("spSr"); if (sr) sr.addEventListener("change", () => { st.spr = sr.checked ? 1 : 0; save(); });
+  $("spSet").addEventListener("click", () => spStart(g)); window.scrollTo(0, 0);
+}
+// ---------- Study: "Today" card, practise in groups, the rest folded ----------
+var start0c = start;
+start = function (id) { try { if (MODES.some(m => m.id === id && id !== "list")) { st.lastM = id; } } catch (e) {} return start0c.apply(this, arguments); };
+let RDHW = null, RDHW_ON = false;
+function rdhwLoad() { if (RDHW_ON) return; try { const d = getDb(); if (!d) return; RDHW_ON = true; d.ref(ROOT + "/config/rdhw").on("value", s => { RDHW = s.val(); }, () => {}); } catch (e) {} }
+const rdhwOpen = () => !!(RDHW && RDHW.id && Date.now() <= (RDHW.due || 0));
+function rdhwItem() { if (!rdhwOpen()) return null; try { return rdItems().find(x => x.it.id === RDHW.id) || null; } catch (e) { return null; } }
+function studyDecor() {
+  try { rdhwLoad(); } catch (e) {}
+  if (hTab !== "learn" || teacher || curArea2() !== "voc") return;
+  const app = $("app"), hd = app.querySelector(":scope > .areahd"); if (!hd || app.querySelector(".today")) return;
+  const sec = [...app.children].find(x => x.classList.contains("sec") && x.textContent.trim() === "Practise"); if (!sec) return;
+  const cards = []; for (let n = hd.nextElementSibling; n && n !== sec; n = n.nextElementSibling) cards.push(n);
+  const goal = typeof DAILY_GOAL !== "undefined" ? DAILY_GOAL : 20, done = Math.min(st.done || 0, goal), lm = MODES.find(m => m.id === st.lastM) || MODES[1], hw = rdhwItem();
+  const box = document.createElement("div"); box.className = "today";
+  box.innerHTML = `<div class="tdhd"><b>Today</b><span>${done}/${goal} tasks</span></div><span class="tdbar"><i style="width:${Math.round(done / goal * 100)}%"></i></span>
+    <button class="btn go tdgo" type="button" data-tdgo="1">▶ ${done ? "Continue" : "Start"}: ${esc(lm.name)}</button>
+    ${hw ? `<button type="button" class="tdrow" data-ex="${hw.k}:${hw.it.id}">📌 Reading homework: <b>${esc(hw.it.t)}</b>${exBest(hw.it.id) !== "" ? " ✓" : ""}</button>` : ""}`;
+  hd.after(box);
+  const main = cards.filter(c => c.querySelector('[data-hide="hw"]')), rest = cards.filter(c => !main.includes(c) && c.textContent.trim());
+  main.forEach(c => box.appendChild(c));
+  if (rest.length) { const d = document.createElement("details"); d.className = "tdmore"; d.innerHTML = `<summary>More for today · ${rest.length}</summary>`; rest.forEach(c => d.appendChild(c)); box.appendChild(d); }
+  // practise in three groups
+  const tiles = $("tiles");
+  if (tiles) {
+    const G = [["learn", "Learn", "cards", "Flashcards · word list · growing words", ["cards", "list"], ['[data-x3="mist"]', "#goGrow"]], ["prac", "Practise", "quiz", "Quiz · type it · definitions · more", ["quiz", "type", "defw", "synant", "family", "coll", "gaps"], []], ["test", "Test yourself", "speed", "Mock test · speed round · booster", [], ['[data-x3="mock"]', "#goSpeed", "#goBoost"]]];
+    const wrap = document.createElement("div"); wrap.className = "pgroups"; let prGrid = null; const cur = st.pgo || "prac";
+    const grp = (key, name, ic, sub) => { const d = document.createElement("details"); d.className = "pgd"; d.dataset.pg = key; if (key === cur) d.open = true; d.innerHTML = `<summary><span class="ic">${svg(ic)}</span><span class="pgt"><b>${esc(name)}</b><small>${esc(sub)}</small></span></summary>`; wrap.appendChild(d); return d; };
+    G.forEach(([key, name, ic, sub, ms, qs]) => { const d = grp(key, name, ic, sub);
+      const g = document.createElement("div"); g.className = "grid cmp"; ms.forEach(id => { const t = tiles.querySelector(`[data-m="${id}"]`); if (t) g.appendChild(t); }); if (key === "prac") prGrid = g; if (g.children.length) d.appendChild(g);
+      const q = document.createElement("div"); q.className = "qgrid"; qs.forEach(sel => { const b = app.querySelector(sel); if (b) q.appendChild(b); }); if (q.children.length) d.appendChild(q); });
+    [...tiles.children].forEach(t => prGrid && prGrid.appendChild(t));
+    // use of language and games: one more group
+    const kids = [...app.children], bt = kids.find(x => x.classList.contains("sec") && /Use of language/.test(x.textContent)), gt = $("gtiles");
+    if (bt && gt && gt.parentNode === app) { const d = grp("more", "Use of language and games", "type", "B Teil · Word Drop · Match it · more"); let n = bt; while (n) { const nx = n.nextElementSibling; if (n.classList.contains("sec")) n.remove(); else d.appendChild(n); if (n === gt) break; n = nx; } }
+    sec.remove(); tiles.replaceWith(wrap);
+    app.querySelectorAll(":scope > .qgrid").forEach(q => { if (!q.children.length) q.remove(); });
+    wrap.querySelectorAll(".pgd").forEach(d => d.addEventListener("toggle", () => { if (!d.open) return; st.pgo = d.dataset.pg; save(); wrap.querySelectorAll(".pgd").forEach(o => { if (o !== d) o.open = false; }); }));
+  }
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-tdgo]"); if (!b) return; start(st.lastM && MODES.some(m => m.id === st.lastM) ? st.lastM : "quiz"); });
+var mlDecor0t = mlDecor;
+mlDecor = function () { try { mlDecor0t.apply(this, arguments); } catch (e) {} try { studyDecor(); } catch (e) {} };
+// reading homework opens the text in its topic, homework shown on top of Reading
+rdTopic = function (tp) {
+  let prev = true;
+  return rdItems().filter(x => tpOf(x.it) === tp).sort((a, b) => a.rk - b.rk).map(x => { const open = prev || teacher || exBest(x.it.id) !== "" || !!WK_NEW.ids[x.it.id] || (rdhwOpen() && RDHW.id === x.it.id); prev = rdDone(x.it); return Object.assign(x, { open }); });
+};
+var tabRead0h = tabRead;
+tabRead = function () { const s = tabRead0h.apply(this, arguments), hw = rdhwItem(); if (!hw || st.rtp) return s;
+  return `<div class="sec">📌 Homework</div><div class="exlist">${rdRow(Object.assign({}, hw, { open: true }))}</div><p class="note">Until ${new Date(RDHW.due).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</p>` + s; };
+// ---------- Me: "Me and my world" / "My learning" ----------
+tabMe = function () {
+  const s0 = tabMe0n.apply(this, arguments).replace(/<button class="tile wide big repbtn"[\s\S]*?<\/span><\/span><\/button>/, "");
+  if (!me || calmOn() || teacher) return s0 + progCard();
+  const i = s0.indexOf('<div class="sec">My records</div>'), world = i >= 0 ? s0.slice(0, i) : s0, rec = i >= 0 ? s0.slice(i) : "";
+  const tro = (world.match(/<button class="qbtn[^"]*" type="button" data-go="me"[\s\S]*?<\/button>/) || [""])[0], v = st.mev === "learn" ? "learn" : "world";
+  return `<div class="meseg"><button type="button" class="${v === "world" ? "on" : ""}" data-mev="world">🏡 Me and my world</button><button type="button" class="${v === "learn" ? "on" : ""}" data-mev="learn">📈 My learning</button></div>`
+    + (v === "world" ? world.replace(tro, "") : (tro ? `<div class="qgrid">${tro}</div>` : "") + rec + progCard());
+};
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-mev]"); if (!b) return; st.mev = b.dataset.mev; save(); home(); });
+// ---------- settings: the important ones first, the rest under "More" ----------
+var tabSet0m = tabSet;
+tabSet = function () {
+  const s = tabSet0m.apply(this, arguments), parts = s.split('<div class="sec">'), head = parts.shift(), keep = ["After a right answer", "After a wrong answer", "Sound and effects", "Account"];
+  const tt = p => p.slice(0, p.indexOf("</div>")).trim(), top = parts.filter(p => keep.includes(tt(p))), more = parts.filter(p => !keep.includes(tt(p)));
+  const j = p => p.map(x => '<div class="sec">' + x).join("");
+  const top2 = top.map(p => p.replace(/<button class="setsw[^"]*" type="button" data-go="(?:mus|snow)"[\s\S]*?<\/button>/g, ""));
+  return head + muSet() + j(top2) + (more.length ? `<details class="setmore"><summary>More settings</summary>${j(more)}</details>` : "");
+};
+// ---------- one message at a time ----------
+var toast0q = toast; const TQ = []; let TQon = false;
+toast = function (html) { if (TQ.includes(html)) return; TQ.push(html); if (TQ.length > 3) TQ.splice(0, TQ.length - 3); tqNext(); };
+function tqNext() { if (TQon || !TQ.length) return; TQon = true; toast0q(TQ.shift()); setTimeout(() => { TQon = false; tqNext(); }, 3600); }
+// ---------- growing words: back after 1, 3 and 7 days ----------
+const SRS_D = [1, 3, 7];
+const dayPlus = n => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime() + n * 864e5; };
+var trackWord0s = trackWord;
+trackWord = function (en, ok) {
+  try { st.srs = st.srs || {}; const r = st.srs[en], td = dayStr();
+    if (!ok) { if (r || mode === "mist") st.srs[en] = { s: 0, due: 0, d: td }; }
+    else if (mode === "mist" && (!r || r.d !== td)) { const s = Math.min(3, ((r && r.s) || 0) + 1); st.srs[en] = { s, due: dayPlus(SRS_D[s - 1]), d: td }; }
+  } catch (e) {}
+  return trackWord0s.apply(this, arguments);
+};
+var mistWords0s = mistWords;
+mistWords = function () { const L = mistWords0s.apply(this, arguments), td = dayStr(), S = st.srs || {}; const now = Date.now(), due = L.filter(w => { const r = S[w.en]; return !r || typeof r.due !== "number" || r.due <= now; }); return due.length >= 4 ? due : L; };
+// ---------- teacher: class overview and reading homework ----------
+var teacherHome0c = teacherHome;
+teacherHome = function () { const r = teacherHome0c.apply(this, arguments);
+  try { const a = $("tAiB") || $("tWeekB"); if (a && !$("tClsB")) { a.insertAdjacentHTML("afterend", `<button class="tile wide big" type="button" id="tClsB"><span class="ic" style="background:var(--coral)">${qi("chart")}</span><span class="txt"><b>Class overview</b><span>Weakest areas · this week</span></span></button><button class="tile wide big" type="button" id="tRdB"><span class="ic" style="background:var(--sky)">${qi("doc")}</span><span class="txt"><b>Reading homework</b><span>${rdhwOpen() ? "Now: " + esc((rdhwItem() || { it: { t: "?" } }).it.t) : "Choose a text for the class"}</span></span></button>`);
+    $("tClsB").addEventListener("click", tClsScreen); $("tRdB").addEventListener("click", tRdScreen); } } catch (e) {} return r; };
+async function tClsScreen() {
+  mode = "tcls"; shell("Class overview", `<p class="note center">Loading …</p>`); try { await townLoad(true); } catch (e) {} if (mode !== "tcls") return;
+  const U = Object.entries(townData || {}).filter(([id, u]) => u && u.name && id !== ADMIN_ID), wk = weekKey(), agg = {}; let wr = 0, ww = 0, act = 0;
+  U.forEach(([, u]) => { let L = null; try { L = JSON.parse(u.sJ || "{}"); } catch (e) {} const sk = (L && L.sk) || {};
+    Object.entries(sk).forEach(([k, v]) => { if (!Array.isArray(v)) return; const a = agg[k] || (agg[k] = { r: 0, w: 0, n: 0 }); a.r += v[0] || 0; a.w += v[1] || 0; if ((v[0] || 0) + (v[1] || 0) >= 5) a.n++; });
+    const w = u.wac && u.wac.wk === wk ? u.wac : null; if (w && w.r + w.w > 0) { wr += w.r; ww += w.w; act++; } });
+  const rows = SKILLS.map(([id, name]) => { const a = agg[id]; return a && a.r + a.w >= 20 ? { name, p: Math.round(a.r / (a.r + a.w) * 100), n: a.n, t: a.r + a.w } : null; }).filter(Boolean).sort((a, b) => a.p - b.p);
+  shell("Class overview", `<div class="recs"><div><b>${act}</b><span>active this week</span></div><div><b>${wr + ww ? Math.round(wr / (wr + ww) * 100) + " %" : "–"}</b><span>right this week</span></div><div><b>${U.length}</b><span>accounts</span></div></div>
+    <div class="sec">Weakest areas (all time)</div>${rows.length ? `<table class="wkrep"><tr><th>Area</th><th>Right</th><th>Students</th><th>Tasks</th></tr>${rows.map((r, i) => `<tr${i < 3 ? ' class="weak"' : ""}><td>${esc(r.name)}</td><td>${r.p} %</td><td>${r.n}</td><td>${num(r.t)}</td></tr>`).join("")}</table>` : `<p class="note">No data yet.</p>`}
+    <p class="note">Only the class as a whole, no names. Students = at least 5 tasks in this area.</p><div class="row"><button class="btn go" type="button" id="tcBack">Back</button></div>`);
+  $("tcBack").addEventListener("click", teacherHome);
+}
+function tRdScreen() {
+  mode = "trd"; rdhwLoad(); const cur = rdhwOpen() ? RDHW.id : "", L = rdItems(), d7 = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+  shell("Reading homework", `<p class="note">The text is open for everybody and shown at the top. Students see if they have done it.</p>
+    <label class="fld"><span>Until</span><input class="inp" type="date" id="rhD" value="${rdhwOpen() ? new Date(RDHW.due).toISOString().slice(0, 10) : d7}"></label>
+    ${RTOPICS.map(([k, e, n]) => `<div class="sec">${e} ${esc(n)}</div><div class="exlist">${L.filter(x => tpOf(x.it) === k).sort((a, b) => a.rk - b.rk).map(x => `<label class="rhrow"><input type="radio" name="rh" value="${x.k}:${x.it.id}" ${x.it.id === cur ? "checked" : ""}> ${x.k === "l" ? "🎧" : x.k === "s" ? "📄" : "📰"} ${esc(x.it.t)}${x.it.lv ? " · exam level" : ""}</label>`).join("")}</div>`).join("")}
+    <div class="row"><button class="btn go" type="button" id="rhS">Save</button><button class="btn" type="button" id="rhX">Remove</button><button class="btn" type="button" id="rhB">Back</button></div><span class="note" id="rhF"></span>`);
+  $("rhS").addEventListener("click", () => { const r = document.querySelector('input[name="rh"]:checked'), dv = $("rhD").value; if (!r || !dv) { $("rhF").textContent = "Choose a text and a date."; return; } const [k, id] = r.value.split(":"), it = L.find(x => x.it.id === id);
+    const due = new Date(dv + "T23:59:00").getTime(); getDb().ref(ROOT + "/config/rdhw").set({ id, k, t: it ? it.it.t : "", due }).then(() => { $("rhF").textContent = "Saved."; }, () => { $("rhF").textContent = "Did not work."; }); });
+  $("rhX").addEventListener("click", () => getDb().ref(ROOT + "/config/rdhw").set(null).then(() => { $("rhF").textContent = "Removed."; }));
+  $("rhB").addEventListener("click", teacherHome); window.scrollTo(0, 0);
+}
+// ---------- background music: made in the app with Web Audio (no recordings, no licences) ----------
+const MU = { ctx: null, master: null, timer: 0, next: 0, bar: 0, style: "", nb: null, duck: false, mel: 72, sg: null, si: 0 };
+const MUSTY = [["lounge", "Lounge"], ["jazz", "Jazz"], ["xmas", "Christmas"], ["lofi", "Lo-fi"]];
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+const muVol = () => [0, .05, .1, .16][(st.bgm && st.bgm.v) || 2];
+function muStart() {
+  muStop(); if (!st.bgm || !st.bgm.on) return;
+  try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; const c = new AC(); MU.ctx = c; MU.master = c.createGain(); MU.master.gain.value = MU.duck ? 0 : muVol();
+    const comp = c.createDynamicsCompressor(); MU.master.connect(comp); comp.connect(c.destination);
+    const nb = c.createBuffer(1, c.sampleRate, c.sampleRate), d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; MU.nb = nb;
+    MU.style = st.bgm.s || "lounge"; MU.bar = 0; MU.sg = null; MU.next = c.currentTime + .2; MU.timer = setInterval(muTick, 150); muTick(); } catch (e) {}
+  muFab();
+}
+function muStop() { clearInterval(MU.timer); MU.timer = 0; try { if (MU.ctx) { const c = MU.ctx, g = MU.master; g.gain.setTargetAtTime(0, c.currentTime, .05); setTimeout(() => { try { c.close(); } catch (e) {} }, 400); } } catch (e) {} MU.ctx = null; muFab(); }
+function muDuck(on) { MU.duck = on; try { if (MU.ctx) MU.master.gain.setTargetAtTime(on ? 0 : muVol(), MU.ctx.currentTime, .3); } catch (e) {} }
+function muTick() { const c = MU.ctx; if (!c) return; if (c.state === "suspended") { c.resume(); return; } let k = 0; while (MU.next < c.currentTime + 1.2 && k++ < 4) { const f = MUSF[MU.style] || MUSF.lounge; MU.next += f(MU.next, MU.bar); MU.bar++; } }
+function muEp(t, m, d, v) { const c = MU.ctx, o1 = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), g2 = c.createGain(), f = c.createBiquadFilter();
+  o1.type = "sine"; o2.type = "triangle"; o1.frequency.value = mtof(m); o2.frequency.value = mtof(m) * 2.002; g2.gain.value = .22; f.type = "lowpass"; f.frequency.value = 2400;
+  o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(f); f.connect(MU.master);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(v * .3, t + .4); g.gain.exponentialRampToValueAtTime(.0001, t + d + .45);
+  o1.start(t); o2.start(t); o1.stop(t + d + .5); o2.stop(t + d + .5); }
+function muPad(t, m, d, v) { const c = MU.ctx, o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter(); o.type = "triangle"; o.frequency.value = mtof(m); f.type = "lowpass"; f.frequency.value = 1200;
+  o.connect(f); f.connect(g); g.connect(MU.master); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + .35); g.gain.setValueAtTime(v, t + d * .7); g.gain.exponentialRampToValueAtTime(.0001, t + d + .3); o.start(t); o.stop(t + d + .35); }
+function muBass(t, m, d, v) { const c = MU.ctx, o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter(); o.type = "triangle"; o.frequency.value = mtof(m); f.type = "lowpass"; f.frequency.value = 520;
+  o.connect(f); f.connect(g); g.connect(MU.master); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(v * .55, t + d * .8); g.gain.exponentialRampToValueAtTime(.0001, t + d + .08); o.start(t); o.stop(t + d + .1); }
+function muBell(t, m, d, v) { const c = MU.ctx; [[1, 1], [2.76, .35], [5.4, .12]].forEach(([r, a]) => { const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = mtof(m) * r; o.connect(g); g.connect(MU.master);
+  g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v * a, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + Math.max(.6, d) + .9); o.start(t); o.stop(t + Math.max(.6, d) + 1); }); }
+function muNz(t, d, v, type, fr, q) { const c = MU.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = MU.nb; f.type = type; f.frequency.value = fr; if (q) f.Q.value = q;
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(f); f.connect(g); g.connect(MU.master); s.start(t, Math.random() * .5); s.stop(t + d + .05); }
+function muKick(t, v) { const c = MU.ctx, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(42, t + .16); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .3); o.connect(g); g.connect(MU.master); o.start(t); o.stop(t + .32); }
+const muShk = (t, v) => muNz(t, .07, v, "bandpass", 6500, 1.5), muRide = (t, v) => muNz(t, .4, v, "highpass", 5200), muHat = (t, v) => muNz(t, .04, v, "highpass", 8000), muBrush = (t, v) => muNz(t, .16, v, "bandpass", 1800, .7);
+function muMel(t, b, tones, n, vel, spots) { for (let k = 0; k < n; k++) { const p = spots[Math.floor(Math.random() * spots.length)]; const cand = tones.filter(x => Math.abs(x - MU.mel) <= 5); const m = cand.length ? cand[Math.floor(Math.random() * cand.length)] : tones[0]; MU.mel = m; muEp(t + p * b, m, b * .9, vel); } }
+const LNG = [[38, [65, 69, 72, 76]], [43, [65, 71, 76]], [36, [64, 67, 71, 74]], [45, [67, 73, 77]]];
+const JZ = [[41, [64, 69, 72], 4], [38, [65, 69, 72], 3], [43, [65, 70, 74], 3], [36, [64, 70, 74], 4]];
+const LF = [[41, [64, 69, 72, 76]], [40, [62, 67, 71, 74]], [38, [60, 65, 69, 72]], [36, [59, 64, 67, 71]]];
+const MUCH = { C: [36, [60, 64, 67]], F: [41, [60, 65, 69]], G7: [43, [59, 62, 65, 67]], D7: [38, [60, 62, 66, 69]], Am: [45, [60, 64, 69]], E7: [40, [59, 62, 64, 68]], G: [43, [59, 62, 67]] };
+const XSONGS = [
+  { bpm: 116, m: 4, jingle: 1, ch: "C C C C F C D7 G7 C C C C F C G7 C", mel: [[64, 1], [64, 1], [64, 2], [64, 1], [64, 1], [64, 2], [64, 1], [67, 1], [60, 1.5], [62, .5], [64, 4], [65, 1], [65, 1], [65, 1.5], [65, .5], [65, 1], [64, 1], [64, 1], [64, .5], [64, .5], [64, 1], [62, 1], [62, 1], [64, 1], [62, 2], [67, 2],
+    [64, 1], [64, 1], [64, 2], [64, 1], [64, 1], [64, 2], [64, 1], [67, 1], [60, 1.5], [62, .5], [64, 4], [65, 1], [65, 1], [65, 1.5], [65, .5], [65, 1], [64, 1], [64, 1], [64, .5], [64, .5], [67, 1], [67, 1], [65, 1], [62, 1], [60, 4]] },
+  { bpm: 132, m: 3, ch: "G7 C F D7 G E7 Am F G7 C", mel: [[0, 2], [67, 1], [72, 1], [72, .5], [74, .5], [72, .5], [71, .5], [69, 1], [69, 1], [69, 1], [74, 1], [74, .5], [76, .5], [74, .5], [72, .5], [71, 1], [67, 1], [67, 1], [76, 1], [76, .5], [77, .5], [76, .5], [74, .5], [72, 1], [69, 1], [67, .5], [67, .5], [69, 1], [74, 1], [71, 1], [72, 3]] },
+  { bpm: 150, m: 6, ch: "C C G7 C F C F C G7 C G7 C", mel: [[67, 1.5], [69, .5], [67, 1], [64, 3], [67, 1.5], [69, .5], [67, 1], [64, 3], [74, 2], [74, 1], [71, 3], [72, 2], [72, 1], [67, 3], [69, 2], [69, 1], [72, 1.5], [71, .5], [69, 1], [67, 1.5], [69, .5], [67, 1], [64, 3],
+    [69, 2], [69, 1], [72, 1.5], [71, .5], [69, 1], [67, 1.5], [69, .5], [67, 1], [64, 3], [74, 2], [74, 1], [77, 1.5], [74, .5], [71, 1], [72, 3], [76, 3], [72, 1.5], [67, .5], [64, 1], [67, 1.5], [65, .5], [62, 1], [60, 6]] }];
+const MUSF = {
+  lounge(t, bar) { const b = 60 / 96, [r, ch] = LNG[bar % 4];
+    [0, 1.5, 2.5, 3.5].forEach((p, i) => ch.forEach(n => muEp(t + p * b, n, b * (i ? .45 : 1.2), .045)));
+    muBass(t, r, b * 1.4, .3); muBass(t + 1.5 * b, r + 7, b * .45, .24); muBass(t + 2 * b, r, b * 1.4, .28); muBass(t + 3.5 * b, r + 7, b * .45, .22);
+    for (let i = 0; i < 8; i++) muShk(t + i * b / 2, i % 2 ? .04 : .07);
+    if (bar % 8 >= 2 && Math.random() < .75) muMel(t, b, ch.map(n => n + 12).concat([74, 79, 81]), 2 + Math.floor(Math.random() * 3), .06, [0, .5, 1, 1.5, 2, 2.5, 3]);
+    return 4 * b; },
+  jazz(t, bar) { const b = 60 / 128, sw = b * 2 / 3, [r, ch, third] = JZ[bar % 4], nr = JZ[(bar + 1) % 4][0];
+    [r, r + third, r + 7, nr + (Math.random() < .5 ? 1 : -1)].forEach((m, i) => muBass(t + i * b, m, b * .9, .28));
+    [0, 1, 1 + 2 / 3, 2, 3, 3 + 2 / 3].forEach(p => muRide(t + p * b, p % 1 ? .025 : .04)); muHat(t + b, .03); muHat(t + 3 * b, .03); muBrush(t + b, .03); muBrush(t + 3 * b, .03);
+    const pat = Math.random() < .5 ? [1 + 2 / 3, 3] : [0, 2 + 2 / 3]; pat.forEach(p => ch.forEach(n => muEp(t + p * b, n, b * .5, .04)));
+    if (bar % 8 >= 4 && Math.random() < .8) { const sc = [72, 74, 77, 79, 81, 84]; let p = Math.floor(Math.random() * 2); for (let k = 0; k < 5 && p < 4; k++) { const cand = sc.filter(x => Math.abs(x - MU.mel) <= 5); MU.mel = cand[Math.floor(Math.random() * cand.length)] || 77; muEp(t + Math.floor(p) * b + (p % 1 ? sw : 0), MU.mel, b * .5, .055); p += .5; } }
+    return 4 * b; },
+  lofi(t, bar) { const b = 60 / 74, [r, ch] = LF[bar % 4];
+    ch.forEach(n => muPad(t, n, b * 3.8, .03)); ch.slice(1).forEach(n => muEp(t + 2.5 * b, n + 12, b * .6, .02));
+    muBass(t, r, b * 2, .3); muBass(t + 2.5 * b, r, b * 1.3, .24); muKick(t, .35); muKick(t + 2.5 * b, .28); muBrush(t + b, .05); muBrush(t + 3 * b, .05);
+    for (let i = 0; i < 8; i++) muHat(t + (i + (i % 2 ? .1 : 0)) * b / 2, .018);
+    for (let i = 0; i < 6; i++) muNz(t + Math.random() * 4 * b, .01, .015, "highpass", 3000);
+    if (Math.random() < .5) muMel(t, b, [76, 79, 81, 84, 86], 2, .035, [0, 1, 1.5, 3]);
+    return 4 * b; },
+  xmas(t) {
+    if (!MU.sg || MU.sg.k >= MU.sg.bars + 1) { const S = XSONGS[MU.si % XSONGS.length]; MU.si++; let p = 0; const ev = S.mel.map(([m, d]) => { const e = [p, m, d]; p += d; return e; }); MU.sg = { S, ev, k: 0, bars: Math.ceil(p / S.m), ch: S.ch.split(" ") }; }
+    const g = MU.sg, S = g.S, b = 60 / S.bpm, k = g.k++;
+    if (k >= g.bars) return S.m * b;
+    const c = MUCH[g.ch[k]] || MUCH.C; muBass(t, c[0], b * (S.m === 6 ? 2.5 : 1.6), .26); c[1].forEach(n => muEp(t, n, b * (S.m === 3 ? 2.5 : 1.6), .03));
+    if (S.m === 4) { muBass(t + 2 * b, c[0] + 7, b * 1.5, .2); c[1].forEach(n => muEp(t + 2 * b, n, b * 1.5, .025)); } if (S.m === 6) c[1].forEach(n => muEp(t + 3 * b, n, b * 2.5, .025));
+    g.ev.filter(e => e[0] >= k * S.m && e[0] < (k + 1) * S.m && e[1]).forEach(([p, m, d]) => { const tt = t + (p - k * S.m) * b; muBell(tt, m + 12, d * b, .06); muEp(tt, m, d * b, .04); });
+    if (S.jingle) for (let i = 0; i < S.m * 2; i++) muShk(t + i * b / 2, i % 2 ? .03 : .05);
+    return S.m * b; }
+};
+function muSet() {
+  const on = st.bgm && st.bgm.on, s = (st.bgm && st.bgm.s) || "", v = (st.bgm && st.bgm.v) || 2;
+  return `<div class="sec">Background music</div><div class="musset">${[["off", "Off"]].concat(MUSTY).map(([k, n]) => `<button type="button" class="chip${(k === "off" && !on) || (on && k === s) ? " on" : ""}" data-mus="${k}">${k === "off" ? "🔇" : "🎵"} ${n}</button>`).join("")}</div>
+    ${on ? `<div class="musset">${[[1, "Quiet"], [2, "Medium"], [3, "Loud"]].map(([k, n]) => `<button type="button" class="chip${v === k ? " on" : ""}" data-muv="${k}">${n}</button>`).join("")}</div>` : ""}<p class="note">Made in the app. Stops during listening and speaking.</p>`;
+}
+function muFab() {
+  let f = $("musFab"); const on = st.bgm && st.bgm.on;
+  if (!on) { if (f) f.remove(); const p = $("musPan"); if (p) p.remove(); return; }
+  if (!f) { f = document.createElement("button"); f.id = "musFab"; f.type = "button"; f.setAttribute("aria-label", "Music"); f.textContent = "🎵"; document.body.appendChild(f);
+    f.addEventListener("click", e => { e.stopPropagation(); let p = $("musPan"); if (p) { p.remove(); return; } p = document.createElement("div"); p.id = "musPan";
+      p.innerHTML = MUSTY.map(([k, n]) => `<button type="button" class="chip${st.bgm.s === k ? " on" : ""}" data-mus="${k}">${n}</button>`).join("") + `<button type="button" class="chip" data-mus="off">🔇 Off</button>`; document.body.appendChild(p); }); }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-mus],[data-muv]"); if (!b) return;
+  st.bgm = Object.assign({ on: 0, s: "lounge", v: 2 }, st.bgm || {});
+  if (b.dataset.muv) st.bgm.v = +b.dataset.muv; else if (b.dataset.mus === "off") st.bgm.on = 0; else { st.bgm.on = 1; st.bgm.s = b.dataset.mus; }
+  save(); const p = $("musPan"); if (p) p.remove();
+  if (st.bgm.on) { if (b.dataset.muv && MU.ctx) muDuck(MU.duck); else muStart(); } else muStop();
+  if (mode === "home" && hTab === "set") { const y = window.scrollY; home(); window.scrollTo(0, y); }
+});
+document.addEventListener("pointerdown", function muFirst() { document.removeEventListener("pointerdown", muFirst); if (st.bgm && st.bgm.on && !MU.ctx) muStart(); });
+setInterval(() => { const d = mode === "spk" || (mode === "exam" && !!EXS && EXS.k === "l"); if (d !== MU.duck) muDuck(d); }, 700);
+try { if (st.mus === 1) { st.mus = 0; st.bgm = { on: 1, s: "xmas", v: 2 }; save(); } if (st.bgm && st.bgm.on) muFab(); } catch (e) {}
+// ---------- v110 · Listening as its own area · tasks in the order of the text · back to My look after buying · calm look ----------
+QI.ear = '<path d="M12 3a8 8 0 0 0-8 8v6a3 3 0 0 0 3 3h1v-7H6v-2a6 6 0 0 1 12 0v2h-2v7h1a3 3 0 0 0 3-3v-6a8 8 0 0 0-8-8z" fill="currentColor"/>';
+AREAS.splice(AREAS.findIndex(a => a[0] === "read") + 1, 0, ["listen", "Listening"]); AREAC.listen = "var(--sky)"; AREAI.listen = "ear"; AREAD.listen = "Listen and answer"; AREAD.read = "Texts and tasks";
+const curArea3 = () => ["gram", "read", "listen", "speak", "write"].includes(st.area) ? st.area : "voc";
+modeColor = function () { if (hTab !== "learn" && NAVC[hTab]) return NAVC[hTab]; return AREAC[curArea3()]; };
+areaBar = function () { const a = curArea3(), n = (AREAS.find(x => x[0] === a) || ["", ""])[1];
+  return `<div class="areahd" style="--c:${AREAC[a]}"><span class="nvi">${qi(AREAI[a])}</span><b>${esc(n)}</b><button type="button" class="btn small" data-apick="1">Change area</button></div>`; };
+areaScreen = function () {
+  mode = "apick"; try { stopSpeed(); } catch (e) {} const a = curArea3();
+  shell("Choose your area", `<p class="note">Stay with one area for a while. That helps you to concentrate.</p><div class="apick">${AREAS.map(([k, n]) =>
+    `<button type="button" class="apb${k === a ? " on" : ""}" style="--c:${AREAC[k]}" data-area="${k}"><span class="nvi">${qi(AREAI[k])}</span><span><b>${esc(n)}</b><small>${AREAD[k]}${k === a ? " · you are here" : ""}</small></span></button>`).join("")}</div>`);
+  window.scrollTo(0, 0);
+};
+// the reading list shows only texts, the listening list only listening
+const rdItemsAll = rdItems;
+rdItems = function () { const L = rdItemsAll(); return st.area === "listen" ? L.filter(x => x.k === "l") : L.filter(x => x.k !== "l"); };
+rdhwItem = function () { if (!rdhwOpen()) return null; try { return rdItemsAll().find(x => x.it.id === RDHW.id) || null; } catch (e) { return null; } };
+var tabLearnVoc0l = tabLearnVoc;
+tabLearnVoc = function () { if (st.area === "listen") { const s = tabRead(); return areaBar() + s.replace(/<details class="exhow"><summary>How it works<\/summary>[\s\S]*?<\/details>/, `<details class="exhow"><summary>How it works</summary><ul><li>Choose a topic. Start with the first one.</li><li>Read the tasks first. Listen once, then once more if you need it.</li><li>Half of the tasks right: the next one opens.</li></ul></details>`); } return tabLearnVoc0l.apply(this, arguments); };
+var fillLearnVoc0l = fillLearnVoc;
+fillLearnVoc = function () { if (st.area === "listen") { try { drawTop(); } catch (e) {} return bindRead(); } return fillLearnVoc0l.apply(this, arguments); };
+var drawTop0l = drawTop;
+drawTop = function () { drawTop0l.apply(this, arguments); try { if (st.area === "listen") { $("unitName").classList.remove("pick"); $("unitName").textContent = "English App · Listening"; } } catch (e) {} };
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".tdrow[data-ex]"); if (!b) return; const [k, id] = b.dataset.ex.split(":"); exOpen(k, id); });
+// tasks in the order of the text
+const QORD = { x1: [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 9, 11, 12], x2: [0, 1, 2, 4, 3, 5, 6, 7, 8, 9, 10, 11, 12], e3: [0, 3, 1, 2, 4, 5, 6, 7], e4: [0, 1, 2, 3, 4, 5, 7, 6], e5: [0, 2, 1, 3, 4, 5, 6], l2: [0, 1, 2, 5, 3, 4], l4: [0, 5, 1, 2, 3, 4] };
+const QORD_T = { r3: [3, 0, 1, 2], r4: [0, 3, 1, 2], r5: [0, 1, 3, 2] };
+try { [...EXR, ...EXL].forEach(it => { const o = QORD[it.id]; if (o && o.length === it.q.length) it.q = o.map(i => it.q[i]); });
+  Object.entries(QORD_T).forEach(([id, o]) => { const a = READS_T[id]; if (a && a.length === o.length) READS_T[id] = o.map(i => a[i]); }); } catch (e) {}
+var exOpen0o = exOpen;
+exOpen = function (k, id) {
+  const r = exOpen0o.apply(this, arguments);
+  try { if (!EXS || !EXS.it) return r; const it = EXS.it;
+    if (k === "l") { const secs = [...document.querySelectorAll(".exsec")].filter(s => s.querySelector(".exq")), qs = [...document.querySelectorAll(".exq[data-qi]")].sort((a, b) => a.dataset.qi - b.dataset.qi);
+      if (secs.length) { const box = document.createElement("div"); box.className = "exsec"; box.innerHTML = "<b>Answer the tasks in the order you hear the information.</b>";
+        qs.forEach((q, n) => { const kd = (it.q[q.dataset.qi] || [])[0]; const sp = q.querySelector("span"); if (sp) sp.insertAdjacentHTML("afterbegin", `<b class="exn">${n + 1}</b> `); q.insertAdjacentHTML("afterbegin", `<small class="exk">${kd === "t" ? "true · false · not in the text" : kd === "m" ? "choose" : "a few words"}</small>`); box.appendChild(q); });
+        secs[0].before(box); secs.forEach(s => s.remove()); } }
+    else document.querySelectorAll(".exsec").forEach(s => { let n = 0; s.querySelectorAll(".exq > span:first-child").forEach(sp => { n++; sp.insertAdjacentHTML("afterbegin", `<b class="exn">${n}</b> `); }); });
+    const bk = $("exBack"); if (bk && k === "l") { const nb = bk.cloneNode(true); bk.replaceWith(nb); nb.addEventListener("click", () => { try { speechSynthesis.cancel(); } catch (e) {} st.area = "listen"; home(); }); }
+  } catch (e) {}
+  return r;
+};
+var exCheck0o = exCheck;
+exCheck = function () { if (EXS && EXS.end && EXS.k === "l") { st.area = "listen"; return home(); } return exCheck0o.apply(this, arguments); };
+// after buying something from "My look" (or the pet screen): back there
+let SHOP_RET = null;
+document.addEventListener("click", e => { const sp = e.target.closest && e.target.closest("[data-shop]"); if (sp) SHOP_RET = mode === "avatar" ? "avatar" : mode === "pet" ? "pet" : null; }, true);
+var shopBuy0r = shopBuy;
+shopBuy = function (id) { const had = owns(id), r = shopBuy0r.apply(this, arguments); if (!had && owns(id) && SHOP_RET) { const t = SHOP_RET; SHOP_RET = null; setTimeout(() => { if (mode === "shop") { if (t === "avatar") avScreen(); else if (typeof petScreen === "function") petScreen(); window.scrollTo(0, 0); } }, 900); } return r; };
+// calm: no confetti
+confetti = function () {};
+var tabRead0z = tabRead;
+tabRead = function () { return tabRead0z.apply(this, arguments).replace(/<button type="button" class="tpb"[^>]*>(?:(?!<\/button>)[\s\S])*?>0 of 0 done<[\s\S]*?<\/button>/g, ""); };
+// ---------- pets: a small family for everybody (4 at most) ----------
+const PFAM_MAX = 4;
+function pfamOthers() { return [st.pet2, ...(st.pfam || [])].filter(p => p && PETS[p.k]); }
+function pfamSet(others) { st.pet2 = others[0] || null; st.pfam = others.slice(1, PFAM_MAX - 1); petMirror(); save(); }
+try { if (me && !(st.own && st.own.u_pet2)) { st.own = Object.assign({}, st.own || {}, { u_pet2: Date.now() }); } } catch (e) {}
+petTwoRow = function () {
+  try { if (!(st.own && st.own.u_pet2)) { st.own = Object.assign({}, st.own || {}, { u_pet2: Date.now() }); save(); } } catch (e) {}
+  const O = pfamOthers(), nm = p => esc(PET_NM[p.n] || PETS[p.k][0]), n = O.length + (st.pet ? 1 : 0);
+  if (!st.pet) return O.length ? `<div class="pfam"><span class="note">Your family:</span>${O.map((p, i) => `<button type="button" class="chip" data-pfam="${i}">${nm(p)}</button>`).join("")}</div>` : "";
+  return `<div class="pfam"><button type="button" class="chip on">${nm(st.pet)}</button>${O.map((p, i) => `<button type="button" class="chip" data-pfam="${i}">${nm(p)}</button>`).join("")}${n < PFAM_MAX ? `<button type="button" class="chip" data-pnew="1">+ New pet</button>` : ""}</div>${n > 1 ? `<p class="note center">You look after one pet at a time. Tap a name to switch.</p>` : ""}`;
+};
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("[data-pfam],[data-pnew]"); if (!a) return; e.stopPropagation();
+  const O = pfamOthers();
+  if (a.dataset.pnew) { if (O.length + 1 >= PFAM_MAX || !st.pet) return; const cur = st.pet; delete cur.b; st.pet = null; pfamSet([cur, ...O]); petScreen(); window.scrollTo(0, 0); return; }
+  const i = +a.dataset.pfam, pick = O[i]; if (!pick) return; const cur = st.pet; if (cur) delete cur.b; O.splice(i, 1); st.pet = pick; pfamSet(cur ? [cur, ...O] : O); petScreen(); window.scrollTo(0, 0);
+}, true);
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
 drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startAuto();
