@@ -988,6 +988,14 @@ html.nofx .rdwing, html.nofx .rdeye { animation: none !important; }
 .setsw .knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .2s; }
 .setsw.on .knob { background: var(--lime, #3CB46E); } .setsw.on .knob::after { left: 23px; }
 .setsw .ctxt { display: flex; flex-direction: column; gap: 2px; } .setsw .ctxt b { font-size: 16px; } .setsw .ctxt span { color: var(--soft); font-size: 13px; }
+/* v79: folded explanations */
+details.howto { background: var(--bg2); border-radius: 14px; padding: 2px 12px; margin: 6px 0 10px; }
+details.howto > summary { cursor: pointer; list-style: none; padding: 9px 0; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+details.howto > summary::-webkit-details-marker { display: none; }
+details.howto > summary::before { content: "i"; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; font-family: Georgia, serif; }
+details.howto > summary small { font-weight: 600; color: var(--soft); margin-left: auto; }
+details.howto[open] > summary small { visibility: hidden; }
+details.howto > p.note { margin: 0 0 10px; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -6780,7 +6788,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 78, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 79, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -8338,6 +8346,29 @@ SHOP.push(
   { id: "pa_gold", k: "ar", v: "gold", n: "Golden armour for your pet (looks only)", p: 12000 },
   { id: "pa_crystal", k: "ar", v: "crystal", n: "Crystal armour for your pet (looks only)", p: 16000 },
   { id: "pa_shadow", k: "ar", v: "shadow", n: "Shadow armour for your pet (looks only)", p: 20000 });
+
+
+// ====================================================================================================
+// v79 · Long explanations are folded: at the top there is "How it works", tap to read
+// ====================================================================================================
+var HOW_MIN = 170, HOW_OPEN = {};
+function howKey(t) { let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return "k" + h; }
+function howFold(root) {
+  try {
+    (root || document).querySelectorAll("#app p.note").forEach(p => {
+      if (p.closest("details.howto, .fb, #fb, #uFb, .tmcard, .hwcard, .toast, #toasts, .petfood, .rdlast")) return;
+      const t = (p.textContent || "").trim(); if (t.length < HOW_MIN) return;
+      const k = howKey(t), d = document.createElement("details"); d.className = "howto"; if (HOW_OPEN[k]) d.open = true;
+      d.innerHTML = `<summary>How it works <small>tap to read</small></summary>`;
+      d.addEventListener("toggle", () => { HOW_OPEN[k] = d.open; });
+      p.replaceWith(d); d.appendChild(p);
+    });
+  } catch (e) {}
+}
+(function () {
+  try { let busy = false; const mo = new MutationObserver(() => { if (busy) return; busy = true; try { howFold(document); } finally { busy = false; } });
+    const go = () => { const a = $("app"); if (a) mo.observe(a, { childList: true, subtree: true }); else setTimeout(go, 300); }; go(); } catch (e) {}
+})();
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
