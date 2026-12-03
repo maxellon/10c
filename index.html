@@ -6920,7 +6920,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 98, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 99, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9382,6 +9382,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [99, "Ranch: football pitch with goals and a ball"],
   [98, "10c Ville: bigger plots · garden things in 3D · walk to the ranch behind the house · 3D train · ranch also from above"],
   [97, "Practise: always open again · XP status stays on each tile"],
   [96, "10c Ville: fly as a bird · sleighs, witches and balloons really fly · rockets take off"],
@@ -9688,7 +9689,7 @@ homeSkySVG0 = function (h) {
 // v98 · 10c Ville: bigger plots · every thing in the garden stands on its own with depth · the ranch lies behind the house
 //       (walk there) with a 3D railway, a kart track and a pond
 // ====================================================================================================
-var WK_DX = 26, WK_DZ = 84, WK_DH = 40, WK_RW = 22, WK_RD = 16;
+var WK_DX = 26, WK_DZ = 104, WK_DH = 50, WK_RW = 22, WK_RD = 16;
 // ---------- cut a picture into its single things (by the empty space between them) ----------
 function wkBlobs(cv, cell, minC) {
   const W = cv.width, H = cv.height, d = cv.getContext("2d").getImageData(0, 0, W, H).data, gw = Math.ceil(W / cell), gh = Math.ceil(H / cell), g = new Uint8Array(gw * gh), lab = new Int32Array(gw * gh).fill(-1), out = [];
@@ -9745,7 +9746,7 @@ function wkRibbon(T, pts, w, y, col) {
   return new T.Mesh(g, new T.MeshLambertMaterial({ color: new T.Color(col), side: T.DoubleSide }));
 }
 function wkRanchCut(h) {
-  const s = ranchSVG(Object.assign({}, h, { rail: 0, loco: 0, kart: 0, pond: 0, trn: 0 }), 0, null, null, 0, { still: 1 }), i = s.indexOf('<rect y="100" width="320" height="110"'); if (i < 0) return null;
+  const s = ranchSVG(Object.assign({}, h, { rail: 0, loco: 0, kart: 0, pond: 0, trn: 0, fbp: 0 }), 0, null, null, 0, { still: 1 }), i = s.indexOf('<rect y="100" width="320" height="110"'); if (i < 0) return null;
   const j = s.indexOf("/>", s.indexOf("<path", i)) + 2; return s.slice(0, s.indexOf(">") + 1) + s.slice(j);
 }
 async function wkRanch3(R, l, back) {
@@ -9753,10 +9754,10 @@ async function wkRanch3(R, l, back) {
   G.position.set(l.x, 0, l.z); G.rotation.y = l.side > 0 ? Math.PI : 0;
   const zb = -back, X = x => (x - 160) * kr, Z = y => zb - (210 - y) / 110 * WK_RD, lam = c => new T.MeshLambertMaterial({ color: new T.Color(c) });
   const box = (w, hh, d, c, x, y, z) => { const m = new T.Mesh(new T.BoxGeometry(w, hh, d), lam(c)); m.position.set(x, y, z); G.add(m); return m; };
-  const gr = new T.Mesh(new T.PlaneGeometry(WK_RW + 1, WK_RD + 1), lam(sn ? "#E9F1F8" : "#86C25F")); gr.rotation.x = -Math.PI / 2; gr.position.set(0, 0.015, zb - WK_RD / 2); G.add(gr);
+  const ex = h.fbp ? 11.5 : 0, gr = new T.Mesh(new T.PlaneGeometry(WK_RW + 1, WK_RD + 1 + ex), lam(sn ? "#E9F1F8" : "#86C25F")); gr.rotation.x = -Math.PI / 2; gr.position.set(0, 0.015, zb - (WK_RD + ex) / 2); G.add(gr);
   // fence on three sides
-  const fz0 = zb, fz1 = zb - WK_RD - 0.5, fx = WK_RW / 2 + 0.5, fc = "#8A5A3B";
-  [[-fx, (fz0 + fz1) / 2, 0.12, WK_RD + 0.5], [fx, (fz0 + fz1) / 2, 0.12, WK_RD + 0.5], [0, fz1, WK_RW + 1, 0.12]].forEach(([x, z, w, d]) => { box(w, 0.1, d, fc, x, 0.55, z); box(w, 0.1, d, fc, x, 0.95, z); });
+  const fz0 = zb, fz1 = zb - WK_RD - 0.5 - ex, fx = WK_RW / 2 + 0.5, fc = "#8A5A3B";
+  [[-fx, (fz0 + fz1) / 2, 0.12, fz0 - fz1], [fx, (fz0 + fz1) / 2, 0.12, fz0 - fz1], [0, fz1, WK_RW + 1, 0.12]].forEach(([x, z, w, d]) => { box(w, 0.1, d, fc, x, 0.55, z); box(w, 0.1, d, fc, x, 0.95, z); });
   for (let x = -fx; x <= fx + 0.01; x += 2.75) box(0.16, 1.2, 0.16, fc, x, 0.6, fz1);
   for (let z = fz0; z >= fz1 - 0.01; z -= 2.75) { box(0.16, 1.2, 0.16, fc, -fx, 0.6, z); box(0.16, 1.2, 0.16, fc, fx, 0.6, z); }
   // the things of the ranch stand on their own
@@ -9791,6 +9792,7 @@ async function wkRanch3(R, l, back) {
     const ks = ["#E5484D", "#3D7EC2"].map(c => { const g = new T.Group(); const b = new T.Mesh(new T.BoxGeometry(0.7, 0.25, 0.42), lam(c)); b.position.y = 0.2; g.add(b); const hd = new T.Mesh(new T.SphereGeometry(0.15, 8, 6), lam("#F2C14E")); hd.position.set(-0.05, 0.45, 0); g.add(hd); G.add(g); return g; });
     const n = K.length; anim.push(T0 => ks.forEach((g, i) => { const f = (((T0 / 4.5 + i * 0.38) % 1) + 1) % 1 * n, i0 = Math.floor(f) % n, a = K[i0], b = K[(i0 + 1) % n], t = f - Math.floor(f); g.position.set(a[0] + (b[0] - a[0]) * t, 0.05, a[1] + (b[1] - a[1]) * t); g.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]); }));
   }
+  if (h.fbp) wkPitch3(R, G, zb - WK_RD - 6.6, anim);
   G.userData.anim = anim; anim.forEach(f => f(WK.flyT || 0));
   return G;
 }
@@ -9823,20 +9825,49 @@ wkLoop = function (t) {
 };
 // ---------- the ranch in the view from above ----------
 function wkRanchPic(h) {
-  const s = ranchSVG(Object.assign({}, h, { trn: 0 }), 0, null, null, 0, { still: 1 }), i = s.indexOf('<rect y="100" width="320" height="110"'); if (i < 0) return null;
+  const s = ranchSVG(Object.assign({}, h, { trn: 0, fbp: 0 }), 0, null, null, 0, { still: 1 }), i = s.indexOf('<rect y="100" width="320" height="110"'); if (i < 0) return null;
   const j = s.indexOf("/>", s.indexOf("<path", i)) + 2; return s.slice(0, s.indexOf(">") + 1).replace(/viewBox="[^"]*"/, 'viewBox="0 20 320 190"') + s.slice(j);
 }
 function wkIsoRanch(W, P, S, X, items) {
   const I = WK.iso, p = WK.p;
   W.lots.forEach(l => { if (!l.h.rch) return;
     if (l.rback == null) l.rback = wkBack(l);
-    const f = l.side > 0 ? -1 : 1, w = (lx, lz) => [l.x + f * lx, l.z + f * lz], b0 = -l.rback, b1 = b0 - WK_RD, hw = WK_RW / 2;
-    const cz = (b0 + b1) / 2, [cx0, cz0] = w(0, cz); if (Math.abs(cx0 - p.x) + Math.abs(cz0 - p.z) > 90) return;
+    const f = l.side > 0 ? -1 : 1, w = (lx, lz) => [l.x + f * lx, l.z + f * lz], b0 = -l.rback, b1 = b0 - WK_RD - (l.h.fbp ? 12 : 0), hw = WK_RW / 2;
+    const cz = b0 - WK_RD / 2, [cx0, cz0] = w(0, cz); if (Math.abs(cx0 - p.x) + Math.abs(cz0 - p.z) > 90) return;
     const pts = [w(-hw, b0), w(hw, b0), w(hw, b1), w(-hw, b1)].map(([x, z]) => P(x, 0, z));
     X.beginPath(); pts.forEach(([a, b], i) => i ? X.lineTo(a, b) : X.moveTo(a, b)); X.closePath(); X.fillStyle = I.snow ? "#E9F1F8" : "#86C25F"; X.fill(); X.strokeStyle = "#8A5A3B"; X.lineWidth = 2 * I.d; X.stroke();
+    if (l.h.fbp) { const cz = b0 - WK_RD - 6.6, q = (a, b) => P(...[w(a, b)].map(([x, z]) => [x, 0, z])[0]), poly = (L, fill, st) => { X.beginPath(); L.forEach(([a, b], i) => { const [u, v] = q(a, b); i ? X.lineTo(u, v) : X.moveTo(u, v); }); X.closePath(); if (fill) { X.fillStyle = fill; X.fill(); } if (st) { X.strokeStyle = st; X.lineWidth = 1.5 * I.d; X.stroke(); } };
+      poly([[-8.5, cz - 4.75], [8.5, cz - 4.75], [8.5, cz + 4.75], [-8.5, cz + 4.75]], "#5DAE4A", "#FFFFFF"); poly([[0, cz - 4.75], [0, cz + 4.75]], null, "#FFFFFF"); poly(Array.from({ length: 16 }, (_, i) => [Math.cos(i * 0.3927) * 1.55, cz + Math.sin(i * 0.3927) * 1.55]), null, "#FFFFFF");
+      [-1, 1].forEach(s => { poly([[s * 8.5, cz - 1.7], [s * 9.3, cz - 1.7], [s * 9.3, cz + 1.7], [s * 8.5, cz + 1.7]], "rgba(255,255,255,.55)", "#FFFFFF"); }); }
     if (!l.rimgP) { const s = wkRanchPic(l.h); l.rimgP = s ? wkImg(s, 480, 285).then(c => { l.rimg = c; }) : Promise.resolve(); }
     items.push({ k: cx0 + cz0, f: () => { if (!l.rimg) return; const [a, b] = P(cx0, 0, cz0), ww = WK_RW * S * 1.2, hh = ww * 190 / 320; X.drawImage(l.rimg, a - ww / 2, b - hh * 0.72, ww, hh); } });
   });
+}
+// ====================================================================================================
+// v99 · Ranch: football pitch with two goals and a ball (picture, 3D and from above)
+// ====================================================================================================
+RANCH.push(["r_fbp", "fbp", 1, "Football pitch for your ranch", 9000, 35, "land"]);
+RN_VB.fbp = "92 140 72 40";
+SHOP.push({ id: "r_fbp", k: "hm", v: "fbp", hv: 1, n: "Football pitch for your ranch", p: 9000, lv: 35, cat: "ranch", lock: rnLock("land"), pic: () => ranchSVG({ rch: 1, fbp: 1 }, 0, null, null, 0, { vb: RN_VB.fbp, still: 1, cls: "cl" }) });
+const FBP_SVG = `<g><path d="M100 172 L158 172 L152 152 L106 152 Z" fill="#5DAE4A"/><path d="M103 172 L109 152 M114 172 L117 152 M125 172 L126 152 M136 172 L135 152 M147 172 L144 152" stroke="#53A042" stroke-width="5" opacity=".6"/><path d="M100 172 L158 172 L152 152 L106 152 Z M129 152 V172" fill="none" stroke="#FFFFFF" stroke-width="1"/><ellipse cx="129" cy="162" rx="5" ry="2.6" fill="none" stroke="#FFFFFF" stroke-width=".8"/><path d="M101 167 v-7 l4 -1.4 v7 M157 167 v-7 l-4 -1.4 v7" stroke="#FFFFFF" stroke-width="1.3" fill="none"/><circle cx="137" cy="166" r="1.7" fill="#FFFFFF" stroke="#2A2E36" stroke-width=".5"/></g>`;
+var ranchSVG0f = ranchSVG;
+ranchSVG = function (h) { const s = ranchSVG0f.apply(this, arguments); return h && h.rch && h.fbp ? s.replace(/(<path d="M0 100 Q160 94 320 100"[^>]*\/>)/, "$1" + FBP_SVG) : s; };
+// in 3D: a pitch behind the ranch
+function wkPitch3(R, G, cz, anim) {
+  const T = R.T, L = 17, D = 9.5, M = c => new T.MeshLambertMaterial({ color: new T.Color(c) }), white = M("#FFFFFF");
+  for (let i = 0; i < 6; i++) { const p = new T.Mesh(new T.PlaneGeometry(L / 6, D), M(i % 2 ? "#4E9E3E" : "#5DAE4A")); p.rotation.x = -Math.PI / 2; p.position.set(-L / 2 + L / 12 + i * L / 6, 0.03, cz); G.add(p); }
+  const ln = (w, d, x, z) => { const m = new T.Mesh(new T.BoxGeometry(w, 0.02, d), white); m.position.set(x, 0.05, z); G.add(m); };
+  ln(L, 0.1, 0, cz - D / 2); ln(L, 0.1, 0, cz + D / 2); ln(0.1, D, -L / 2, cz); ln(0.1, D, L / 2, cz); ln(0.1, D, 0, cz);
+  [-1, 1].forEach(s => { ln(0.1, 5, s * (L / 2 - 2.6), cz); ln(2.6, 0.1, s * (L / 2 - 1.3), cz - 2.5); ln(2.6, 0.1, s * (L / 2 - 1.3), cz + 2.5); });
+  const ring = new T.Mesh(new T.RingGeometry(1.5, 1.62, 32), white); ring.rotation.x = -Math.PI / 2; ring.position.set(0, 0.05, cz); G.add(ring);
+  const net = new T.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.35, side: T.DoubleSide, depthWrite: false });
+  [-1, 1].forEach(s => { const x = s * L / 2, post = (z) => { const m = new T.Mesh(new T.BoxGeometry(0.12, 1.4, 0.12), white); m.position.set(x, 0.7, z); G.add(m); };
+    post(cz - 1.7); post(cz + 1.7); const bar = new T.Mesh(new T.BoxGeometry(0.12, 0.12, 3.52), white); bar.position.set(x, 1.4, cz); G.add(bar);
+    const back = new T.Mesh(new T.PlaneGeometry(3.4, 1.4), net); back.rotation.y = Math.PI / 2; back.position.set(x + s * 0.8, 0.7, cz); G.add(back);
+    const top = new T.Mesh(new T.PlaneGeometry(0.8, 3.4), net); top.rotation.x = -Math.PI / 2; top.position.set(x + s * 0.4, 1.4, cz); G.add(top); });
+  const ball = new T.Mesh(new T.SphereGeometry(0.24, 12, 10), white); G.add(ball);
+  const spot = new T.Mesh(new T.CircleGeometry(0.06, 8), M("#2A2E36")); ball.add(spot); spot.position.z = 0.241;
+  anim.push(t => { const u = t * 0.55; ball.position.set(Math.sin(u) * 6.8, 0.24 + Math.abs(Math.sin(t * 2.6)) * 0.55, cz + Math.sin(u * 1.9) * 2.6); ball.rotation.z = -t * 3; });
 }
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
