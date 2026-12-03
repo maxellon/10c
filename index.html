@@ -6925,7 +6925,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 100, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 101, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9387,7 +9387,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
-  [100, "My home in 3D · slightly from above · turn it with your finger"],
+  [101, "My home: the picture again (no 3D)"],
   [99, "Ranch: football pitch with goals and a ball"],
   [98, "10c Ville: bigger plots · garden things in 3D · walk to the ranch behind the house · 3D train · ranch also from above"],
   [97, "Practise: always open again · XP status stays on each tile"],
@@ -9937,7 +9937,7 @@ async function h3Start(box) {
 }
 // the switch on the picture: 3D or picture
 var homeScreen0h3 = homeScreen;
-homeScreen = function () {
+if (0) homeScreen = function () {
   const r = homeScreen0h3.apply(this, arguments);
   try {
     h3Stop(); const stg = document.querySelector(".homestage"); if (mode !== "home2" || !stg || hView === "troph" || !wkGL()) return r;
