@@ -4569,7 +4569,7 @@ function tabMe() {
   return `${scene}${petCard()}
     <div class="qgrid q2">${qbtn('data-x="av"', "var(--coral)", qi("look"), "My look", "Avatar and clothes")}${calmOn() ? "" : qbtn('data-go="shop"', "var(--sun)", svg("shop"), "XP shop", "Wallet: " + wallet() + " XP")}${qbtn('data-go="me"', "var(--violet)", svg("trophy"), "My progress", nb + " of " + BADGES.length + " trophies")}${calmOn() ? "" : qbtn('data-go="home" data-hv2="tree"', "var(--lime)", qi("tree"), "My tree", "Decorate it")}</div>`;
 }
-function tabClass() {
+function tabClass1() {
   return `${teamCard()}
     <div class="qgrid">${qbtn('id="goLessonH" data-x="lesson"', "var(--brand2)", svg("live"), "Lesson", "Live in class")}${qbtn('id="goRank" data-x="rank"', "var(--sun)", svg("trophy"), "Ranking", me ? "The 10c" : "Sign in", " pz")}${qbtn('data-x="stats"', "var(--sky)", qi("chart"), "Statistics", "Learning time", " pz")}${qbtn('data-x="town"', "var(--lime)", svg("home"), TOWN_NAME, "The town from above", " pz")}</div>
     ${godBar()}${kingBar()}`;
@@ -6738,7 +6738,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 74, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 75, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -7909,6 +7909,18 @@ function arTile() { try { return me && !teacher && !calmOn() && st.pet ? `<butto
 function ccTabs() {
   const ar = mode === "arena", t = ar ? "arena" : tmTab === "duel" ? "duel" : ccShow() ? "class" : "team", b = (id, name) => `<button type="button" class="tab${t === id ? " on" : ""}" data-cc="${id}">${name}</button>`;
   return `<div class="tabs cctabs four">${ccCfg() ? b("class", "Class challenge") : ""}${b("team", "Team challenge")}${b("duel", "2 vs 2")}<button type="button" class="tab${ar ? " on" : ""}" data-ar="open">Pet arena${!ar && arInvites().length ? " ●" : ""}</button></div>`;
+}
+
+
+// ====================================================================================================
+// v75 · Start page, tab "Class": a button for the pet arena
+// ====================================================================================================
+function arIcon() { return `<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.2" ry="4.4" fill="currentColor"/><circle cx="5.6" cy="10.6" r="2.3" fill="currentColor"/><circle cx="9.6" cy="6.4" r="2.3" fill="currentColor"/><circle cx="14.4" cy="6.4" r="2.3" fill="currentColor"/><circle cx="18.4" cy="10.6" r="2.3" fill="currentColor"/></svg>`; }
+function tabClass() {
+  let inv = 0; try { inv = arInvites().length; } catch (e) {}
+  return `${teamCard()}
+    <div class="qgrid">${qbtn('id="goLessonH" data-x="lesson"', "var(--brand2)", svg("live"), "Lesson", "Live in class")}${qbtn('id="goRank" data-x="rank"', "var(--sun)", svg("trophy"), "Ranking", me ? "The 10c" : "Sign in", " pz")}${teacher ? "" : qbtn('data-ar="open"', "var(--coral)", arIcon(), "Pet arena", inv ? "You have a challenge!" : "Pets fight live", " pz")}${qbtn('data-x="stats"', "var(--sky)", qi("chart"), "Statistics", "Learning time", " pz")}${qbtn('data-x="town"', "var(--lime)", svg("home"), TOWN_NAME, "The town from above", " pz")}</div>
+    ${godBar()}${kingBar()}`;
 }
 
 $("liveBar").addEventListener("click", () => lessonScreen());
