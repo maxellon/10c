@@ -1,0 +1,577 @@
+{
+ "wk": "2026-W49",
+ "r": [
+  {
+   "id": "w2649r1",
+   "lv": 1,
+   "t": "Sleepy teens: should school start later?",
+   "p": [
+    "Every weekday at 6.30 a.m., 15-year-old Leon's alarm rings. He switches it off, closes his eyes again and only gets up when his mum calls him for the third time. 'In the first two lessons my body is at school, but my brain is still in bed,' he says. Leon is not lazy. Scientists say that millions of teenagers around the world feel exactly the same.",
+    "The reason is a change in the body clock. During puberty, the brain starts producing the sleep hormone melatonin about two hours later than in children or adults. That is why many teenagers are not tired before 11 p.m., even if they go to bed early. Experts recommend eight to ten hours of sleep a night for people between 13 and 18, but most of them get far less.",
+    "Too little sleep has serious effects. Tired students find it harder to concentrate and to remember what they have learned. They are also more often in a bad mood and get ill more easily. Studies have even shown that sleepy young drivers have more accidents. 'Sleep is not a waste of time,' says sleep researcher Dr Anna Becker. 'It is the time when the brain stores new information.'",
+    "Some schools have already reacted. In Seattle in the USA, secondary schools moved their start time from 7.50 to 8.45 a.m. in 2016. Researchers found that the students slept 34 minutes longer on average, their marks improved and fewer of them were absent. In Germany, a few schools now let their older students decide if they want to start their day at 8 or at 9 o'clock.",
+    "However, not everyone is in favour of a later start. Parents who work early worry about who will take younger children to school. Sports clubs complain that training in the afternoon would have to start later, too. Some teachers also think that students would simply go to bed later if school started later. 'The problem is the phone in bed, not the school bell,' says one head teacher.",
+    "So what can teenagers do themselves? Experts give simple tips: put your phone away at least half an hour before bedtime, keep your bedroom cool and dark, and try to get up at roughly the same time at weekends. Leon has tried it for three weeks now. 'I'm still not a morning person,' he laughs, 'but at least I'm awake in maths now.'"
+   ],
+   "h": [
+    "A body clock that changes",
+    "Not lazy, just tired",
+    "Schools try something new",
+    "Arguments against a later start",
+    "Why sleep matters",
+    "What you can do yourself",
+    "The best beds for teenagers"
+   ],
+   "ha": [
+    1,
+    0,
+    4,
+    2,
+    3,
+    5
+   ],
+   "q": [
+    [
+     "t",
+     "Leon gets up as soon as his alarm rings.",
+     "F"
+    ],
+    [
+     "t",
+     "Teenagers' brains produce melatonin later than children's brains.",
+     "T"
+    ],
+    [
+     "t",
+     "Experts say teenagers need at least ten hours of sleep.",
+     "F"
+    ],
+    [
+     "t",
+     "Leon's mum is a teacher.",
+     "N"
+    ],
+    [
+     "t",
+     "In Seattle, fewer students missed school after the change.",
+     "T"
+    ],
+    [
+     "m",
+     "According to Dr Becker, what happens during sleep?",
+     [
+      "The brain stores new information.",
+      "The body produces energy for sport.",
+      "The brain forgets unimportant things."
+     ],
+     0
+    ],
+    [
+     "m",
+     "Why are some parents against a later start?",
+     [
+      "They think the school day is too short.",
+      "They have to go to work early.",
+      "They want their children to do more sport."
+     ],
+     1
+    ],
+    [
+     "m",
+     "What does the head teacher think is the real problem?",
+     [
+      "the school bell",
+      "phones in bed",
+      "too much homework"
+     ],
+     1
+    ],
+    [
+     "s",
+     "How many minutes longer did the students in Seattle sleep on average? (number)",
+     [
+      "34",
+      "thirty-four",
+      "thirty four"
+     ]
+    ],
+    [
+     "s",
+     "Before what time are many teenagers not tired?",
+     [
+      "11",
+      "11 p.m.",
+      "eleven"
+     ]
+    ],
+    [
+     "s",
+     "How long before bedtime should you put your phone away?",
+     [
+      "half an hour",
+      "30 minutes",
+      "thirty minutes"
+     ]
+    ],
+    [
+     "s",
+     "Find a word in paragraph D that means 'not at school or work'.",
+     [
+      "absent"
+     ]
+    ],
+    [
+     "s",
+     "Find a word in paragraph E that means 'to say that you are not happy about something'.",
+     [
+      "complain"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "w2649r2",
+   "lv": 1,
+   "t": "Food waste: a teenager fights back",
+   "p": [
+    "Every year, about a third of all the food that is produced in the world is never eaten. In Germany alone, around eleven million tonnes of food end up in the bin. That is more than 130 kilograms per person. Surprisingly, most of it is not thrown away by supermarkets or restaurants, but by private households. Bread, fruit and vegetables are wasted most often.",
+    "Maya Patel, 17, from Leicester in England, saw the problem with her own eyes. Every Saturday she works in a small café in the city centre. 'At closing time we had to throw away all the sandwiches and cakes that were left,' she explains. 'Sometimes it was two full bags. It made me really angry, because I knew that some families in our town couldn't afford enough food.' She asked her manager if she could give the food away instead, and to her surprise he agreed immediately.",
+    "But Maya wanted to do more. Together with two friends, she came up with the idea of a 'community fridge': a public fridge where shops, cafés and private people can leave food that they don't need, and where anyone can take it for free. After months of letters and meetings, the town council gave them permission to put the first fridge outside the youth centre next to their school.",
+    "Running the fridge is hard work. There are strict rules: raw meat and fish are not allowed, and every product must have a label with the date. Volunteers check the temperature twice a day and clean the fridge every evening. 'In the beginning, the biggest problem was that people felt embarrassed,' says Maya. 'They thought that only poor people were allowed to take something. We had to explain again and again that the fridge is for everyone.'",
+    "Two years later, the project has grown far beyond what Maya expected. There are now three fridges in Leicester, and about 40 volunteers help to run them. Every week, they save around 300 kilograms of food from the bin. Last year, Maya won a national award for young volunteers, and several schools in other cities have asked her for advice on starting their own fridge.",
+    "Maya believes that everyone can help to reduce food waste at home. Her tips are simple: write a shopping list and stick to it, store fruit and vegetables correctly, and freeze bread before it goes dry. She also explains that the 'best before' date is not the same as the 'use by' date. 'Yoghurt is often still fine days after the best before date,' she says. 'Just look, smell and taste before you throw it away.'"
+   ],
+   "h": [
+    "What every family can do",
+    "Rules and problems",
+    "A shocking number",
+    "How supermarkets make money",
+    "An idea at work",
+    "A growing success",
+    "A fridge for everyone"
+   ],
+   "ha": [
+    2,
+    4,
+    6,
+    1,
+    5,
+    0
+   ],
+   "q": [
+    [
+     "t",
+     "Supermarkets throw away more food than private households.",
+     "F"
+    ],
+    [
+     "t",
+     "Maya works in the café on weekdays after school.",
+     "F"
+    ],
+    [
+     "t",
+     "Maya's manager liked her idea at once.",
+     "T"
+    ],
+    [
+     "t",
+     "The first fridge is next to a youth centre.",
+     "T"
+    ],
+    [
+     "t",
+     "Maya's parents help with the project.",
+     "N"
+    ],
+    [
+     "m",
+     "Which products are not allowed in the fridge?",
+     [
+      "bread and cakes",
+      "raw meat and fish",
+      "fruit and vegetables"
+     ],
+     1
+    ],
+    [
+     "m",
+     "What was the biggest problem at the beginning?",
+     [
+      "People were embarrassed to take food.",
+      "The fridge was often empty.",
+      "The council wanted money."
+     ],
+     0
+    ],
+    [
+     "m",
+     "What happened last year?",
+     [
+      "Maya opened her own café.",
+      "Maya won an award.",
+      "Maya moved to another city."
+     ],
+     1
+    ],
+    [
+     "s",
+     "How many volunteers help with the fridges? (number)",
+     [
+      "40",
+      "forty"
+     ]
+    ],
+    [
+     "s",
+     "How often do the volunteers check the temperature?",
+     [
+      "twice a day",
+      "two times a day"
+     ]
+    ],
+    [
+     "s",
+     "How many kilograms of food do they save every week? (number)",
+     [
+      "300",
+      "three hundred"
+     ]
+    ],
+    [
+     "s",
+     "Find a word in paragraph B that means 'to have enough money for something'.",
+     [
+      "afford"
+     ]
+    ],
+    [
+     "s",
+     "Find a word in paragraph D that means 'feeling uncomfortable or a bit ashamed'.",
+     [
+      "embarrassed"
+     ]
+    ]
+   ]
+  }
+ ],
+ "l": [
+  {
+   "id": "w2649l1",
+   "lv": 1,
+   "t": "Podcast: a year with a host family in New Zealand",
+   "x": [
+    "A: Welcome back to 'Go Global', the podcast about young people abroad. My guest today is Lena from Stuttgart. She has just come back from ten months in New Zealand. Welcome, Lena!",
+    "B: Thanks for having me!",
+    "A: Why did you choose New Zealand?",
+    "B: Well, my first choice was Canada, but it was too expensive. A friend of my mum's had lived in New Zealand, and she told me so many great things about it that I changed my plans.",
+    "A: Where did you live?",
+    "B: In a small town near Nelson, on the South Island. My host family had a farm with about two hundred sheep, and I had two host brothers, aged nine and fourteen.",
+    "A: What was school like?",
+    "B: Very different! We had to wear a uniform, even shoes in a special colour. Lessons started at a quarter to nine and finished at three. I chose outdoor education as a subject, so we went kayaking and climbing.",
+    "A: Was anything difficult?",
+    "B: The first six weeks were hard. I was homesick, and the New Zealand accent was difficult to understand. But my host mum helped me a lot. Every evening we cooked together and talked about my day.",
+    "A: Would you recommend it?",
+    "B: Absolutely. My English is much better, and I've become more independent. The only thing I'd do differently is to save more money before the trip, because travelling around the country was more expensive than I thought."
+   ],
+   "q": [
+    [
+     "m",
+     "How long was Lena in New Zealand?",
+     [
+      "six months",
+      "ten months",
+      "one year"
+     ],
+     1
+    ],
+    [
+     "t",
+     "Lena's first choice was Canada.",
+     "T"
+    ],
+    [
+     "m",
+     "Why didn't she go to Canada?",
+     [
+      "It was too far away.",
+      "It was too expensive.",
+      "She didn't get a place."
+     ],
+     1
+    ],
+    [
+     "m",
+     "Where did Lena live?",
+     [
+      "in a big city on the North Island",
+      "on a farm near Nelson",
+      "in a hostel in Wellington"
+     ],
+     1
+    ],
+    [
+     "t",
+     "Lena had two host sisters.",
+     "F"
+    ],
+    [
+     "m",
+     "When did lessons finish?",
+     [
+      "at a quarter to nine",
+      "at three",
+      "at half past three"
+     ],
+     1
+    ],
+    [
+     "t",
+     "Lena went kayaking with her school.",
+     "T"
+    ],
+    [
+     "m",
+     "What helped Lena when she was homesick?",
+     [
+      "calling her parents",
+      "cooking and talking with her host mum",
+      "playing sport"
+     ],
+     1
+    ],
+    [
+     "m",
+     "What would Lena do differently?",
+     [
+      "choose a different country",
+      "save more money before the trip",
+      "stay for a shorter time"
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "id": "w2649l2",
+   "t": "Lost luggage at the airport",
+   "x": [
+    "A: Good afternoon, lost luggage desk. How can I help you?",
+    "B: Hi, my suitcase didn't arrive. I was on flight 482 from Frankfurt.",
+    "A: I'm sorry to hear that. Can you describe the suitcase?",
+    "B: It's a large dark blue suitcase with four wheels. There's a yellow ribbon on the handle, and my name is on a label.",
+    "A: Thank you. It looks like your suitcase is still in Frankfurt. It will arrive on the next flight this evening at nine.",
+    "B: Can you bring it to my hotel? I'm staying at the Park Hotel in Kensington.",
+    "A: Yes, we'll deliver it tomorrow morning before twelve. Please write your phone number on this form. And keep the receipts if you need to buy toothpaste or clothes. You can get the money back."
+   ],
+   "q": [
+    [
+     "m",
+     "Where did the flight come from?",
+     [
+      "Frankfurt",
+      "Munich",
+      "Berlin"
+     ],
+     0
+    ],
+    [
+     "m",
+     "What colour is the suitcase?",
+     [
+      "black",
+      "dark blue",
+      "yellow"
+     ],
+     1
+    ],
+    [
+     "t",
+     "There is a yellow ribbon on the suitcase.",
+     "T"
+    ],
+    [
+     "m",
+     "Where is the suitcase now?",
+     [
+      "in London",
+      "in Frankfurt",
+      "on a flight to Paris"
+     ],
+     1
+    ],
+    [
+     "m",
+     "When will the suitcase be delivered to the hotel?",
+     [
+      "this evening at nine",
+      "tomorrow morning",
+      "tomorrow afternoon"
+     ],
+     1
+    ],
+    [
+     "t",
+     "The passenger has to pay for toothpaste and clothes herself.",
+     "F"
+    ]
+   ]
+  }
+ ],
+ "s": [
+  {
+   "id": "w2649s1",
+   "t": "The bike that brings books",
+   "x": "In a small town in Wales, a retired teacher called Gwen Morgan has turned an old cargo bike into a library on wheels. Every Tuesday and Saturday she rides through the town with about eighty books in a wooden box at the front. People can borrow a book for free and bring it back the next week. Most of the books are donations from neighbours. 'Many older people can't get to the library in the next town anymore,' Gwen explains, 'so the library comes to them.' Children love the bike too, because Gwen often stops at the playground and reads a story aloud. Last winter, the local school painted the box in bright colours. Now Gwen is looking for a second rider.",
+   "q": [
+    [
+     "What did Gwen use to build the library?",
+     [
+      "an old bus",
+      "an old cargo bike",
+      "a small boat"
+     ],
+     1
+    ],
+    [
+     "How much does it cost to borrow a book?",
+     [
+      "nothing",
+      "one pound",
+      "two pounds"
+     ],
+     0
+    ],
+    [
+     "Where do most of the books come from?",
+     [
+      "from the town library",
+      "from neighbours",
+      "from a bookshop"
+     ],
+     1
+    ],
+    [
+     "What is Gwen looking for now?",
+     [
+      "more books",
+      "a second rider",
+      "a new bike"
+     ],
+     1
+    ]
+   ],
+   "tf": [
+    [
+     "t",
+     "Gwen used to be a teacher.",
+     "T"
+    ],
+    [
+     "t",
+     "Gwen rides through the town every day.",
+     "F"
+    ],
+    [
+     "t",
+     "Gwen sometimes reads stories to children.",
+     "T"
+    ],
+    [
+     "t",
+     "The town council paid for the bike.",
+     "N"
+    ]
+   ]
+  },
+  {
+   "id": "w2649s2",
+   "t": "Stars instead of street lights",
+   "x": "The small island of Sark in the Channel Islands has no cars and no street lights. In 2011, it became the world's first 'dark sky island'. On a clear night, visitors can see thousands of stars and even the Milky Way with their own eyes. More and more tourists now come to Sark in autumn and winter just to look at the night sky. Local people offer star-watching tours, and some hotels even have telescopes for their guests. Scientists say that too much artificial light is not only a problem for people who study the stars. It also confuses birds and insects, and it can make it harder for people to sleep well. 'Darkness is something we have almost lost,' says one guide. 'Here you can find it again.'",
+   "q": [
+    [
+     "What is special about Sark?",
+     [
+      "It has no cars and no street lights.",
+      "It has the biggest telescope in Europe.",
+      "It is only open in summer."
+     ],
+     0
+    ],
+    [
+     "When did Sark become a dark sky island?",
+     [
+      "in 2001",
+      "in 2011",
+      "in 2021"
+     ],
+     1
+    ],
+    [
+     "When do more tourists come to watch the stars?",
+     [
+      "in spring and summer",
+      "in autumn and winter",
+      "only at Christmas"
+     ],
+     1
+    ],
+    [
+     "Why is too much light a problem for animals?",
+     [
+      "It makes them hungry.",
+      "It confuses birds and insects.",
+      "It makes them too warm."
+     ],
+     1
+    ]
+   ],
+   "tf": [
+    [
+     "t",
+     "You need a telescope to see the Milky Way on Sark.",
+     "F"
+    ],
+    [
+     "t",
+     "Some hotels on Sark have telescopes.",
+     "T"
+    ],
+    [
+     "t",
+     "Sark was the first dark sky island in the world.",
+     "T"
+    ],
+    [
+     "t",
+     "More than 5,000 people live on Sark.",
+     "N"
+    ]
+   ]
+  }
+ ],
+ "spk": [
+  "🌙 Should school start later?",
+  "🛍️ Shopping online or in town?",
+  "🐾 Pets in a small flat: a good idea?",
+  "🎧 Music while doing homework",
+  "🌱 Should everyone eat less meat?",
+  "👕 School uniforms: yes or no?",
+  "🤖 AI helpers for homework",
+  "🔌 A week without electricity"
+ ],
+ "jam": [
+  "🥐 Bakeries",
+  "🌈 Colours",
+  "🧦 Socks",
+  "🚌 The school bus",
+  "⛄ Winter",
+  "🎬 The cinema",
+  "🍝 Pasta",
+  "🐟 Fish",
+  "🧩 Puzzles",
+  "🏊 Swimming",
+  "📷 Photos",
+  "🌋 Volcanoes"
+ ]
+}
