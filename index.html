@@ -1071,7 +1071,7 @@ body.walking { overflow: hidden; }
 .hofp.p2 { background: #E8ECEF; }
 .hofp.p3 { background: #F5DCC6; }
 .hofp .avmini { width: 56px; height: 56px; }
-.hofp b { font-size: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hofp b { color: #1F1E1D; font-size: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hofp small { color: #6B6560; font-weight: 700; }
 .hofst { position: absolute; bottom: 6px; font-weight: 900; font-size: 20px; color: #1F1E1D; }
 .hofl2 li { cursor: pointer; }
@@ -2297,7 +2297,7 @@ function boostChip() {
   el.hidden = false; el.title = left ? "XP booster" : b > 1 ? "Happy hour until 19:00" : "King of the hill: +5 % XP until midnight"; el.textContent = "×" + m + (left ? " · " + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") : " XP");
 }
 setInterval(boostChip, 1000);
-function addXP(n) { if (calmOn()) return; n = Math.round(n * xpMulAll()); dxAdd(n); const wk = weekKey(); if (st.wk !== wk) { st.wk = wk; st.wxp = 0; } const l0 = lvOf(st.xp), hs0 = hsStage(0, homeMe()); st.xp += n; hsUp(hs0); ccAdd(n); st.wxp += n; liveAddXP(n, true); if (lvOf(st.xp) > l0) { try { lvUp(lvOf(st.xp)); } catch (e) {} } }
+function addXP(n) { if (calmOn()) return; n = Math.round(n * xpMulAll()); dxAdd(n); const wk = weekKey(); if (st.wk !== wk) { st.wxpp = { wk: st.wk || "", n: st.wxp || 0 }; st.wk = wk; st.wxp = 0; } const l0 = lvOf(st.xp), hs0 = hsStage(0, homeMe()); st.xp += n; hsUp(hs0); ccAdd(n); st.wxp += n; liveAddXP(n, true); if (lvOf(st.xp) > l0) { try { lvUp(lvOf(st.xp)); } catch (e) {} } }
 const BOOST_WAIT = 7200000; let bt = null;
 const boostWait = () => Math.max(0, (st.boostAt || 0) + BOOST_WAIT - Date.now());
 function boostTxt() {
@@ -6974,7 +6974,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 105, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 106, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9268,7 +9268,6 @@ async function hofScreen() {
   if (top.length) h += `<div class="sec">Most XP today</div><div class="hofpod">${[1, 0, 2].filter(i => top[i]).map(i => { const [id, u, v] = top[i]; return `<div class="hofp p${i + 1}" data-u="${esc(id)}">${avMini(u.av, u.xp, u.name, id)}<b>${esc(u.name)}</b><small>${num(v)} XP</small><span class="hofst">${i + 1}</span></div>`; }).join("")}</div>`;
   try { h += hofGrowth(ok); } catch (e) {}
   const sk = ok.map(([id, u]) => [id, u, streakNow(u)]).filter(x => x[2] > 1).sort((a, b) => b[2] - a[2]).slice(0, 3);
-  if (sk.length) h += `<div class="sec">Longest streak</div><ol class="rank hofl2">${sk.map(([id, u, v]) => `<li data-u="${esc(id)}">${avMini(u.av, u.xp, u.name, id)}<span class="nm">${esc(u.name)}</span><span class="vl">${v} days</span></li>`).join("")}</ol>`;
   shell("Hall of fame", `<p class="note center">Today, ${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })} · God day: 13:00 to 13:00</p>${h}<div class="row"><button class="btn" type="button" data-x="rank">Ranking</button><button class="btn go" type="button" data-x="home">Back to start</button></div>`);
   document.querySelectorAll("#app [data-u]").forEach(x => x.addEventListener("click", () => { rankData = Object.assign({}, rankData, { [x.dataset.u]: all[x.dataset.u] }); profileScreen(x.dataset.u, hofScreen); }));
   window.scrollTo(0, 0);
@@ -9437,6 +9436,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [106, "New texts, listening and topics every week · Hall of fame: most improved (time and XP), most accurate"],
   [105, "Reading at exam level · My weekly report: what goes well, what got better, what to work on"],
   [104, "Study: Lexis · Grammar · Reading · Speaking · exam texts, listening, Just a Minute, Spin & Speak"],
   [103, "Word of the day · my mistakes · mock test · reading · progress bonus · duel · records"],
@@ -10573,7 +10573,7 @@ function spStart(g) {
 function spNames() { return SP.pair ? `<div class="spnames">${SP.p.map((n, i) => `<input class="inp" data-pn="${i}" value="${esc(n)}" maxlength="14">`).join("")}</div>` : ""; }
 function spNew(keep) {
   if (!SP) return; spStop(); const jam = SP.g === "jam";
-  if (!keep || !SP.topic) { SP.topic = rnd(jam ? JAM_TOPICS : SPK_TOPICS); SP.ch = jam ? null : Math.floor(Math.random() * SPK_CH.length); }
+  if (!keep || !SP.topic) { SP.topic = wcTopic(jam); SP.ch = jam ? null : Math.floor(Math.random() * SPK_CH.length); }
   const how = jam ? `<details class="exhow" open><summary>What you have to do</summary><ul><li>Talk for ${spTxt(SP.secs)} about the topic.</li><li>Not allowed:</li>${JAM_RULES.map(([n, d]) => `<li><b>${n}</b> · ${esc(d)}</li>`).join("")}<li>Tips: slow down, use “What's more, …”, “For example, …”. Don't know a word? Describe it.</li>${SP.pair ? "<li>Pair: the listener taps Challenge when they hear a mistake.</li>" : ""}</ul></details>`
     : `<details class="exhow" open><summary>What you have to do</summary><ul><li>Talk for ${spTxt(SP.secs)} about the topic.</li><li><b>${esc(SPK_CH[SP.ch][0])}</b><br>${esc(SPK_CH[SP.ch][1])}</li></ul></details>
        <details class="exhow"><summary>Useful phrases</summary><ul>${SPK_PH.map(([e, p]) => `<li>${e} ${esc(p)}</li>`).join("")}</ul></details>`;
@@ -10775,6 +10775,100 @@ var tabMe0rep = tabMe;
 tabMe = function () { const s = tabMe0rep.apply(this, arguments); if (!me || calmOn()) return s; return `<button class="tile wide big repbtn" type="button" data-rep="1"><span class="ic" style="background:var(--lime)">${qi("chart")}</span><span class="txt"><b>My weekly report</b><span>What goes well · what got better · what to work on</span></span></button>` + s; };
 var grCard0rep = grCard;
 grCard = function () { const s = grCard0rep.apply(this, arguments); return s ? s.replace(/<\/div>\s*$/, `<button class="btn small" type="button" data-rep="1">Open my weekly report</button></div>`) : s; };
+// ====================================================================================================
+// v106 · weekly content (weekly/index.json + weekly/<week>.json) · recorded listening (audio/<id>.mp3) · hall of fame: improved (time, XP), most accurate
+// ====================================================================================================
+var WK_NEW = { wk: "", ids: {}, spk: [], jam: [] };
+function wcOkQ(q) {
+  if (!Array.isArray(q) || typeof q[1] !== "string" || !q[1].trim()) return false;
+  if (q[0] === "t") return q[2] === "T" || q[2] === "F" || q[2] === "N";
+  if (q[0] === "m") return Array.isArray(q[2]) && q[2].length >= 2 && q[2].every(x => typeof x === "string") && Number.isInteger(q[3]) && q[3] >= 0 && q[3] < q[2].length;
+  if (q[0] === "s") return Array.isArray(q[2]) && q[2].length >= 1 && q[2].every(x => typeof x === "string" && x.trim());
+  return false;
+}
+const wcStrs = a => Array.isArray(a) && a.length > 0 && a.every(x => typeof x === "string" && x.trim());
+function wcOkR(it) {
+  if (!it || typeof it.id !== "string" || typeof it.t !== "string" || !wcStrs(it.p) || !Array.isArray(it.q) || !it.q.length || !it.q.every(wcOkQ)) return false;
+  if (it.h != null) { if (!wcStrs(it.h) || !Array.isArray(it.ha) || it.ha.length !== it.p.length || new Set(it.ha).size !== it.ha.length || !it.ha.every(i => Number.isInteger(i) && i >= 0 && i < it.h.length)) return false; }
+  return true;
+}
+const wcOkL = it => !!it && typeof it.id === "string" && typeof it.t === "string" && wcStrs(it.x) && Array.isArray(it.q) && it.q.length > 0 && it.q.every(wcOkQ);
+const wcOkS = it => !!it && typeof it.id === "string" && typeof it.t === "string" && typeof it.x === "string" && Array.isArray(it.q) && it.q.length > 0
+  && it.q.every(q => Array.isArray(q) && typeof q[0] === "string" && Array.isArray(q[1]) && q[1].length >= 2 && Number.isInteger(q[2]) && q[2] >= 0 && q[2] < q[1].length) && (it.tf == null || (Array.isArray(it.tf) && it.tf.every(wcOkQ)));
+function wcMerge(d, isNew) {
+  const has = (arr, id) => arr.some(x => x.id === id), ids = [];
+  (d.r || []).forEach(it => { if (wcOkR(it) && !has(EXR, it.id)) { EXR.unshift(it); ids.push(it.id); } });
+  (d.l || []).forEach(it => { if (wcOkL(it) && !has(EXL, it.id)) { EXL.unshift(it); ids.push(it.id); } });
+  (d.s || []).forEach(it => { if (wcOkS(it) && typeof READS !== "undefined" && !has(READS, it.id)) { READS.unshift({ id: it.id, t: it.t, x: it.x, q: it.q }); if (it.tf) READS_T[it.id] = it.tf; ids.push(it.id); } });
+  const sp = (d.spk || []).filter(x => typeof x === "string" && x.trim() && !SPK_TOPICS.includes(x)), jm = (d.jam || []).filter(x => typeof x === "string" && x.trim() && !JAM_TOPICS.includes(x));
+  SPK_TOPICS.push(...sp); JAM_TOPICS.push(...jm);
+  if (isNew) WK_NEW = { wk: d.wk || "", ids: Object.fromEntries(ids.map(i => [i, 1])), spk: sp, jam: jm };
+}
+async function wcLoad() {
+  try {
+    const ix = await fetch("weekly/index.json?d=" + dayStr(), { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (!ix || !Array.isArray(ix.weeks)) return;
+    const wks = ix.weeks.filter(w => typeof w === "string" && /^\d{4}-W\d{2}$/.test(w)).slice(-80), v = ix.v || {};
+    const all = await Promise.all(wks.map(w => fetch("weekly/" + w + ".json?v=" + (v[w] || 1)).then(r => r.ok ? r.json() : null).catch(() => null)));
+    all.forEach((d, i) => { if (d) try { wcMerge(d, i === all.length - 1); } catch (e) {} });
+    if (document.querySelector(".exlist") && !document.querySelector(".exq")) home();
+  } catch (e) {}
+}
+function wcTopic(jam) { const nw = jam ? WK_NEW.jam : WK_NEW.spk; return nw.length && Math.random() < 0.4 ? rnd(nw) : rnd(jam ? JAM_TOPICS : SPK_TOPICS); }
+var tabRead0wc = tabRead;
+tabRead = function () {
+  const s = tabRead0wc.apply(this, arguments), ids = Object.keys(WK_NEW.ids); if (!ids.length) return s;
+  const rows = ids.map(id => { let it = EXR.find(x => x.id === id), k = "r"; if (!it) { it = EXL.find(x => x.id === id); k = "l"; } if (!it) { it = exShort().find(x => x.id === id); k = "s"; } if (!it) return "";
+    const b = exBest(it.id), n = exQN(it), ic = k === "l" ? "🎧 " : k === "s" ? "📄 " : "📰 ";
+    return `<button type="button" class="tile wide extile" data-ex="${k}:${it.id}"><span class="txt"><b>${ic}${esc(it.t)}</b><span>${n} tasks${b !== "" ? ` · your best: ${b} of ${n}` : " · new"}</span></span></button>`; }).join("");
+  return `<div class="sec">🆕 New this week</div><div class="exlist">${rows}</div>` + s;
+};
+var tabSpeak0wc = tabSpeak;
+tabSpeak = function () { const s = tabSpeak0wc.apply(this, arguments), n = WK_NEW.spk.length + WK_NEW.jam.length; return n ? `<p class="note wcnew">🆕 ${n} new topics this week</p>` + s : s; };
+// ---------- recorded listening: audio/<id>.mp3 if it exists, otherwise the phone's voice ----------
+const AUD = {};
+function exAud(id) { if (id in AUD) return Promise.resolve(AUD[id]); return fetch("audio/" + id + ".mp3", { method: "HEAD", cache: "no-cache" }).then(r => (AUD[id] = r.ok)).catch(() => (AUD[id] = false)); }
+var exOpen0a = exOpen;
+exOpen = function (k, id) { const r = exOpen0a.apply(this, arguments); try { if (k === "l") exAud(id).then(ok => { const p = $("exPl"); if (ok && p && EXS && EXS.it && EXS.it.id === id && !EXS.plays) p.textContent = "🎙️ Recorded with real voices."; }); } catch (e) {} return r; };
+var exPlay0a = exPlay;
+exPlay = function () {
+  if (!EXS || EXS.k !== "l" || AUD[EXS.it.id] !== true) return exPlay0a.apply(this, arguments);
+  if (EXS.plays >= 2 && !EXS.end) { $("exPl").textContent = "You have listened twice."; return; }
+  if (EXS.au && !EXS.au.paused) return;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  const id = EXS.it.id, a = EXS.au || (EXS.au = new Audio("audio/" + id + ".mp3")); a.currentTime = 0; EXS.plays++; $("exPl").textContent = `Playing ${EXS.plays} of 2 …`;
+  a.onended = () => { if ($("exPl")) $("exPl").textContent = EXS.plays >= 2 ? "Done. Now answer the tasks." : "Listen once more if you want."; };
+  a.play().catch(() => { EXS.plays--; AUD[id] = false; EXS.au = null; exPlay0a(); });
+};
+var home0a = home;
+home = function () { try { if (EXS && EXS.au) EXS.au.pause(); } catch (e) {} return home0a.apply(this, arguments); };
+// ---------- hall of fame: right and wrong answers per week, XP of last week ----------
+var learnTick0ac = learnTick;
+learnTick = function (cat, ok) { try { if (ok === true || ok === false) { const wk = weekKey(); if (!st.wac || st.wac.wk !== wk) st.wac = { wk, r: 0, w: 0 }; if (ok) st.wac.r++; else st.wac.w++; } } catch (e) {} return learnTick0ac.apply(this, arguments); };
+function accAll() { let a = 0, b = 0; Object.values(st.sk || {}).forEach(x => { if (Array.isArray(x)) { a += x[0] || 0; b += x[1] || 0; } }); return [a, b]; }
+var payload0ac = payload;
+payload = function () { return Object.assign(payload0ac.apply(this, arguments), { wac: st.wac || null, aca: accAll(), wxpp: st.wxpp || null }); };
+const prevWeek = () => weekKey(new Date(Date.now() - 7 * 864e5));
+hofGrowth = function (ok) {
+  const srt = ok.slice().sort((x, y) => (y[1].xp || 0) - (x[1].xp || 0)), top = new Set(srt.slice(0, Math.ceil(srt.length / 4)).map(x => x[0])), mid = ok.filter(([id]) => !top.has(id)), wk = weekKey(), pk = prevWeek();
+  const li = (id, u, v) => `<li data-u="${esc(id)}">${avMini(u.av, u.xp, u.name, id)}<span class="nm">${esc(u.name)}</span><span class="vl">${v}</span></li>`;
+  const tm = mid.map(([id, u]) => [id, u, grMin(u, 0, 6), grMin(u, 7, 13)]).filter(x => x[2] >= 20 && x[2] > x[3]).sort((a, b) => (b[2] - b[3]) - (a[2] - a[3])).slice(0, 3);
+  const xw = u => u.wk === wk ? u.wxp || 0 : 0, xl = u => u.wxpp && u.wxpp.wk === pk ? u.wxpp.n || 0 : null;
+  const xp = mid.map(([id, u]) => [id, u, xw(u), xl(u)]).filter(x => x[3] != null && x[2] > x[3]).sort((a, b) => (b[2] - b[3]) - (a[2] - a[3])).slice(0, 3);
+  const wl = mid.map(([id, u]) => [id, u, (u.wl && u.wl.wk === wk ? u.wl.n : 0) + (u.wfx && u.wfx.wk === wk ? u.wfx.n : 0)]).filter(x => x[2] > 0).sort((a, b) => b[2] - a[2]).slice(0, 3);
+  let h = `<div class="sec">Most improved: time</div>` + (tm.length ? `<ol class="rank hofl2">${tm.map(([id, u, a, b]) => li(id, u, `+${a - b} min`)).join("")}</ol>` : `<p class="note">Nobody yet this week.</p>`);
+  h += `<div class="sec">Most improved: XP</div>` + (xp.length ? `<ol class="rank hofl2">${xp.map(([id, u, a, b]) => li(id, u, `+${num(a - b)} XP`)).join("")}</ol>` : `<p class="note">${ok.some(([, u]) => u.wxpp) ? "Nobody yet this week." : "Starts next week: XP this week compared with last week."}</p>`);
+  if (wl.length) h += `<div class="sec">Learned and grown the most words</div><ol class="rank hofl2">${wl.map(([id, u, v]) => li(id, u, `${v} words`)).join("")}</ol>`;
+  h += `<p class="note center">Most improved: only for everybody outside the top quarter.</p>`;
+  // most accurate: % right this week (at least 40 answers), otherwise all time (at least 200 answers)
+  const pc = (r, w) => Math.round(r / (r + w) * 1000) / 10;
+  let ac = ok.map(([id, u]) => { const a = u.wac && u.wac.wk === wk ? u.wac : null; return a && a.r + a.w >= 40 ? [id, u, pc(a.r, a.w), a.r + a.w] : null; }).filter(Boolean), lab = "this week";
+  if (!ac.length) { ac = ok.map(([id, u]) => { const a = Array.isArray(u.aca) ? u.aca : null; return a && a[0] + a[1] >= 200 ? [id, u, pc(a[0], a[1]), a[0] + a[1]] : null; }).filter(Boolean); lab = "all time"; }
+  ac = ac.sort((a, b) => b[2] - a[2] || b[3] - a[3]).slice(0, 5);
+  if (ac.length) h += `<div class="sec">Most accurate ${lab}</div><ol class="rank hofl2">${ac.map(([id, u, p, n]) => li(id, u, `${String(p).replace(".0", "")} % right · ${num(n)} answers`)).join("")}</ol><p class="note center">${lab === "this week" ? "At least 40 answers this week." : "At least 200 answers."}</p>`;
+  return h;
+};
+try { wcLoad(); } catch (e) {}
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
 drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startAuto();
