@@ -1106,6 +1106,9 @@ body.walking { overflow: hidden; }
 .newscard li { margin: 6px 0; line-height: 1.4; }
 .newscard .row { padding: 0 12px 12px; }
 .nwv { display: block; font-size: 11px; font-weight: 800; color: var(--coral); text-transform: uppercase; letter-spacing: .05em; }
+ul.howlist { margin: 6px 0 4px; padding-left: 20px; color: var(--soft); }
+ul.howlist li { margin: 4px 0; line-height: 1.4; }
+.wkhint { white-space: nowrap; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -6903,7 +6906,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 91, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 92, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -8809,7 +8812,7 @@ function ranchScreen() {
   const items = own.filter(r => !["rch", "loco", "rail"].includes(r[1])).map(r => onoff(r[1], r[3].replace(/ for your (ranch|railway|train)$/, "").replace(/^Paddock with two horses$/, "Paddock")));
   const locos = own.filter(r => r[1] === "loco");
   let body;
-  if (!owns("r_land")) body = `<p class="note"><b>Here you can have your own ranch.</b> Buy land in the hinterland, then a chicken yard, a pond, a paddock with horses, a stable, a kart track and a railway with locomotives and wagons. Many of these things come for free when you reach a higher level.</p><div class="row"><button class="btn go" type="button" data-shop="r_land">Land in the XP shop</button></div>`;
+  if (!owns("r_land")) body = `<ul class="howlist"><li><b>Your own ranch</b>: land first</li><li>Chicken yard, pond, horses, stable, kart track, railway</li><li>Many things free with higher levels</li></ul><div class="row"><button class="btn go" type="button" data-shop="r_land">Land in the XP shop</button></div>`;
   else body = `<p class="note">Your ranch in the hinterland. ${own.length - 1 ? `You have ${own.length - 1} ${own.length - 1 === 1 ? "thing" : "things"} here.` : "It is still empty."}</p>
     ${items.length ? `<div class="avsec">On your ranch</div><div class="avrow">${items.join("")}</div>` : ""}
     ${owns("r_rail") ? `<div class="avsec">Railway</div>${locos.length ? `<div class="avrow">${locos.map(r => `<button type="button" class="avopt txt${(h.loco | 0) === r[2] ? " on" : ""}" data-rk="loco" data-rv="${r[2]}">${LOCO_NM[r[2]]}</button>`).join("")}</div>
@@ -8961,7 +8964,7 @@ async function walkScreen(force) {
   box.innerHTML = `<div class="wktop"><button type="button" class="wkx" id="wkX" aria-label="Back">${svg("back")}</button><b>${esc(TOWN_NAME)}</b><button type="button" class="wkm" id="wkV">On foot</button><button type="button" class="wkm" id="wkM"></button></div>
     <div class="wkstage" id="wkStage"><p class="wkload">${esc(TOWN_NAME)} is loading …</p></div>
     <div class="wkjoy" id="wkJoy"><i></i></div><div class="wkrot" id="wkRot"><button type="button" data-rot="-1" aria-label="Turn left">⟲</button><button type="button" data-rot="1" aria-label="Turn right">⟳</button><button type="button" data-rot="4" class="wkside" aria-label="Look at the other side of the street">Other side</button></div><canvas class="wkmini" id="wkMini" width="240" height="240"></canvas>
-    <div class="wkcard" id="wkCard" hidden></div><div class="wkhi" id="wkHi" hidden></div><p class="wkhint" id="wkHint">Move with the stick${matchMedia("(pointer:fine)").matches ? " or the arrow keys" : ""}. Walk to a home to look at it. All the things people bought are there.</p>`;
+    <div class="wkcard" id="wkCard" hidden></div><div class="wkhi" id="wkHi" hidden></div><p class="wkhint" id="wkHint">Stick${matchMedia("(pointer:fine)").matches ? " or arrow keys" : ""}: move · Walk to a home: look at it</p>`;
   document.body.appendChild(box); document.body.classList.add("walking");
   $("wkX").addEventListener("click", () => { walkClose(); townScreen(); });
   const ok = await townLoad(); if (!document.getElementById("walk")) return;
@@ -9195,7 +9198,7 @@ async function hofScreen() {
   if (top.length) h += `<div class="sec">Most XP today</div><div class="hofpod">${[1, 0, 2].filter(i => top[i]).map(i => { const [id, u, v] = top[i]; return `<div class="hofp p${i + 1}" data-u="${esc(id)}">${avMini(u.av, u.xp, u.name, id)}<b>${esc(u.name)}</b><small>${num(v)} XP</small><span class="hofst">${i + 1}</span></div>`; }).join("")}</div>`;
   const sk = ok.map(([id, u]) => [id, u, streakNow(u)]).filter(x => x[2] > 1).sort((a, b) => b[2] - a[2]).slice(0, 3);
   if (sk.length) h += `<div class="sec">Longest streak</div><ol class="rank hofl2">${sk.map(([id, u, v]) => `<li data-u="${esc(id)}">${avMini(u.av, u.xp, u.name, id)}<span class="nm">${esc(u.name)}</span><span class="vl">${v} days</span></li>`).join("")}</ol>`;
-  shell("Hall of fame", `<p class="note center">Today, ${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}. The God day runs from 13:00 to 13:00.</p>${h}<div class="row"><button class="btn" type="button" data-x="rank">Ranking</button><button class="btn go" type="button" data-x="home">Back to start</button></div>`);
+  shell("Hall of fame", `<p class="note center">Today, ${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })} · God day: 13:00 to 13:00</p>${h}<div class="row"><button class="btn" type="button" data-x="rank">Ranking</button><button class="btn go" type="button" data-x="home">Back to start</button></div>`);
   document.querySelectorAll("#app [data-u]").forEach(x => x.addEventListener("click", () => { rankData = Object.assign({}, rankData, { [x.dataset.u]: all[x.dataset.u] }); profileScreen(x.dataset.u, hofScreen); }));
   window.scrollTo(0, 0);
 }
@@ -9363,17 +9366,18 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
-  [91, "After every update you see here what is new since your last visit."],
-  [90, "Ride your car or your horse in 10c Ville. You see who else is out in the town and you can say hi."],
-  [89, "The homes in 10c Ville now have depth. Walk past them and look at everything people have put out."],
-  [88, "It snows in 10c Ville. The app gets dark after sunset and light again at sunrise."],
-  [87, "Street lamps come on in the evening. A small map in the corner shows where you are."],
-  [86, "Hall of fame: see who is God today, who is leading today and who is King of the hill."],
-  [85, "The tab “Learn” is now called “Study”."],
-  [84, "Walk through 10c Ville in 3D (or from above on older phones) with your avatar and your pet."],
-  [83, "Topics change earlier when you know the words. Tap the topic at the top of a task to choose the next one."],
-  [82, "Your own ranch with animals, a kart track and a railway. Many things come for free with your level."],
-  [80, "Armour sets for your pet with a matching weapon, cheaper as a bundle, in five colours."]
+  [92, "Short tips · explanations as bullet points"],
+  [91, "What’s new · shown after every update"],
+  [90, "10c Ville: ride your car or horse · see who is out · say hi"],
+  [89, "10c Ville: homes with depth · see everything people put out"],
+  [88, "Snow in 10c Ville · dark mode after sunset"],
+  [87, "Street lamps at night · mini map"],
+  [86, "Hall of fame: God today · leading today · King of the hill"],
+  [85, "Tab “Learn” → “Study”"],
+  [84, "Walk through 10c Ville in 3D · with avatar and pet"],
+  [83, "Topics change earlier · tap the topic to choose the next one"],
+  [82, "Your ranch: animals, kart track, railway · free things with levels"],
+  [80, "Pet armour sets · matching weapon · bundles · 5 colours"]
 ];
 // patch notes since the last visit: the version of the last visit is kept on the phone
 var NEWS_FROM = (function () { try { const prev = st.lastV; st.lastV = APPV; save(); return prev == null ? 83 : +prev; } catch (e) { return APPV; } })(), newsShut = false;
@@ -9384,6 +9388,22 @@ function newsCard() {
 var topToggles0n = topToggles;
 topToggles = function () { return newsCard() + topToggles0n.apply(this, arguments); };
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-newsx]"); if (!b) return; e.preventDefault(); e.stopPropagation(); newsShut = true; const c = $("newsCard"); if (c) c.remove(); }, true);
+
+// ====================================================================================================
+// v92 · Explanations short: folded notes are shown as bullet points, one point per sentence
+// ====================================================================================================
+function howBullets(p) {
+  try {
+    if (p.dataset.bul || p.querySelector("button, input, select, a, ul, ol, br")) return;
+    const html = p.innerHTML.trim(), parts = html.split(/(?<=[.!?])\s+(?=(?:<b>|<i>|<em>|<strong>)?[A-Z0-9“"(])/).map(x => x.trim()).filter(Boolean);
+    if (parts.length < 2) return;
+    const ul = document.createElement("ul"); ul.className = "howlist " + p.className; ul.dataset.bul = "1";
+    ul.innerHTML = parts.map(x => `<li>${x.replace(/[.]$/, "")}</li>`).join("");
+    p.replaceWith(ul);
+  } catch (e) {}
+}
+var howFold0 = howFold;
+howFold = function (root) { howFold0(root); try { (root || document).querySelectorAll("#app details.howto > p.note").forEach(howBullets); } catch (e) {} };
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
