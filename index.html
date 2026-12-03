@@ -7071,7 +7071,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 113, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 114, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9533,6 +9533,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [114, "Quiz: harder, the wrong answers are the same kind of word"],
   [112, "Profile: fly into the 3D town in front of the home · real background music"],
   [111, "Talk together: voice practice for two · tap a home: fly into the 3D town · Christmas music · colours are back"],
   [110, "Writing: comment, emails, mediation · Listening on its own · calmer design · background music"],
@@ -11338,7 +11339,7 @@ function studyDecor() {
     [...tiles.children].forEach(t => prGrid && prGrid.appendChild(t));
     // use of language and games: one more group
     const kids = [...app.children], bt = kids.find(x => x.classList.contains("sec") && /Use of language/.test(x.textContent)), gt = $("gtiles");
-    if (bt && gt && gt.parentNode === app) { let n = bt; while (n) { const nx = n.nextElementSibling; n.remove(); if (n === gt) break; n = nx; } }
+    if (bt && gt && gt.parentNode === app) { const d = grp("more", "Use of language and games", "type", "B Teil · Word Drop · Match it · more"); let n = bt; while (n) { const nx = n.nextElementSibling; if (n.classList.contains("sec")) n.remove(); else d.appendChild(n); if (n === gt) break; n = nx; } }
     sec.remove(); tiles.replaceWith(wrap);
     app.querySelectorAll(":scope > .qgrid").forEach(q => { if (!q.children.length) q.remove(); });
     wrap.querySelectorAll(".pgd").forEach(d => d.addEventListener("toggle", () => { if (!d.open) return; st.pgo = d.dataset.pg; save(); wrap.querySelectorAll(".pgd").forEach(o => { if (o !== d) o.open = false; }); }));
@@ -11790,6 +11791,33 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
 // music: two styles with real recordings (Christmas · Elevator)
 MUSTY.length = 0; MUSTY.push(["xmas", "Christmas"], ["lounge", "Elevator"]);
 try { if (st.bgm && !["xmas", "lounge"].includes(st.bgm.s)) { st.bgm.s = "lounge"; save(); } } catch (e) {}
+
+const WC_LINK = /^(as|in|although|apart from|instead of|because|due to|however|therefore|despite|on the one|on the other|first|firstly|secondly|thirdly|finally|lastly|moreover|furthermore|while|whereas|unless|even|so that|nevertheless|besides|according to|compared (to|with)|for example|for instance|such as|thanks to|what is more|on top of|all in all|to sum up|in conclusion|last but not least|whether|since|though|consequently|as a result|by contrast|above all|of course|at first|at last|in the end|after all|in fact)\b/i;
+const WC_NOTV = /^(selten|offen|trocken|eben|eigen|verschieden|verboten|gefangen|vergangen|verlassen|wollen|fern|gern|modern|hochmodern|intern|extern|golden|seiden|hölzern|gelegen)$/;
+const WC_FIX = { distant: "a", extinct: "a", "cutting-edge": "a", remote: "a", energetic: "a", endangered: "a" };
+const wcOf = w => { if (w._wc) return w._wc; const en = String(w.en || "").trim(), de0 = String(w.de || "").split(/[,;]/)[0].replace(/\(.*?\)/g, "").trim();
+  let k;
+  if (WC_FIX[en]) k = WC_FIX[en];
+  else if (WC_LINK.test(en)) k = "l";
+  else { const d = de0.replace(/^((etw|jdn|jdm|jn|jm|jds|sich|zu|über|mit|an|auf|für|von|bei|um|in|aus|gegen|nach|vor)\.?\s+)+/i, "").trim(), ws = d.split(/\s+/), last = ws[ws.length - 1] || "", first = ws[0] || "";
+    const prep = /^(im|ins|in|an|am|auf|zu|zum|zur|mit|von|vom|über|nach|aus|um|für|ohne|statt|unter|bei|beim)$/i.test(first);
+    if (ws.length > 1 && /^[a-zäöüß]+(en|ern|eln)$/.test(last) && !WC_NOTV.test(last)) k = "v";
+    else if (/^(der|die|das|ein|eine)$/i.test(first) || (/^[A-ZÄÖÜ0-9]/.test(first) && !prep) || (!prep && ws.length > 1 && /^[A-ZÄÖÜ]/.test(last))) k = "n";
+    else if ((/^[a-zäöüß]+(en|ern|eln)$/.test(last) && !WC_NOTV.test(last))) k = "v";
+    else k = "a"; }
+  try { w._wc = k; } catch (e) {} return k; };
+// quiz: wrong answers of the same kind (verb with verbs, noun with nouns, adjective with adjectives, linking words with linking words)
+var others0w = others;
+others = function (right, key, n = 3) {
+  if (!right || typeof key !== "function") return others0w.apply(this, arguments);
+  try {
+    const c = wcOf(right), obj = x => /\b(sth|sb)\./.test(x.en || ""), o = obj(right), seen = new Set([key(right)]), out = [];
+    const ok = w => w && w.de !== right.de && w.en !== right.en, A = typeof ALLW !== "undefined" ? ALLW : WORDS;
+    const pools = [WORDS.filter(w => ok(w) && wcOf(w) === c && obj(w) === o), WORDS.filter(w => ok(w) && wcOf(w) === c), A.filter(w => ok(w) && wcOf(w) === c && obj(w) === o), A.filter(w => ok(w) && wcOf(w) === c), WORDS.filter(ok)];
+    for (const P of pools) for (const w of shuffle(P)) { const k = key(w); if (!k || seen.has(k)) continue; seen.add(k); out.push(k); if (out.length >= n) return out; }
+    return out;
+  } catch (e) { return others0w.apply(this, arguments); }
+};
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
