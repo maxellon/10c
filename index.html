@@ -901,6 +901,49 @@ html.nofx .petcard.crit { animation: none !important; }
 .hwcard.pethun.ok { border-color: var(--line); }
 .sec .bowl { float: right; font-weight: 700; color: var(--soft); text-transform: none; letter-spacing: 0; }
 .hwcard.petshape { border-color: var(--line); }
+/* v73: pet arena */
+.petarena { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 4px; border-radius: 18px; overflow: hidden; padding: 8px 8px 6px; margin: 8px 0; min-height: 132px; }
+.petarena.big { min-height: 210px; }
+.petarena .arbg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.arside { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.arside .arhp { width: 100%; background: rgba(255, 255, 255, .92); color: #1F1E1D; border-radius: 10px; padding: 4px 8px; display: flex; flex-direction: column; gap: 2px; }
+.arside .arhp b { font-size: 13px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.arside .arhp b small { font-weight: 600; color: #6B6660; }
+.arside .hpbar { height: 8px; border-radius: 4px; background: #D9D4CB; overflow: hidden; }
+.arside .hpbar i { display: block; height: 100%; background: #3CB46E; border-radius: 4px; transition: width .5s ease; }
+.arside .hpbar i.mid { background: #E2B33C; } .arside .hpbar i.low { background: #E5484D; }
+.arside .hpn { font-size: 11px; color: #6B6660; }
+.arpet .pet { width: 76px; height: 76px; display: block; }
+.petarena.big .arpet .pet { width: 120px; height: 120px; }
+.arside.op .arpet { transform: scaleX(-1); }
+.armid { align-self: center; z-index: 1; }
+.armid b { display: block; background: #1F1E1D; color: #FFFFFF; border-radius: 12px; padding: 4px 10px; font-family: var(--display); font-size: 15px; }
+.arside.atk .arpet { animation: arlunge .6s ease-out; } .arside.op.atk .arpet { animation: arlunge2 .6s ease-out; }
+.arside.hit .arpet { animation: arshake .7s linear; }
+@keyframes arlunge { 30% { transform: translate(34px, -8px) scale(1.12); } 100% { transform: none; } }
+@keyframes arlunge2 { 0% { transform: scaleX(-1); } 30% { transform: translate(-34px, -8px) scaleX(-1) scale(1.12); } 100% { transform: scaleX(-1); } }
+@keyframes arshake { 0%, 100% { filter: none; } 15% { transform: translateX(-6px); filter: brightness(2.2); } 30% { transform: translateX(6px); } 45% { transform: translateX(-5px); filter: brightness(1.6); } 60% { transform: translateX(4px); } 80% { transform: translateX(-2px); } }
+.arside.op.hit .arpet { animation: arshake2 .7s linear; }
+@keyframes arshake2 { 0%, 100% { transform: scaleX(-1); filter: none; } 15% { transform: translateX(6px) scaleX(-1); filter: brightness(2.2); } 30% { transform: translateX(-6px) scaleX(-1); } 45% { transform: translateX(5px) scaleX(-1); filter: brightness(1.6); } 60% { transform: translateX(-4px) scaleX(-1); } 80% { transform: translateX(2px) scaleX(-1); } }
+.ardmg { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); font-family: var(--display); font-weight: 700; font-size: 26px; color: #FFFFFF; -webkit-text-stroke: 1.5px #C8323A; text-shadow: 0 2px 0 #C8323A; animation: arfloat 1.2s ease-out forwards; z-index: 3; pointer-events: none; }
+@keyframes arfloat { from { opacity: 1; transform: translate(-50%, 0) scale(.7); } 20% { transform: translate(-50%, -14px) scale(1.25); } to { opacity: 0; transform: translate(-50%, -52px) scale(1); } }
+.archg { display: flex; flex-direction: column; gap: 4px; background: var(--bg2); border-radius: 14px; padding: 8px 12px; margin-bottom: 8px; }
+.archg .chme { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; }
+.archg .chme b { font-size: 14px; } .archg small { color: var(--soft); font-size: 12px; }
+.chbar { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.chbar i { display: block; height: 100%; background: linear-gradient(90deg, #F2C14E, #FF7A59); border-radius: 5px; transition: width .25s ease; }
+.atks { display: grid; gap: 10px; margin: 10px 0; }
+.atk { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; text-align: left; padding: 14px 16px; border-radius: 18px; border: 2px solid var(--line); background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
+.atk b { font-family: var(--display); font-size: 18px; }
+.atk .dmg { grid-row: span 2; font-family: var(--display); font-weight: 700; font-size: 28px; text-align: right; line-height: 1; }
+.atk .dmg small { display: block; font-size: 11px; font-weight: 600; color: var(--soft); font-family: var(--text); }
+.atk > small { color: var(--soft); font-size: 13px; }
+.atk.a0 { border-color: #5FB85A; } .atk.a1 { border-color: #E2B33C; } .atk.a2 { border-color: #E5484D; }
+.atk.a0 .dmg { color: #3F9A4C; } .atk.a1 .dmg { color: #B88A12; } .atk.a2 .dmg { color: #C8323A; }
+.atk:active { transform: scale(.98); }
+.tmcard.arme { display: flex; align-items: center; gap: 12px; }
+.tmcard.arme .pet { width: 72px; height: 72px; flex: none; }
+html.nofx .arside .arpet, html.nofx .ardmg { animation-duration: .01s !important; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -4265,7 +4308,7 @@ var ONL = {}; let onlRef = null, onlOn = false;
 const ONL_MS = 180000;
 const isOn = id => { const u = ONL[id]; return !!(u && Date.now() - (u.t || 0) < ONL_MS); };
 function onlNow() { const n = Date.now(); return Object.entries(ONL).filter(([, u]) => u && u.n && n - (u.t || 0) < ONL_MS && !badName(u.n)).map(([id, u]) => Object.assign({ id }, u)); }
-function onlBeat() {
+function onlBeat0() {
   const d = getDb(), who = me; if (!d || !who || teacher) return;
   const r = d.ref(ROOT + "/online/" + who.id);
   if (calmOn() || document.hidden) { if (onlOn) { onlOn = false; r.remove().catch(() => {}); } return; }
@@ -6694,7 +6737,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 72, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 73, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -7572,7 +7615,7 @@ function petCard() {
   const s = petStage(p, st.okn), food = petFood(p), nx = PET_ST[s + 1], md = petMood(p), H = petHunger(p), w = petW(p);
   if (md >= 3 && st.pwd !== dayStr()) { st.pwd = dayStr(); try { save(); } catch (e) {} setTimeout(() => { try { toast(`<b>${H[1]}</b><span>${H[2]}</span>`); } catch (e) {} }, 600); }
   const line = md === 0 ? (nx && food >= 1 ? `<b class="pfood">${food} food in the bowl.</b> Tap to feed more.` : petNextTxt(p, s)) : `<b class="phun ${H[0]}">${H[1]}</b> ${food >= 1 ? H[2] : "The bowl is empty: one right answer gives food."}`;
-  return `<button class="petcard${md >= 3 ? " warn" : ""}${md >= 4 ? " crit" : ""}" type="button" data-go="pet">${petSVG(p, s)}<span class="txt"><b>${esc(PET_NM[p.n] || "Your pet")} <small>${petFormName(p, s)}${Math.abs(w) >= 3 ? " · " + petShape(w) : ""}</small></b><span>${line}</span>${nx ? `<span class="xpbar"><i style="width:${petBar(p, s)}%"></i></span>` : ""}</span></button>`;
+  return `<button class="petcard${md >= 3 ? " warn" : ""}${md >= 4 ? " crit" : ""}" type="button" data-go="pet">${petSVG(p, s)}<span class="txt"><b>${esc(PET_NM[p.n] || "Your pet")} <small>${petFormName(p, s)}${Math.abs(w) >= 3 ? " · " + petShape(w) : ""}</small></b><span>${line}</span>${nx ? `<span class="xpbar"><i style="width:${petBar(p, s)}%"></i></span>` : ""}</span></button>` + arTile();
 }
 function petInfo(p, s) {
   petMig(); petHInit(p);
@@ -7582,7 +7625,7 @@ function petInfo(p, s) {
   const tip = w >= 3 ? "Too much heavy food. Light dishes help now: fish, fruit, salad, carrots." : w <= -3 ? "Too little heavy food. Now it needs a burger, pizza, cake or pasta." : "Mix heavy and light dishes and your pet stays fit.";
   const meter = `<div class="pwm" aria-hidden="true"><i style="left:${((w + 6) / 12 * 100).toFixed(1)}%"></i><span>thin</span><span>fit</span><span>fat</span></div>`;
   const dishes = `<div class="dishes">${DISH.map(x => `<button type="button" class="dish${!main && p.ld === x[0] ? " on" : ""}" data-dish="${x[0]}" ${food < 1 ? "disabled" : ""}>${dishSVG(x[0])}<small>${x[1]}</small></button>`).join("")}</div>`;
-  return `<div class="hwcard pethun ${H[0]}"><b>${H[1]}</b><span>${H[2]}</span></div>
+  return `<div class="row" style="justify-content:center"><button class="btn small go" type="button" data-ar="open">Pet arena: fight a classmate</button></div><div class="hwcard pethun ${H[0]}"><b>${H[1]}</b><span>${H[2]}</span></div>
     <div class="sec">${main ? "Today’s meal: choose a dish" : "More food for today"} <small class="bowl">Food bowl: ${food}</small></div>
     <p class="note">${food < 1 ? "The bowl is empty. Every right answer gives 1 food. Answer a question first, then you can feed your pet." : main ? "The first dish of the day decides: heavy food makes your pet fatter, light food makes it thinner. One meal takes up to " + PET_MEAL + " food from the bowl." : `Today’s dish was: ${last ? last[1].toLowerCase() : "food"}. More meals today only make it grow, the shape does not change.`}</p>
     ${dishes}${!main && food > PET_MEAL ? `<div class="row" style="justify-content:center"><button class="btn small" type="button" data-feed="all">Feed everything · ${food}</button></div>` : ""}
@@ -7620,6 +7663,243 @@ function petSwap() {
 }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-dish]"); if (b && mode === "pet" && !b.disabled) petFeed(b.dataset.dish); });
 try { if (st.pet) petHInit(st.pet); } catch (e) {}
+
+
+// ====================================================================================================
+// v73 · Pet arena: two pets fight live. You charge an attack with right answers, harder tasks hit harder.
+// arena/<id> = { t, st: inv|run|end, host, p: { uid: { n, pn, f: pet look, s: stage, mx: HP, el, j } }, ev: { key: { by, k, d, t } }, ch: { uid: { k, c, ok } }, win, et }
+// ====================================================================================================
+var ARENAS = {}, arRef = null, AR = null, arSeen = {}, arPopId = "", arLast = "", arEvSeen = {};
+var AR_MS = 300000, AR_CD = 5000, AR_WIN = 100, AR_DRAW = 50, AR_LOSE = 25, AR_BON = 5, AR_MIN = 5;
+var ATK = [{ n: 8, d: 25, lv: "easy tasks" }, { n: 10, d: 45, lv: "medium tasks" }, { n: 12, d: 70, lv: "hard tasks: you type the word" }];
+var ATKN = { bolt: ["Static snap", "Zigzag rush", "Storm drum"], moon: ["Silent paw", "Crescent jump", "Midnight howl"], fire: ["Hot sneeze", "Blaze sprint", "Volcano roar"], leaf: ["Clover flick", "Bramble roll", "Forest quake"],
+  ice: ["Snowball toss", "Frost slide", "Glacier slam"], star: ["Glitter poke", "Comet kick", "Galaxy burst"], rock: ["Pebble flick", "Boulder bump", "Mountain stomp"], water: ["Splash slap", "Wave ride", "Flood charge"], wind: ["Feather flick", "Breeze spin", "Cyclone dive"] };
+function atkName(el, k) { return (ATKN[el] || ATKN.rock)[k] || "Attack"; }
+function arPetOk() { return !!(st.pet && PETS[st.pet.k] && petMood(st.pet) < 5); }
+function arFighter() {
+  const p = st.pet, s = petStage(p, st.okn), w = petW(p), md = petMood(p);
+  return { n: me.name, pn: PET_NM[p.n] || "Pet", f: { k: p.k, hat: p.hat || "none", sc: p.sc || "none", ex: p.ex || "none", w }, s, mx: 120 + 15 * s, el: (PEVO[p.k] || PEVO.dog)[0], x: Math.round((Math.abs(w) <= 2 ? 1.1 : 1) * (md >= 3 ? 0.8 : 1) * 100), j: 1 };
+}
+function arOther(T, uid) { return Object.keys((T && T.p) || {}).find(k => k !== (uid || me.id)); }
+function arHP(T, uid) { const P = (T.p || {})[uid]; if (!P) return 0; let h = P.mx || 100; Object.values(T.ev || {}).forEach(e => { if (e && e.by !== uid) h -= +e.d || 0; }); return Math.max(0, h); }
+function arFought(uid) { return !!(st.aro && st.aro.d === dayStr() && (st.aro.ids || []).includes(uid)); }
+function arBonusOk() { const d = dayStr(); return !(st.arb && st.arb.d === d && st.arb.n >= AR_BON); }
+function arMine() {
+  if (!me) return null; let best = null; const n = Date.now();
+  Object.entries(ARENAS || {}).forEach(([id, t]) => { if (!t || !t.p || !t.p[me.id] || t.p[me.id].j !== 1 || (st.arx || {})[id] || n - (t.t || 0) > 3600000 || (t.st === "inv" && n - (t.t || 0) > 600000)) return; if (!best || (t.t || 0) > best.t) best = Object.assign({ id }, t); });
+  return best;
+}
+function arInvites() { if (!me) return []; const n = Date.now(); return Object.entries(ARENAS || {}).filter(([id, t]) => t && t.st === "inv" && t.p && t.p[me.id] && t.p[me.id].j === 0 && n - (t.t || 0) < 300000 && !(st.arx || {})[id]).map(([id, t]) => Object.assign({ id }, t)); }
+function arBusy(uid, T) {
+  const n = Date.now();
+  return Object.entries(ARENAS || {}).some(([id, t]) => t && (!T || id !== T.id) && (t.st === "inv" || t.st === "run") && n - (t.t || 0) < 600000 && t.p && t.p[uid] && t.p[uid].j === 1) || (function () { try { return dlBusy(uid); } catch (e) { return false; } })();
+}
+function arWatch() { const d = getDb(); if (!d || arRef) return; arRef = d.ref(ROOT + "/arena"); arRef.on("value", s => { ARENAS = s.val() || {}; arSync(); }, () => {}); }
+function arStop() { if (AR && AR.iv) clearInterval(AR.iv); AR = null; }
+function arClose(id) { st.arx = Object.assign({}, st.arx || {}, { [id]: Date.now() }); keepN(st.arx, 30); save(); }
+function arSync() {
+  try {
+    if (!me || teacher) { const p = $("arPop"); if (p) p.remove(); return; }
+    const d = getDb(), T = arMine(), now = Date.now();
+    if (T) {
+      const prev = arSeen[T.id]; arSeen[T.id] = T.st;
+      if (T.st === "run" && (!AR || AR.id !== T.id) && !(st.arw || {})[T.id]) arBegin(T, prev === "inv");
+      if (AR && AR.id === T.id) arEvents(T);
+      if (T.st === "run" && d) arCheckEnd(T, d, now);
+      if (T.st === "end" && T.win && !(st.arw || {})[T.id]) arAward(T);
+    }
+    if (AR && (!T || T.id !== AR.id)) { const was = mode === "arfight"; arStop(); if (was) arScreen(); }
+    if (d && Math.random() < 0.02) Object.entries(ARENAS || {}).forEach(([id, t]) => { if (!t || now - (t.t || 0) > 3 * 3600000) d.ref(ROOT + "/arena/" + id).remove().catch(() => {}); });
+    arPopDraw(); if (mode === "arena") arLive(); arPanelUpd();
+  } catch (e) {}
+}
+setTimeout(arWatch, 1700); setInterval(() => { if (!arRef) arWatch(); arSync(); }, 1000);
+function arCheckEnd(T, d, now) {
+  const ids = Object.keys(T.p || {}); if (ids.length !== 2) return; const [a, b] = ids, ha = arHP(T, a), hb = arHP(T, b); let win = null;
+  if (ha <= 0 || hb <= 0) win = ha <= 0 && hb <= 0 ? "draw" : ha <= 0 ? b : a;
+  else if ((AR && AR.id === T.id && AR.go && now >= AR.end + 700) || now - (T.t || 0) > 900000) { const ra = ha / T.p[a].mx, rb = hb / T.p[b].mx; win = Math.abs(ra - rb) < 0.005 ? "draw" : ra > rb ? a : b; }
+  if (win) d.ref(ROOT + "/arena/" + T.id).update({ st: "end", win, et: now }).catch(() => {});
+}
+// both start at the same moment: each phone counts 5 seconds from the start signal
+function arBegin(T, live) {
+  const now = Date.now(); let t0, end;
+  if (live) { t0 = now + AR_CD; end = t0 + AR_MS; } else { end = Math.min(T.ends || 0, now + AR_CD + AR_MS); t0 = end - AR_MS; }
+  if (calmOn() || liveBusy() || end - now < 3000 || !T.p[me.id] || !arOther(T)) return;
+  const op = arOther(T), d = dayStr(); if (!arFought(op)) { st.aro = { d, ids: (st.aro && st.aro.d === d ? st.aro.ids : []).concat([op]) }; save(); }
+  arStop(); const ch = (T.ch || {})[me.id] || {};
+  AR = { id: T.id, t0, end, done: 0, go: 0, k: ch.k == null ? null : ch.k, c: ch.c || 0, ok: ch.ok || 0, iv: null }; arEvSeen = {}; Object.keys(T.ev || {}).forEach(k => { arEvSeen[k] = 1; });
+  mode = "arfight"; combo = 0; stopSpeed(); stopAuto(); try { stopGame(); offRank(); } catch (e) {} document.body.classList.remove("wide");
+  ["arPop", "duelPop", "teamPop"].forEach(id => { const p = $(id); if (p) p.remove(); });
+  arIntro(T); AR.iv = setInterval(arFast, 200); window.scrollTo(0, 0);
+}
+function arIntro(T) {
+  if (!AR || !T) return;
+  shell("Pet arena", `${arPanel(T, true)}<div class="big" id="arCd">${Math.max(1, Math.ceil((AR.t0 - Date.now()) / 1000))}</div>
+    <p class="note center">Get ready! Choose an attack and charge it with right answers. A wrong answer takes one charge away. The fight takes ${AR_MS / 60000} minutes at most.</p>`);
+}
+function arFast() {
+  if (!AR) return; const now = Date.now();
+  if (!AR.go) { if (now >= AR.t0) { AR.go = 1; if (mode === "arfight") { if (AR.k == null) arChoose(); else arQ(); } } else { const el = $("arCd"); if (el) el.textContent = Math.max(1, Math.ceil((AR.t0 - now) / 1000)); } return; }
+  arPanelUpd();
+  if (now >= AR.end + 700) { const T = ARENAS[AR.id], d = getDb(); if (T && T.st === "run" && d) arCheckEnd(Object.assign({ id: AR.id }, T), d, now); }
+}
+function arPanel(T, big) {
+  const my = T.p[me.id], oid = arOther(T), op = T.p[oid] || {}, side = (P, uid, cls) => { const hp = arHP(T, uid), pct = Math.max(0, hp / (P.mx || 100) * 100);
+    return `<div class="arside ${cls}" data-uid="${esc(uid)}"><div class="arhp"><b>${esc(P.pn || "Pet")} <small>${esc(P.n || "")}${uid === me.id ? " (you)" : ""}</small></b><span class="hpbar"><i style="width:${pct.toFixed(1)}%" class="${pct < 25 ? "low" : pct < 55 ? "mid" : ""}"></i></span><small class="hpn">${hp} / ${P.mx || 100} HP</small></div><div class="arpet">${P.f && PETS[P.f.k] ? petSVG(Object.assign({}, P.f), P.s | 0, "arp") : ""}</div></div>`; };
+  return `<div class="petarena${big ? " big" : ""}" id="arPanel"><svg class="arbg" viewBox="0 0 320 130" preserveAspectRatio="none" aria-hidden="true"><rect width="320" height="130" fill="#221B3A"/><path d="M0 0 H320 V62 Q160 82 0 62 Z" fill="#3A2F5E"/>${Array.from({ length: 4 }, (_, r) => Array.from({ length: 27 }, (_, c) => `<circle cx="${6 + c * 12 + (r % 2) * 6}" cy="${10 + r * 13 + Math.abs(c - 13) * 0.25}" r="3.4" fill="${["#F2C14E", "#FF7A59", "#6EC8FF", "#B49BFF", "#5FD08A", "#F7A8C0"][(r * 5 + c * 3) % 6]}" opacity=".85"/>`).join("")).join("")}<path d="M0 62 Q160 82 320 62 V70 Q160 90 0 70 Z" fill="#8A4B3A"/><ellipse cx="160" cy="112" rx="190" ry="42" fill="#E8C98A"/><ellipse cx="160" cy="114" rx="120" ry="20" fill="#DDB870"/><path d="M40 0 L96 130 H20 Z M280 0 L224 130 H300 Z" fill="#FFFFFF" opacity=".07"/></svg>
+    ${side(my, me.id, "me")}<div class="armid"><b id="arT">${AR && AR.go ? mmss(Math.max(0, AR.end - Date.now())) : "VS"}</b></div>${side(op, oid, "op")}</div>${big ? "" : arCharge(T)}`;
+}
+function arCharge(T) {
+  const my = T.p[me.id], oid = arOther(T), op = T.p[oid] || {}, oc = (T.ch || {})[oid] || {}, a = AR && AR.k != null ? ATK[AR.k] : null;
+  return `<div class="archg" id="arChg">${a ? `<div class="chme"><b>${atkName(my.el, AR.k)}</b><span class="chbar"><i style="width:${Math.min(100, AR.c / a.n * 100).toFixed(1)}%"></i></span><small>${AR.c} / ${a.n} · ${arDmg(my, AR.k)} damage</small></div>` : `<div class="chme"><b>Choose your attack</b></div>`}
+    <small class="chop">${esc(op.n || "Opponent")}: ${oc.k != null && ATK[oc.k] ? `${atkName(op.el, oc.k)} ${oc.c || 0} / ${ATK[oc.k].n}` : "is choosing an attack"}</small></div>`;
+}
+function arDmg(P, k) { return Math.round(ATK[k].d * ((P && P.x) || 100) / 100); }
+function arPanelDraw() {
+  if (!AR || mode !== "arfight") return; const T = ARENAS[AR.id]; if (!T || !T.p || !T.p[me.id]) return;
+  const old = $("arPanel"); if (old) { const c = $("arChg"); if (c) c.remove(); old.outerHTML = arPanel(Object.assign({ id: AR.id }, T)); }
+  else { const pt = document.querySelector(".playtop"); if (pt) pt.insertAdjacentHTML("afterend", arPanel(Object.assign({ id: AR.id }, T))); }
+  const m = document.querySelector(".playtop .mode"); if (m) m.textContent = "Pet arena";
+}
+function arPanelUpd() {
+  try { if (!AR || mode !== "arfight") return; const T = ARENAS[AR.id], el = $("arPanel"); if (!T || !el) return;
+    Object.keys(T.p || {}).forEach(uid => { const s = el.querySelector(`.arside[data-uid="${uid}"]`); if (!s) return; const hp = arHP(T, uid), mx = T.p[uid].mx || 100, pct = hp / mx * 100, i = s.querySelector(".hpbar i"), n = s.querySelector(".hpn");
+      if (i) { i.style.width = pct.toFixed(1) + "%"; i.className = pct < 25 ? "low" : pct < 55 ? "mid" : ""; } if (n) n.textContent = hp + " / " + mx + " HP"; });
+    const t = $("arT"); if (t && AR.go) t.textContent = mmss(Math.max(0, AR.end - Date.now()));
+    const c = $("arChg"); if (c) { const h = arCharge(Object.assign({ id: AR.id }, T)); if (c.dataset.h !== h) { c.outerHTML = h; const c2 = $("arChg"); if (c2) c2.dataset.h = h; } }
+  } catch (e) {}
+}
+// a new hit: the attacker jumps forward, the other pet shakes and the damage flies up
+function arEvents(T) {
+  Object.entries(T.ev || {}).forEach(([key, e]) => { if (arEvSeen[key] || !e) return; arEvSeen[key] = 1;
+    const el = $("arPanel"); if (!el) return; const tg = arOther(T, e.by), a = el.querySelector(`.arside[data-uid="${e.by}"]`), b = el.querySelector(`.arside[data-uid="${tg}"]`);
+    if (a) { a.classList.add("atk"); setTimeout(() => a.classList.remove("atk"), 700); }
+    if (b) { b.classList.add("hit"); setTimeout(() => b.classList.remove("hit"), 800); const f = document.createElement("span"); f.className = "ardmg"; f.textContent = "-" + (e.d || 0); b.appendChild(f); setTimeout(() => f.remove(), 1300); }
+    const P = (T.p || {})[e.by] || {}; try { toast(`<span><b>${esc(P.pn || "Pet")}: ${atkName(P.el, e.k)}!</b><span>${e.d} damage${e.by === me.id ? "" : " for your pet"}.</span></span>`); } catch (x) {}
+  });
+}
+function arChoose() {
+  if (!AR || AR.done || mode !== "arfight") return; const T = ARENAS[AR.id]; if (!T) return; const my = T.p[me.id]; AR.k = null; AR.c = 0; arPush();
+  shell("Pet arena", `<p class="note center">Which attack do you charge now?</p><div class="atks">${ATK.map((a, k) => `<button type="button" class="atk a${k}" data-ar="atk" data-id="${k}"><b>${atkName(my.el, k)}</b><span class="dmg">${arDmg(my, k)} <small>damage</small></span><small>${a.n} right answers · ${a.lv}</small></button>`).join("")}</div>
+    <p class="note center">Harder tasks hit harder, but they take longer. ${my.x > 100 ? "Your pet is fit: +10 % damage." : my.x < 100 ? "Your pet is not in good shape: less damage. Feed it well." : "A fit pet hits 10 % harder."}</p>`);
+  arPanelDraw();
+}
+function arPush() { try { const d = getDb(); if (d && AR && me) d.ref(ROOT + "/arena/" + AR.id + "/ch/" + me.id).set({ k: AR.k == null ? null : AR.k, c: AR.c || 0, ok: AR.ok || 0 }).catch(() => {}); } catch (e) {} }
+function arTyped(after) {
+  const w = pickWord(), de = Math.random() < 0.5;
+  shell("Pet arena", `${topicChip(w.en)}<p class="prompt">${esc(de ? w.de : w.def)}</p><p class="note">${de ? "Write it in English." : "What’s the word?"} You don’t need sth. or sb.</p>
+    <form class="row" id="f"><input class="inp" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Type here"><button class="btn go" type="submit">Check</button></form><div id="fb"></div>`);
+  $("f").addEventListener("submit", e => { e.preventDefault(); const v = norm($("inp").value); if (!v) return; const ok = wAns(w).some(a => norm(a) === v);
+    $("inp").disabled = true; $("f").querySelectorAll("button").forEach(b => b.disabled = true);
+    if (!ok) { $("inp").classList.add("shake"); $("fb").innerHTML = `<div class="fb no pop">${svg("no")}<div><b>Not quite.</b> Answer: <b>${esc(wShow(w))}</b></div></div>`; }
+    award(w.en, ok, 2); after(ok, true); });
+  setTimeout(() => $("inp") && $("inp").focus(), 40);
+}
+function arAsk(tier, after) {
+  if (tier === 2) return arTyped(after);
+  if (tier === 0) { const w = pickWord(); return choice({ title: "Pet arena", after, xp: 5, en: w.en, prompt: w.en, note: "In German?", options: [w.de, ...others(w, x => x.de, 2)], answer: w.de }); }
+  return rnd([() => { const w = pickWord(); choice({ title: "Pet arena", after, xp: 5, en: w.en, prompt: w.def, note: "What’s the word?", options: [w.en, ...others(w, x => x.en)], answer: w.en }); }, () => RENDER.synant(after), () => RENDER.coll(after)])();
+}
+function arQ() {
+  if (!AR || AR.done || !AR.go || mode !== "arfight" || AR.k == null) return; const k = AR.k, id = AR.id;
+  arAsk(k, (ok, typed) => { if (!AR || AR.id !== id || AR.done) return;
+    if (ok) { AR.c++; AR.ok++; } else AR.c = Math.max(0, AR.c - 1);
+    if (AR.c >= ATK[k].n) { arFire(k); setTimeout(() => { if (AR && AR.id === id && !AR.done && mode === "arfight") arChoose(); }, 1100); }
+    else { arPush(); arPanelUpd(); setTimeout(() => { if (AR && AR.id === id && mode === "arfight") arQ(); }, ok ? 350 : typed ? 2300 : 1300); } });
+  arPanelDraw();
+}
+function arFire(k) {
+  try { const d = getDb(), T = ARENAS[AR.id]; if (!d || !T) return; const my = T.p[me.id]; AR.c = 0; AR.k = null;
+    d.ref(ROOT + "/arena/" + AR.id + "/ev/e" + Date.now() + Math.floor(Math.random() * 1000)).set({ by: me.id, k, d: arDmg(my, k), t: Date.now() }).catch(() => {}); arPush(); } catch (e) {}
+}
+function arAward(T) {
+  const oid = arOther(T), res = T.win === me.id ? "win" : T.win === "draw" ? "draw" : "lose", own = Math.max(AR && AR.id === T.id ? AR.ok : 0, ((T.ch || {})[me.id] || {}).ok || 0);
+  st.arw = Object.assign({}, st.arw || {}, { [T.id]: Date.now() }); keepN(st.arw, 30); st.arn = (st.arn || 0) + 1; if (res === "win") st.arv = (st.arv || 0) + 1;
+  const xp = res === "win" ? AR_WIN : res === "draw" ? AR_DRAW : AR_LOSE, why = calmOn() ? "calm" : own < AR_MIN ? "min" : !arBonusOk() ? "day" : "";
+  if (!why) { addXP(xp); const d = dayStr(); st.arb = { d, n: (st.arb && st.arb.d === d ? st.arb.n : 0) + 1 }; }
+  st.arl = { id: T.id, xp: why ? 0 : xp, why: why || null, res }; save(); try { drawTop(); } catch (e) {}
+  if (res === "win") { try { confetti(); } catch (e) {} }
+  const inFight = mode === "arfight"; if (AR && AR.id === T.id) arStop();
+  if (inFight) setTimeout(() => { if (mode === "arfight") arResult(Object.assign({ id: T.id }, ARENAS[T.id] || T)); }, 1100); else toast(`<span><b>${res === "win" ? "Your pet won the fight!" : res === "draw" ? "The fight ends in a draw." : "Your pet lost the fight."}</b><span>${why ? "" : "+" + xp + " XP for you."}</span></span>`);
+}
+function arWhy(L) { return !L ? "" : L.xp ? "+" + L.xp + " XP for you." : L.why === "min" ? `No XP this time: you need at least ${AR_MIN} right answers yourself.` : L.why === "day" ? `No XP this time: you already had ${AR_BON} fights with XP today.` : "No XP in “Just practise”."; }
+function arResult(T) {
+  mode = "arena"; const L = st.arl && st.arl.id === T.id ? st.arl : null, res = L ? L.res : "", oid = arOther(T), op = (T.p || {})[oid] || {}, my = T.p[me.id];
+  AR = { id: T.id, go: 0, end: 0, k: null, c: 0, ok: 0, done: 1 }; const pan = arPanel(Object.assign({ id: T.id }, T), true); AR = null;
+  shell("Pet arena", `${pan}<p class="prompt center">${res === "win" ? `${esc(my.pn)} wins!` : res === "draw" ? "A draw." : `${esc(op.pn || "The other pet")} wins.`}</p><p class="note center">${arHP(T, me.id)} HP left for ${esc(my.pn)}, ${arHP(T, oid)} HP for ${esc(op.pn || "the other pet")}. ${arWhy(L)}</p>
+    <div class="row" style="justify-content:center"><button class="btn go" type="button" data-ar="close" data-id="${T.id}">Back to the arena</button></div>`);
+  window.scrollTo(0, 0);
+}
+function arAct(a, id) {
+  const d = getDb(); if (!d || !me) return; const T = arMine(), ref = p => d.ref(ROOT + "/arena/" + p);
+  if (a === "open") return arScreen();
+  if (a === "pet") return petScreen();
+  if (a === "inv") {
+    const u = ONL[id]; if (!u) return; let t = T; if (t && t.st === "end") { arClose(t.id); t = null; } if (t) return;
+    if (!arPetOk()) { toast(`<span><b>Your pet cannot fight right now.</b><span>${st.pet ? "It has collapsed. Feed it first." : "Choose a pet first."}</span></span>`); return; }
+    if (arFought(id)) { toast(`<span><b>You already fought ${esc(u.n)} today.</b><span>Choose another classmate.</span></span>`); return; }
+    if (arBusy(id)) { toast(`<span><b>${esc(u.n)} is busy right now.</b><span>Try again in a moment.</span></span>`); return; }
+    const aid = "a" + Date.now() + Math.floor(Math.random() * 1000); ref(aid).set({ host: me.id, hn: me.name, t: Date.now(), st: "inv", p: { [me.id]: arFighter(), [id]: { n: u.n, j: 0 } } }).catch(() => {});
+    toast(`<span><b>Challenge sent</b><span>${esc(u.n)} sees it now.</span></span>`);
+  }
+  if (a === "yes") {
+    const t = ARENAS[id]; if (!t || t.st !== "inv" || !t.p || !t.p[me.id]) return;
+    if (!arPetOk()) { toast(`<span><b>Your pet cannot fight right now.</b><span>${st.pet ? "It has collapsed. Feed it first." : "Choose a pet first."}</span></span>`); return; }
+    if (arFought(t.host)) { toast(`<span><b>You already fought ${esc(t.hn || "this classmate")} today.</b><span>Tomorrow again.</span></span>`); ref(id).remove().catch(() => {}); return; }
+    if (T && T.id !== id) { if (T.st === "run") return; if (T.st === "inv") arAct("leave", T.id); else arClose(T.id); }
+    const now = Date.now(); ref(id + "/p/" + me.id).set(arFighter()).then(() => ref(id).update({ st: "run", t: now, start: now + AR_CD, ends: now + AR_CD + AR_MS })).catch(() => {});
+  }
+  if (a === "no") { const t = ARENAS[id]; if (t && t.st === "inv") ref(id).remove().catch(() => {}); arClose(id); }
+  if (a === "leave") { const t = ARENAS[id]; if (t && t.st === "inv") ref(id).remove().catch(() => {}); arClose(id); }
+  if (a === "close") { arClose(id); arScreen(); }
+  if (a === "go" && AR && !AR.done && T) { mode = "arfight"; combo = 0; if (!AR.go) arIntro(T); else if (AR.k == null) arChoose(); else arQ(); window.scrollTo(0, 0); }
+  if (a === "atk" && AR && !AR.done && AR.go && mode === "arfight") { const k = +id; if (!ATK[k]) return; AR.k = k; AR.c = 0; arPush(); arQ(); }
+}
+function arHtml() {
+  const T = arMine(), on = onlNow().filter(u => u.id !== me.id), inv = arInvites(), okPet = arPetOk();
+  let h = `<p class="note">Two pets fight live. Choose an attack and charge it with right answers: easy tasks for a small hit, hard tasks for a big one. A wrong answer takes one charge away. The pet with 0 HP loses. After ${AR_MS / 60000} minutes the pet with more HP left wins. +${AR_WIN} XP for the winner, +${AR_LOSE} XP for the other one, +${AR_DRAW} XP after a draw. You need ${AR_MIN} right answers yourself. There is XP for up to ${AR_BON} fights a day. You can fight the same classmate only once a day.</p>`;
+  if (!okPet) h += `<div class="tmcard inv"><b>${st.pet ? "Your pet has collapsed." : "You need a pet for the arena."}</b><p class="note">${st.pet ? "Feed it three meals, then it can fight again." : "Choose one first."}</p><div class="row"><button class="btn go small" type="button" data-ar="pet">To your pet</button></div></div>`;
+  else { const F = arFighter(); h += `<div class="tmcard arme">${petSVG(st.pet, F.s, "arp")}<div><b>${esc(F.pn)} <small>${petFormName(st.pet, F.s)}</small></b><p class="note">${F.mx} HP · attacks: ${[0, 1, 2].map(k => atkName(F.el, k) + " " + arDmg(F, k)).join(", ")}${st.arn ? ` · ${st.arn} fights, ${st.arv || 0} won` : ""}</p></div></div>`; }
+  inv.forEach(t => { h += `<div class="tmcard inv"><b>${esc(t.hn || "Someone")} challenges your pet to a fight.</b><div class="row"><button class="btn go small" type="button" data-ar="yes" data-id="${t.id}">Fight</button><button class="btn small" type="button" data-ar="no" data-id="${t.id}">No, thanks</button></div></div>`; });
+  if (T) { const oid = arOther(T), op = (T.p || {})[oid] || {};
+    if (T.st === "inv") h += `<div class="tmcard"><b>You challenged ${esc(op.n || "a classmate")}.</b><p class="note">Wait for the answer. The fight starts at once.</p><div class="row"><button class="btn" type="button" data-ar="leave" data-id="${T.id}">Cancel</button></div></div>`;
+    else if (T.st === "run") h += `<div class="tmcard run"><b>Your fight against ${esc(op.n || "a classmate")} is running.</b><div class="row"><button class="btn go" type="button" data-ar="go" data-id="${T.id}">Back to the fight</button></div></div>`;
+    else { const L = st.arl && st.arl.id === T.id ? st.arl : null; h += `<div class="tmcard${T.win === me.id ? " won" : ""}"><b>${T.win === me.id ? "Your pet won against " + esc(op.n || "a classmate") + "." : T.win === "draw" ? "A draw against " + esc(op.n || "a classmate") + "." : esc(op.n || "A classmate") + " won this fight."}</b><p class="note">${arWhy(L)}</p><div class="row"><button class="btn go" type="button" data-ar="close" data-id="${T.id}">New fight</button></div></div>`; } }
+  const free = !T || T.st === "end";
+  h += `<div class="sec">Online now</div>` + (on.length ? `<ol class="rank onl dlonl">${on.map(u => { const why = !u.pa ? "no pet or old app" : arFought(u.id) ? "again tomorrow" : arBusy(u.id) ? "busy" : "";
+    return `<li>${avMini(u.av, u.xp, u.n, u.id)}<span class="nm"><i class="ondot"></i>${esc(u.n)}${u.pa && PETS[u.pa.k] ? ` <small>${esc((PEVO[u.pa.k] || PEVO.dog)[1 + petForm(u.pa.s | 0)])}</small>` : ""}</span><span class="tt">${why ? `<small>${why}</small>` : free && okPet ? `<button class="btn small go" type="button" data-ar="inv" data-id="${esc(u.id)}">Fight</button>` : ""}</span></li>`; }).join("")}</ol>`
+    : `<p class="note">Nobody else is online right now. Online means: the app is open and “Just practise” is off.</p>`);
+  return h;
+}
+function arLive() { try { const box = $("arBox"); if (!box || !me) return; const h = arHtml(); if (h !== arLast) { arLast = h; box.innerHTML = h; } } catch (e) {} }
+function arScreen() {
+  if (ltBlock("arena")) return; if (!me) return joinScreen();
+  if (AR && !AR.done && ARENAS[AR.id] && ARENAS[AR.id].st === "run") return arAct("go", AR.id);
+  mode = "arena"; stopSpeed(); stopAuto(); offRank();
+  if (calmOn()) { shell("Pet arena", `<p class="note">The arena needs points. Switch off “Just practise” at the bottom of the start page.</p>`); return; }
+  shell("Pet arena", `<div id="arBox"></div>`); arLast = ""; onlBeat(); arLive(); window.scrollTo(0, 0);
+}
+function arPopDraw() {
+  const t = arInvites()[0]; let p = $("arPop");
+  if (!t || mode === "arena" || mode === "arfight" || mode === "duel" || calmOn() || inLive() || teacher || $("teamPop") || $("duelPop") || (mode === "god" && gd && !gd.over)) { if (p) p.remove(); arPopId = ""; return; }
+  if (p && arPopId === t.id) return;
+  if (!p) { p = document.createElement("div"); p.id = "arPop"; p.className = "teampop"; document.body.appendChild(p); }
+  arPopId = t.id; p.innerHTML = `<b>${esc(t.hn || "Someone")} challenges your pet to a fight.</b><span class="note">Pet arena: about ${AR_MS / 60000} minutes.</span><div class="row"><button class="btn go small" type="button" data-ar="yes" data-id="${t.id}">Fight</button><button class="btn small" type="button" data-ar="no" data-id="${t.id}">No, thanks</button></div>`;
+}
+document.addEventListener("click", e => {
+  const t = e.target && e.target.closest ? e.target.closest("[data-ar]") : null; if (!t) return; e.stopPropagation(); e.preventDefault();
+  if (!t.disabled) { arAct(t.dataset.ar, t.dataset.id); arLast = ""; setTimeout(arSync, 60); }
+}, true);
+// the online list also says who has a pet that can fight
+function onlBeat() {
+  const d = getDb(), who = me; if (!d || !who || teacher) return;
+  const r = d.ref(ROOT + "/online/" + who.id);
+  if (calmOn() || document.hidden) { if (onlOn) { onlOn = false; r.remove().catch(() => {}); } return; }
+  if (!onlOn) { onlOn = true; try { r.onDisconnect().remove(); } catch (e) {} }
+  let pa = null; try { if (arPetOk()) pa = { k: st.pet.k, s: petStage(st.pet, st.okn) }; } catch (e) {}
+  const T = myTeam(); r.set({ n: who.name, av: avIs(st.av) ? st.av : null, xp: st.xp || 0, tag: st.tag || null, nc: st.nc || null, t: Date.now(), tm: T ? T.id : null, pa }).catch(() => {});
+}
+function arTile() { try { return me && !teacher && !calmOn() && st.pet ? `<button class="tile wide" type="button" data-ar="open"><span class="ic" style="background:var(--coral)">${svg("trophy")}</span><span class="txt"><b>Pet arena</b><span>${arInvites().length ? "You have a challenge!" : "Let your pet fight a classmate, live."}</span></span></button>` : ""; } catch (e) { return ""; } }
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
