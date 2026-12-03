@@ -945,6 +945,39 @@ html.nofx .petcard.crit { animation: none !important; }
 .tmcard.arme .pet { width: 72px; height: 72px; flex: none; }
 html.nofx .arside .arpet, html.nofx .ardmg { animation-duration: .01s !important; }
 .cctabs.four { flex-wrap: wrap; } .cctabs.four .tab { flex: 1 1 40%; }
+/* v76: Elder dragon */
+.raid { position: relative; border-radius: 18px; overflow: hidden; padding: 8px 8px 6px; margin: 8px 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.raid .rdbg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rdtop { position: relative; width: 100%; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 8px; background: rgba(255, 255, 255, .92); color: #1F1E1D; border-radius: 10px; padding: 5px 10px; }
+.rdtop b { font-size: 13px; } .rdtop small { font-size: 11px; color: #6B6660; white-space: nowrap; }
+.rdtop .rdt { background: #1F1E1D; color: #FFFFFF; border-radius: 8px; padding: 2px 8px; font-family: var(--display); }
+.raid .hpbar { height: 9px; border-radius: 5px; background: #D9D4CB; overflow: hidden; display: block; }
+.raid .hpbar i { display: block; height: 100%; background: #E5484D; border-radius: 5px; transition: width .4s ease; }
+.rddragon { position: relative; z-index: 1; }
+.rddragon .pet { width: 150px; height: 122px; display: block; filter: drop-shadow(0 0 10px rgba(255, 122, 26, .45)); }
+.raid.big .rddragon .pet { width: 230px; height: 187px; }
+.raid.rage .rddragon .pet { filter: hue-rotate(-40deg) saturate(1.5) drop-shadow(0 0 14px rgba(229, 72, 77, .8)); animation: rdrage .5s ease-in-out infinite alternate; }
+.raid.dead .rddragon .pet { filter: grayscale(1) brightness(.7); transform: rotate(80deg) translateY(10px); }
+.rddragon.hit .pet { filter: brightness(2.4) saturate(.4) !important; }
+@keyframes rdrage { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
+.rdteam { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: 100%; }
+.rdm { width: calc(25% - 4px); min-width: 62px; max-width: 86px; background: rgba(255, 255, 255, .92); color: #1F1E1D; border-radius: 10px; padding: 4px 4px 3px; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 2px solid transparent; }
+.rdm.me { border-color: #F2C14E; } .rdm.bad .q { color: #C8323A; font-weight: 700; } .rdm.ko { opacity: .45; } .rdm.hit { background: #FFB3A8; }
+.rdm .avmini { width: 26px; height: 26px; } .rdm .nm { font-size: 11px; font-weight: 700; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rdm .hpbar { width: 100%; height: 5px; } .rdm .hpbar i { background: #4AA3E0; } .rdm .q { font-size: 11px; color: #2E7D4F; }
+.rdshot { position: absolute; z-index: 4; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle, #FFFFFF 0 30%, #6EC8FF 60%, rgba(110, 200, 255, 0) 100%); pointer-events: none; transform: translate(-50%, -50%); }
+.rdshot.fire { width: 16px; height: 16px; background: radial-gradient(circle, #FFF3C4 0 25%, #FF7A1A 60%, rgba(229, 72, 77, 0) 100%); }
+.rdhead { display: flex; gap: 10px; align-items: center; } .rdhead .pet { width: 110px; height: 90px; flex: none; }
+.rdres li .vl { margin-left: auto; font-size: 14px; }
+.cctabs.five .tab { flex: 1 1 30%; }
+html.nofx .raid.rage .rddragon .pet { animation: none !important; }
+.rdlast { background: color-mix(in srgb, #E5484D 12%, var(--card)); border: 1px solid #E5484D; border-radius: 12px; padding: 8px 12px; font-size: 14px; margin: 0 0 8px; }
+@keyframes rdflap { from { transform: rotate(0deg); } to { transform: rotate(-7deg); } }
+.rdwing { transform-box: fill-box; transform-origin: 100% 80%; animation: rdflap 1.1s ease-in-out infinite alternate; } .rdwing.r { transform-origin: 0% 80%; animation-name: rdflap2; }
+@keyframes rdflap2 { from { transform: rotate(0deg); } to { transform: rotate(7deg); } }
+.rdeye { animation: glo 1.6s ease-in-out infinite; }
+html.nofx .rdwing, html.nofx .rdeye { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .rdwing, .rdeye { animation: none !important; } }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -6738,7 +6771,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 75, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 76, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -7892,7 +7925,7 @@ document.addEventListener("click", e => {
   if (!t.disabled) { arAct(t.dataset.ar, t.dataset.id); arLast = ""; setTimeout(arSync, 60); }
 }, true);
 // the online list also says who has a pet that can fight
-function onlBeat() {
+function onlBeat2() {
   const d = getDb(), who = me; if (!d || !who || teacher) return;
   const r = d.ref(ROOT + "/online/" + who.id);
   if (calmOn() || document.hidden) { if (onlOn) { onlOn = false; r.remove().catch(() => {}); } return; }
@@ -7906,7 +7939,7 @@ function arTile() { try { return me && !teacher && !calmOn() && st.pet ? `<butto
 // ====================================================================================================
 // v74 · The class screen gets a fourth tab: Pet arena
 // ====================================================================================================
-function ccTabs() {
+function ccTabs2() {
   const ar = mode === "arena", t = ar ? "arena" : tmTab === "duel" ? "duel" : ccShow() ? "class" : "team", b = (id, name) => `<button type="button" class="tab${t === id ? " on" : ""}" data-cc="${id}">${name}</button>`;
   return `<div class="tabs cctabs four">${ccCfg() ? b("class", "Class challenge") : ""}${b("team", "Team challenge")}${b("duel", "2 vs 2")}<button type="button" class="tab${ar ? " on" : ""}" data-ar="open">Pet arena${!ar && arInvites().length ? " ●" : ""}</button></div>`;
 }
@@ -7916,10 +7949,258 @@ function ccTabs() {
 // v75 · Start page, tab "Class": a button for the pet arena
 // ====================================================================================================
 function arIcon() { return `<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.2" ry="4.4" fill="currentColor"/><circle cx="5.6" cy="10.6" r="2.3" fill="currentColor"/><circle cx="9.6" cy="6.4" r="2.3" fill="currentColor"/><circle cx="14.4" cy="6.4" r="2.3" fill="currentColor"/><circle cx="18.4" cy="10.6" r="2.3" fill="currentColor"/></svg>`; }
-function tabClass() {
+function tabClass2() {
   let inv = 0; try { inv = arInvites().length; } catch (e) {}
   return `${teamCard()}
     <div class="qgrid">${qbtn('id="goLessonH" data-x="lesson"', "var(--brand2)", svg("live"), "Lesson", "Live in class")}${qbtn('id="goRank" data-x="rank"', "var(--sun)", svg("trophy"), "Ranking", me ? "The 10c" : "Sign in", " pz")}${teacher ? "" : qbtn('data-ar="open"', "var(--coral)", arIcon(), "Pet arena", inv ? "You have a challenge!" : "Pets fight live", " pz")}${qbtn('data-x="stats"', "var(--sky)", qi("chart"), "Statistics", "Learning time", " pz")}${qbtn('data-x="town"', "var(--lime)", svg("home"), TOWN_NAME, "The town from above", " pz")}</div>
+    ${godBar()}${kingBar()}`;
+}
+
+
+// ====================================================================================================
+// v76 · Elder dragon: a raid for 4 to 8 classmates. Every right answer is a shot, every wrong answer a fire ball back.
+// raid/<id> = { host, hn, t, st: inv|run|end, hp, m: { uid: { n, j, ok, no, hp, ko } }, start, ends, res: win|time|quota, et }
+// ====================================================================================================
+var RAIDS = {}, rdRef = null, RD = null, rdSeen = {}, rdPopId = "", rdLast = "", rdCnt = {};
+var RD_MS = 300000, RD_CD = 5000, RD_MINP = 4, RD_MAXP = 8, RD_QXP = 1000, RD_QUOTA = 70, RD_MINA = 10, RD_HPP = 350, RD_DMG = 10, RD_HIT = 8, RD_KO = 20000, RD_WIN = 1000;
+function rdToday() { return (st.dx || {})[dayStr()] || 0; }
+function rdQual() { return rdToday() >= RD_QXP; }
+function rdAll(T) { return Object.entries((T && T.m) || {}).filter(([, x]) => x); }
+function rdJoined(T) { return rdAll(T).filter(([, x]) => x.j === 1); }
+function rdQ(x) { const n = (x.ok || 0) + (x.no || 0); return n ? Math.round((x.ok || 0) / n * 100) : 100; }
+function rdQok(x) { return (x.ok || 0) + (x.no || 0) >= RD_MINA && (x.ok || 0) / ((x.ok || 0) + (x.no || 0)) >= RD_QUOTA / 100; }
+function rdDmg(T) { return rdJoined(T).reduce((n, [id, x]) => n + (me && id === me.id && RD && RD.id === T.id ? RD.ok : x.ok || 0) * RD_DMG, 0); }
+function rdHP(T) { return Math.max(0, (T.hp || 0) - rdDmg(T)); }
+function rdMine() {
+  if (!me) return null; let best = null; const n = Date.now();
+  Object.entries(RAIDS || {}).forEach(([id, t]) => { if (!t || !t.m || !t.m[me.id] || t.m[me.id].j !== 1 || (st.rdx || {})[id] || n - (t.t || 0) > 3600000 || (t.st === "inv" && n - (t.t || 0) > 900000)) return; if (!best || (t.t || 0) > best.t) best = Object.assign({ id }, t); });
+  return best;
+}
+function rdInvites() { if (!me) return []; const n = Date.now(); return Object.entries(RAIDS || {}).filter(([id, t]) => t && t.st === "inv" && t.m && t.m[me.id] && t.m[me.id].j === 0 && n - (t.t || 0) < 600000 && !(st.rdx || {})[id]).map(([id, t]) => Object.assign({ id }, t)); }
+function rdBusy(uid, T) {
+  const n = Date.now();
+  return Object.entries(RAIDS || {}).some(([id, t]) => t && (!T || id !== T.id) && (t.st === "inv" || t.st === "run") && n - (t.t || 0) < 900000 && t.m && t.m[uid] && t.m[uid].j === 1) || (function () { try { return arBusy(uid); } catch (e) { return false; } })();
+}
+function rdWatch() { const d = getDb(); if (!d || rdRef) return; rdRef = d.ref(ROOT + "/raid"); rdRef.on("value", s => { RAIDS = s.val() || {}; rdSync(); }, () => {}); }
+function rdStop() { if (RD && RD.iv) clearInterval(RD.iv); RD = null; }
+function rdClose(id) { st.rdx = Object.assign({}, st.rdx || {}, { [id]: Date.now() }); keepN(st.rdx, 30); save(); }
+function rdSync() {
+  try {
+    if (!me || teacher) { const p = $("rdPop"); if (p) p.remove(); return; }
+    const d = getDb(), T = rdMine(), now = Date.now();
+    if (T) {
+      const prev = rdSeen[T.id]; rdSeen[T.id] = T.st;
+      if (T.st === "run" && (!RD || RD.id !== T.id) && !(st.rdw || {})[T.id]) rdBegin(T, prev === "inv");
+      if (T.st === "run" && d) rdCheckEnd(T, d, now);
+      if (T.st === "end" && T.res && !(st.rdw || {})[T.id]) rdAward(T);
+    }
+    if (RD && (!T || T.id !== RD.id)) { const was = mode === "raidfight"; rdStop(); if (was) rdScreen(); }
+    if (d && Math.random() < 0.02) Object.entries(RAIDS || {}).forEach(([id, t]) => { if (!t || now - (t.t || 0) > 3 * 3600000) d.ref(ROOT + "/raid/" + id).remove().catch(() => {}); });
+    rdPopDraw(); if (mode === "raid") rdLive(); rdPanelUpd();
+  } catch (e) {}
+}
+setTimeout(rdWatch, 1900); setInterval(() => { if (!rdRef) rdWatch(); rdSync(); }, 1000);
+function rdCheckEnd(T, d, now) {
+  const J = rdJoined(T); if (!J.length) return; let res = null;
+  const allOk = J.every(([id, x]) => rdQok(me && id === me.id && RD && RD.id === T.id ? { ok: RD.ok, no: RD.no } : x)), over = (RD && RD.id === T.id && RD.go && now >= RD.end + 700) || now - (T.t || 0) > 900000;
+  // the dragon is down: it only stays down when everybody has enough answers with 70 %, until then it is a last stand
+  if (rdHP(T) <= 0 && allOk) res = "win"; else if (over) res = rdHP(T) <= 0 ? "quota" : "time";
+  if (res) d.ref(ROOT + "/raid/" + T.id).update({ st: "end", res, et: now }).catch(() => {});
+}
+function rdBegin(T, live) {
+  const now = Date.now(); let t0, end;
+  if (live) { t0 = now + RD_CD; end = t0 + RD_MS; } else { end = Math.min(T.ends || 0, now + RD_CD + RD_MS); t0 = end - RD_MS; }
+  if (calmOn() || liveBusy() || end - now < 3000 || !T.m[me.id]) return;
+  rdStop(); const x = T.m[me.id];
+  RD = { id: T.id, t0, end, done: 0, go: 0, ok: x.ok || 0, no: x.no || 0, hp: x.hp == null ? 100 : x.hp, ko: x.ko || 0, iv: null }; rdCnt = {}; rdJoined(T).forEach(([id, y]) => { rdCnt[id] = [y.ok || 0, y.no || 0]; });
+  mode = "raidfight"; combo = 0; stopSpeed(); stopAuto(); try { stopGame(); offRank(); } catch (e) {} document.body.classList.remove("wide");
+  ["rdPop", "arPop", "duelPop", "teamPop"].forEach(id => { const p = $(id); if (p) p.remove(); });
+  rdIntro(T); RD.iv = setInterval(rdFast, 200); window.scrollTo(0, 0);
+}
+function rdIntro(T) {
+  if (!RD || !T) return;
+  shell("Elder dragon", `${rdPanel(T, true)}<div class="big" id="rdCd">${Math.max(1, Math.ceil((RD.t0 - Date.now()) / 1000))}</div>
+    <p class="note center">Get ready! Every right answer is a shot at the dragon. Every wrong answer: the dragon hits you. All of you need at least ${RD_QUOTA} % right answers.</p>`);
+}
+function rdFast() {
+  if (!RD) return; const now = Date.now();
+  if (!RD.go) { if (now >= RD.t0) { RD.go = 1; if (mode === "raidfight") rdAsk(); } else { const el = $("rdCd"); if (el) el.textContent = Math.max(1, Math.ceil((RD.t0 - now) / 1000)); } return; }
+  if (RD.ko && now >= RD.ko) { RD.ko = 0; RD.hp = 50; rdPush(); if (mode === "raidfight" && !RD.done) rdAsk(); }
+  else if (RD.ko) { const el = $("rdKo"); if (el) el.textContent = Math.max(1, Math.ceil((RD.ko - now) / 1000)); }
+  rdPanelUpd();
+  if (now >= RD.end + 700) { const T = RAIDS[RD.id], d = getDb(); if (T && T.st === "run" && d) rdCheckEnd(Object.assign({ id: RD.id }, T), d, now); }
+}
+function rdDragon(cls) {
+  const B = "#3B2366", D = "#24143F", L = "#6A47A8", G = "#FFB020";
+  return `<svg viewBox="0 0 160 130" class="pet rdpet ${cls || ""}" role="img" aria-label="Elder dragon"><ellipse cx="80" cy="124" rx="52" ry="5" fill="rgba(0,0,0,.35)"/>
+    <g class="rdwing"><path d="M58 58 L8 20 L20 46 L4 44 L22 66 L10 72 L50 78 Z" fill="${D}"/><path d="M58 58 L8 20 M58 60 L20 46 M56 64 L4 44 M54 70 L22 66" stroke="${L}" stroke-width="1.4" fill="none"/></g>
+    <g class="rdwing r"><path d="M102 58 L152 20 L140 46 L156 44 L138 66 L150 72 L110 78 Z" fill="${D}"/><path d="M102 58 L152 20 M102 60 L140 46 M104 64 L156 44 M106 70 L138 66" stroke="${L}" stroke-width="1.4" fill="none"/></g>
+    <path d="M104 104 Q140 108 146 88 Q150 80 142 78 Q144 96 112 96 Z" fill="${B}"/><path d="M142 78 l6 -6 l-1 9 z" fill="${G}"/>
+    <path d="M48 120 Q40 74 80 66 Q120 74 112 120 Z" fill="${B}"/><path d="M62 118 Q60 86 80 80 Q100 86 98 118 Z" fill="#8A6A3A" opacity=".55"/>${[90, 98, 106, 114].map(y => `<path d="M${66 + (y - 90) * 0.15} ${y} H${94 - (y - 90) * 0.15}" stroke="#5A4426" stroke-width="1.2" opacity=".6"/>`).join("")}
+    <path d="M52 120 l-6 4 h14 z M108 120 l6 4 h-14 z" fill="${D}"/><path d="M46 124 l-3 2 M50 124 l-1 3 M114 124 l3 2 M110 124 l1 3" stroke="#E8E0D0" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M66 70 Q64 52 72 44 L88 44 Q96 52 94 70 Z" fill="${B}"/>
+    <path d="M60 40 Q58 18 80 16 Q102 18 100 40 Q102 54 80 58 Q58 54 60 40 Z" fill="${B}"/>
+    <path d="M64 24 Q50 8 40 6 Q52 16 56 30 Z M96 24 Q110 8 120 6 Q108 16 104 30 Z" fill="#D8CFBF"/><path d="M68 20 Q62 6 56 2 Q62 12 64 22 Z M92 20 Q98 6 104 2 Q98 12 96 22 Z" fill="#BFB4A0"/>
+    ${[66, 74, 80, 86, 94].map((x, i) => `<path d="M${x - 3} ${14 + Math.abs(i - 2)} l3 -6 l3 6 z" fill="${L}"/>`).join("")}
+    <path d="M66 36 L76 39 L66 42 Z M94 36 L84 39 L94 42 Z" fill="${G}" class="rdeye"/><path d="M70 37.2 v3.6 M90 37.2 v3.6" stroke="#1F1E1D" stroke-width="1.4"/>
+    <path d="M64 33 L77 36 M96 33 L83 36" stroke="${D}" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M68 48 Q80 56 92 48 Q88 54 80 55 Q72 54 68 48 Z" fill="#1F1E1D"/><path d="M71 49 l2 3 l2 -2.4 M85 49.6 l2 2.4 l2 -3" fill="#F4F1EA"/><circle cx="74" cy="44" r="1.2" fill="${D}"/><circle cx="86" cy="44" r="1.2" fill="${D}"/>
+    <path class="rdsmoke" d="M74 44 q-6 -6 -2 -12 M86 44 q6 -6 2 -12" stroke="#9AA3AD" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/></svg>`;
+}
+function rdPanel(T, big) {
+  const J = rdJoined(T), hp = rdHP(T), mx = T.hp || 1, pct = hp / mx * 100;
+  const tile = ([id, x]) => { const mine = id === me.id && RD && RD.id === T.id, y = mine ? { ok: RD.ok, no: RD.no, hp: RD.hp, ko: RD.ko } : x, q = rdQ(y), n = (y.ok || 0) + (y.no || 0), u = ONL[id] || {};
+    return `<div class="rdm${id === me.id ? " me" : ""}${y.ko && y.ko > Date.now() ? " ko" : ""}${n >= 3 && q < RD_QUOTA ? " bad" : ""}" data-uid="${esc(id)}">${avMini(id === me.id ? st.av : u.av, id === me.id ? st.xp : u.xp, x.n, id)}<small class="nm">${esc(x.n)}</small><span class="hpbar"><i style="width:${Math.max(0, y.hp == null ? 100 : y.hp)}%"></i></span><small class="q">${n ? q + " %" : "–"}</small></div>`; };
+  return `<div class="raid${big ? " big" : ""}${pct <= 0 ? " dead" : pct < 30 ? " rage" : ""}" id="rdPanel"><svg class="rdbg" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true"><rect width="320" height="200" fill="#15101F"/><path d="M0 0 H320 V150 Q250 120 200 132 Q160 96 120 132 Q70 118 0 150 Z" fill="#2A1F3D"/><path d="M0 0 L26 46 L44 8 L70 60 L96 14 L120 40 L150 4 L182 52 L210 10 L236 44 L262 6 L290 50 L320 12 V0 Z" fill="#0D0915"/><ellipse cx="160" cy="176" rx="190" ry="40" fill="#3A2A22"/><ellipse cx="160" cy="118" rx="80" ry="12" fill="#FF7A1A" opacity=".16"/>${[[30, 150], [286, 146], [92, 166], [230, 168]].map(([x, y]) => `<path d="M${x - 5} ${y} q5 -14 10 0 z" fill="#FF7A1A" opacity=".7" class="glo"/>`).join("")}</svg>
+    <div class="rdtop"><b>Elder dragon</b><span class="hpbar"><i id="rdHpI" style="width:${pct.toFixed(1)}%"></i></span><small id="rdHpN">${hp} / ${mx} HP</small><b class="rdt" id="rdT">${RD && RD.go ? mmss(Math.max(0, RD.end - Date.now())) : mmss(RD_MS)}</b></div>
+    <div class="rddragon" id="rdDr">${rdDragon()}</div><div class="rdteam">${J.map(tile).join("")}</div></div>`;
+}
+function rdLastStand(T) {
+  const J = rdJoined(T), miss = J.map(([id, x]) => { const y = me && id === me.id && RD && RD.id === T.id ? { ok: RD.ok, no: RD.no } : x, n = (y.ok || 0) + (y.no || 0); return [x.n, Math.max(0, RD_MINA - n), rdQ(y)]; }).filter(([, m, q]) => m > 0 || q < RD_QUOTA);
+  return miss.length ? `<p class="rdlast" id="rdLast"><b>The dragon is down, but not out!</b> It only stays down when everybody has ${RD_MINA} answers and ${RD_QUOTA} %: ${miss.map(([n, m, q]) => esc(n) + (m ? " needs " + m + " more" : " has " + q + " %")).join(", ")}.</p>` : "";
+}
+function rdPanelDraw() {
+  if (!RD || mode !== "raidfight") return; const T = RAIDS[RD.id]; if (!T || !T.m || !T.m[me.id]) return;
+  const html = rdPanel(Object.assign({ id: RD.id }, T)), old = $("rdPanel"); if (old) old.outerHTML = html; else { const pt = document.querySelector(".playtop"); if (pt) pt.insertAdjacentHTML("afterend", html); }
+  const m = document.querySelector(".playtop .mode"); if (m) m.textContent = "Elder dragon";
+}
+// a shot flies from a player to the dragon, a fire ball from the dragon to a player
+function rdFly(uid, back) {
+  try { const pan = $("rdPanel"), dr = $("rdDr"), tl = pan && pan.querySelector(`.rdm[data-uid="${uid}"]`); if (!pan || !dr || !tl) return;
+    const P = pan.getBoundingClientRect(), A = tl.getBoundingClientRect(), B = dr.getBoundingClientRect(), ax = A.left + A.width / 2 - P.left, ay = A.top + 8 - P.top, bx = B.left + B.width / 2 - P.left, by = B.top + B.height * 0.45 - P.top;
+    const el = document.createElement("i"); el.className = "rdshot" + (back ? " fire" : ""); el.style.left = (back ? bx : ax) + "px"; el.style.top = (back ? by : ay) + "px"; pan.appendChild(el);
+    const dx = (back ? ax - bx : bx - ax), dy = (back ? ay - by : by - ay), fin = () => { el.remove(); const tg = back ? tl : dr; tg.classList.add("hit"); setTimeout(() => tg.classList.remove("hit"), 420); };
+    if (el.animate) { const an = el.animate([{ transform: "translate(-50%, -50%) scale(.7)" }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.2)` }], { duration: 380, easing: "ease-in" }); an.onfinish = fin; } else fin();
+  } catch (e) {}
+}
+function rdPanelUpd() {
+  try { if (!RD || mode !== "raidfight") return; const T = RAIDS[RD.id], el = $("rdPanel"); if (!T || !el) return;
+    const hp = rdHP(T), mx = T.hp || 1, pct = hp / mx * 100, i = $("rdHpI"), n = $("rdHpN"), t = $("rdT"); if (i) i.style.width = pct.toFixed(1) + "%"; if (n) n.textContent = hp + " / " + mx + " HP"; if (t && RD.go) t.textContent = mmss(Math.max(0, RD.end - Date.now()));
+    el.classList.toggle("rage", pct > 0 && pct < 30); el.classList.toggle("dead", pct <= 0);
+    const ls = pct <= 0 ? rdLastStand(Object.assign({ id: RD.id }, T)) : "", lo = $("rdLast"); if (ls) { if (lo) { if (lo.outerHTML !== ls) lo.outerHTML = ls; } else el.insertAdjacentHTML("afterend", ls); } else if (lo) lo.remove();
+    rdJoined(T).forEach(([id, x]) => { const mine = id === me.id, y = mine ? { ok: RD.ok, no: RD.no, hp: RD.hp, ko: RD.ko } : x, s = el.querySelector(`.rdm[data-uid="${id}"]`); if (!s) return;
+      const q = rdQ(y), cnt = (y.ok || 0) + (y.no || 0), b = s.querySelector(".hpbar i"), qq = s.querySelector(".q"); if (b) b.style.width = Math.max(0, y.hp == null ? 100 : y.hp) + "%"; if (qq) qq.textContent = cnt ? q + " %" : "–";
+      s.classList.toggle("ko", !!(y.ko && y.ko > Date.now())); s.classList.toggle("bad", cnt >= 3 && q < RD_QUOTA);
+      if (!mine) { const c = rdCnt[id] || [0, 0]; if ((y.ok || 0) > c[0]) rdFly(id, false); if ((y.no || 0) > c[1]) rdFly(id, true); rdCnt[id] = [y.ok || 0, y.no || 0]; } });
+  } catch (e) {}
+}
+function rdPush() { try { const d = getDb(); if (d && RD && me) d.ref(ROOT + "/raid/" + RD.id + "/m/" + me.id).update({ ok: RD.ok, no: RD.no, hp: RD.hp, ko: RD.ko || 0 }).catch(() => {}); } catch (e) {} }
+function rdAsk() {
+  if (!RD || RD.done || !RD.go || mode !== "raidfight") return; const id = RD.id;
+  if (RD.ko && Date.now() < RD.ko) { shell("Elder dragon", `<div class="spacer"></div><p class="prompt center">Knocked out!</p><div class="big" id="rdKo">${Math.max(1, Math.ceil((RD.ko - Date.now()) / 1000))}</div><p class="note center">The dragon hit you too often. You are back in a moment with half of your shield.</p>`); rdPanelDraw(); return; }
+  rnd([RENDER.quiz, RENDER.quiz, RENDER.synant, RENDER.coll])(ok => { if (!RD || RD.id !== id || RD.done) return;
+    if (ok) { RD.ok++; rdFly(me.id, false); } else { RD.no++; RD.hp = Math.max(0, RD.hp - RD_HIT); rdFly(me.id, true); if (RD.hp <= 0) RD.ko = Date.now() + RD_KO; }
+    rdPush(); rdPanelUpd(); const d = getDb(), T = RAIDS[id]; if (d && T && T.st === "run") rdCheckEnd(Object.assign({ id }, T), d, Date.now());
+    setTimeout(() => { if (RD && RD.id === id && mode === "raidfight") rdAsk(); }, ok ? 450 : 1300); });
+  rdPanelDraw(); const T2 = RAIDS[id]; if (T2 && rdHP(T2) <= 0) { const ls = rdLastStand(Object.assign({ id }, T2)), p = $("rdPanel"); if (ls && p && !$("rdLast")) p.insertAdjacentHTML("afterend", ls); }
+}
+function rdAward(T) {
+  const win = T.res === "win", d = dayStr();
+  st.rdw = Object.assign({}, st.rdw || {}, { [T.id]: Date.now() }); keepN(st.rdw, 30); st.rdn = (st.rdn || 0) + 1; if (win) st.rdv = (st.rdv || 0) + 1;
+  let xp = 0, why = "";
+  if (win) { if (calmOn()) why = "calm"; else if (st.rdd === d) why = "day"; else { xp = RD_WIN; st.rdd = d; addXP(xp); } }
+  st.rdl = { id: T.id, xp, why: why || null, res: T.res }; save(); try { drawTop(); } catch (e) {}
+  if (win) { try { confetti(); } catch (e) {} }
+  const inFight = mode === "raidfight"; if (RD && RD.id === T.id) rdStop();
+  if (inFight) setTimeout(() => { if (mode === "raidfight") rdResult(Object.assign({ id: T.id }, RAIDS[T.id] || T)); }, 900);
+  else toast(`<span><b>${win ? "The Elder dragon is defeated!" : "The Elder dragon won this time."}</b><span>${xp ? "+" + xp + " XP for you." : ""}</span></span>`);
+}
+function rdResTxt(T, L) {
+  const res = T.res; return res === "win" ? ["The Elder dragon is defeated!", L && L.xp ? `+${L.xp} XP for you.` : L && L.why === "day" ? "No XP this time: you already had a dragon reward today." : L && L.why === "calm" ? "No XP in “Just practise”." : ""]
+    : res === "quota" ? ["The dragon fell, but it got up again.", `When the time was up, not everybody had ${RD_MINA} answers with ${RD_QUOTA} % right. No reward this time.`] : ["Time is up. The dragon is still standing.", `It had ${rdHP(T)} of ${T.hp} HP left. Try again together.`];
+}
+function rdResult(T) {
+  mode = "raid"; const L = st.rdl && st.rdl.id === T.id ? st.rdl : null, R = rdResTxt(T, L);
+  shell("Elder dragon", `${rdPanel(T, true)}<p class="prompt center">${R[0]}</p><p class="note center">${R[1]}</p>
+    <ol class="rank rdres">${rdJoined(T).map(([id, x]) => `<li class="${id === me.id ? "me" : ""}"><span class="nm">${esc(x.n)}${id === me.id ? " <small>(you)</small>" : ""}</span><span class="vl">${x.ok || 0} shots · ${rdQ(x)} %${rdQok(x) ? "" : " ✗"}</span></li>`).join("")}</ol>
+    <div class="row" style="justify-content:center"><button class="btn go" type="button" data-rd="close" data-id="${T.id}">Back</button></div>`);
+  window.scrollTo(0, 0);
+}
+function rdAct(a, id) {
+  const d = getDb(); if (!d || !me) return; const T = rdMine(), ref = p => d.ref(ROOT + "/raid/" + p), mine = () => ({ n: me.name, j: 1, ok: 0, no: 0, hp: 100, ko: 0 });
+  const noQ = () => toast(`<span><b>You are not qualified yet.</b><span>You need ${RD_QXP} XP today. You have ${rdToday()}.</span></span>`);
+  if (a === "open") return rdScreen();
+  if (a === "inv") {
+    const u = ONL[id]; if (!u) return; if (!rdQual()) return noQ();
+    let t = T; if (t && t.st === "end") { rdClose(t.id); t = null; }
+    if (t && (t.st !== "inv" || t.host !== me.id)) return;
+    if (rdBusy(id, t)) { toast(`<span><b>${esc(u.n)} is busy right now.</b><span>Try again in a moment.</span></span>`); return; }
+    if (t && rdAll(t).length >= RD_MAXP) { toast(`<span><b>The group is full.</b><span>${RD_MAXP} players at most.</span></span>`); return; }
+    if (!t) { const rid = "r" + Date.now() + Math.floor(Math.random() * 1000); ref(rid).set({ host: me.id, hn: me.name, t: Date.now(), st: "inv", m: { [me.id]: mine(), [id]: { n: u.n, j: 0 } } }).catch(() => {}); }
+    else ref(t.id + "/m/" + id).set({ n: u.n, j: 0 }).catch(() => {});
+    toast(`<span><b>Invitation sent</b><span>${esc(u.n)} sees it now.</span></span>`);
+  }
+  if (a === "yes") {
+    const t = RAIDS[id]; if (!t || t.st !== "inv" || !t.m || !t.m[me.id]) return; if (!rdQual()) return noQ();
+    if (T && T.id !== id) { if (T.st === "run") return; if (T.st === "inv") rdAct("leave", T.id); else rdClose(T.id); }
+    ref(id + "/m/" + me.id).set(mine()).catch(() => {}); setTimeout(rdScreen, 300);
+  }
+  if (a === "no") { const t = RAIDS[id]; if (t && t.st === "inv") ref(id + "/m/" + me.id).remove().catch(() => {}); rdClose(id); }
+  if (a === "leave") { const t = RAIDS[id]; if (t && t.st === "inv") { if (t.host === me.id) ref(id).remove().catch(() => {}); else ref(id + "/m/" + me.id).remove().catch(() => {}); } rdClose(id); }
+  if (a === "kick" && T && T.host === me.id && T.st === "inv" && id !== me.id) ref(T.id + "/m/" + id).remove().catch(() => {});
+  if (a === "close") { rdClose(id); rdScreen(); }
+  if (a === "go" && RD && !RD.done && T) { mode = "raidfight"; combo = 0; if (RD.go) rdAsk(); else rdIntro(T); window.scrollTo(0, 0); }
+  if (a === "start" && T && T.host === me.id && T.st === "inv") {
+    const J = rdJoined(T); if (J.length < RD_MINP) return;
+    const now = Date.now(); rdAll(T).forEach(([uid, x]) => { if (x.j !== 1) ref(T.id + "/m/" + uid).remove().catch(() => {}); });
+    ref(T.id).update({ st: "run", t: now, hp: J.length * RD_HPP, start: now + RD_CD, ends: now + RD_CD + RD_MS }).catch(() => {});
+  }
+}
+function rdHtml() {
+  const T = rdMine(), on = onlNow().filter(u => u.id !== me.id), inv = rdInvites(), q = rdQual();
+  let h = `<div class="rdhead">${rdDragon("small")}<p class="note">The Elder dragon lives under 10c Ville. ${RD_MINP} to ${RD_MAXP} of you fight it together for ${RD_MS / 60000} minutes. Every right answer is a shot. Every wrong answer: the dragon hits you, and with an empty shield you are out for ${RD_KO / 1000} seconds. You win when the dragon is down and <b>everybody</b> has at least ${RD_QUOTA} % right answers. Reward: ${RD_WIN} XP for everybody, once a day.</p></div>`;
+  h += `<div class="tmcard${q ? " won" : " inv"}"><b>${q ? "You are qualified for today." : "Not qualified yet."}</b><p class="note">You need ${RD_QXP} XP today. You have ${rdToday()}.</p><span class="xpbar"><i style="width:${Math.min(100, rdToday() / RD_QXP * 100).toFixed(0)}%"></i></span></div>`;
+  if (st.rdn) h += `<p class="note"><b>Your dragon fights:</b> ${st.rdn} fought, ${st.rdv || 0} won</p>`;
+  inv.forEach(t => { h += `<div class="tmcard inv"><b>${esc(t.hn || "Someone")} calls you to fight the Elder dragon.</b><div class="row"><button class="btn go small" type="button" data-rd="yes" data-id="${t.id}" ${q ? "" : "disabled"}>Join</button><button class="btn small" type="button" data-rd="no" data-id="${t.id}">No, thanks</button></div>${q ? "" : `<p class="note">You need ${RD_QXP} XP today first.</p>`}</div>`; });
+  if (T) { const host = T.host === me.id, J = rdJoined(T);
+    const list = `<ol class="rank rdres">${rdAll(T).map(([id, x]) => `<li class="${id === me.id ? "me" : ""}"><span class="nm">${esc(x.n)}${id === me.id ? " <small>(you)</small>" : ""}</span><span class="vl">${T.st === "inv" ? (x.j ? "ready" : "invited …") : (x.ok || 0) + " shots · " + rdQ(x) + " %"}</span>${host && T.st === "inv" && id !== me.id ? `<button class="btn small" type="button" data-rd="kick" data-id="${esc(id)}" aria-label="Remove ${esc(x.n)}">×</button>` : ""}</li>`).join("")}</ol>`;
+    if (T.st === "inv") { const ok = J.length >= RD_MINP;
+      h += `<div class="tmcard"><b>${host ? "Your group" : "Group of " + esc(T.hn || "a classmate")}: ${J.length} ready</b>${list}${host ? `<div class="row"><button class="btn go" type="button" data-rd="start" data-id="${T.id}" ${ok ? "" : "disabled"}>Attack the dragon</button><button class="btn" type="button" data-rd="leave" data-id="${T.id}">Cancel</button></div><p class="note">${ok ? "Enough players are ready. Go!" : `You need ${RD_MINP} players who are ready. Invite more below.`}</p>` : `<p class="note">Wait until ${esc(T.hn || "the starter")} starts the fight.</p><div class="row"><button class="btn" type="button" data-rd="leave" data-id="${T.id}">Leave the group</button></div>`}</div>`; }
+    else if (T.st === "run") h += `<div class="tmcard run"><b>The fight is running.</b>${list}<div class="row"><button class="btn go" type="button" data-rd="go" data-id="${T.id}">Back to the fight</button></div></div>`;
+    else { const L = st.rdl && st.rdl.id === T.id ? st.rdl : null, R = rdResTxt(T, L); h += `<div class="tmcard${T.res === "win" ? " won" : ""}"><b>${R[0]}</b><p class="note">${R[1]}</p>${list}<div class="row"><button class="btn go" type="button" data-rd="close" data-id="${T.id}">New fight</button></div></div>`; } }
+  const cur = T && T.st === "inv" ? T : null, canInv = q && (!T || (cur && T.host === me.id) || T.st === "end");
+  h += `<div class="sec">Online now</div>` + (on.length ? `<ol class="rank onl dlonl">${on.map(u => { const mine = cur && cur.m && cur.m[u.id], why = mine ? (mine.j ? "ready" : "invited") : u.rq == null ? "old app" : !u.rq ? `needs ${RD_QXP} XP today` : rdBusy(u.id, cur) ? "busy" : "";
+    return `<li>${avMini(u.av, u.xp, u.n, u.id)}<span class="nm"><i class="ondot"></i>${esc(u.n)}</span><span class="tt">${why ? `<small>${why}</small>` : canInv ? `<button class="btn small go" type="button" data-rd="inv" data-id="${esc(u.id)}">Invite</button>` : ""}</span></li>`; }).join("")}</ol>`
+    : `<p class="note">Nobody else is online right now. For the dragon you need ${RD_MINP - 1} classmates who are online and qualified.</p>`);
+  return h;
+}
+function rdLive() { try { const box = $("rdBox"); if (!box || !me) return; const h = rdHtml(); if (h !== rdLast) { rdLast = h; box.innerHTML = h; } } catch (e) {} }
+function rdScreen() {
+  if (ltBlock("raid")) return; if (!me) return joinScreen();
+  if (RD && !RD.done && RAIDS[RD.id] && RAIDS[RD.id].st === "run") return rdAct("go", RD.id);
+  mode = "raid"; stopSpeed(); stopAuto(); offRank();
+  if (calmOn()) { shell("Elder dragon", ccTabs() + `<p class="note">The dragon fight needs points. Switch off “Just practise” at the bottom of the start page.</p>`); return; }
+  shell("Elder dragon", ccTabs() + `<div id="rdBox"></div>`); rdLast = ""; onlBeat(); rdLive(); window.scrollTo(0, 0);
+}
+function rdPopDraw() {
+  const t = rdInvites()[0]; let p = $("rdPop");
+  if (!t || mode === "raid" || mode === "raidfight" || mode === "arfight" || mode === "duel" || calmOn() || inLive() || teacher || $("teamPop") || $("duelPop") || $("arPop") || (mode === "god" && gd && !gd.over)) { if (p) p.remove(); rdPopId = ""; return; }
+  if (p && rdPopId === t.id) return;
+  if (!p) { p = document.createElement("div"); p.id = "rdPop"; p.className = "teampop"; document.body.appendChild(p); }
+  rdPopId = t.id; p.innerHTML = `<b>${esc(t.hn || "Someone")} calls you to fight the Elder dragon.</b><span class="note">${RD_MS / 60000} minutes, together. ${rdQual() ? "" : `You need ${RD_QXP} XP today first.`}</span><div class="row"><button class="btn go small" type="button" data-rd="${rdQual() ? "yes" : "open"}" data-id="${t.id}">${rdQual() ? "Join" : "Have a look"}</button><button class="btn small" type="button" data-rd="no" data-id="${t.id}">No, thanks</button></div>`;
+}
+document.addEventListener("click", e => {
+  const t = e.target && e.target.closest ? e.target.closest("[data-rd]") : null; if (!t) return; e.stopPropagation(); e.preventDefault();
+  if (!t.disabled) { rdAct(t.dataset.rd, t.dataset.id); rdLast = ""; setTimeout(rdSync, 60); }
+}, true);
+function onlBeat() {
+  const d = getDb(), who = me; if (!d || !who || teacher) return;
+  const r = d.ref(ROOT + "/online/" + who.id);
+  if (calmOn() || document.hidden) { if (onlOn) { onlOn = false; r.remove().catch(() => {}); } return; }
+  if (!onlOn) { onlOn = true; try { r.onDisconnect().remove(); } catch (e) {} }
+  let pa = null; try { if (arPetOk()) pa = { k: st.pet.k, s: petStage(st.pet, st.okn) }; } catch (e) {}
+  const T = myTeam(); r.set({ n: who.name, av: avIs(st.av) ? st.av : null, xp: st.xp || 0, tag: st.tag || null, nc: st.nc || null, t: Date.now(), tm: T ? T.id : null, pa, rq: rdQual() ? 1 : 0 }).catch(() => {});
+}
+function rdIcon() { return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 Q3 8 10 6 L8 3 L13 5 Q19 5 21 10 L17 11 L21 13 Q18 19 11 19 Q7 19 4 16 Z" fill="currentColor"/><circle cx="14.5" cy="9.4" r="1.2" fill="#FFFFFF"/><path d="M6 14 l2.4 -1.6 M9 16 l2 -2" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round"/></svg>`; }
+function ccTabs() {
+  const ar = mode === "arena", rd = mode === "raid", t = ar || rd ? "x" : tmTab === "duel" ? "duel" : ccShow() ? "class" : "team", b = (id, name) => `<button type="button" class="tab${t === id ? " on" : ""}" data-cc="${id}">${name}</button>`;
+  let ai = 0, ri = 0; try { ai = arInvites().length; ri = rdInvites().length; } catch (e) {}
+  return `<div class="tabs cctabs four five">${ccCfg() ? b("class", "Class challenge") : ""}${b("team", "Team challenge")}${b("duel", "2 vs 2")}<button type="button" class="tab${ar ? " on" : ""}" data-ar="open">Pet arena${!ar && ai ? " ●" : ""}</button><button type="button" class="tab${rd ? " on" : ""}" data-rd="open">Elder dragon${!rd && ri ? " ●" : ""}</button></div>`;
+}
+function tabClass() {
+  let ai = 0, ri = 0; try { ai = arInvites().length; ri = rdInvites().length; } catch (e) {}
+  return `${teamCard()}
+    <div class="qgrid">${qbtn('id="goLessonH" data-x="lesson"', "var(--brand2)", svg("live"), "Lesson", "Live in class")}${qbtn('id="goRank" data-x="rank"', "var(--sun)", svg("trophy"), "Ranking", me ? "The 10c" : "Sign in", " pz")}${teacher ? "" : qbtn('data-ar="open"', "var(--coral)", arIcon(), "Pet arena", ai ? "You have a challenge!" : "Pets fight live", " pz")}${teacher ? "" : qbtn('data-rd="open"', "#4B2FA8", rdIcon(), "Elder dragon", ri ? "Your group is calling!" : "Fight it together", " pz")}${qbtn('data-x="stats"', "var(--sky)", qi("chart"), "Statistics", "Learning time", " pz")}${qbtn('data-x="town"', "var(--lime)", svg("home"), TOWN_NAME, "The town from above", " pz")}</div>
     ${godBar()}${kingBar()}`;
 }
 
