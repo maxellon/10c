@@ -1075,6 +1075,10 @@ body.walking { overflow: hidden; }
 .hofp small { color: #6B6560; font-weight: 700; }
 .hofst { position: absolute; bottom: 6px; font-weight: 900; font-size: 20px; color: #1F1E1D; }
 .hofl2 li { cursor: pointer; }
+.hofl em { font-style: normal; font-size: 13px; font-weight: 700; color: #5A4A12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hofbig.lead { background: linear-gradient(160deg, #E3F6EA, #B9E6C8); color: #1F1E1D; box-shadow: 0 0 0 3px #2E9E63 inset; }
+.hofbig.lead .hofic svg { color: #2E9E63; }
+.hofbig.lead > svg.avatar { width: 130px; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -6872,7 +6876,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 85, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 86, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9085,17 +9089,23 @@ function wkIsoHouse(X, P, poly, l, d) {
 }
 
 // ====================================================================================================
-// v85 · Daily hall of fame: who is God today, King of the hill, most XP today, longest streak · tab "Study"
+// v85/v86 · Daily hall of fame: who is God today, King of the hill, most XP today, longest streak · tab "Study"
 // ====================================================================================================
 const hofU = id => (townData && townData[id]) || (rankData && rankData[id]) || (me && id === me.id ? payload() : null);
 const hofAv = (id, rec) => { const u = hofU(id) || {}; return { av: (rec && rec.av) || u.av, xp: (rec && rec.xp) || u.xp || 0, name: (rec && rec.name) || u.name || "", calm: u.calm }; };
 let hofAsk = 0;
+function hofLead() {
+  const all = Object.assign({}, townData || rankData || {}); if (me) all[me.id] = Object.assign({}, all[me.id] || {}, payload());
+  const d = dayStr(); let best = null;
+  Object.entries(all).forEach(([id, u]) => { if (!u || !u.name || u.calm || badName(u.name) || id === ADMIN_ID) return; const v = Math.round((u.dx || {})[d] || 0); if (v > 0 && (!best || v > best.v)) best = { id, u, v }; });
+  return best;
+}
 function hofNeed() { if (townData || Date.now() - hofAsk < 60000) return; hofAsk = Date.now(); townLoad().then(ok => { if (!ok) return; const s = $("hofStrip"); if (s && mode === "home") s.outerHTML = hofStrip(); }).catch(() => {}); }
 function hofStrip() {
   if (calmOn() || teacher) return "";
-  const g = godBest(), kids = Object.keys(KING || {}), A = g ? hofAv(g.id, g) : null; if (!A || !A.av) hofNeed();
+  const g = godBest(), kids = Object.keys(KING || {}), A = g ? hofAv(g.id, g) : null, L = hofLead(); if (!A || !A.av || !townData) hofNeed();
   const face = (id, a) => avMini(a.av, a.xp, a.name, id);
-  return `<button type="button" class="hofstrip" id="hofStrip" data-hof="1"><span class="hofl">${GODI}<span><small>Hall of fame today</small><b>${g ? `God: ${esc(g.name)}${me && g.id === me.id ? " (you!)" : ""}` : "Nobody is God yet today"}</b></span></span><span class="hoff">${g ? face(g.id, A) : ""}${kids.slice(0, 2).map(id => face(id, hofAv(id))).join("")}</span></button>`;
+  return `<button type="button" class="hofstrip" id="hofStrip" data-hof="1"><span class="hofl">${GODI}<span><small>Hall of fame today</small><b>${g ? `God: ${esc(g.name)}${me && g.id === me.id ? " (you!)" : ""}` : "Nobody is God yet today"}</b>${L ? `<em>Leading today: ${esc(L.u.name)}${me && L.id === me.id ? " (you!)" : ""} · ${num(L.v)} XP</em>` : ""}</span></span><span class="hoff">${g ? face(g.id, A) : ""}${L && (!g || L.id !== g.id) ? face(L.id, hofAv(L.id)) : ""}${kids.filter(id => (!g || id !== g.id) && (!L || id !== L.id)).slice(0, 1).map(id => face(id, hofAv(id))).join("")}</span></button>`;
 }
 var homeTabs0b = homeTabs;
 homeTabs = function () { return hofStrip() + homeTabs0b.apply(this, arguments); };
@@ -9112,6 +9122,10 @@ async function hofScreen() {
   if (g) { const u = Object.assign({}, all[g.id] || {}, { name: g.name, av: (all[g.id] || {}).av || g.av, xp: (all[g.id] || {}).xp || g.xp || 0 });
     h += big(g.id, u, "god", "God today", g.n >= GOD_N ? `All ${GOD_N} hardest tasks without a mistake in ${mmss(g.ms)}` : `${g.n} of the hardest tasks in a row without a mistake`, `<span class="hofic">${GODI}</span>`); }
   else h += `<div class="hofbig god empty"><span class="hofic">${GODI}</span><small>God today</small><b>Nobody yet</b><span>Get the 20 hardest tasks right in a row and the God symbol is yours.</span><button class="btn go small" type="button" data-go="god">Try God mode</button></div>`;
+  const top0 = ok.map(([id, u]) => [id, u, dayXp(u)]).filter(x => x[2] > 0).sort((a, b) => b[2] - a[2]);
+  if (top0.length) { const [id, u, v] = top0[0], gap = top0[1] ? v - top0[1][2] : 0;
+    h += big(id, u, "lead", "Leading today", `${num(v)} XP today${top0[1] ? ` · ${num(gap)} XP ahead of ${esc(top0[1][1].name)}` : ""}. If it stays like this: King of the hill tomorrow.`, `<span class="hofic">${svg("trophy")}</span>`); }
+  else h += `<div class="hofbig lead empty"><small>Leading today</small><b>Nobody yet</b><span>Nobody has collected XP today. Be the first.</span></div>`;
   const kids = Object.keys(KING || {}).filter(id => all[id]);
   if (kids.length) h += `<div class="hofrow">${kids.map(id => big(id, all[id], "king", "King of the hill", "Most XP yesterday: +5 % XP today", `<span class="hofic">${CROWNI}</span>`)).join("")}</div>`;
   const top = ok.map(([id, u]) => [id, u, dayXp(u)]).filter(x => x[2] > 0).sort((a, b) => b[2] - a[2]).slice(0, 3);
