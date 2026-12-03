@@ -871,6 +871,36 @@ html.nofx .fwb, html.nofx .fwb2, html.nofx .fwr, html.nofx .fwf, html.nofx .fwca
 html.nofx .wig, html.nofx .cff, html.nofx .sstar, html.nofx .flyx, html.nofx .lanup { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .wig, .cff, .sstar, .flyx, .lanup { animation: none !important; } }
 ol.rank .avmini { width: 42px; height: 42px; }
+/* v72: the pet needs food every day */
+.dishes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 12px; }
+.dish { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 16px; font: inherit; cursor: pointer; }
+.dish small { font-size: 12px; font-weight: 700; line-height: 1.15; text-align: center; }
+.dish .dishic { width: 40px; height: 40px; }
+.dish:disabled { opacity: .45; cursor: default; }
+.dish.on { border-color: var(--coral); box-shadow: 0 0 0 2px color-mix(in srgb, var(--coral) 35%, transparent); }
+.dish:not(:disabled):active { transform: scale(.96); }
+.hwcard.pethun, .hwcard.petshape { display: flex; flex-direction: column; gap: 4px; align-items: stretch; text-align: left; }
+.hwcard.pethun span, .hwcard.petshape > span { color: var(--soft); font-size: 14px; }
+.hwcard.pethun.hung { border-color: #E2B33C; }
+.hwcard.pethun.weak { border-color: #E5843A; background: color-mix(in srgb, #E5843A 10%, var(--card)); }
+.hwcard.pethun.crit, .hwcard.pethun.out { border-color: #E5484D; background: color-mix(in srgb, #E5484D 12%, var(--card)); }
+.hwcard.pethun.crit b, .hwcard.pethun.out b, .phun.crit, .phun.out { color: #C8323A; }
+.phun.weak { color: #C8621E; }
+.petcard.warn { border-color: #E5843A; }
+.petcard.crit { border-color: #E5484D; animation: petwarn 1.1s ease-in-out infinite alternate; }
+@keyframes petwarn { from { box-shadow: 0 0 0 0 rgba(229, 72, 77, 0); } to { box-shadow: 0 0 0 5px rgba(229, 72, 77, .28); } }
+.pet.md3 { filter: saturate(.6); }
+.pet.md4 { filter: saturate(.3); }
+.pet.md5 { filter: grayscale(1); }
+.pwm { position: relative; height: 10px; border-radius: 5px; margin: 8px 0 18px; background: linear-gradient(90deg, #6EC8FF, #5FB85A 38%, #5FB85A 62%, #E5843A); }
+.pwm i { position: absolute; top: -4px; width: 6px; height: 18px; margin-left: -3px; border-radius: 3px; background: var(--ink); }
+.pwm span { position: absolute; top: 13px; font-size: 11px; color: var(--soft); }
+.pwm span:nth-of-type(1) { left: 0; } .pwm span:nth-of-type(2) { left: 50%; transform: translateX(-50%); } .pwm span:nth-of-type(3) { right: 0; }
+html.nofx .petcard.crit { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .petcard.crit { animation: none !important; } }
+.hwcard.pethun.ok { border-color: var(--line); }
+.sec .bowl { float: right; font-weight: 700; color: var(--soft); text-transform: none; letter-spacing: 0; }
+.hwcard.petshape { border-color: var(--line); }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -3813,7 +3843,7 @@ const PFACE = {
   owl: (c, d, l) => `<circle cx="50" cy="48" r="9.5" fill="${l}"/><circle cx="70" cy="48" r="9.5" fill="${l}"/><path d="M56 56 l4 9 l4 -9 z" fill="#F2A33A"/>`,
   unicorn: (c, d, l) => `<ellipse cx="60" cy="62" rx="12" ry="9" fill="${l}"/><ellipse cx="56" cy="61" rx="1.4" ry="2" fill="#D98597"/><ellipse cx="64" cy="61" rx="1.4" ry="2" fill="#D98597"/><path d="M55 66 q5 4 10 0" fill="none" stroke="#9C8AB8" stroke-width="1.4" stroke-linecap="round"/>`
 };
-function petSVG(p, stage, cls) {
+function petSVG0(p, stage, cls) {
   const P = PETS[p.k] || PETS.dog, [, c, d, l] = P, sc = [0.6, 0.7, 0.8, 0.84, 0.9, 0.94, 1][stage] || 1, hs = [1.22, 1.14, 1.07, 1.05, 1.02, 1, 1][stage] || 1, EV = petEvo(p, stage);
   const ears = { dog: `<ellipse cx="38" cy="50" rx="8" ry="15" fill="${d}" transform="rotate(14 38 50)"/><ellipse cx="82" cy="50" rx="8" ry="15" fill="${d}" transform="rotate(-14 82 50)"/>`,
     cat: `<path d="M40 40 L38 18 L56 32 Z M80 40 L82 18 L64 32 Z" fill="${c}"/><path d="M43 36 L42 25 L51 32 Z M77 36 L78 25 L69 32 Z" fill="#F4B6C2"/>`,
@@ -5553,13 +5583,13 @@ function petNextTxt(p, s) {
   const evo = petForm(s + 1) !== petForm(s);
   return `${nx[0] - g} more food and it ${evo ? "evolves into a " + petFormName(p, s + 1) : "grows: " + nx[1].toLowerCase()}`;
 }
-function petCard() {
+function petCard0() {
   if (calmOn()) return "";
   const p = st.pet; if (!p) return `<button class="petcard new" type="button" data-go="pet">${petSVG({ k: "fox", hat: "santa", sc: "red" }, 0)}<span class="txt"><b>Choose your pet</b><span>Feed it and it evolves: three forms, each one bigger.</span></span></button>`;
   petMig(); const s = petStage(p, st.okn), food = petFood(p), nx = PET_ST[s + 1];
   return `<button class="petcard" type="button" data-go="pet">${petSVG(p, s)}<span class="txt"><b>${esc(PET_NM[p.n] || "Your pet")} <small>${petFormName(p, s)}</small></b><span>${nx && food >= 1 ? `<b class="pfood">${food} food in the bowl.</b> Tap to feed.` : petNextTxt(p, s)}</span>${nx ? `<span class="xpbar"><i style="width:${petBar(p, s)}%"></i></span>` : ""}</span></button>`;
 }
-function petInfo(p, s) {
+function petInfo0(p, s) {
   petMig(); const food = petFood(p), nx = PET_ST[s + 1], f = petForm(s), d = dayStr(), sn = st.snk && st.snk.d === d ? st.snk.n : 0;
   const line = [0, 1, 2].map(i => { const first = [0, 3, 5][i], got = f >= i;
     return `<span class="evo${got ? " on" : ""}${f === i ? " now" : ""}">${petSVG(Object.assign({}, p, got ? {} : { hat: "none", sc: "none", ex: "none" }), Math.max(first, f === i ? s : first), "mini")}<small>${got ? (PEVO[p.k] || PEVO.dog)[1 + i] : "???"}</small></span>`; }).join(`<i class="evoar">›</i>`);
@@ -5570,7 +5600,7 @@ function petInfo(p, s) {
     ${nx ? `<div class="row snack"><button class="btn small" type="button" data-snack="1" ${sn >= 5 ? "disabled" : ""}>Buy a snack · 40 XP</button><span class="note">+15 food for the bowl · ${5 - sn} left today</span></div>` : ""}`;
 }
 function snackRow() { return ""; }
-function petFeed(all) {
+function petFeed0(all) {
   const p = st.pet; if (!p) return; petMig();
   const food = petFood(p), s0 = petStage(p, st.okn); if (food < 1 || !PET_ST[s0 + 1]) return;
   let n = all ? food : Math.min(PET_MEAL, food);
@@ -5668,7 +5698,7 @@ const PXE = { horse: [(c, d, l) => `<path d="M44 33 L41 13 L54 26 Z M76 33 L79 1
 // ---- a second pet: both live with you, one of them is the one you look after right now ----
 const petBrief = p => p ? { k: p.k, hat: p.hat, sc: p.sc, ex: p.ex, s: petStage(p, st.okn) } : null;
 function petMirror() { if (!st.pet) return; if (st.pet2 && PETS[st.pet2.k]) st.pet.b = petBrief(st.pet2); else delete st.pet.b; }
-function petSwap() {
+function petSwap0() {
   if (!owns("u_pet2")) return;
   const a = st.pet, b = st.pet2 || null; if (a) delete a.b;
   st.pet = b; st.pet2 = a || null; petMirror(); save(); petScreen(); window.scrollTo(0, 0);
@@ -6664,7 +6694,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 71, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 72, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -7484,6 +7514,112 @@ function resetIdle() {
   $("resetBox").innerHTML = `<span class="who"><span>Signed in as <b>${esc(me.name)}</b></span><button class="btn small" type="button" id="so">Sign out</button></span><span class="who">Your progress is saved in the class ranking.</span>`;
   $("so").addEventListener("click", signOut);
 }
+
+
+// ====================================================================================================
+// v72 · Your pet needs a meal every day. The first dish of the day decides if it gets fatter or thinner.
+//       Without food it gets weak, then it is close to death, then it collapses. Three meals bring it back.
+// st.pet: lf = last meal (ms) · h0 = start of the hunger clock (ms) · w = weight -6..6 · wd = day of the last main meal · ld = last dish · rv = meals while collapsed
+// ====================================================================================================
+var DISH = [["burger", "Burger", 2], ["pizza", "Pizza", 2], ["cake", "Cake", 2], ["pasta", "Pasta", 1], ["fish", "Fish and vegetables", -1], ["fruit", "Fruit", -1], ["salad", "Salad", -2], ["carrot", "Carrots", -2]];
+var PET_WEAK = 3, PET_CRIT = 4, PET_OUT = 6, PET_REV = 3;
+function dishSVG(id) {
+  const g = {
+    burger: `<path d="M4 11 a8 6.5 0 0 1 16 0 z" fill="#D9963A"/><path d="M3.4 12.6 q2 2 4.2 0 q2.2 2 4.4 0 q2.2 2 4.4 0 q2.2 2 4.2 0" fill="none" stroke="#4E9A4C" stroke-width="1.6" stroke-linecap="round"/><rect x="4" y="14" width="16" height="3" rx="1.5" fill="#6B3A22"/><path d="M4.4 18 h15.2 a1.6 1.6 0 0 1 -1.6 2.6 h-12 a1.6 1.6 0 0 1 -1.6 -2.6 z" fill="#D9963A"/><circle cx="9" cy="8" r=".6" fill="#FFF3C4"/><circle cx="13" cy="7" r=".6" fill="#FFF3C4"/><circle cx="16" cy="9" r=".6" fill="#FFF3C4"/>`,
+    pizza: `<path d="M3 5 Q12 1 21 5 L12 22 Z" fill="#F2C14E"/><path d="M3 5 Q12 1 21 5" fill="none" stroke="#C8763A" stroke-width="2.4" stroke-linecap="round"/><circle cx="9" cy="8" r="1.7" fill="#C8453A"/><circle cx="14.6" cy="9.4" r="1.7" fill="#C8453A"/><circle cx="11.6" cy="14" r="1.5" fill="#C8453A"/><circle cx="12.4" cy="6.4" r=".8" fill="#4E9A4C"/>`,
+    cake: `<path d="M3 19 V11 L20 7 V19 Z" fill="#F7D9C4"/><path d="M3 11 L20 7 V10 L3 14 Z" fill="#FF7AA8"/><path d="M3 15.4 L20 12.6" stroke="#FFFFFF" stroke-width="1.4"/><circle cx="16" cy="5.6" r="2" fill="#E5484D"/><path d="M16 3.8 q1 -2 2.6 -2" stroke="#3F7A30" stroke-width=".9" fill="none"/><rect x="2" y="19" width="19" height="1.6" rx=".8" fill="#C9CED6"/>`,
+    pasta: `<path d="M3 12 h18 a9 8 0 0 1 -18 0 z" fill="#E3E7EC" stroke="#9AA3AD" stroke-width=".8"/><path d="M5 12 q1.5 -5 3.5 0 q1.5 -6 3.5 0 q1.5 -5 3.5 0 q1.5 -4 3 0" fill="none" stroke="#F2C14E" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="8.6" r="1.6" fill="#C8453A"/><circle cx="14.4" cy="9.4" r="1.2" fill="#C8453A"/>`,
+    fish: `<path d="M3 12 q6 -6 13 0 q-7 6 -13 0 z" fill="#4AA3E0"/><path d="M15 12 l6 -4 v8 z" fill="#2F7FB8"/><circle cx="7" cy="11" r="1" fill="#1F1E1D"/><path d="M10 9.6 q1.4 2.4 0 4.8" stroke="#2F7FB8" stroke-width=".8" fill="none"/><circle cx="6" cy="19.4" r="2" fill="#4E9A4C"/><circle cx="10" cy="20" r="1.6" fill="#F2853A"/><circle cx="13.4" cy="19.4" r="1.6" fill="#4E9A4C"/>`,
+    fruit: `<path d="M12 8 c-5 -3 -9 1 -8 6 c1 5 5 8 8 6 c3 2 7 -1 8 -6 c1 -5 -3 -9 -8 -6 z" fill="#E5484D"/><path d="M12 8 q0 -3 2 -5" stroke="#6B4A2F" stroke-width="1.2" fill="none"/><path d="M13.4 4.6 q3 -2 5 0 q-2.4 2.4 -5 0 z" fill="#4E9A4C"/><ellipse cx="8" cy="12" rx="1.3" ry="2.4" fill="#FFFFFF" opacity=".45" transform="rotate(20 8 12)"/>`,
+    salad: `<path d="M2.6 12 h18.8 a9.4 8 0 0 1 -18.8 0 z" fill="#C8763A"/><path d="M4 12 q1 -5 4 -3 q1 -4 4 -2 q2 -3 4 0 q4 -1 4 5 z" fill="#5FB85A"/><path d="M8 9 q1 1.4 0 3 M12 7.4 q1 2 0 4.6 M16 8 q-1 2 0 4" stroke="#3F7A30" stroke-width=".8" fill="none"/><circle cx="10" cy="10.6" r="1.1" fill="#E5484D"/><circle cx="15" cy="10.8" r="1" fill="#F2C14E"/>`,
+    carrot: `<path d="M7 9 L20.6 20.4 Q22 21.6 20.2 20.8 L5 13 Q3 11.6 4.6 10 Q6 8.4 7 9 Z" fill="#F2853A"/><path d="M9 12.6 l1.6 -1.4 M12.4 15 l1.4 -1.2 M15.6 17.2 l1.2 -1" stroke="#C8621E" stroke-width=".9"/><path d="M5.6 10 q-3 -1 -3.6 -5 M5.4 9.6 q-1 -3 1 -6 M6 9.4 q1 -2.6 4 -3.4" stroke="#4E9A4C" stroke-width="1.5" fill="none" stroke-linecap="round"/>`
+  }[id] || "";
+  return `<svg viewBox="0 0 24 24" class="dishic" aria-hidden="true">${g}</svg>`;
+}
+function petDayN(ms) { const t = ms == null ? Date.now() : ms; return Math.floor((t - new Date(t).getTimezoneOffset() * 60000) / 86400000); }
+function petHInit(p) { if (p && !p.h0) { p.h0 = Date.now(); try { save(); } catch (e) {} } }
+function petDays(p) { if (!p || !p.h0) return 0; return Math.max(0, petDayN() - petDayN(Math.max(+p.lf || 0, +p.h0 || 0))); }
+// 0 fed today · 1 hungry · 2 very hungry · 3 weak · 4 close to death · 5 collapsed
+function petMood(p) { if (!p || !p.h0) return 0; const D = petDays(p); if (D === 0) return p.lf && petDayN(+p.lf) === petDayN() ? 0 : 1; return D <= 2 ? D : D < PET_CRIT ? 3 : D < PET_OUT ? 4 : 5; }
+function petW(p) { if (!p) return 0; return Math.max(-6, Math.min(6, (p.w | 0) - Math.max(0, petDays(p) - 1))); }
+function petShape(w) { return w >= 5 ? "very fat" : w >= 3 ? "chubby" : w <= -5 ? "very thin" : w <= -3 ? "thin" : "fit"; }
+function petSVG(p, stage, cls) {
+  let s = petSVG0(p, stage, cls);
+  try {
+    if (!p || (p.w == null && !p.h0)) return s;
+    const w = petW(p), md = cls === "mini" ? 0 : petMood(p), a = s.indexOf(">") + 1, z = s.lastIndexOf("</svg>"); let inner = s.slice(a, z);
+    if (w) { const k = 1 + w * (w > 0 ? 0.075 : 0.065), hk = Math.pow(k, -0.6);
+      inner = `<g transform="translate(60 0) scale(${k.toFixed(3)} 1) translate(-60 0)">${inner.replace('<g transform="translate(60 74) scale(', `<g transform="translate(60 74) scale(${hk.toFixed(3)} 1) scale(`)}</g>`; }
+    if (md === 5) inner = `<g transform="translate(-6 -10) rotate(90 60 96) translate(60 96) scale(.74) translate(-60 -96)">${inner}</g><text x="24" y="46" font-size="15" font-weight="700" font-family="sans-serif" fill="#8A8F98">K.O.</text>`;
+    s = s.slice(0, a) + inner + s.slice(z);
+    if (md >= 3) s = s.replace('class="pet ', `class="pet md${md} `);
+  } catch (e) {}
+  return s;
+}
+function petHunger(p) {
+  const md = petMood(p), D = petDays(p), nm = esc(PET_NM[p.n] || "Your pet"), left = PET_OUT - D;
+  if (md === 5) return ["out", `${nm} has collapsed.`, `No food for ${D} days. Give it ${PET_REV - (p.rv | 0)} ${PET_REV - (p.rv | 0) === 1 ? "more meal" : "meals"} and it gets up again.`];
+  if (md === 4) return ["crit", `${nm} is close to death!`, `No food for ${D} days. Feed it now. ${left <= 1 ? "Tomorrow" : "In " + left + " days"} it collapses.`];
+  if (md === 3) return ["weak", `${nm} is weak.`, `No food for ${D} days. Please feed it today.`];
+  if (md === 2) return ["hung", `${nm} is very hungry.`, "It got nothing yesterday. Feed it today."];
+  if (md === 1) return ["hung", `${nm} is hungry.`, "It needs one meal every day."];
+  return ["ok", `${nm} is full.`, "Fed today. Come back tomorrow."];
+}
+function petCard() {
+  if (calmOn()) return "";
+  const p = st.pet; if (!p) return petCard0();
+  petMig(); petHInit(p);
+  const s = petStage(p, st.okn), food = petFood(p), nx = PET_ST[s + 1], md = petMood(p), H = petHunger(p), w = petW(p);
+  if (md >= 3 && st.pwd !== dayStr()) { st.pwd = dayStr(); try { save(); } catch (e) {} setTimeout(() => { try { toast(`<b>${H[1]}</b><span>${H[2]}</span>`); } catch (e) {} }, 600); }
+  const line = md === 0 ? (nx && food >= 1 ? `<b class="pfood">${food} food in the bowl.</b> Tap to feed more.` : petNextTxt(p, s)) : `<b class="phun ${H[0]}">${H[1]}</b> ${food >= 1 ? H[2] : "The bowl is empty: one right answer gives food."}`;
+  return `<button class="petcard${md >= 3 ? " warn" : ""}${md >= 4 ? " crit" : ""}" type="button" data-go="pet">${petSVG(p, s)}<span class="txt"><b>${esc(PET_NM[p.n] || "Your pet")} <small>${petFormName(p, s)}${Math.abs(w) >= 3 ? " · " + petShape(w) : ""}</small></b><span>${line}</span>${nx ? `<span class="xpbar"><i style="width:${petBar(p, s)}%"></i></span>` : ""}</span></button>`;
+}
+function petInfo(p, s) {
+  petMig(); petHInit(p);
+  const food = petFood(p), nx = PET_ST[s + 1], f = petForm(s), d = dayStr(), sn = st.snk && st.snk.d === d ? st.snk.n : 0, H = petHunger(p), md = petMood(p), w = petW(p), main = p.wd !== petDayN(), last = DISH.find(x => x[0] === p.ld);
+  const line = [0, 1, 2].map(i => { const first = [0, 3, 5][i], got = f >= i;
+    return `<span class="evo${got ? " on" : ""}${f === i ? " now" : ""}">${petSVG(Object.assign({}, p, got ? {} : { hat: "none", sc: "none", ex: "none" }), Math.max(first, f === i ? s : first), "mini")}<small>${got ? (PEVO[p.k] || PEVO.dog)[1 + i] : "???"}</small></span>`; }).join(`<i class="evoar">›</i>`);
+  const tip = w >= 3 ? "Too much heavy food. Light dishes help now: fish, fruit, salad, carrots." : w <= -3 ? "Too little heavy food. Now it needs a burger, pizza, cake or pasta." : "Mix heavy and light dishes and your pet stays fit.";
+  const meter = `<div class="pwm" aria-hidden="true"><i style="left:${((w + 6) / 12 * 100).toFixed(1)}%"></i><span>thin</span><span>fit</span><span>fat</span></div>`;
+  const dishes = `<div class="dishes">${DISH.map(x => `<button type="button" class="dish${!main && p.ld === x[0] ? " on" : ""}" data-dish="${x[0]}" ${food < 1 ? "disabled" : ""}>${dishSVG(x[0])}<small>${x[1]}</small></button>`).join("")}</div>`;
+  return `<div class="hwcard pethun ${H[0]}"><b>${H[1]}</b><span>${H[2]}</span></div>
+    <div class="sec">${main ? "Today’s meal: choose a dish" : "More food for today"} <small class="bowl">Food bowl: ${food}</small></div>
+    <p class="note">${food < 1 ? "The bowl is empty. Every right answer gives 1 food. Answer a question first, then you can feed your pet." : main ? "The first dish of the day decides: heavy food makes your pet fatter, light food makes it thinner. One meal takes up to " + PET_MEAL + " food from the bowl." : `Today’s dish was: ${last ? last[1].toLowerCase() : "food"}. More meals today only make it grow, the shape does not change.`}</p>
+    ${dishes}${!main && food > PET_MEAL ? `<div class="row" style="justify-content:center"><button class="btn small" type="button" data-feed="all">Feed everything · ${food}</button></div>` : ""}
+    <div class="hwcard petshape"><b>Shape: ${petShape(w)}</b>${meter}<span>${tip}</span></div>
+    <p class="note center"><b>${PET_ST[s][1]}</b> · ${petNextTxt(p, s)}</p>${nx ? `<div class="xpbar petbar"><i style="width:${petBar(p, s)}%"></i></div>` : ""}
+    <div class="evoline">${line}</div>
+    ${nx ? `<div class="row snack"><button class="btn small" type="button" data-snack="1" ${sn >= 5 ? "disabled" : ""}>Buy a snack · 40 XP</button><span class="note">+15 food for the bowl · ${5 - sn} left today</span></div>` : ""}`;
+}
+function petFeed(arg) {
+  const p = st.pet; if (!p) return; petMig(); petHInit(p);
+  const food = petFood(p); if (food < 1) return;
+  const t = petDayN(), D = petDays(p), md0 = petMood(p), main = p.wd !== t, dish = DISH.find(x => x[0] === arg) || (main ? null : DISH.find(x => x[0] === p.ld) || DISH[3]);
+  if (!dish) return;                                   // the first meal of the day needs a dish
+  const s0 = petStage(p, st.okn); let n = arg === true ? food : Math.min(PET_MEAL, food);
+  // one meal never jumps over an evolution: the pet stops eating when it changes its form
+  const nextEvo = [3, 5].map(i => PET_ST[i][0]).find(v => v > (p.f || 0)); if (nextEvo && (p.f || 0) + n > nextEvo) n = nextEvo - (p.f || 0);
+  const w0 = petW(p);
+  p.f = (+p.f || 0) + n;
+  if (main) { p.w = Math.max(-6, Math.min(6, w0 + dish[2])); p.wd = t; p.ld = dish[0]; }
+  if (md0 === 5) { p.rv = (p.rv | 0) + 1; if (p.rv >= PET_REV) { p.rv = 0; p.lf = Date.now(); } } else { p.rv = 0; p.lf = Date.now(); }
+  save();
+  const s1 = petStage(p, st.okn), y = window.scrollY, nm = esc(PET_NM[p.n] || "Your pet"); petScreen(); seeChange(y, ".petstage");
+  const pic = document.querySelector(".petstage .pet"); if (pic) { pic.classList.add("eat"); setTimeout(() => pic.classList.remove("eat"), 900); }
+  if (petForm(s1) !== petForm(s0)) petEvolve(p, s0, s1);
+  else if (md0 === 5 && petMood(p) === 5) toast(`<span><b>${nm} opens one eye.</b><span>${PET_REV - (p.rv | 0)} more ${PET_REV - (p.rv | 0) === 1 ? "meal" : "meals"} and it gets up again.</span></span>`);
+  else if (md0 === 5) { try { confetti(); } catch (e) {} toast(`<span><b>${nm} is back!</b><span>Feed it every day and this does not happen again.</span></span>`); }
+  else if (s1 !== s0) { try { confetti(); } catch (e) {} toast(`<span><b>${nm} has grown!</b><span>Now: ${PET_ST[s1][1].toLowerCase()}.</span></span>`); }
+  else if (main) { const w1 = petW(p), ch = w1 > w0 ? "It gets a bit fatter." : w1 < w0 ? "It gets a bit thinner." : "Its shape stays the same."; toast(`<span><b>${dish[1]}: yummy! +${n}</b><span>${ch} Shape now: ${petShape(w1)}.</span></span>`); }
+  else toast(`<span><b>Yummy! +${n}</b><span>${petNextTxt(p, s1)}.</span></span>`);
+  bdgT = 0; try { checkBadges(); } catch (e) {}
+}
+function petSwap() {
+  const a = st.pet; petSwap0();
+  try { const b = st.pet; if (a && b && b !== a) { b.h0 = a.h0 || b.h0; b.lf = Math.max(+a.lf || 0, +b.lf || 0) || b.lf; b.rv = a.rv | 0; save(); } } catch (e) {}   // one hunger clock for both pets
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-dish]"); if (b && mode === "pet" && !b.disabled) petFeed(b.dataset.dish); });
+try { if (st.pet) petHInit(st.pet); } catch (e) {}
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
