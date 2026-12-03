@@ -6771,7 +6771,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 76, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 77, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -7718,7 +7718,7 @@ function arOther(T, uid) { return Object.keys((T && T.p) || {}).find(k => k !== 
 function arHP(T, uid) { const P = (T.p || {})[uid]; if (!P) return 0; let h = P.mx || 100; Object.values(T.ev || {}).forEach(e => { if (e && e.by !== uid) h -= +e.d || 0; }); return Math.max(0, h); }
 function arFought(uid) { return !!(st.aro && st.aro.d === dayStr() && (st.aro.ids || []).includes(uid)); }
 function arBonusOk() { const d = dayStr(); return !(st.arb && st.arb.d === d && st.arb.n >= AR_BON); }
-function arMine() {
+function arMine0() {
   if (!me) return null; let best = null; const n = Date.now();
   Object.entries(ARENAS || {}).forEach(([id, t]) => { if (!t || !t.p || !t.p[me.id] || t.p[me.id].j !== 1 || (st.arx || {})[id] || n - (t.t || 0) > 3600000 || (t.st === "inv" && n - (t.t || 0) > 600000)) return; if (!best || (t.t || 0) > best.t) best = Object.assign({ id }, t); });
   return best;
@@ -7864,7 +7864,7 @@ function arResult(T) {
     <div class="row" style="justify-content:center"><button class="btn go" type="button" data-ar="close" data-id="${T.id}">Back to the arena</button></div>`);
   window.scrollTo(0, 0);
 }
-function arAct(a, id) {
+function arAct0(a, id) {
   const d = getDb(); if (!d || !me) return; const T = arMine(), ref = p => d.ref(ROOT + "/arena/" + p);
   if (a === "open") return arScreen();
   if (a === "pet") return petScreen();
@@ -7889,7 +7889,7 @@ function arAct(a, id) {
   if (a === "go" && AR && !AR.done && T) { mode = "arfight"; combo = 0; if (!AR.go) arIntro(T); else if (AR.k == null) arChoose(); else arQ(); window.scrollTo(0, 0); }
   if (a === "atk" && AR && !AR.done && AR.go && mode === "arfight") { const k = +id; if (!ATK[k]) return; AR.k = k; AR.c = 0; arPush(); arQ(); }
 }
-function arHtml() {
+function arHtml0() {
   const T = arMine(), on = onlNow().filter(u => u.id !== me.id), inv = arInvites(), okPet = arPetOk();
   let h = `<p class="note">Two pets fight live. Choose an attack and charge it with right answers: easy tasks for a small hit, hard tasks for a big one. A wrong answer takes one charge away. The pet with 0 HP loses. After ${AR_MS / 60000} minutes the pet with more HP left wins. +${AR_WIN} XP for the winner, +${AR_LOSE} XP for the other one, +${AR_DRAW} XP after a draw. You need ${AR_MIN} right answers yourself. There is XP for up to ${AR_BON} fights a day. You can fight the same classmate only once a day.</p>`;
   if (!okPet) h += `<div class="tmcard inv"><b>${st.pet ? "Your pet has collapsed." : "You need a pet for the arena."}</b><p class="note">${st.pet ? "Feed it three meals, then it can fight again." : "Choose one first."}</p><div class="row"><button class="btn go small" type="button" data-ar="pet">To your pet</button></div></div>`;
@@ -7913,7 +7913,7 @@ function arScreen() {
   if (calmOn()) { shell("Pet arena", ccTabs() + `<p class="note">The arena needs points. Switch off “Just practise” at the bottom of the start page.</p>`); return; }
   shell("Pet arena", ccTabs() + `<div id="arBox"></div>`); arLast = ""; onlBeat(); arLive(); window.scrollTo(0, 0);
 }
-function arPopDraw() {
+function arPopDraw0() {
   const t = arInvites()[0]; let p = $("arPop");
   if (!t || mode === "arena" || mode === "arfight" || mode === "duel" || calmOn() || inLive() || teacher || $("teamPop") || $("duelPop") || (mode === "god" && gd && !gd.over)) { if (p) p.remove(); arPopId = ""; return; }
   if (p && arPopId === t.id) return;
@@ -8202,6 +8202,44 @@ function tabClass() {
   return `${teamCard()}
     <div class="qgrid">${qbtn('id="goLessonH" data-x="lesson"', "var(--brand2)", svg("live"), "Lesson", "Live in class")}${qbtn('id="goRank" data-x="rank"', "var(--sun)", svg("trophy"), "Ranking", me ? "The 10c" : "Sign in", " pz")}${teacher ? "" : qbtn('data-ar="open"', "var(--coral)", arIcon(), "Pet arena", ai ? "You have a challenge!" : "Pets fight live", " pz")}${teacher ? "" : qbtn('data-rd="open"', "#4B2FA8", rdIcon(), "Elder dragon", ri ? "Your group is calling!" : "Fight it together", " pz")}${qbtn('data-x="stats"', "var(--sky)", qi("chart"), "Statistics", "Learning time", " pz")}${qbtn('data-x="town"', "var(--lime)", svg("home"), TOWN_NAME, "The town from above", " pz")}</div>
     ${godBar()}${kingBar()}`;
+}
+
+
+// ====================================================================================================
+// v77 · Pet arena: the challenger learns what happened (no, no time, pet cannot fight, no answer)
+// ====================================================================================================
+function arNo(id, why) { try { const d = getDb(); if (d && me) d.ref(ROOT + "/arena/" + id).update({ st: "no", by: me.id, bn: me.name, why: why || "no", et: Date.now() }).catch(() => {}); } catch (e) {} }
+var arNoSeen = {};
+function arNoCheck() {
+  try { if (!me) return; const d = getDb();
+    Object.entries(ARENAS || {}).forEach(([id, t]) => { if (!t || t.st !== "no" || t.host !== me.id || arNoSeen[id]) return; arNoSeen[id] = 1;
+      const n = esc(t.bn || "Your classmate"), txt = t.why === "pet" ? ["Their pet cannot fight right now.", "Challenge someone else."] : t.why === "fought" ? ["You already fought each other today.", "Tomorrow again."] : t.why === "busy" ? ["They are busy right now.", "Try again in a moment."] : ["They said no this time.", "Challenge someone else."];
+      toast(`<span><b>${n}: ${txt[0]}</b><span>${txt[1]}</span></span>`); arClose(id); if (d) setTimeout(() => d.ref(ROOT + "/arena/" + id).remove().catch(() => {}), 1500); });
+  } catch (e) {}
+}
+setInterval(arNoCheck, 1000);
+function arMine() {
+  if (!me) return null; let best = null; const n = Date.now();
+  Object.entries(ARENAS || {}).forEach(([id, t]) => { if (!t || t.st === "no" || !t.p || !t.p[me.id] || t.p[me.id].j !== 1 || (st.arx || {})[id] || n - (t.t || 0) > 3600000 || (t.st === "inv" && n - (t.t || 0) > 600000)) return; if (!best || (t.t || 0) > best.t) best = Object.assign({ id }, t); });
+  return best;
+}
+function arAct(a, id) {
+  const d = getDb(); if (!d || !me) return;
+  if (a === "yes") { const t = ARENAS[id]; if (!t || t.st !== "inv" || !t.p || !t.p[me.id]) return;
+    if (!arPetOk()) { arNo(id, "pet"); arClose(id); toast(`<span><b>Your pet cannot fight right now.</b><span>${st.pet ? "It has collapsed. Feed it first." : "Choose a pet first."}</span></span>`); return; }
+    if (arFought(t.host)) { arNo(id, "fought"); arClose(id); toast(`<span><b>You already fought ${esc(t.hn || "this classmate")} today.</b><span>Tomorrow again.</span></span>`); return; }
+    const T = arMine(); if (T && T.id !== id && T.st === "run") { arNo(id, "busy"); arClose(id); return; } }
+  if (a === "no") { const t = ARENAS[id]; if (t && t.st === "inv" && t.host !== me.id) { arNo(id, "no"); arClose(id); return; } }
+  if (a === "inv") { try { navigator.vibrate && navigator.vibrate(0); } catch (e) {} }
+  return arAct0(a, id);
+}
+// the invited player feels it: a short vibration when the pop-up appears
+function arPopDraw() { const had = $("arPop") ? arPopId : ""; arPopDraw0(); try { if (arPopId && arPopId !== had && navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch (e) {} }
+function arHtml() {
+  let h = arHtml0(); const T = arMine();
+  if (T && T.st === "inv") { const age = Date.now() - (T.t || 0), left = Math.max(0, 300000 - age), op = (T.p || {})[arOther(T)] || {};
+    h = h.replace("Wait for the answer. The fight starts at once.", left > 0 ? `Waiting for ${esc(op.n || "the answer")} … ${mmss(left)} left. The fight starts at once when they tap “Fight”.` : `No answer from ${esc(op.n || "your classmate")}. Cancel and challenge someone else.`); }
+  return h;
 }
 
 $("liveBar").addEventListener("click", () => lessonScreen());
