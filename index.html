@@ -1043,6 +1043,38 @@ details.howto > p.note { margin: 0 0 10px; }
 .wkhint.gone { opacity: 0; pointer-events: none; }
 body.walking { overflow: hidden; }
 .walktile .ic svg { color: #FFFFFF; }
+.hofstrip { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin: 0 0 12px; padding: 10px 12px; border-radius: 18px; border: 2px solid #E2B33C; background: linear-gradient(135deg, #FFF6D6, #FFE9A8); color: #1F1E1D; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 3px 0 #E2B33C; }
+.hofl { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.hofl svg { width: 28px; height: 28px; flex: none; }
+.hofl > span { display: flex; flex-direction: column; min-width: 0; }
+.hofl small { font-size: 12px; font-weight: 700; color: #8A6A12; text-transform: uppercase; letter-spacing: .04em; }
+.hofl b { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hoff { display: flex; flex: none; }
+.hoff .avmini { width: 40px; height: 40px; margin-left: -8px; border: 2px solid #FFFFFF; border-radius: 50%; }
+.hoff .avmini:first-child { width: 46px; height: 46px; box-shadow: 0 0 0 2px #F2C14E; }
+.hofbig { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 16px; border-radius: 22px; margin: 10px 0; background: var(--bg2); }
+.hofbig.god { background: radial-gradient(circle at 50% 30%, #FFF3C4, #F2C14E 70%, #E2B33C); color: #1F1E1D; box-shadow: 0 0 0 3px #B88A12 inset, 0 8px 24px rgba(226, 179, 60, .45); }
+.hofbig.king { background: linear-gradient(160deg, #F3E9FF, #D9C6FF); color: #1F1E1D; flex: 1; }
+.hofbig small { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.hofbig > svg.avatar, .hofbig > svg { width: 150px; height: auto; max-height: 260px; }
+.hofbig.king > svg.avatar { width: 110px; }
+.hofbig b { font-size: 24px; line-height: 1.15; }
+.hofbig b em { font-style: normal; font-size: 15px; color: #6B6560; }
+.hofbig > span:not(.hofic) { font-size: 15px; }
+.hofic { position: absolute; top: 10px; left: 12px; }
+.hofic svg { width: 36px; height: 36px; animation: glo 1.4s ease-in-out infinite; }
+.hofbig.empty .avmini { display: none; }
+.hofrow { display: flex; gap: 10px; }
+.hofpod { display: flex; align-items: flex-end; justify-content: center; gap: 8px; margin: 8px 0 14px; }
+.hofp { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 8px 26px; border-radius: 16px 16px 6px 6px; background: var(--bg2); width: 31%; cursor: pointer; text-align: center; }
+.hofp.p1 { background: #FFE9A8; padding-top: 18px; padding-bottom: 40px; }
+.hofp.p2 { background: #E8ECEF; }
+.hofp.p3 { background: #F5DCC6; }
+.hofp .avmini { width: 56px; height: 56px; }
+.hofp b { font-size: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hofp small { color: #6B6560; font-weight: 700; }
+.hofst { position: absolute; bottom: 6px; font-weight: 900; font-size: 20px; color: #1F1E1D; }
+.hofl2 li { cursor: pointer; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -3866,7 +3898,7 @@ function watchGod() {
 setInterval(watchGod, 60000);
 function godSave(n, ms) {
   const d = getDb(); if (!d || !me || n < 5 || calmOn()) return; const m = GODALL[me.id];
-  if (!m || n > m.n || (n === m.n && ms < m.ms)) d.ref(ROOT + "/god/" + godKey() + "/" + me.id).set({ name: me.name, n, ms, t: Date.now() }).catch(() => {});
+  if (!m || n > m.n || (n === m.n && ms < m.ms)) d.ref(ROOT + "/god/" + godKey() + "/" + me.id).set({ name: me.name, n, ms, t: Date.now(), av: st.av || null, xp: st.xp || 0 }).catch(() => {});
 }
 function godDeck() {
   const word = (s, a, alts, skill, en) => ({ html: esc(s).replace("___", `<span class="ugap">……………</span>`), hint: letters(a), sol: a, skill, en, check: v => [a, ...(alts || [])].some(x => norm(x) === norm(v)) });
@@ -4619,7 +4651,7 @@ function topToggles0() {
 const othersOn = () => { try { return onlNow().filter(u => !me || u.id !== me.id).length; } catch (e) { return 0; } };
 function homeTabs0() {
   const n = calmOn() ? 0 : othersOn();
-  return `<div class="tabs htabs" role="tablist">${[["learn", "Learn"], ["me", "Me"], ["class", "Class"]].map(([k, nm]) => `<button type="button" role="tab" class="tab${k === hTab ? " on" : ""}" data-htab="${k}" aria-selected="${k === hTab}">${nm}${k === "class" ? `<i class="ondot" id="clsDot" ${n ? "" : "hidden"}></i>` : ""}</button>`).join("")}</div>`;
+  return `<div class="tabs htabs" role="tablist">${[["learn", "Study"], ["me", "Me"], ["class", "Class"]].map(([k, nm]) => `<button type="button" role="tab" class="tab${k === hTab ? " on" : ""}" data-htab="${k}" aria-selected="${k === hTab}">${nm}${k === "class" ? `<i class="ondot" id="clsDot" ${n ? "" : "hidden"}></i>` : ""}</button>`).join("")}</div>`;
 }
 function heroHtml(chips) {
   const lv = lvOf(st.xp), inLv = st.xp - LVXP[lv];
@@ -6840,7 +6872,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 84, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 85, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -8331,7 +8363,7 @@ function fbNext(ok, kind) {
 }
 function homeTabs() {
   const n = calmOn() ? 0 : othersOn();
-  return `<div class="tabs htabs four" role="tablist">${[["learn", "Learn"], ["me", "Me"], ["class", "Class"], ["set", "Settings"]].map(([k, nm]) => `<button type="button" role="tab" class="tab${k === hTab ? " on" : ""}" data-htab="${k}" aria-selected="${k === hTab}">${nm}${k === "class" ? `<i class="ondot" id="clsDot" ${n ? "" : "hidden"}></i>` : ""}</button>`).join("")}</div>`;
+  return `<div class="tabs htabs four" role="tablist">${[["learn", "Study"], ["me", "Me"], ["class", "Class"], ["set", "Settings"]].map(([k, nm]) => `<button type="button" role="tab" class="tab${k === hTab ? " on" : ""}" data-htab="${k}" aria-selected="${k === hTab}">${nm}${k === "class" ? `<i class="ondot" id="clsDot" ${n ? "" : "hidden"}></i>` : ""}</button>`).join("")}</div>`;
 }
 function topToggles() { return `<div class="toprow"><button class="btn small myprof" type="button" data-x="prof">${qi("person")}My profile</button></div>`; }
 function setSw(go, on, label, sub) { return `<button class="setsw${on ? " on" : ""}" type="button" data-go="${go}" aria-pressed="${on}"><span class="knob"></span><span class="ctxt"><b>${label}</b>${sub ? `<span>${sub}</span>` : ""}</span></button>`; }
@@ -9050,6 +9082,45 @@ function wkIsoHouse(X, P, poly, l, d) {
   }
   const [a, b] = P(l.x, (H || 3) + Math.max(1.6, l.w * 0.32) + 1, l.z); X.font = `bold ${12 * d}px system-ui, sans-serif`; X.textAlign = "center"; const t = (l.mine ? "You · " : "") + l.name, w = X.measureText(t).width + 12 * d;
   X.fillStyle = "rgba(255,255,255,.9)"; X.fillRect(a - w / 2, b - 12 * d, w, 17 * d); X.fillStyle = l.mine ? "#D97757" : "#1F1E1D"; X.fillText(t, a, b);
+}
+
+// ====================================================================================================
+// v85 · Daily hall of fame: who is God today, King of the hill, most XP today, longest streak · tab "Study"
+// ====================================================================================================
+const hofU = id => (townData && townData[id]) || (rankData && rankData[id]) || (me && id === me.id ? payload() : null);
+const hofAv = (id, rec) => { const u = hofU(id) || {}; return { av: (rec && rec.av) || u.av, xp: (rec && rec.xp) || u.xp || 0, name: (rec && rec.name) || u.name || "", calm: u.calm }; };
+let hofAsk = 0;
+function hofNeed() { if (townData || Date.now() - hofAsk < 60000) return; hofAsk = Date.now(); townLoad().then(ok => { if (!ok) return; const s = $("hofStrip"); if (s && mode === "home") s.outerHTML = hofStrip(); }).catch(() => {}); }
+function hofStrip() {
+  if (calmOn() || teacher) return "";
+  const g = godBest(), kids = Object.keys(KING || {}), A = g ? hofAv(g.id, g) : null; if (!A || !A.av) hofNeed();
+  const face = (id, a) => avMini(a.av, a.xp, a.name, id);
+  return `<button type="button" class="hofstrip" id="hofStrip" data-hof="1"><span class="hofl">${GODI}<span><small>Hall of fame today</small><b>${g ? `God: ${esc(g.name)}${me && g.id === me.id ? " (you!)" : ""}` : "Nobody is God yet today"}</b></span></span><span class="hoff">${g ? face(g.id, A) : ""}${kids.slice(0, 2).map(id => face(id, hofAv(id))).join("")}</span></button>`;
+}
+var homeTabs0b = homeTabs;
+homeTabs = function () { return hofStrip() + homeTabs0b.apply(this, arguments); };
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-hof]"); if (b) { e.stopPropagation(); hofScreen(); } }, true);
+async function hofScreen() {
+  if (ltBlock("rank")) return; mode = "hof"; stopSpeed(); stopAuto(); offRank();
+  if (!townData) shell("Hall of fame", `<p class="note center">Loading …</p>`);
+  await townLoad(); if (mode !== "hof") return;
+  const all = Object.assign({}, townData || {}); if (me) all[me.id] = Object.assign({}, all[me.id] || {}, payload());
+  const ok = Object.entries(all).filter(([id, u]) => u && u.name && !badName(u.name) && !u.calm && id !== ADMIN_ID);
+  const today = dayStr(), dayXp = u => Math.round((u.dx || {})[today] || 0);
+  const big = (id, u, cls, title, line, icon) => `<div class="hofbig ${cls}">${icon || ""}<small>${title}</small>${avIs(u.av) ? avatarSVG(u.av, lvOf(u.xp || 0), { xp: u.xp || 0, crown: CROWN[id], full: true }) : `<span class="avmini ph big">${esc(String(u.name || "?").charAt(0).toUpperCase())}</span>`}<b>${esc(u.name)}${me && id === me.id ? " <em>(you)</em>" : ""}</b><span>${line}</span></div>`;
+  const g = godBest(); let h = "";
+  if (g) { const u = Object.assign({}, all[g.id] || {}, { name: g.name, av: (all[g.id] || {}).av || g.av, xp: (all[g.id] || {}).xp || g.xp || 0 });
+    h += big(g.id, u, "god", "God today", g.n >= GOD_N ? `All ${GOD_N} hardest tasks without a mistake in ${mmss(g.ms)}` : `${g.n} of the hardest tasks in a row without a mistake`, `<span class="hofic">${GODI}</span>`); }
+  else h += `<div class="hofbig god empty"><span class="hofic">${GODI}</span><small>God today</small><b>Nobody yet</b><span>Get the 20 hardest tasks right in a row and the God symbol is yours.</span><button class="btn go small" type="button" data-go="god">Try God mode</button></div>`;
+  const kids = Object.keys(KING || {}).filter(id => all[id]);
+  if (kids.length) h += `<div class="hofrow">${kids.map(id => big(id, all[id], "king", "King of the hill", "Most XP yesterday: +5 % XP today", `<span class="hofic">${CROWNI}</span>`)).join("")}</div>`;
+  const top = ok.map(([id, u]) => [id, u, dayXp(u)]).filter(x => x[2] > 0).sort((a, b) => b[2] - a[2]).slice(0, 3);
+  if (top.length) h += `<div class="sec">Most XP today</div><div class="hofpod">${[1, 0, 2].filter(i => top[i]).map(i => { const [id, u, v] = top[i]; return `<div class="hofp p${i + 1}" data-u="${esc(id)}">${avMini(u.av, u.xp, u.name, id)}<b>${esc(u.name)}</b><small>${num(v)} XP</small><span class="hofst">${i + 1}</span></div>`; }).join("")}</div>`;
+  const sk = ok.map(([id, u]) => [id, u, streakNow(u)]).filter(x => x[2] > 1).sort((a, b) => b[2] - a[2]).slice(0, 3);
+  if (sk.length) h += `<div class="sec">Longest streak</div><ol class="rank hofl2">${sk.map(([id, u, v]) => `<li data-u="${esc(id)}">${avMini(u.av, u.xp, u.name, id)}<span class="nm">${esc(u.name)}</span><span class="vl">${v} days</span></li>`).join("")}</ol>`;
+  shell("Hall of fame", `<p class="note center">Today, ${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}. The God day runs from 13:00 to 13:00.</p>${h}<div class="row"><button class="btn" type="button" data-x="rank">Ranking</button><button class="btn go" type="button" data-x="home">Back to start</button></div>`);
+  document.querySelectorAll("#app [data-u]").forEach(x => x.addEventListener("click", () => { rankData = Object.assign({}, rankData, { [x.dataset.u]: all[x.dataset.u] }); profileScreen(x.dataset.u, hofScreen); }));
+  window.scrollTo(0, 0);
 }
 
 $("liveBar").addEventListener("click", () => lessonScreen());
