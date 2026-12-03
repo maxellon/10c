@@ -5460,13 +5460,13 @@ function troomSVG(u, sel) {
   o.push(`<rect y="268" width="${W}" height="32" fill="#B98A5B"/><path d="M0 268H${W}" stroke="#8A6238" stroke-width="2"/>` + [40, 110, 190, 260].map(x => `<path d="M${x} 269v31" stroke="#A47848" stroke-width="1"/>`).join(""));
   o.push(`<rect x="96" y="6" width="128" height="18" rx="9" fill="#1F1E1D"/><text x="160" y="19" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF" letter-spacing="1.5" font-family="inherit">TROPHY ROOM</text>`);
   // frames on the wall
-  FRAMES.slice(1).forEach((F, k) => { const i = k + 1, cx = 32 + (k % 9) * 32, cy = 46 + Math.floor(k / 9) * 31, on = frameHas(u, i), s = sel === "f" + i;
+  FRAMES.slice(1).forEach((F, k) => { const i = k + 1, fw = FRAMES.length > 19 ? 11 : 9, cx = fw > 9 ? 20 + (k % fw) * 28 : 32 + (k % 9) * 32, cy = 46 + Math.floor(k / fw) * 31, on = frameHas(u, i), s = sel === "f" + i;
     o.push(`<g class="ti${on ? " ton" : ""}" data-ti="f${i}"><title>${F.n} frame · ${num(F.xp)} XP</title><path d="M${cx} ${cy - 16}v4" stroke="#8A6238" stroke-width="1"/><circle cx="${cx}" cy="${cy - 16}" r="1.2" fill="#5A3F22"/>
       ${s ? `<rect x="${cx - 15}" y="${cy - 14}" width="30" height="29" rx="5" fill="#FFFFFF" stroke="#1F1E1D" stroke-width="1.6"/>` : ""}<g opacity="${on ? 1 : 0.22}"><circle cx="${cx}" cy="${cy}" r="8" fill="${on ? "#FFFFFF" : "#CDBB9B"}"/>${frameSVG(i, cx, cy, 9.5, 2.8)}</g><rect x="${cx - 15}" y="${cy - 15}" width="30" height="30" fill="transparent"/></g>`); });
   // trophies on the shelves
-  const per = 10, rows = Math.ceil(BADGES.length / per);
+  const per = BADGES.length > 40 ? 11 : 10, rows = Math.ceil(BADGES.length / per);
   for (let r = 0; r < rows; r++) { const y = 106 + r * 40; o.push(`<rect x="8" y="${y + 29}" width="304" height="5" rx="2" fill="#9A6F42"/><rect x="8" y="${y + 33}" width="304" height="2" fill="#7A5530"/>`); }
-  BADGES.forEach((b, k) => { const x = 13 + (k % per) * 30, y = 106 + Math.floor(k / per) * 40, on = !!bdg[b[0]], s = sel === "b" + b[0];
+  BADGES.forEach((b, k) => { const x = 13 + (k % per) * (per > 10 ? 27.3 : 30), y = 106 + Math.floor(k / per) * 40, on = !!bdg[b[0]], s = sel === "b" + b[0];
     o.push(`<g class="ti${on ? " ton" : ""}" data-ti="b${b[0]}"><title>${esc(b[1])} · ${esc(b[2])}</title>${s ? `<rect x="${x - 2}" y="${y - 2}" width="28" height="32" rx="5" fill="#FFFFFF" stroke="#1F1E1D" stroke-width="1.6"/>` : ""}
       <g opacity="${on ? 1 : 0.2}">${badgeSVG(b[4], true).replace("<svg ", `<svg x="${x}" y="${y}" width="24" height="28" `)}</g><rect x="${x - 3}" y="${y - 3}" width="30" height="36" fill="transparent"/></g>`); });
   return `<svg viewBox="0 0 ${W} ${H}" class="homesvg troom" role="img" aria-label="Trophy room">${o.join("")}</svg>`;
@@ -6925,7 +6925,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 101, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 102, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9387,6 +9387,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [102, "4 new frames up to 2 million XP · endless levels · 3 new trophies"],
   [101, "My home: the picture again (no 3D)"],
   [99, "Ranch: football pitch with goals and a ball"],
   [98, "10c Ville: bigger plots · garden things in 3D · walk to the ranch behind the house · 3D train · ranch also from above"],
@@ -9948,6 +9949,31 @@ if (0) homeScreen = function () {
   } catch (e) {}
   return r;
 };
+// ====================================================================================================
+// v102 · More for the top: 4 new frames (750,000 to 2 million XP) · endless levels after “One of a kind” · 3 new trophies
+// ====================================================================================================
+FRAMES.push({ n: "Starlight", xp: 750000 }, { n: "Nebula", xp: 1000000 }, { n: "Crown", xp: 1500000 }, { n: "Eternity", xp: 2000000 });
+FRC.push(["#1B2A5A", "#F2C14E", "#1B2A5A"], ["#D0348A", "#7D5BC4", "#35D0A0"], ["#B88A12", "#FFF3C4", "#E2B33C", "#B88A12"], ["#E5484D", "#F2C14E", "#35D0A0", "#3D7EC2", "#B45BD0", "#E5484D"]);
+var frameSVG0n = frameSVG;
+frameSVG = function (f, cx, cy, r, w) {
+  if (f < 19) return frameSVG0n.apply(this, arguments);
+  const ring = (col, ww = w, extra = "") => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="${ww}" ${extra}/>`;
+  const pt = (d, q, star) => { const x = cx + r * Math.cos(d * Math.PI / 180), y = cy + r * Math.sin(d * Math.PI / 180), p = (a, b) => (x + a).toFixed(1) + " " + (y + b).toFixed(1); return star ? `M${p(0, -q)} L${p(q * 0.3, -q * 0.3)} L${p(q, 0)} L${p(q * 0.3, q * 0.3)} L${p(0, q)} L${p(-q * 0.3, q * 0.3)} L${p(-q, 0)} L${p(-q * 0.3, -q * 0.3)} Z` : `M${p(0, -q)} L${p(q * 0.72, 0)} L${p(0, q)} L${p(-q * 0.72, 0)} Z`; };
+  const grad = (id, cols) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${cols.map((c, i) => `<stop offset="${(i / (cols.length - 1)).toFixed(2)}" stop-color="${c}"/>`).join("")}</linearGradient></defs>`;
+  const spin = (inner, dur, rev) => `<g><animateTransform attributeName="transform" type="rotate" from="${rev ? 360 : 0} ${cx} ${cy}" to="${rev ? 0 : 360} ${cx} ${cy}" dur="${dur}s" repeatCount="indefinite"/>${inner}</g>`;
+  const A8 = [0, 45, 90, 135, 180, 225, 270, 315], A12 = Array.from({ length: 12 }, (_, i) => i * 30), sw = (w * 0.14).toFixed(1);
+  if (f === 19) return ring("#1B2A5A", w * 1.2) + ring("#F2C14E", w * 0.22) + spin(A12.map((d, i) => `<path d="${pt(d, w * (i % 3 ? 0.5 : 0.95), 1)}" fill="${i % 3 ? "#FFF3C4" : "#FFFFFF"}"/>`).join(""), 30);
+  if (f === 20) return grad("fr20", ["#D0348A", "#7D5BC4", "#35D0A0"]) + ring("url(#fr20)", w * 1.25) + ring("#FFFFFF", w * 0.18, `opacity=".7"`) + spin(A8.map((d, i) => `<path d="${pt(d + 22, w * (i % 2 ? 0.5 : 0.9), 1)}" fill="#FFFFFF"/>`).join(""), 16, 1);
+  if (f === 21) return grad("fr21", ["#B88A12", "#FFF3C4", "#E2B33C", "#B88A12"]) + ring("url(#fr21)", w * 1.3) + ring("#FFFFFF", w * 0.2) + A8.map((d, i) => `<path d="${pt(d, w * 0.95)}" fill="${["#E5484D", "#3D7EC2", "#35D0A0", "#7D5BC4"][i % 4]}" stroke="#FFF3C4" stroke-width="${sw}"/>`).join("");
+  if (f === 22) return grad("fr22", ["#E5484D", "#F2C14E", "#35D0A0", "#3D7EC2", "#B45BD0", "#E5484D"]) + spin(ring("url(#fr22)", w * 1.35), 10) + ring("#FFFFFF", w * 0.3) + spin(A12.map((d, i) => `<path d="${pt(d, w * (i % 2 ? 0.6 : 1), 1)}" fill="#FFFFFF" stroke="#F2C14E" stroke-width="${sw}"/>`).join(""), 14, 1);
+  return "";
+};
+// endless levels: after “One of a kind” a new level every 150,000 XP
+for (let i = 1; i <= 100; i++) { LVXP.push(1300000 + i * 150000); LEVELS.push("Endless " + i); }
+var hobbyRank0e = hobbyRank;
+hobbyRank = function (i, th) { return i >= 45 ? LEVELS[i] : hobbyRank0e(i, th); };
+// trophies for the very top
+BADGES.push(["xp500k", "Half a million", "500,000 XP", s => (st.xp || 0) >= 500000, 2], ["xp1m", "Millionaire", "1,000,000 XP", s => (st.xp || 0) >= 1000000, 3], ["d50", "Fifty days", "50 days in a row", s => s.days >= 50, 3]);
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
 drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startAuto();
