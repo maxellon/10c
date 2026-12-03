@@ -843,6 +843,20 @@ html.nofx .wmsp, html.nofx .fwsp, html.nofx .sfl, html.nofx .rdr, html.nofx .bnc
 .fcta { width: 100%; min-height: 84px; resize: vertical; font: inherit; }
 .offbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 90; width: min(460px, calc(100vw - 24px)); background: #B81F2D; color: #FFFFFF; border-radius: 16px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
 .offbar span { font-size: 14px; }
+/* v70: fireworks and fountains */
+@keyframes fwb { 0% { transform: scale(.08); opacity: 0; } 8% { opacity: 1; } 42% { transform: scale(1); opacity: 1; } 68% { transform: scale(1.1); opacity: 0; } 100% { transform: scale(1.1); opacity: 0; } }
+.fwb { transform-box: fill-box; transform-origin: center; animation: fwb 3.2s ease-out infinite; }
+@keyframes fwb2 { 0%, 38% { transform: scale(.08); opacity: 0; } 43% { opacity: 1; } 70% { transform: scale(1); opacity: 1; } 92%, 100% { transform: scale(1.1); opacity: 0; } }
+.fwb2 { transform-box: fill-box; transform-origin: center; animation: fwb2 3s ease-out infinite; }
+@keyframes fwr { 0% { transform: translateY(0); opacity: 1; } 38% { transform: translateY(-128px); opacity: 1; } 40%, 100% { transform: translateY(-128px); opacity: 0; } }
+.fwr { animation: fwr 3s ease-in infinite; }
+@keyframes fwf { 0% { transform: translateY(0) scale(1.2); opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(-30px) scale(.5); opacity: 0; } }
+.fwf { transform-box: fill-box; transform-origin: center; animation: fwf 1s ease-out infinite; }
+@keyframes fwcar { from { transform: translateX(-70px); } to { transform: translateX(330px); } }
+.fwcar { animation: fwcar 12s linear infinite; }
+.note.nyn { background: color-mix(in srgb, var(--sun) 16%, transparent); border-radius: 12px; padding: 8px 12px; }
+html.nofx .fwb, html.nofx .fwb2, html.nofx .fwr, html.nofx .fwf, html.nofx .fwcar { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .fwb, .fwb2, .fwr, .fwf, .fwcar { animation: none !important; } }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -1307,7 +1321,7 @@ const SHOP = [
   { id: "g_game", k: "gd", v: 6, n: "Game console", p: 2500 }, { id: "b_gal", k: "bg", v: 9, n: "Galaxy background", p: 3500 },
   { id: "h_wizard", k: "hat", v: "wizard", n: "Wizard hat for your pet", p: 2000 }, { id: "c_royal", k: "sc", v: "royal", n: "Royal scarf for your pet", p: 1200 }
 ];
-const shopLive = it => (!it.until || Date.now() <= it.until) && (!it.th || it.th.includes(myTh()));
+const shopLive = it => (!it.until || Date.now() <= it.until) && (!it.from || Date.now() >= it.from) && (!it.th || it.th.includes(myTh()));
 const owns = id => { const it = SHOP.find(x => x.id === id); if (it && it.rep) return false; return !it || !!(st.own && st.own[id]) || (it.lv != null && lvOf(st.xp) >= it.lv) || !!(it.free && it.free()); };
 const wallet = () => Math.max(0, (st.xp || 0) - (st.spent || 0) + giftIn());
 const petShop = k => SHOP.find(x => x.k === "pet" && x.v === k);
@@ -1334,7 +1348,7 @@ function shopScreen(focus) {
   if (focus) { const fi = SHOP.find(x => x.id === focus); if (fi && shopTab !== "all") shopTab = shopCat(fi); }
   const items = SHOP.filter(shopCatOk).filter(it => (shopLive(it) || owns(it.id)) && !(it.hide && it.hide())).sort((a, b) => a.p - b.p || a.n.localeCompare(b.n));
   shell("XP shop", `<div class="hwcard wallet"><span class="wic">${WALI}</span><div class="wmain"><small>Your wallet</small><b>${wallet()} XP</b></div><div class="wsum"><span>Collected: ${st.xp} XP</span><span>Spent: ${st.spent || 0} XP</span>${giftIn() ? `<span>Gifts: +${giftIn()} XP</span>` : ""}</div></div>
-    <p class="note">Shopping costs XP from your wallet. Your ranking and your level keep all your XP.</p>
+    <p class="note">Shopping costs XP from your wallet. Your ranking and your level keep all your XP.</p>${nyNote()}
     <details class="shophelp"><summary>More about the shop</summary><ul><li>The cheapest things come first.</li><li>Limited items are only here for a short time. What you buy stays yours.</li><li>Many things are free when you reach a higher level.</li><li>Locked clothes, frames and pet things can be unlocked early: look for the price on them.</li><li>${hobTxt()}</li></ul></details>
     ${shopTabs()}<div class="shopgrid">${items.map(it => { const own = owns(it.id), can = wallet() >= it.p && !(it.need > lvOf(st.xp)) && !shopLock(it);
       return `<div class="shopit${own ? " own" : ""}${focus === it.id ? " focus" : ""}" id="si_${it.id}">${shopPic(it)}<b>${esc(it.n)}</b>${it.until ? `<span class="ltd">Limited · until ${dueTxt(it.until)}</span>` : ""}${it.lv != null && !own ? `<span class="ltd free">Free from level ${it.lv + 1}</span>` : ""}${!own && it.need > lvOf(st.xp) ? `<span class="ltd need">From level ${it.need + 1}</span>` : ""}${it.g ? `<span class="ltd">${it.g}</span>` : ""}${shopLock(it) ? `<span class="ltd need">${esc(shopLock(it))}</span>` : ""}${it.rep && partyOn(st) ? `<span class="ltd free">Running until ${dueTxt(st.party)}, ${clockTxt(st.party)}</span>` : ""}${it.th && it.th.includes(myTh()) ? `<span class="ltd hob">For ${esc(hobNm())} fans</span>` : ""}
@@ -1364,7 +1378,7 @@ function shopWear(id) {
   else { const n = avOf(st.av); n[it.k] = it.v; if (it.k === "tp" || it.k === "br") n.ow = 1; st.av = n; }
   save();
 }
-function shopTile() { return `<button class="tile wide" type="button" data-go="shop"><span class="ic" style="background:var(--sun)">${svg("shop")}</span><span class="txt"><b>XP shop</b><span>You can spend ${wallet()} XP${SHOP.some(it => it.until && shopLive(it) && !owns(it.id)) ? " · limited holiday items" : ""}</span></span></button>`; }
+function shopTile() { return `<button class="tile wide" type="button" data-go="shop"><span class="ic" style="background:var(--sun)">${svg("shop")}</span><span class="txt"><b>XP shop</b><span>You can spend ${wallet()} XP${SHOP.some(it => it.until && shopLive(it) && !owns(it.id)) ? " · limited items" : ""}</span></span></button>`; }
 
 // ---------- level outfits that follow the hobby in "About me" (levels 1 to 5) ----------
 const inkOn = c => lum(c) > 0.6 ? "#1F1E1D" : "#FFFFFF";
@@ -3300,7 +3314,7 @@ function hwCard() {
 // ---------- King of the hill: yesterday's best collector gets +5 % XP today ----------
 let KING = {}, KINGN = "";
 function dxAdd(n) { st.dx = st.dx || {}; const d = dayStr(); st.dx[d] = (st.dx[d] || 0) + n; keepDays(st.dx, 3); }
-function setKing(users) {
+function setKing0(users) {
   const y = dayBack(1); let best = 0, ids = [];
   Object.entries(users || {}).forEach(([id, u]) => { if (!u || !u.name || badName(u.name)) return; const v = (u.dx || {})[y] || 0; if (v > best) { best = v; ids = [id]; } else if (v && v === best) ids.push(id); });
   KING = {}; ids.forEach(id => { KING[id] = best; }); KINGN = ids.map(id => users[id].name).join(" & ");
@@ -3311,7 +3325,7 @@ const CROWNI = `<svg viewBox="41 7 38 23" aria-hidden="true">${crownSVG(1)}</svg
 function kingBar() {
   if (!KINGN || calmOn()) return "";
   const mine = me && KING[me.id];
-  return `<div class="kingbar${mine ? " me" : ""}">${CROWNI}<span>${mine ? "<b>You are King of the hill today.</b> +5 % XP on everything until midnight." : `<b>King of the hill: ${esc(KINGN)}</b> Most XP yesterday, so +5 % XP today. Who is next?`}</span></div>`;
+  return `<div class="kingbar${mine ? " me" : ""}">${CROWNI}<span>${mine ? "<b>You are King of the hill today.</b> +5 % XP on everything until midnight." : `<b>King of the hill: ${esc(KINGN)}</b> ${KINGR ? "Yesterday’s King was only first because of the +5 % bonus, so the crown moves on." : "Most XP yesterday, so +5 % XP today."} Who is next?`}</span></div>`;
 }
 function homeExtras() {
   return hwCard() + testCard() + teamCard() + diffBox() + petCard() + homeCard() + shopTile() + godBar() + kingBar() + `<button class="tile wide" type="button" data-go="me"><span class="ic" style="background:var(--violet)">${svg("trophy")}</span><span class="txt"><b>My progress</b><span>Strengths, typical mistakes and ${Object.keys(st.bdg || {}).length} of ${BADGES.length} trophies</span></span></button>`;
@@ -6484,7 +6498,7 @@ function mdAdd(id, sec) {
 function mdX() { try { return mlOn() && !teacher && !inLive() && mlHas(mode) && mdSec(mode) >= mdHalfAt() ? 0.5 : 1; } catch (e) { return 1; } }
 var RTABS = [
   { id: "xp", name: "Total", val: u => u.xp || 0, fmt: v => num(v) + " XP", note: "All XP collected so far." },
-  { id: "day", name: "Today", val: u => Math.round((u.dx || {})[dayStr()] || 0), fmt: v => num(v) + " XP", note: "XP collected today. The best of the day is King of the hill tomorrow: +5 % XP for one day." },
+  { id: "day", name: "Today", val: u => Math.round((u.dx || {})[dayStr()] || 0), fmt: v => num(v) + " XP", note: "XP collected today. The best of the day is King of the hill tomorrow: +5 % XP for one day. Nobody is King two days in a row, unless he or she is first without the bonus." },
   { id: "week", name: "This week", val: u => u.wk === weekKey() ? (u.wxp || 0) : 0, fmt: v => num(v) + " XP", note: "The weekly ranking starts again every Monday. The first three wear a crown." }
 ];
 async function speedBoard(box) {
@@ -6636,7 +6650,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 69, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 70, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -6928,7 +6942,7 @@ function roofDeco(h, hs, pts, W) {
   if (h.rx) o.push(roofTop(h.rx | 0, flat ? 150 : (pts[0][0] + pts[1][0]) / 2, flat ? 92 : (pts[0][1] + pts[1][1]) / 2));
   return o.join("");
 }
-function roofTop(v, x, y) {
+function roofTop0(v, x, y) {
   const g = s => `<g transform="translate(${x} ${y})">${s}</g>`;
   if (v === 1) return g(`<path d="M0 2 V-22" stroke="#3A3F4A" stroke-width="1.4"/><path d="M-7 -11 H7 M0 -18 V-4" stroke="#3A3F4A" stroke-width="1"/><path d="M-10 -22 H9 l-3 -2.4 M9 -22 l-3 2.4" stroke="#3A3F4A" stroke-width="1.2" fill="none"/><path d="M-3 -23 q-1 -6 4 -7 q1 -3 3 -1 q2 0 1 2 l2 1 l-2 1 q0 4 -4 5 z" fill="#C8453A"/><path d="M-3 -24 q-5 -1 -5 -6 q3 2 5 3 z" fill="#8A2E22"/>`);
   if (v === 2) return g(`<path d="M0 2 V-8" stroke="#5E6872" stroke-width="2"/><ellipse cx="2" cy="-13" rx="9" ry="6" transform="rotate(-30 2 -13)" fill="#E3E7EC" stroke="#8A939B" stroke-width="1"/><path d="M2 -13 L10 -19" stroke="#5E6872" stroke-width="1.2"/><circle cx="10" cy="-19" r="1.7" fill="#E5484D" class="hbl"/>`);
@@ -6956,7 +6970,7 @@ function homeBgSVG(h, SK, sn, near) {
 }
 
 // ---------- sky ----------
-function homeSkySVG(h) {
+function homeSkySVG0(h) {
   const o = [], fl = (x, y, s) => `<g transform="translate(${x} ${y})"><g class="sfl">${s}</g></g>`;
   if (h.brd) o.push(`<g transform="translate(112 62)">${["#FFFFFF", "#22262B"].map((c, k) => [[0, 0], [-9, 5], [9, 5], [-18, 10], [18, 10], [-27, 15], [27, 15]].map(([x, y]) => `<path d="M${x - 4} ${y + 2} q2 -4 4 0 q2 -4 4 0" fill="none" stroke="${c}" stroke-width="${k ? 1.3 : 2.6}" stroke-linecap="round" opacity="${k ? 1 : 0.45}"/>`).join("")).join("")}</g>`);
   if (h.blp) o.push(fl(214, 36, `<path d="M-27 0 l-10 -8 v16 z" fill="#C8453A"/><ellipse rx="28" ry="10.5" fill="#FF7A59"/><path d="M-16 -8 Q0 -12.5 16 -8" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".5"/><rect x="-7" y="9.5" width="14" height="5" rx="2" fill="#3A3F4A"/><text x="1" y="4" text-anchor="middle" font-size="11" font-weight="700" font-family="sans-serif" fill="#FFFFFF">10c</text>`));
@@ -6968,7 +6982,7 @@ function homeSkySVG(h) {
 }
 
 // ---------- garden ----------
-function homeGdSVG(h, has, sn) {
+function homeGdSVG0(h, has, sn) {
   const o = [];
   if (h.crp) o.push(`<path d="M168 210 L175.5 174 L190.5 174 L198 210 Z" fill="#B81F2D"/><path d="M168 210 L175.5 174 M198 210 L190.5 174" stroke="#F2C14E" stroke-width="1.6"/>`);
   if (h.flw) o.push([[8, 170], [30, 166], [44, 200], [70, 168], [92, 176], [100, 172], [118, 198], [136, 182], [150, 168], [156, 190], [210, 180], [216, 200], [232, 186], [246, 204], [262, 182], [276, 190], [290, 186], [306, 196], [314, 174], [24, 186], [60, 192], [128, 170], [222, 168], [298, 168]].map(([x, y], i) => `<path d="M${x} ${y} v-5" stroke="#3F7A30" stroke-width="1"/><circle cx="${x}" cy="${y - 6}" r="2.6" fill="${["#FF7AA8", "#FFD23A", "#FFFFFF", "#B49BFF", "#FF7A59"][i % 5]}"/><circle cx="${x}" cy="${y - 6}" r="1" fill="${i % 5 === 1 ? "#F2853A" : "#FFE08A"}"/>`).join(""));
@@ -7183,6 +7197,107 @@ document.addEventListener("click", e => {
   if (a === "rate") { const id = t.dataset.id, v = +t.dataset.v, r = Object.assign({}, st.fc || {}); if (r[id] === v) delete r[id]; else r[id] = v; st.fc = r; save(); const y = window.scrollY; fcScreen(); window.scrollTo(0, y); return; }
   if (a === "go") return fcGo(t.dataset.k, t.dataset.id);
 }, true);
+
+
+// ====================================================================================================
+// v70 · King of the hill: nobody wears the crown two days in a row, unless he or she is first without the +5 % bonus
+// ====================================================================================================
+var KHIST = {}, khRef = null, khW = "", KINGR = false, khOk = false, KU = null;
+function khAgain() { khOk = true; if (!KU) return; const was = KINGN; setKing(KU); if (KINGN !== was && mode === "home") home(); }
+function khWatch() { try { const d = getDb(); if (!d || khRef) return; khRef = d.ref(ROOT + "/king"); khRef.on("value", s => { KHIST = s.val() || {}; khAgain(); }, () => khAgain()); } catch (e) {} }
+setTimeout(khWatch, 900);
+function setKing(users) {
+  KU = users; khWatch();
+  const y = dayBack(1), d2 = dayBack(2), t = dayStr(), dxv = (u, day) => +((u.dx || {})[day]) || 0;
+  const E = Object.entries(users || {}).filter(([, u]) => u && u.name && !badName(u.name));
+  const top = f => { let best = 0, ids = []; E.forEach(([id, u]) => { const v = f(id, u); if (v > best) { best = v; ids = [id]; } else if (v && v === best) ids.push(id); }); return ids; };
+  // who wore the crown yesterday: the stored list, otherwise the best of the day before
+  const prev = KHIST[y] ? String(KHIST[y]).split(",").filter(Boolean) : top((id, u) => dxv(u, d2));
+  const raw = top((id, u) => dxv(u, y));
+  // yesterday's King collected with +5 %: take the bonus out before comparing
+  const ids = top((id, u) => prev.includes(id) ? dxv(u, y) / 1.05 : dxv(u, y));
+  KINGR = raw.some(id => !ids.includes(id));
+  KING = {}; ids.forEach(id => { KING[id] = dxv(users[id], y); }); KINGN = ids.map(id => users[id].name).join(" & ");
+  if (!khOk && khRef) return;   // the list of the last days is still loading: count and store afterwards
+  if (me && KING[me.id] && st.kgd !== t) { st.kgd = t; st.kgn = (st.kgn || 0) + 1; save(); checkBadges(); }
+  try { const d = getDb(), v = ids.slice().sort().join(","); if (d && me && !teacher && v && KHIST[t] !== v && khW !== t + "|" + v) { khW = t + "|" + v; d.ref(ROOT + "/king/" + t).set(v).catch(() => {});
+      Object.keys(KHIST || {}).forEach(k => { if (k !== t && k !== y && k !== d2) d.ref(ROOT + "/king/" + k).remove().catch(() => {}); }); } } catch (e) {}
+}
+
+// ====================================================================================================
+// v70 · Shop: Christmas things until 24 December, New Year's Eve things (fireworks, fountains) from 25 to 31 December
+// ====================================================================================================
+var XM_END = new Date(2026, 11, 24, 23, 59, 59).getTime(), NY_FROM = new Date(2026, 11, 25, 0, 0, 0).getTime(), NY_END = new Date(2026, 11, 31, 23, 59, 59).getTime();
+SHOP.forEach(it => { if (it.until === HOL_END) it.until = XM_END; });
+function nyNote() {
+  const n = Date.now();
+  if (n < NY_FROM) return `<p class="note nyn">The Christmas things are here until ${dueTxt(XM_END)}. From ${dueTxt(NY_FROM)} to ${dueTxt(NY_END)} you can buy fireworks and fountains for New Year’s Eve.</p>`;
+  if (n <= NY_END) return `<p class="note nyn"><b>New:</b> Fireworks and fountains for New Year’s Eve. Only until ${dueTxt(NY_END)}. What you buy stays yours.</p>`;
+  return "";
+}
+var FWC = ["#FF4FA0", "#F2A33A", "#3FB8E8", "#3CC46E", "#A56BFF", "#FFD23A"];
+function fwBurst(x, y, r, c, dl, cls) {
+  let d = "", dots = "";
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 + 0.26, cs = Math.cos(a), sn = Math.sin(a), k = i % 2 ? 0.78 : 1;
+    d += `M${(cs * r * 0.3).toFixed(1)} ${(sn * r * 0.3).toFixed(1)} L${(cs * r * k).toFixed(1)} ${(sn * r * k).toFixed(1)} `; dots += `<circle cx="${(cs * r * k * 1.12).toFixed(1)}" cy="${(sn * r * k * 1.12).toFixed(1)}" r="${i % 2 ? 0.9 : 1.3}" fill="${i % 2 ? "#FFFFFF" : c}"/>`; }
+  return `<g transform="translate(${x} ${y})"><g class="${cls || "fwb"}" style="animation-delay:${dl}s"><path d="${d}" stroke="#1B2040" stroke-opacity=".28" stroke-width="3" stroke-linecap="round" fill="none"/><path d="${d}" stroke="${c}" stroke-width="1.7" stroke-linecap="round" fill="none"/>${dots}<circle r="${(r * 0.1).toFixed(1)}" fill="#FFFFFF"/></g></g>`;
+}
+function fwRain(x, y, r, dl) {
+  let d = "", dots = "";
+  [-1, -0.72, -0.44, -0.16, 0.16, 0.44, 0.72, 1].forEach((t, i) => { const ex = t * r, ey = r * (1.25 - Math.abs(t) * 0.5); d += `M0 0 Q${(ex * 0.9).toFixed(1)} ${(-r * 0.55).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)} `;
+    dots += `<circle cx="${ex.toFixed(1)}" cy="${(ey + 2).toFixed(1)}" r="1.2" fill="#FFF3C4" class="hbl" style="animation-delay:${(i * 0.21).toFixed(2)}s"/>`; });
+  return `<g transform="translate(${x} ${y})"><g class="fwb" style="animation-delay:${dl}s"><path d="${d}" stroke="#1B2040" stroke-opacity=".22" stroke-width="2.4" fill="none"/><path d="${d}" stroke="#F2B21A" stroke-width="1.4" stroke-linecap="round" fill="none" stroke-dasharray="1 2.6"/><path d="${d}" stroke="#FFE08A" stroke-width=".5" fill="none" opacity=".7"/>${dots}<circle r="2.4" fill="#FFFFFF"/></g></g>`;
+}
+function fwFount(x, y, k, cols, tube) {
+  const A = [-30, -21, -12, -5, 3, 10, 19, 28, -16, 15, 0];
+  return `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="-21" rx="12" ry="17" fill="${cols[0]}" fill-opacity=".16"/><path d="M0 -8 L-10 -30 M0 -8 L-5 -35 M0 -8 L0 -37 M0 -8 L5 -35 M0 -8 L10 -30" stroke="${cols[0]}" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="1.8 3" fill="none"/>`
+    + A.map((a, i) => `<g transform="translate(0 -8) rotate(${a})"><circle cy="-2" r="${i % 3 ? 1.3 : 1.8}" fill="${i % 4 === 3 ? "#FFFFFF" : cols[i % cols.length]}" stroke="${cols[0]}" stroke-width=".3" class="fwf" style="animation-delay:${((i * 0.17) % 1).toFixed(2)}s"/></g>`).join("")
+    + `<path d="M-3.2 0 L-2.2 -8 H2.2 L3.2 0 Z" fill="${tube || "#C8453A"}" stroke="#2A2220" stroke-width=".5"/><path d="M-2.8 -3.4 h5.6" stroke="#F2C14E" stroke-width="1.3"/><circle cy="-9.5" r="2.4" fill="#FFF3C4" class="hbl"/></g>`;
+}
+function fwCar(still) {
+  return `<g${still ? "" : ` class="fwcar"`}>${carSVG(1, 0, 0, 14, 187, 0.6, { t: 9 })}${fwFount(22, 200, 0.8, ["#F2A33A", "#FF4FA0", "#3FB8E8"], "#3A3F4A")}${fwFount(29, 200, 0.62, ["#3CC46E", "#FFD23A", "#A56BFF"], "#3A3F4A")}<path d="M41 191 v-11 h14 l-3 2.6 l3 2.6 h-14" fill="#FF4FA0" stroke="#2A2220" stroke-width=".4"/></g>`;
+}
+function homeSkySVG(h) {
+  const o = [homeSkySVG0(h)];
+  if (h.nf1) o.push(fwBurst(56, 46, 21, FWC[0], 0) + fwBurst(108, 22, 15, FWC[1], 1.1) + fwBurst(246, 32, 23, FWC[2], 0.5) + fwBurst(292, 70, 14, FWC[3], 1.9) + fwBurst(20, 84, 12, FWC[4], 2.4));
+  if (h.nf2) o.push(fwRain(152, 22, 22, 0.3) + fwRain(266, 58, 20, 1.6));
+  if (h.nrk) o.push(fwBurst(90, 64, 13, FWC[5], 0, "fwb2") + fwBurst(103, 58, 11, FWC[0], 1.5, "fwb2"));
+  return o.join("");
+}
+function homeGdSVG(h, has, sn) {
+  const o = [homeGdSVG0(h, has, sn)];
+  if (h.nrk) { const rk = (x, c, dl, y) => `<g transform="translate(${x} ${y})"><g class="fwr" style="animation-delay:${dl}s"><path d="M0 4 v9" stroke="#8A7A5A" stroke-width=".8"/><path d="M-1.6 4 V-3 L0 -6.5 L1.6 -3 V4 Z" fill="${c}" stroke="#2A2220" stroke-width=".4"/><path d="M-1.2 5 L0 10 L1.2 5 Z" fill="#FFD23A"/></g></g>`;
+    o.push(rk(90, FWC[5], 0, 192) + rk(103, FWC[0], 1.5, 186) + `<rect x="86.5" y="196" width="7" height="11" rx="1" fill="#3A3F4A"/><rect x="99.5" y="190" width="7" height="17" rx="1" fill="#3A3F4A"/><path d="M86.5 200 h7 M99.5 195 h7" stroke="#F2C14E" stroke-width="1.2"/>`); }
+  if (h.nsp) o.push(`<path d="M305 208 L309 172" stroke="#8A8F98" stroke-width="1.2" stroke-linecap="round"/><path d="M307.4 186 L309 172" stroke="#5A4A3A" stroke-width="2.4" stroke-linecap="round"/><circle cx="309" cy="168" r="10" fill="#FFD23A" fill-opacity=".2"/>` + [[309, 170, 4.4], [303, 165, 2.8], [315, 166, 3], [309, 160, 3.2], [302, 175, 2.2], [316, 175, 2.2], [305, 157, 2], [314, 158, 2]].map(([x, y, r], i) => `<path d="M${x} ${y - r} l${r * 0.3} ${r * 0.7} l${r * 0.7} ${r * 0.3} l${-r * 0.7} ${r * 0.3} l${-r * 0.3} ${r * 0.7} l${-r * 0.3} ${-r * 0.7} l${-r * 0.7} ${-r * 0.3} l${r * 0.7} ${-r * 0.3} z" fill="${i % 2 ? "#FFFFFF" : "#FFD23A"}" stroke="#F2853A" stroke-width=".3" class="hbl" style="animation-delay:${(i * 0.19).toFixed(2)}s"/>`).join(""));
+  if (h.nft) o.push(fwFount(160, 209, 1.5, ["#F2A33A", "#FFD23A", "#FF4FA0"]));
+  if (h.nf3) o.push(fwFount(236, 207, 0.9, ["#FF4FA0", "#FFD23A"], "#7A3FBF") + fwFount(250, 209, 0.9, ["#3FB8E8", "#A56BFF"], "#2F7FB8") + fwFount(264, 207, 0.9, ["#3CC46E", "#FFD23A"], "#2E8A52"));
+  if (h.ncr) o.push(fwCar(h.ncr === 2));
+  return o.join("");
+}
+function roofTop(v, x, y) {
+  const g = s => `<g transform="translate(${x} ${y})">${s}</g>`;
+  if (v === 6) return g(`<rect x="-5" y="-1" width="10" height="3" rx="1" fill="#5A4A3A"/>` + fwFount(0, 0, 0.8, ["#F2C14E", "#FF4FA0", "#3FB8E8"]));
+  if (v === 7) return g(`<path d="M-12 2 V-6 M12 2 V-6" stroke="#5A4A3A" stroke-width="1.4"/><rect x="-19" y="-21" width="38" height="16" rx="2.5" fill="#22262B" stroke="#F2C14E" stroke-width="1"/><text x="0" y="-8.4" text-anchor="middle" font-size="12" font-weight="700" font-family="sans-serif" fill="#FFE08A">2027</text>${[-15, -9, -3, 3, 9, 15].map((bx, i) => `<circle cx="${bx}" cy="-21" r="1.3" fill="${FWC[i % FWC.length]}" class="hbl" style="animation-delay:${(i * 0.25).toFixed(2)}s"/>`).join("")}`);
+  return roofTop0(v, x, y);
+}
+ROOFX.push("Firework fountain", "2027 light sign");
+HOMEQ.gd.push(["q_nft", "nft", "Firework fountain"], ["q_nf3", "nf3", "Three small fountains"], ["q_nsp", "nsp", "Giant sparkler"], ["q_nrk", "nrk", "Rockets"], ["q_ncr", "ncr", "Firework car"]);
+HOMEQ.sky.push(["q_nf1", "nf1", "Fireworks"], ["q_nf2", "nf2", "Golden rain"]);
+(function () {
+  const X = { from: NY_FROM, until: NY_END }, night = (s, vb) => () => `<svg viewBox="${vb}" class="cl"><rect x="-40" y="-40" width="400" height="198" fill="#1B2040"/><rect x="-40" y="158" width="400" height="92" fill="#2E4A35"/>${s()}</svg>`;
+  const needHouse = () => hsStage(0, homeMe()) < 1 ? "You need a house first" : "", P0 = [[118, 112], [177, 72], [236, 112]], W0 = WALLC[0];
+  const house = hh => `<rect x="128" y="110" width="98" height="48" fill="${W0}"/><path d="M118 112 L177 72 L236 112 Z" fill="${roofCol(hh)}"/>${roofDeco(hh, 0, P0, W0)}`;
+  const it = (id, v, n, p, s, vb, x) => SHOP.push(Object.assign({ id, k: "hm", v, n, p, pic: night(s, vb) }, X, x || {}));
+  it("q_nf1", "nf1", "Fireworks over your home", 600, () => homeSkySVG({ nf1: 1 }), "22 0 116 76");
+  it("q_nf2", "nf2", "Golden rain firework", 900, () => homeSkySVG({ nf2: 1 }), "118 -6 68 62");
+  it("q_nrk", "nrk", "Rockets that start in your garden", 750, () => homeSkySVG({ nrk: 1 }) + `<path d="M96 92 v12" stroke="#FFD23A" stroke-width="1" stroke-dasharray="1.5 2"/><path d="M94 92 V84 L96 80 L98 84 V92 Z" fill="${FWC[2]}"/><path d="M94.6 93 L96 98 L97.4 93 Z" fill="#FFD23A"/>`, "62 40 70 66");
+  it("q_nft", "nft", "Firework fountain for the garden", 250, () => homeGdSVG({ nft: 1 }, 0, 0), "126 142 68 70");
+  it("q_nf3", "nf3", "Three small fountains", 450, () => homeGdSVG({ nf3: 1 }, 0, 0), "218 164 64 48");
+  it("q_nsp", "nsp", "Giant sparkler", 120, () => homeGdSVG({ nsp: 1 }, 0, 0), "280 152 56 60");
+  it("q_ncr", "ncr", "Firework car (drives through your garden)", 1200, () => homeGdSVG({ ncr: 2 }, 0, 0), "2 158 72 54");
+  SHOP.push(Object.assign({ id: "q_rx6", k: "hm", v: "rx", hv: 6, n: "Firework fountain on the roof", p: 400, lock: needHouse, pic: night(() => house({ rx: 6, rc: 0 }), "114 52 72 62") }, X));
+  SHOP.push(Object.assign({ id: "q_rx7", k: "hm", v: "rx", hv: 7, n: "2027 light sign on the roof", p: 350, lock: needHouse, pic: night(() => house({ rx: 7, rc: 0 }), "114 52 72 62") }, X));
+})();
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
