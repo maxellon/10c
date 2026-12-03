@@ -1172,6 +1172,11 @@ table.wkrep { width: 100%; border-collapse: collapse; font-size: 13.5px; } .wkre
 .spcheck { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; } .spcheck .exq { flex-direction: row; align-items: center; justify-content: space-between; } .spcheck .ans { font-size: 20px; padding: 6px 12px; }
 .spfb { background: var(--card); border-radius: 16px; padding: 12px 14px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin: 10px 0; } .spfb ul { padding-left: 18px; line-height: 1.55; margin: 8px 0; }
 .row.center { justify-content: center; } .note.center { text-align: center; }
+.repmsg { background: linear-gradient(135deg, rgba(46,139,87,.14), rgba(61,126,194,.12)); border-radius: 16px; padding: 10px 14px; margin: 8px 0 12px; } .repmsg p { margin: 4px 0; font-weight: 600; }
+.recs.rep > div b { font-size: 17px; } .recs.rep i { font-style: normal; font-size: 12px; margin-left: 2px; } .recs.rep i.up { color: #2E8B57; } .recs.rep i.dn { color: var(--coral); }
+.repbox { border-radius: 16px; padding: 10px 14px; margin: 10px 0; background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.08); border-left: 5px solid #ccc; } .repbox ul { margin: 6px 0; padding-left: 18px; line-height: 1.55; }
+.repbox.ok { border-left-color: #2E8B57; } .repbox.up { border-left-color: var(--sky); } .repbox.work { border-left-color: var(--coral); } .repbox.goal { border-left-color: var(--sun); }
+.repbtn { margin-bottom: 10px; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -6969,7 +6974,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 104, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 105, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9432,6 +9437,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [105, "Reading at exam level · My weekly report: what goes well, what got better, what to work on"],
   [104, "Study: Lexis · Grammar · Reading · Speaking · exam texts, listening, Just a Minute, Spin & Speak"],
   [103, "Word of the day · my mistakes · mock test · reading · progress bonus · duel · records"],
   [102, "4 new frames up to 2 million XP · endless levels · 3 new trophies"],
@@ -10033,7 +10039,7 @@ const x3Wxp = u => u && u.wk === weekKey() ? u.wxp || 0 : 0;
 // ---------- counting: right answers this week, January, records ----------
 var learnTick0x = learnTick;
 learnTick = function (cat, ok) {
-  try { if (ok) { const wk = weekKey(); if (!st.wok || st.wok.wk !== wk) st.wok = { wk, n: 0 }; st.wok.n++;
+  try { if (ok) { const wk = weekKey(); if (!st.wok || st.wok.wk !== wk) { st.wokp = st.wok || null; st.wok = { wk, n: 0 }; } st.wok.n++;
     const d = new Date(); if (d.getMonth() === 0) { const y = d.getFullYear(); if (!st.jan || st.jan.y !== y) st.jan = { y, n: 0 }; st.jan.n++; } } } catch (e) {}
   return learnTick0x.apply(this, arguments);
 };
@@ -10230,9 +10236,9 @@ award = function (en, ok, xp, rank) {
   const w = ALLW.find(x => x.en === en), l0 = w ? level(w) : 0, r0 = ((st.wst || {})[en] || [0, 0]).slice();
   const res = award0g.apply(this, arguments);
   try { if (!w || rank === false || calmOn()) return res; const wk = weekKey();
-    if (l0 < 3 && level(w) === 3) { if (!st.wl || st.wl.wk !== wk) st.wl = { wk, n: 0 }; st.wl.n++; }
+    if (l0 < 3 && level(w) === 3) { if (!st.wl || st.wl.wk !== wk) { st.wlp = st.wl || null; st.wl = { wk, n: 0 }; } st.wl.n++; }
     // a word that went wrong before: three right answers later it counts as fixed
-    if (r0[1] > 0) { st.fixc = st.fixc || {}; if (ok) { st.fixc[en] = (st.fixc[en] || 0) + 1; if (st.fixc[en] === 3) { if (!st.wfx || st.wfx.wk !== wk) st.wfx = { wk, n: 0 }; st.wfx.n++; const g = grDay();
+    if (r0[1] > 0) { st.fixc = st.fixc || {}; if (ok) { st.fixc[en] = (st.fixc[en] || 0) + 1; if (st.fixc[en] === 3) { if (!st.wfx || st.wfx.wk !== wk) { st.wfxp = st.wfx || null; st.wfx = { wk, n: 0 }; } st.wfx.n++; const g = grDay();
       if (grOk() && g.fix < 8) { g.fix++; addXP(25); toast(`<b>Word grown: ${esc(en)} ✓</b><span>+25 XP for getting better</span>`); } } } else st.fixc[en] = 0; }
   } catch (e) {}
   return res;
@@ -10486,7 +10492,7 @@ function exCheck() {
     if (q[0] === "s") { const inp = box.querySelector("input"), right = exShortOk(inp.value, q[2]); if (right) ok++; inp.disabled = true; inp.classList.add(right ? "right" : "wrong"); if (!right) inp.insertAdjacentHTML("afterend", `<small class="exright">${esc(q[2][0])}</small>`); return; }
     const want = q[0] === "t" ? q[2] : String(q[3]), got = EXS.a[i], right = got === want; if (right) ok++;
     box.querySelectorAll(".ans").forEach(b => { b.disabled = true; if (b.dataset.v === want) b.classList.add("right"); else if (b.dataset.v === got) b.classList.add("wrong"); }); });
-  EXS.end = 1; const td = dayStr(), key = "ex_" + it.id, first = !(st.rdd && st.rdd[key] === td);
+  EXS.end = 1; try { exWeek(ok, n, EXS.k); } catch (e) {} const td = dayStr(), key = "ex_" + it.id, first = !(st.rdd && st.rdd[key] === td);
   st.rdd = Object.assign({}, st.rdd || {}, { [key]: td }); st.rdn = Object.assign({}, st.rdn || {}, { [it.id]: Math.max((st.rdn || {})[it.id] || 0, ok) });
   if (first && ok) addXP(ok * 10); save(); try { scheduleSync(); } catch (e) {}
   $("exFb").innerHTML = `<b>${ok} of ${n} right</b>${first && ok ? ` · +${ok * 10} XP` : " · XP only once a day per text"}`; $("exDone").textContent = "All texts";
@@ -10611,7 +10617,7 @@ function spChallenge(i) {
 }
 function spDone(full) {
   if (!SP) return; const R = srStop(SP.sr); SP.sr = null; const secs = Math.round((Date.now() - SP.t0) / 1000), jam = SP.g === "jam", pair = SP.pair;
-  SP.last = R ? R.text : "";
+  SP.last = R ? R.text : ""; try { spWeek(secs); } catch (e) {}
   let xp = ""; const td = dayStr(); if (!st.spx || st.spx.d !== td) st.spx = { d: td, n: 0 };
   if (secs >= Math.min(25, SP.secs * 0.8) && st.spx.n < 8) { st.spx.n++; addXP(15); xp = " · +15 XP"; } save();
   if (pair && jam && full) SP.pts[SP.who] += 2;
@@ -10634,6 +10640,141 @@ teacherHome = function () { const r = teacherHome0ai.apply(this, arguments); try
     $("aiS").addEventListener("click", () => { const v = $("aiU").value.trim(); if (v && !/^https:\/\//.test(v)) { $("aiF").textContent = "The address must start with https://"; return; } d.ref(ROOT + "/config/aiUrl").set(v || null).then(() => { SP_AI = null; $("aiF").textContent = "Saved."; }); });
     $("aiX").addEventListener("click", () => d.ref(ROOT + "/config/aiUrl").set(null).then(() => { SP_AI = null; $("aiU").value = ""; $("aiF").textContent = "Removed."; }));
     $("aiB").addEventListener("click", teacherHome); }); } } catch (e) {} return r; };
+// ---------- exam level: longer texts (about 450 words), 6 paragraphs, 14–16 tasks ----------
+const EXR2 = [
+ { id: "x1", lv: 1, t: "Digital detox: seven days without a smartphone", p: [
+  "When her teacher suggested a 'digital detox' week, 16-year-old Hannah from Leeds laughed. 'I thought it was a joke,' she remembers. 'My phone is my alarm clock, my music player, my camera and my connection to my friends. I couldn't imagine a single day without it.' But in the end, Hannah and twenty-three of her classmates agreed to lock their smartphones away for seven days and write a diary about the experience.",
+  "The first two days were the hardest. Many students reported that they reached into their pockets automatically, even though they knew the phone was not there. 'It felt like losing a part of my body,' wrote one boy. Several students admitted that they felt nervous because they were afraid of missing important news or messages. Psychologists call this feeling 'FOMO' – the fear of missing out.",
+  "From the third day on, however, things began to change. Hannah noticed that she fell asleep more quickly and woke up feeling more rested. Without her phone next to the bed, she no longer checked social media late at night. Other students said that they were able to concentrate better on their homework, because they were not interrupted by notifications every few minutes.",
+  "The experiment also had an effect on the students' free time. Some rediscovered old hobbies: one girl started drawing again, and two boys repaired an old bike together. Others spent more time with their families. 'We actually talked at dinner,' wrote one student, 'and I found out that my dad used to play in a band.' Not everything was positive, though. Arranging to meet friends became complicated, and a few students felt lonely in the evenings.",
+  "At the end of the week, the class discussed the results. Almost all students said they would not give up their smartphones completely. However, most of them decided to change some habits. Hannah, for example, now leaves her phone in the kitchen at night and has switched off most notifications. Twelve students installed apps that show how much time they spend on their phones each day.",
+  "Experts welcome projects like this. They do not believe that smartphones are bad in general, but they say that young people should learn to use them consciously. 'The aim is not to stop using technology,' explains Dr Sarah Collins, a media researcher, 'but to make sure that you control your phone – and not the other way round.'"],
+  h: ["Better sleep and more concentration", "A difficult start", "An unusual school project", "What the experts say", "New habits for the future", "More time for other things", "How smartphones are produced"], ha: [2, 1, 0, 5, 4, 3],
+  q: [["t", "Hannah immediately liked the idea of a digital detox week.", "F"], ["t", "The students had to write down their experiences.", "T"], ["t", "Some students felt nervous because they might miss news.", "T"], ["t", "Hannah's parents also stopped using their phones.", "N"], ["t", "All students decided to stop using smartphones.", "F"],
+   ["m", "What is 'FOMO'?", ["a new social media app", "the fear of missing something", "a type of sleeping problem"], 1],
+   ["m", "Why could students concentrate better on their homework?", ["Their teacher helped them more.", "They were not disturbed by notifications.", "They had less homework that week."], 1],
+   ["m", "What was a problem during the week?", ["Meeting friends was harder to organise.", "The students could not watch TV.", "Families did not talk at dinner."], 0],
+   ["s", "How many students took part in the project in total? (number)", ["24", "twenty-four", "twenty four"]], ["s", "Where does Hannah leave her phone at night now?", ["kitchen", "in the kitchen"]], ["s", "What did one girl start doing again?", ["drawing", "draw"]],
+   ["s", "Find a word in paragraph C that means 'messages on your phone that tell you something new'.", ["notifications"]], ["s", "Find a word in paragraph F that means 'in a way that you know what you are doing'.", ["consciously"]]] },
+ { id: "x2", lv: 1, t: "Overtourism – when visitors become a problem", p: [
+  "Travelling has never been easier or cheaper. Low-cost airlines, cruise ships and online booking platforms have made it possible for millions of people to visit places that were once out of reach. In 2019, there were about 1.5 billion international tourist arrivals worldwide. But in some places the number of visitors has become so large that local people speak of 'overtourism'.",
+  "Venice in Italy is perhaps the best-known example. The historic city centre has only about 50,000 inhabitants, but on busy days more than 100,000 tourists walk through its narrow streets. Many of them arrive on huge cruise ships and stay for only a few hours. They spend little money in local shops but cause crowds, noise and rubbish. As a result, more and more Venetians have moved to the mainland.",
+  "Another problem is housing. In cities like Barcelona, Amsterdam and Lisbon, many flats are rented to tourists through online platforms because owners can earn much more money than with long-term tenants. This makes it difficult and expensive for local families, students and workers to find a place to live. In some neighbourhoods, there are now more holiday flats than normal homes.",
+  "Nature also suffers. On popular mountains such as Mount Everest, climbers leave tons of rubbish behind every year. Beaches in Thailand had to be closed for months because the coral reefs and sea life were seriously damaged. Even in Iceland, where tourism is a new and important industry, paths through the countryside have been destroyed by too many walkers.",
+  "Many destinations have started to take action. Venice now charges day visitors an entrance fee on busy days and has banned the largest cruise ships from the city centre. Amsterdam has limited the number of nights flats can be rented to tourists, and Barcelona no longer allows new hotels in the city centre. Some national parks only let in a certain number of people per day, and visitors have to book in advance.",
+  "Experts believe that tourists themselves can also help. They recommend travelling outside the main season, staying longer in one place instead of visiting many cities in a short time, and choosing less famous destinations. 'Tourism can bring jobs and money to a region,' says travel researcher Paolo Ricci, 'but only if it respects the people who live there and the environment.'"],
+  h: ["Damage to nature", "Why travelling is so easy today", "How tourists can help", "Not enough homes for local people", "Rules against too many visitors", "A city full of day visitors", "The best hotels in Europe"], ha: [1, 5, 3, 0, 4, 2],
+  q: [["t", "In 2019 there were about 1.5 billion international tourist arrivals.", "T"], ["t", "More tourists than inhabitants can be found in the centre of Venice on busy days.", "T"], ["t", "Cruise ship passengers spend a lot of money in local shops.", "F"], ["t", "Barcelona has built many new hotels in the city centre.", "F"], ["t", "Tourism in Iceland has created thousands of new jobs.", "N"],
+   ["m", "Why do owners rent their flats to tourists?", ["because it is required by law", "because they can earn more money", "because local people do not want them"], 1],
+   ["m", "What has Venice done against overtourism?", ["It closed all hotels.", "It charges day visitors a fee on busy days.", "It does not allow tourists in summer."], 1],
+   ["m", "What do experts recommend to tourists?", ["to visit as many cities as possible", "to travel only in the main season", "to stay longer in one place"], 2],
+   ["s", "How many people live in the historic centre of Venice? (about)", ["50000", "50,000", "fifty thousand"]], ["s", "Name one city where many flats are rented to tourists.", ["barcelona", "amsterdam", "lisbon"]], ["s", "What do climbers leave behind on Mount Everest?", ["rubbish", "tons of rubbish", "garbage"]],
+   ["s", "Find a word in paragraph B that means 'people who live in a place'.", ["inhabitants"]], ["s", "Find a word in paragraph C that means 'people who pay money to live in a flat'.", ["tenants"]]] },
+ { id: "x3", lv: 1, t: "Apprenticeship or university?", p: [
+  "When students finish school, many of them face a difficult decision: should they start an apprenticeship or continue their education at university? In Germany, about half of all young people choose vocational training. In many other countries, such as Britain or the USA, going to university is seen as the normal way to a good job, and apprenticeships are much less common.",
+  "The German system is often called 'dual' because apprentices learn in two places. They spend most of the week working in a company, where they learn the practical side of their job. On one or two days a week, or in blocks of several weeks, they go to a vocational school, where they learn the theory. An apprenticeship usually takes between two and three and a half years.",
+  "One big advantage of an apprenticeship is that apprentices earn money from the first day. In 2023, the average pay was about 1,000 euros a month, although it differs a lot from job to job. Many apprentices also say they like doing something practical instead of sitting in a classroom all day. After the training, a large number of them are offered a permanent job by the same company.",
+  "Studying at university, on the other hand, usually means several years without a regular income. Many students have part-time jobs or receive financial support from their parents or the state. However, university graduates often earn higher salaries later in their careers, and some jobs, for example doctor, lawyer or teacher, are only possible with a university degree.",
+  "In recent years, the two paths have moved closer together. So-called 'dual study programmes' combine a university degree with practical work in a company. Students are paid by the company and gain work experience while they study. At the same time, people with a completed apprenticeship and some years of work experience can, under certain conditions, study at university without having the Abitur.",
+  "Careers advisers say there is no right or wrong choice. 'The most important thing is to find out what you are really interested in,' explains Martina Weber, who works at a job centre in Stuttgart. She recommends doing internships in different areas, talking to people who already work in a job and visiting open days at companies and universities before making a decision."],
+  h: ["Earning money while learning", "A big decision after school", "Combining both ways", "How the dual system works", "Advice for the right choice", "Studying: costs and chances", "Apprenticeships in the USA"], ha: [1, 3, 0, 5, 2, 4],
+  q: [["t", "About half of young Germans choose vocational training.", "T"], ["t", "Apprenticeships are very common in Britain.", "F"], ["t", "Apprentices only learn at vocational school.", "F"], ["t", "Every apprentice earns exactly 1,000 euros a month.", "F"], ["t", "Most apprentices want to work abroad after their training.", "N"],
+   ["m", "Why is the German system called 'dual'?", ["because there are two exams", "because apprentices learn in a company and at school", "because it takes two years"], 1],
+   ["m", "What is an advantage of studying at university?", ["You earn money from the first day.", "Graduates often earn more later.", "It is always shorter than an apprenticeship."], 1],
+   ["m", "What does Martina Weber recommend?", ["to choose the job with the highest pay", "to do internships in different areas", "to decide as quickly as possible"], 1],
+   ["s", "How long does an apprenticeship usually take? (from … to …)", ["2 to 3.5 years", "two to three and a half years", "between two and three and a half years", "2-3.5 years", "2 to 3,5 years"]], ["s", "Name one job that needs a university degree.", ["doctor", "lawyer", "teacher"]], ["s", "In which city does Martina Weber work?", ["stuttgart"]],
+   ["s", "Find a word in paragraph C that means 'lasting for a long time or for ever'.", ["permanent"]], ["s", "Find a word in paragraph F that means 'short periods of work to get experience'.", ["internships"]]] },
+ { id: "x4", lv: 1, t: "The town that said no to cars", p: [
+  "Twenty-five years ago, the centre of Pontevedra, a town of about 80,000 people in north-west Spain, looked like many other towns: busy roads, traffic jams, noise and dirty air. Every day, around 27,000 cars drove through the historic centre. Today, children play football in the streets, older people sit on benches in the squares and you can hear birds singing. The reason: Pontevedra decided to ban almost all private cars from its centre.",
+  "The idea came from the mayor, Miguel Anxo Fernández Lores, who was elected in 1999. He believed that streets should belong to people, not to cars. Within a few months, the old town was turned into a pedestrian zone. Delivery vans are still allowed for a short time in the morning, and emergency vehicles, buses for disabled people and residents with their own garage can still enter.",
+  "At first, many people were against the plan. Shop owners were afraid of losing customers, and some residents complained that they could no longer park in front of their homes. To solve the problem, the town built large car parks at the edge of the centre, some of them free of charge. From there, almost everything in the centre can be reached on foot within fifteen minutes.",
+  "The results have been impressive. Air pollution has fallen sharply, and since 2011 there has not been a single traffic death in the town centre. Instead of leaving, families have moved back into the old town, and the number of inhabitants in the centre has grown. Even the shops have profited: because people walk instead of driving, they stop more often and spend more money in local businesses.",
+  "Pontevedra has won several international awards for its urban planning, and politicians from all over the world travel there to learn from its example. Cities such as Oslo, Ghent and Paris have since introduced their own car-free zones or reduced the space for cars in their centres.",
+  "Of course, not every city can simply copy Pontevedra. Large cities need good public transport, safe cycle paths and solutions for people who live in the suburbs. Nevertheless, the Spanish town shows that a city without cars is not just a dream. 'The car is not the problem,' the mayor once said, 'the problem is that we have given cars all the space.'"],
+  h: ["Success for health, safety and shops", "A town before and after", "Not easy to copy everywhere", "Resistance and solutions", "An example for the world", "The mayor's idea", "Electric cars in Spain"], ha: [1, 5, 3, 0, 4, 2],
+  q: [["t", "About 80,000 people live in Pontevedra.", "T"], ["t", "Around 27,000 cars used to drive through the centre every day.", "T"], ["t", "Ambulances are not allowed in the centre any more.", "F"], ["t", "All car parks at the edge of the centre are free.", "F"], ["t", "The mayor does not own a car himself.", "N"],
+   ["m", "Why were shop owners against the plan at first?", ["They were afraid of losing customers.", "They wanted more parking places for themselves.", "They did not like the mayor."], 0],
+   ["m", "Why do people spend more money in local shops now?", ["Prices have fallen.", "People walk and stop more often.", "There are more tourists."], 1],
+   ["m", "What do large cities need according to the last paragraph?", ["more car parks in the centre", "good public transport and safe cycle paths", "lower taxes for shops"], 1],
+   ["s", "In which year was the mayor elected?", ["1999"]], ["s", "Since when has there been no traffic death in the centre?", ["2011", "since 2011"]], ["s", "Name one city that has followed Pontevedra's example.", ["oslo", "ghent", "paris"]],
+   ["s", "Find a word in paragraph B that means 'a person who walks in the street'. (part of a compound)", ["pedestrian"]], ["s", "Find a word in paragraph D that means 'did well / got an advantage'.", ["profited"]]] }
+];
+const EXL2 = [
+ { id: "lx1", lv: 1, t: "Radio report: a school on an island", x: ["A: Good morning and welcome to 'Young World'. Today our reporter Ben visited a very special school. Ben, where were you?", "B: I was on the island of Eigg, off the west coast of Scotland. Only about a hundred people live there, and the island's primary school has just six pupils.", "A: Six pupils! How does that work?", "B: All the children learn in one classroom with one teacher, Mrs MacLeod. The youngest pupil is five and the oldest is eleven, so she has to prepare different tasks for every child.", "A: And what happens when the children are older?", "B: That's the difficult part. There is no secondary school on the island. From the age of twelve, the children have to take the ferry to the mainland and stay in a school hostel from Monday to Friday. They only come home at the weekends.", "A: That sounds hard. What do the children say about it?", "B: Most of them say they miss their families, but they also like meeting more friends. One boy told me that the ferry trip takes about an hour and a quarter, and in winter it is sometimes cancelled because of storms.", "A: Is there anything special about life on Eigg?", "B: Yes, the island produces almost all of its electricity from wind, water and the sun. The children learn a lot about renewable energy, and every Friday they help in the community garden.", "A: Thank you, Ben."],
+  q: [["m", "Where is the island of Eigg?", ["off the west coast of Scotland", "off the coast of Ireland", "in the north of England"], 0], ["m", "How many pupils does the primary school have?", ["six", "sixteen", "sixty"], 0], ["t", "All children learn in one classroom.", "T"], ["m", "How old is the oldest pupil?", ["nine", "eleven", "twelve"], 1], ["t", "There is a secondary school on the island.", "F"], ["m", "When do the older children come home?", ["every evening", "at the weekends", "only in the holidays"], 1], ["m", "How long does the ferry trip take?", ["about 15 minutes", "about an hour and a quarter", "about three hours"], 1], ["t", "The island gets almost all its electricity from renewable energy.", "T"], ["m", "What do the children do on Fridays?", ["They go to the mainland.", "They help in the community garden.", "They have sports lessons."], 1]] },
+ { id: "lx2", lv: 1, t: "Interview: a park ranger in Canada", x: ["A: Today we're talking to Emily, who works as a park ranger in Banff National Park in Canada. Emily, what does a ranger do?", "B: Lots of different things! I give guided walks, I check that visitors follow the rules, and I help when people get lost or hurt. In summer I'm outside almost every day.", "A: Banff is famous for its wildlife. Which animals do you see?", "B: We have elk, deer, wolves and of course bears – both black bears and grizzly bears. The biggest problem is that some visitors get too close to take photos. The rule is to stay at least one hundred metres away from bears.", "A: What happens if people don't follow the rules?", "B: First we explain why it's dangerous, both for people and for the animals. If someone feeds wild animals, they can get a fine of up to twenty-five thousand Canadian dollars.", "A: Wow. How did you become a ranger?", "B: I studied environmental science at university for four years. During my studies I worked as a volunteer in the park every summer, and after my degree I got a job here.", "A: What's the best part of your job?", "B: Seeing a grizzly mother with her cubs from a safe distance – and seeing children who learn to respect nature. The worst part is the rubbish some visitors leave behind."],
+  q: [["m", "Where does Emily work?", ["in Banff National Park", "in Yellowstone National Park", "in a zoo in Toronto"], 0], ["t", "Emily gives guided walks.", "T"], ["m", "What is the biggest problem with some visitors?", ["They make too much noise.", "They get too close to the animals.", "They walk at night."], 1], ["m", "How far should people stay away from bears?", ["at least 10 metres", "at least 50 metres", "at least 100 metres"], 2], ["m", "What can happen if someone feeds wild animals?", ["They have to leave the park.", "They can get a fine of up to 25,000 dollars.", "They have to do volunteer work."], 1], ["m", "What did Emily study?", ["biology", "environmental science", "tourism"], 1], ["t", "Emily worked in the park as a volunteer during her studies.", "T"], ["t", "The worst part of her job is working in winter.", "F"]] }
+];
+EXR.unshift(...EXR2); EXL.unshift(...EXL2);
+// ====================================================================================================
+// v105 · Reading at exam level (4 long texts, 2 long listening tasks) · "My weekly report": what goes well, what got much better, what to work on
+// ====================================================================================================
+// the reading list: exam level first
+tabRead = function () {
+  const row = (it, k) => { const b = exBest(it.id), n = exQN(it); return `<button type="button" class="tile wide extile" data-ex="${k}:${it.id}"><span class="txt"><b>${esc(it.t)}</b><span>${n} tasks${b !== "" ? ` · your best: ${b} of ${n}` : " · new"}</span></span></button>`; };
+  const ex = EXR.filter(x => x.lv), pr = EXR.filter(x => !x.lv), lx = EXL.filter(x => x.lv), lp = EXL.filter(x => !x.lv);
+  return `<details class="exhow"><summary>How it works</summary><ul><li>Exam level: long texts like in the final exam · 6 paragraphs, about 15 tasks</li><li>Tasks: match the headings, true / false / not in the text, multiple choice, short answers, find a word in the text</li><li>Listening: the text is read aloud twice. Read the tasks first.</li><li>+10 XP per right answer · once a day per text</li></ul></details>
+    <div class="sec">Exam level</div><div class="exlist">${ex.map(it => row(it, "r")).join("")}</div>
+    <div class="sec">Listening · exam level</div><div class="exlist">${lx.map(it => row(it, "l")).join("")}</div>
+    <div class="sec">Practice texts</div><div class="exlist">${pr.map(it => row(it, "r")).join("")}</div>
+    <div class="sec">Listening · practice</div><div class="exlist">${lp.map(it => row(it, "l")).join("")}</div>
+    <div class="sec">Short texts</div><div class="exlist">${exShort().map(it => row(it, "s")).join("")}</div>`;
+};
+// ---------- weekly numbers for the report ----------
+function wkSnap() { const wk = weekKey(); if (!st.skw || st.skw.wk !== wk) { st.skp = st.skw || null; st.skw = { wk, sk: JSON.parse(JSON.stringify(st.sk || {})) }; } }
+var learnTick0w = learnTick;
+learnTick = function () { try { wkSnap(); } catch (e) {} return learnTick0w.apply(this, arguments); };
+function exWeek(ok, n, k) { const wk = weekKey(); if (!st.exw || st.exw.wk !== wk) { st.exwp = st.exw || null; st.exw = { wk, r: [0, 0], l: [0, 0] }; } const a = st.exw[k === "l" ? "l" : "r"]; a[0] += ok; a[1] += n; }
+function spWeek(secs) { const wk = weekKey(); if (!st.spw || st.spw.wk !== wk) { st.spwp = st.spw || null; st.spw = { wk, n: 0, s: 0 }; } st.spw.n++; st.spw.s += secs; }
+const wkOf = (o, wk) => o && o.wk === wk ? o : null;
+function repData() {
+  wkSnap(); const wk = weekKey(), cur = st.sk || {}, s0 = (st.skw && st.skw.sk) || {}, sp = (st.skp && st.skp.sk) || null;
+  const d = (a, b) => [(a || [0, 0])[0] - (b || [0, 0])[0], (a || [0, 0])[1] - (b || [0, 0])[1]];
+  const skills = SKILLS.map(([id, name, area]) => { const now = d(cur[id], s0[id]), last = sp ? d(s0[id], sp[id]) : [0, 0], all = cur[id] || [0, 0];
+    const acc = x => x[0] + x[1] ? Math.round(x[0] / (x[0] + x[1]) * 100) : null; return { id, name, area, now, last, all, a: acc(now), al: acc(last), aa: acc(all), n: now[0] + now[1], nl: last[0] + last[1], na: all[0] + all[1] }; });
+  const u = Object.assign({}, payload()), m0 = grMin(u, 0, 6), m1 = grMin(u, 7, 13);
+  const wok = wkOf(st.wok, wk), wokp = st.wok && st.wok.wk !== wk ? st.wok : st.wokp;
+  return { wk, skills, m0, m1, ok0: wok ? wok.n : 0, ok1: wokp ? wokp.n : null, wl0: (wkOf(st.wl, wk) || {}).n || 0, wl1: st.wl && st.wl.wk !== wk ? st.wl.n : (st.wlp || {}).n,
+    fx0: (wkOf(st.wfx, wk) || {}).n || 0, fx1: st.wfx && st.wfx.wk !== wk ? st.wfx.n : (st.wfxp || {}).n, ex: wkOf(st.exw, wk), exp: st.exw && st.exw.wk !== wk ? st.exw : st.exwp,
+    sp: wkOf(st.spw, wk), spp: st.spw && st.spw.wk !== wk ? st.spw : st.spwp, hard: (typeof topWrong === "function" ? topWrong(8) : []).filter(x => x[2] > x[1]).slice(0, 6) };
+}
+const repArrow = (a, b) => b == null ? "" : a > b ? `<i class="up">▲ ${a - b}</i>` : a < b ? `<i class="dn">▼ ${b - a}</i>` : `<i>=</i>`;
+function repScreen() {
+  if (!me) return; mode = "myrep"; stopSpeed(); offRank(); const D = repData();
+  const good = D.skills.filter(s => s.n >= 8 && s.a >= 80).sort((a, b) => b.a - a.a).slice(0, 3), goodAll = good.length ? good : D.skills.filter(s => s.na >= 20 && s.aa >= 80).sort((a, b) => b.aa - a.aa).slice(0, 3);
+  const better = D.skills.filter(s => s.n >= 8 && s.nl >= 8 && s.a - s.al >= 10).sort((a, b) => (b.a - b.al) - (a.a - a.al)).slice(0, 3);
+  const work = D.skills.filter(s => s.n >= 6 && s.a < 65).sort((a, b) => a.a - b.a).slice(0, 3), workAll = work.length ? work : D.skills.filter(s => s.na >= 15 && s.aa < 65).sort((a, b) => a.aa - b.aa).slice(0, 3);
+  const notDone = []; if (!D.skills.some(s => s.area === "gram" && s.n)) notDone.push("Grammar"); if (!D.ex) notDone.push("Reading"); if (!D.sp) notDone.push("Speaking");
+  const exPct = x => x && x[1] ? Math.round(x[0] / x[1] * 100) : null, r0 = D.ex ? exPct(D.ex.r) : null, l0 = D.ex ? exPct(D.ex.l) : null, r1 = D.exp ? exPct(D.exp.r) : null, l1 = D.exp ? exPct(D.exp.l) : null;
+  const tile = (v, label, prev, unit) => `<div><b>${v == null ? "–" : v}${unit || ""} ${repArrow(v || 0, prev)}</b><span>${label}${prev != null ? ` · last week ${prev}${unit || ""}` : ""}</span></div>`;
+  const li = s => `<li><b>${esc(s.name)}</b> · ${s.n ? `${s.a} % right (${s.n} tasks)` : `${s.aa} % right overall`}</li>`;
+  const msgs = [];
+  if (D.m0 > D.m1 && D.m1) msgs.push(`You practised ${D.m0 - D.m1} minutes more than last week. Well done!`);
+  if (better.length) msgs.push(`Big step forward in ${better.map(s => s.name).join(", ")}.`);
+  if (D.fx0) msgs.push(`${D.fx0} difficult ${D.fx0 === 1 ? "word is" : "words are"} now growing.`);
+  if (!msgs.length) msgs.push(D.m0 ? "Keep going. Every week counts." : "A new week, a new start. 10 minutes a day make a big difference.");
+  const goals = []; if (workAll[0]) goals.push(`Practise ${workAll[0].name} (aim: more than 70 % right).`); if (D.hard.length) goals.push(`Practise your growing words: ${D.hard.slice(0, 3).map(x => x[0]).join(", ")}.`); if (notDone.length) goals.push(`Try ${notDone.join(" and ")} this week.`); if (D.m0 < 60) goals.push("At least 10 minutes a day.");
+  shell("My weekly report", `<p class="note">${esc(D.wk)} · since Monday · compared with last week</p>
+    <div class="repmsg">${msgs.map(m => `<p>${esc(m)}</p>`).join("")}</div>
+    <div class="recs rep">${tile(D.m0, "active minutes", D.m1)}${tile(D.ok0, "right answers", D.ok1)}${tile(D.wl0, "words learned", D.wl1)}${tile(D.fx0, "words grown", D.fx1)}${tile(r0, "reading right", r1, " %")}${tile(l0, "listening right", l1, " %")}${tile(D.sp ? D.sp.n : 0, "speaking talks", D.spp ? D.spp.n : null)}${tile(st.mock && st.mock.last ? st.mock.last : null, "last mock test mark", null)}</div>
+    <div class="repbox ok"><b>✓ What goes well</b>${goodAll.length ? `<ul>${goodAll.map(li).join("")}</ul>` : `<p class="note">Practise a bit more, then you see your strengths here.</p>`}</div>
+    <div class="repbox up"><b>▲ Much better than last week</b>${better.length ? `<ul>${better.map(s => `<li><b>${esc(s.name)}</b> · ${s.al} % → ${s.a} %</li>`).join("")}</ul>` : `<p class="note">${D.m1 ? "Nothing big yet. Practise the same areas again and you will see it here." : "Next week you will see your progress here."}</p>`}</div>
+    <div class="repbox work"><b>→ Work on this</b>${workAll.length ? `<ul>${workAll.map(li).join("")}</ul>` : ""}${D.hard.length ? `<p class="note">Your growing words: ${D.hard.map(x => esc(x[0])).join(", ")}</p><button class="btn small" type="button" data-x3="mist">Practise my growing words</button>` : ""}${!workAll.length && !D.hard.length ? `<p class="note">Nothing important. Great!</p>` : ""}</div>
+    <div class="repbox goal"><b>🎯 My goals for next week</b><ul>${goals.map(g => `<li>${esc(g)}</li>`).join("")}</ul></div>
+    <details class="exhow"><summary>All areas this week</summary><table class="wkrep"><tr><th>Area</th><th>Tasks</th><th>Right</th><th>Last week</th></tr>${D.skills.filter(s => s.n || s.nl).map(s => `<tr><td>${esc(s.name)}</td><td>${s.n}</td><td>${s.a == null ? "–" : s.a + " %"}</td><td>${s.al == null ? "–" : s.al + " %"}</td></tr>`).join("") || `<tr><td colspan="4">No tasks yet this week.</td></tr>`}</table></details>
+    <div class="row"><button class="btn" type="button" id="repCopy">Copy my report</button><button class="btn go" type="button" id="repBack">Done</button></div><span class="note" id="repFb"></span>`);
+  $("repBack").addEventListener("click", home);
+  $("repCopy").addEventListener("click", () => { const t = [`My weekly report (${D.wk}) · ${me.name}`, `Active minutes: ${D.m0} (last week ${D.m1})`, `Right answers: ${D.ok0}`, `Words learned: ${D.wl0} · words grown: ${D.fx0}`,
+    `Goes well: ${goodAll.map(s => s.name).join(", ") || "-"}`, `Much better: ${better.map(s => `${s.name} ${s.al}% -> ${s.a}%`).join(", ") || "-"}`, `Work on: ${workAll.map(s => s.name).join(", ") || "-"}`, `Goals: ${goals.join(" ")}`].join("\n");
+    try { navigator.clipboard.writeText(t).then(() => { $("repFb").textContent = "Copied."; }, () => { $("repFb").textContent = "Copy did not work on this phone."; }); } catch (e) {} });
+  window.scrollTo(0, 0);
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-rep]"); if (b) repScreen(); });
+// entries: Me tab and the progress card on the Study tab
+var tabMe0rep = tabMe;
+tabMe = function () { const s = tabMe0rep.apply(this, arguments); if (!me || calmOn()) return s; return `<button class="tile wide big repbtn" type="button" data-rep="1"><span class="ic" style="background:var(--lime)">${qi("chart")}</span><span class="txt"><b>My weekly report</b><span>What goes well · what got better · what to work on</span></span></button>` + s; };
+var grCard0rep = grCard;
+grCard = function () { const s = grCard0rep.apply(this, arguments); return s ? s.replace(/<\/div>\s*$/, `<button class="btn small" type="button" data-rep="1">Open my weekly report</button></div>`) : s; };
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
 drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startAuto();
