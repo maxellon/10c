@@ -1478,7 +1478,7 @@ const svg = (name, extra = "") => `<svg viewBox="0 0 24 24" aria-hidden="true" $
 
 const MODES = [
   { id: "cards", name: "Flashcards", sub: "flip and remember · no XP", color: "var(--violet)" },
-  { id: "quiz", name: "Quiz", sub: "pick the right answer · 5 XP", color: "var(--sky)" },
+  { id: "quiz", name: "Quiz", sub: "pick the right answer · 7 XP", color: "var(--sky)" },
   { id: "type", name: "Type it", sub: "spell the word · 30 XP", color: "var(--coral)" },
   { id: "defw", name: "Definitions", sub: "read the definition, write the word · 30 XP", color: "var(--lime)" },
   { id: "synant", name: "Synonyms & opposites", sub: "same or different? · 8 XP", color: "var(--sun)" },
@@ -2238,7 +2238,7 @@ const RENDER = {
   },
   quiz(after) {
     const w = pickWord(), k = rnd(["def", "de", "en"]);
-    const base = { en: w.en, after, xp: 5, title: after ? "Speed round" : "Quiz" };
+    const base = { en: w.en, after, xp: 7, title: after ? "Speed round" : "Quiz" };
     if (k === "def") choice({ ...base, prompt: w.def, note: "What’s the word?", options: [w.en, ...others(w, x => x.en)], answer: w.en, explain: `${w.en} = ${w.de}` });
     else if (k === "de") choice({ ...base, prompt: w.de, note: "In English?", options: [w.en, ...others(w, x => x.en)], answer: w.en, explain: w.def });
     else choice({ ...base, prompt: w.en, note: "In German?", options: [w.de, ...others(w, x => x.de)], answer: w.de, explain: w.def });
@@ -7071,7 +7071,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 114, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 115, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9533,6 +9533,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [115, "Quiz: 7 XP instead of 5 (+40 %)"],
   [114, "Quiz: harder, the wrong answers are the same kind of word"],
   [112, "Profile: fly into the 3D town in front of the home · real background music"],
   [111, "Talk together: voice practice for two · tap a home: fly into the 3D town · Christmas music · colours are back"],
