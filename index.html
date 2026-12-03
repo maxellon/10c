@@ -1274,6 +1274,7 @@ body { background: var(--bg); background: color-mix(in srgb, var(--mc, var(--bg)
 .vcreps { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; } .vcrep { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; } .vcrep span { color: var(--soft); font-size: 13px; } .vcrep p { margin: 2px 0 4px; }
 #vcPill { position: fixed; left: 50%; transform: translateX(-50%); top: 10px; z-index: 150; border: 0; border-radius: 22px; padding: 9px 16px; background: var(--lime); color: #fff; font: 700 14px var(--text); box-shadow: 0 4px 14px rgba(0,0,0,.25); cursor: pointer; }
 .prof .wto { display: block; width: 100%; margin: 10px 0 6px; }
+.vcg { margin: 0 0 12px; justify-content: center; } #vcAct { flex-wrap: wrap; gap: 6px; margin: 0 0 6px; } #vcPts { font-weight: 700; }
 
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
@@ -7071,7 +7072,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 115, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 116, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9533,6 +9534,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [116, "Talk together: play Just a Minute or Spin & Speak in the voice chat"],
   [115, "Quiz: 7 XP instead of 5 (+40 %)"],
   [114, "Quiz: harder, the wrong answers are the same kind of word"],
   [112, "Profile: fly into the 3D town in front of the home · real background music"],
@@ -11819,6 +11821,85 @@ others = function (right, key, n = 3) {
     return out;
   } catch (e) { return others0w.apply(this, arguments); }
 };
+
+// ---------- v116 · Talk together: Just a Minute and Spin & Speak in the voice chat ----------
+const VCG = [["free", "🎙️ Free talk"], ["jam", "⏱️ Just a Minute"], ["spin", "🎡 Spin & Speak"]];
+const VC_WHY = [["⏸️", "Long pause"], ["🔁", "Repeated"], ["🇩🇪", "German word"]];
+const vcSecs = g => g === "free" ? 60 : spSpeak(g);
+function vcBind() {
+  if (!VC || VC._b) return; VC._b = 1; VC.game = VC.game || "free"; VC.ev = VC.ev || []; const R = VC.R;
+  R.child("game").on("value", s => { const g = s.val(); if (!VC || !g || g === VC.game) return; VC.game = g; VC.card = null; VC.clock = null; vcGameDraw(); });
+  R.child("card").on("value", s => { if (!VC) return; VC.card = s.val(); vcGameDraw(); });
+  R.child("ev").on("child_added", s => { if (!VC) return; const e = s.val() || {}; VC.ev.push(e); vcEvShow(e); vcPtsDraw(); });
+}
+const vcGame = () => (VC && VC.game) || "free";
+// points from the events of this talk: challenge +1 for the listener, a full minute +2, challenge done +2
+function vcPts() { const p = {}; (VC.ev || []).forEach(e => { if (e.k === "jch") p[e.by] = (p[e.by] || 0) + 1; if (e.k === "full" || e.k === "chOk") p[e.to] = (p[e.to] || 0) + 2; }); return p; }
+function vcPtsDraw() { const el = $("vcPts"); if (!el || !VC || vcGame() === "free") { if (el) el.textContent = ""; return; } const p = vcPts(); el.textContent = `Points · You ${p[me.id] || 0} : ${p[VC.other] || 0} ${VC.otherN}`; }
+function vcEvShow(e) {
+  const L = $("vcFbL"); if (!L) return; let x = "";
+  if (e.k === "jch") x = `✋ Challenge: ${e.x || ""} (+1 ${e.byN || ""})`; else if (e.k === "full") x = `⏱️ ${e.toN || ""} talked the whole time (+2)`;
+  else if (e.k === "chOk") x = `✅ ${e.toN || ""} did the challenge (+2)`; else if (e.k === "chNo") x = `❌ ${e.toN || ""}: challenge not done yet`;
+  if (x) L.insertAdjacentHTML("afterbegin", `<div class="vcfbi">${esc(x)}</div>`);
+}
+function vcSend(k, extra) { try { VC.R.child("ev").push(Object.assign({ k, by: me.id, byN: me.name, t: Date.now() }, extra || {})).catch(() => {}); } catch (e) {} }
+vcCall = function () {
+  if (!VC) return; mode = "vcall"; vcBind();
+  const cs = VC.pc.connectionState;
+  shell("Talk together", `<div class="vchead"><b>🎧 ${esc(VC.otherN)}</b><span id="vcSt">${cs === "connected" ? "connected ✓" : "connecting …"}</span><span id="vcTime">0:00</span></div>
+    <div class="spseg vcg">${VCG.map(([k, n]) => `<button type="button" data-vcg="${k}"${k === vcGame() ? ' class="on"' : ""}>${n}</button>`).join("")}</div>
+    <div id="vcGame"></div>
+    <div class="sec">Feedback for the speaker</div><div class="vcfb">${VC_FB.map((f, i) => `<button type="button" class="chip" data-vcf="${i}">${f}</button>`).join("")}</div><div id="vcFbL" class="vcfbl"></div>
+    <div class="row center"><button class="btn" type="button" id="vcMute">${VC.mute ? "🔇 Unmute" : "🎙️ Mute"}</button><button class="btn go" type="button" id="vcOut">Leave</button></div>
+    <div class="row center"><button class="btn small" type="button" id="vcBl">Block</button><button class="btn small" type="button" id="vcRp">Report</button></div>
+    <p class="note center">Nothing is recorded. Your teacher can see who talked with whom and when.</p>`);
+  document.querySelectorAll("[data-vcg]").forEach(b => b.addEventListener("click", () => { const g = b.dataset.vcg; if (g === vcGame()) return; VC.game = g; VC.card = null; VC.clock = null; VC.R.update({ game: g, card: null, clock: null }).catch(() => {}); vcGameDraw(); }));
+  document.querySelectorAll("[data-vcf]").forEach(b => b.addEventListener("click", () => VC.R.child("fb").push({ n: me.name, x: VC_FB[+b.dataset.vcf], t: Date.now() }).catch(() => {})));
+  $("vcMute").addEventListener("click", () => { VC.mute = !VC.mute; VC.stream.getAudioTracks().forEach(t => t.enabled = !VC.mute); $("vcMute").textContent = VC.mute ? "🔇 Unmute" : "🎙️ Mute"; });
+  $("vcOut").addEventListener("click", vcLeave);
+  $("vcBl").addEventListener("click", () => { const o = VC.other, n = VC.otherN; vcLeave(); vcBlock(o, n); });
+  $("vcRp").addEventListener("click", vcReport);
+  { const bk = $("back"), nb = bk.cloneNode(true); bk.replaceWith(nb); nb.addEventListener("click", vcLeave); }
+  (VC.ev || []).slice(-8).forEach(vcEvShow);
+  vcGameDraw(); window.scrollTo(0, 0);
+};
+function vcGameDraw() {
+  const box = $("vcGame"); if (!box || !VC) return; const g = vcGame(), c = VC.card, secs = vcSecs(g);
+  document.querySelectorAll("[data-vcg]").forEach(b => b.classList.toggle("on", b.dataset.vcg === g));
+  const how = g === "jam" ? `<p class="sphow">Talk ${spTxt(secs)} · no long pauses · no repeating · no German<br>Listener: tap Challenge for a mistake.</p>`
+    : g === "spin" ? `<p class="sphow">Talk ${spTxt(secs)} · do the challenge<br>Listener: say if the challenge was done.</p>` : `<p class="sphow">Talk about the topic. Then swap.</p>`;
+  const top = c && c.t ? `<span>${esc(c.t)}</span>${g === "spin" && SPK_CH[c.ch] ? `<small>${esc(SPK_CH[c.ch][0])}</small>` : ""}` : `<span>${g === "spin" ? "Tap “Spin”" : "Tap “New topic”"}</span>`;
+  box.innerHTML = `<div class="sptopic" id="vcTop">${top}</div>
+    ${g === "spin" && c && SPK_CH[c.ch] ? `<details class="exhow"><summary>The challenge</summary><p>${esc(SPK_CH[c.ch][1])}</p></details>` : ""}
+    <div class="row center"><button class="btn" type="button" id="vcNew">${g === "spin" ? "🎡 Spin" : "🎲 New topic"}</button><button class="btn go" type="button" id="vcMe">▶ I speak · ${spTxt(secs)}</button></div>
+    ${how}<div class="vcclock" id="vcClock">Who speaks first?</div><div id="vcAct" class="row center"></div><p class="note center" id="vcPts"></p>`;
+  $("vcNew").addEventListener("click", () => { const jam = g === "jam", t = typeof wcTopic === "function" ? wcTopic(jam) : rnd(jam ? JAM_TOPICS : SPK_TOPICS);
+    VC.R.update({ card: { t, ch: g === "spin" ? Math.floor(Math.random() * SPK_CH.length) : null, g }, clock: null }).catch(() => {}); });
+  $("vcMe").addEventListener("click", () => VC.R.child("clock").set({ who: me.id, n: me.name, t: Date.now(), s: secs, g }).catch(() => {}));
+  VC.done = null; vcPtsDraw(); vcClockDraw();
+}
+vcClockDraw = function () {
+  if (!VC) return; const tm = $("vcTime"); if (tm) { const s = Math.floor((Date.now() - VC.t0) / 1000); tm.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  const el = $("vcClock"), act = $("vcAct"), c = VC.clock; if (!el) return;
+  if (!c) { el.textContent = "Who speaks first?"; if (act) act.innerHTML = ""; return; }
+  const g = c.g || vcGame(), mine = c.who === me.id, left = Math.max(0, Math.ceil((c.t + c.s * 1000 - Date.now()) / 1000)), key = c.who + ":" + c.t;
+  el.textContent = left > 0 ? `${mine ? "You speak" : c.n + " speaks"} · ${left} s` : `Time is up · ${mine ? "now listen and give feedback" : "your turn next"}`;
+  if (!act) return;
+  if (left > 0) {
+    if (g === "jam" && !mine && act.dataset.k !== "j" + key) { act.dataset.k = "j" + key; act.innerHTML = VC_WHY.map(([e, n], i) => `<button type="button" class="btn small" data-vcj="${i}">✋ ${e} ${n}</button>`).join("");
+      act.querySelectorAll("[data-vcj]").forEach(b => b.addEventListener("click", () => { const w = VC_WHY[+b.dataset.vcj]; vcSend("jch", { to: c.who, toN: c.n, x: w[1] }); b.disabled = true; setTimeout(() => { b.disabled = false; }, 4000); })); }
+    if ((g !== "jam" || mine) && act.dataset.k !== "r" + key) { act.dataset.k = "r" + key; act.innerHTML = ""; }
+    return;
+  }
+  if (VC.done === key) return; VC.done = key; act.dataset.k = "";
+  if (g === "jam") { act.innerHTML = ""; const ch = (VC.ev || []).filter(e => e.k === "jch" && e.to === c.who && e.t >= c.t && e.t <= c.t + c.s * 1000 + 1500).length;
+    if (mine && ch === 0) vcSend("full", { to: me.id, toN: me.name }); }
+  else if (g === "spin" && !mine) { act.innerHTML = `<span class="note">Did ${esc(c.n)} do the challenge?</span><button type="button" class="btn small go" data-vcok="1">✅ Yes</button><button type="button" class="btn small" data-vcok="0">❌ Not yet</button>`;
+    act.querySelectorAll("[data-vcok]").forEach(b => b.addEventListener("click", () => { vcSend(b.dataset.vcok === "1" ? "chOk" : "chNo", { to: c.who, toN: c.n }); act.innerHTML = ""; })); }
+  else act.innerHTML = "";
+};
+var vcEnd0g = vcEnd;
+vcEnd = function () { try { if (VC) ["game", "card", "ev"].forEach(k => VC.R.child(k).off()); } catch (e) {} return vcEnd0g.apply(this, arguments); };
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
