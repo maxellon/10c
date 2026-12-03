@@ -7015,7 +7015,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 108, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 109, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9477,6 +9477,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [109, "Listening: once, then once more if you need it"],
   [108, "Reading by topics: the next text opens step by step · change the area on purpose · calmer start page"],
   [107, "Clearer start: big coloured tabs · My progress with bars under Me"],
   [106, "New texts, listening and topics every week · Hall of fame: most improved (time and XP), most accurate"],
@@ -10500,7 +10501,7 @@ function exOpen(k, id) {
   try { speechSynthesis.cancel(); } catch (e) {}
   EXS = { k, it, a: {}, h: {}, end: 0, plays: 0 }; mode = "exam";
   const L = "ABCDEFG", tf = it.q.map((q, i) => [q, i]).filter(([q]) => q[0] === "t"), mc = it.q.map((q, i) => [q, i]).filter(([q]) => q[0] === "m"), sa = it.q.map((q, i) => [q, i]).filter(([q]) => q[0] === "s");
-  const text = k === "l" ? `<div class="explay"><button class="btn go" type="button" id="exPlay">▶ Listen</button><span class="note" id="exPl">2 times · read the tasks first</span></div>`
+  const text = k === "l" ? `<div class="explay"><button class="btn go" type="button" id="exPlay">▶ Listen</button><span class="note" id="exPl">Listen once. If you need it, once more.</span></div>`
     : `<div class="extext">${it.p.map((p, i) => `<p>${it.h ? `<b class="exL">${L[i]}</b> ` : ""}${esc(p)}</p>`).join("")}</div>`;
   const hd = it.h ? `<div class="exsec"><b>Task: Which heading fits which paragraph?</b><span class="note">One heading is not needed.</span>${it.p.map((_, i) => `<label class="exh"><b>${L[i]}</b><select class="inp" data-hp="${i}"><option value="">choose …</option>${it.h.map((h, j) => `<option value="${j}">${esc(h)}</option>`).join("")}</select></label>`).join("")}</div>` : "";
   const tfh = tf.length ? `<div class="exsec"><b>True, false or not in the text?</b>${tf.map(([q, i]) => `<div class="exq" data-qi="${i}"><span>${esc(q[1])}</span><div class="extf">${[["T", "true"], ["F", "false"], ["N", "not in the text"]].map(([v, n]) => `<button type="button" class="ans" data-v="${v}">${n}</button>`).join("")}</div></div>`).join("")}</div>` : "";
@@ -11036,6 +11037,23 @@ function areaScreen() {
   window.scrollTo(0, 0);
 }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-apick]"); if (b) areaScreen(); });
+// ====================================================================================================
+// v109 · Listening: once, then once more if needed, not more (also after leaving and opening the text again)
+// ====================================================================================================
+function lplGet(id) { const o = (st.lpl || {})[id]; return o && o.d === dayStr() ? o.n : 0; }
+function lplSet(id, n) { st.lpl = Object.assign({}, st.lpl || {}); if (n) st.lpl[id] = { d: dayStr(), n }; else delete st.lpl[id]; save(); }
+const lplTxt = n => n >= 2 ? "You have listened twice." : n === 1 ? "You have listened once. Once more if you need it." : "Listen once. If you need it, once more.";
+var exOpen0p = exOpen;
+exOpen = function (k, id) { const r = exOpen0p.apply(this, arguments); try { if (k === "l" && EXS && EXS.it && EXS.it.id === id) { EXS.plays = lplGet(id); const p = $("exPl"); if (p) p.textContent = lplTxt(EXS.plays); } } catch (e) {} return r; };
+var exPlay0p = exPlay;
+exPlay = function () {
+  if (!EXS || EXS.k !== "l" || EXS.end) return exPlay0p.apply(this, arguments);
+  const id = EXS.it.id; EXS.plays = Math.max(EXS.plays || 0, lplGet(id));
+  if (EXS.plays >= 2) { const p = $("exPl"); if (p) p.textContent = "You have listened twice. Now answer the tasks."; return; }
+  const b = EXS.plays, r = exPlay0p.apply(this, arguments); if (EXS && EXS.plays > b) lplSet(id, EXS.plays); return r;
+};
+var exCheck0p = exCheck;
+exCheck = function () { const id = EXS && EXS.k === "l" && EXS.it ? EXS.it.id : null; const r = exCheck0p.apply(this, arguments); try { if (id && EXS && EXS.end) lplSet(id, 0); } catch (e) {} return r; };
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
 drawTop(); resetIdle(); if (teacher && new URLSearchParams(location.search).has("teacher")) teacherHome(); else startAuto();
