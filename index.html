@@ -1288,6 +1288,9 @@ body { background: var(--bg); background: color-mix(in srgb, var(--mc, var(--bg)
 .homecard { position: relative; } .homecard::after { content: "✈️ 3D"; position: absolute; right: 20px; top: 20px; background: rgba(31,30,29,.78); color: #FFFFFF; font: 700 13px var(--text); padding: 6px 10px; border-radius: 99px; pointer-events: none; }
 .wto { display: block; width: 100%; margin: 6px 0 10px; }
 
+/* v121 total XP and shop XP in the hero */
+.hero .stats { flex-wrap: wrap; } .hero .stats .chip.hx { display: inline-flex; } .hero .stats .hshop { cursor: pointer; border: 1.5px solid var(--sun); font: inherit; font-size: 12.5px; font-weight: 700; }
+
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -7084,7 +7087,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 120, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 121, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9546,6 +9549,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [121, "Start page: all XP and shop XP · tap shop XP for the shop"],
   [120, "Music switch at the top · 3D town: word stars, a football, homes look different · tap your home: fly into 3D"],
   [119, "3D town: you, the others, pets, horse and bird in 3D"],
   [118, "3D town: cars in real 3D, also in front of the garages"],
@@ -12383,6 +12387,14 @@ walkClose = function () { const q = $("wsQ"); if (q) q.remove(); return walkClos
 document.addEventListener("click", e => { const t = e.target.closest && e.target.closest(".homecard .homesvg"); if (!t || !me || calmOn()) return; e.stopPropagation(); e.preventDefault(); walkTo(me.id); }, true);
 var homeScreen0f = homeScreen;
 homeScreen = function () { const r = homeScreen0f.apply(this, arguments); try { if (me && mode === "home2" && !document.querySelector("[data-wto]")) { const v = document.querySelector(".hviews"); if (v) v.insertAdjacentHTML("beforebegin", `<button type="button" class="btn go wto" data-wto="${esc(me.id)}">✈️ Fly to my home in 3D</button>`); } } catch (e) {} return r; };
+
+// ---------- v121 · start page: total XP and shop XP under the level; tap shop XP → the shop ----------
+var heroHtml0w = heroHtml;
+heroHtml = function (chips) {
+  const n = v => Math.round(v || 0).toLocaleString("en-US");
+  return heroHtml0w.call(this, (chips || "") + `<span class="chip hx" title="All your XP (ranking)">⭐ ${n(st.xp)} XP</span><button type="button" class="chip hx hshop" data-hshop="1" title="Open the shop">🛍️ ${n(wallet())} shop XP</button>`);
+};
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-hshop]"); if (!b) return; e.stopPropagation(); e.preventDefault(); shopScreen(); }, true);
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
