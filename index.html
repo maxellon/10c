@@ -830,6 +830,19 @@ html.nofx .tvme { animation: none; }
 .wfl { transform-box: fill-box; transform-origin: bottom; animation: wfl .26s ease-in-out infinite alternate; }
 html.nofx .wmsp, html.nofx .fwsp, html.nofx .sfl, html.nofx .rdr, html.nofx .bnc, html.nofx .wfl { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .wmsp, .fwsp, .sfl, .rdr, .bnc, .wfl { animation: none !important; } }
+/* v69: final check, connection warning */
+.fcit { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--line); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.fcit.r3 { border-left-color: var(--lime); } .fcit.r2 { border-left-color: var(--sun); } .fcit.r1 { border-left-color: var(--coral); }
+.fchead { display: flex; align-items: center; gap: 10px; }
+.fchead b { font-family: var(--display); font-size: 17px; }
+.fcid { flex: none; min-width: 34px; text-align: center; font-family: var(--display); font-weight: 700; font-size: 14px; padding: 4px 6px; border-radius: 9px; background: var(--bg2); }
+.fcrate { display: flex; gap: 5px; flex-wrap: wrap; }
+.fcr { border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 99px; padding: 6px 10px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.fcr.on.ok { background: var(--lime); border-color: var(--lime); color: #1F1E1D; } .fcr.on.mid { background: var(--sun); border-color: var(--sun); color: #1F1E1D; } .fcr.on.no { background: var(--coral); border-color: var(--coral); color: #FFFFFF; }
+.fcpr { flex-wrap: wrap; } .fcpaper { font-style: italic; }
+.fcta { width: 100%; min-height: 84px; resize: vertical; font: inherit; }
+.offbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 90; width: min(460px, calc(100vw - 24px)); background: #B81F2D; color: #FFFFFF; border-radius: 16px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.offbar span { font-size: 14px; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -1463,6 +1476,7 @@ function avatarSVG(a, lv = 0, opt = {}) {
   o.push(`<rect x="53" y="80" width="14" height="24" rx="5" fill="${shade(S, -0.08)}"/>`);
   const body = girl ? "M33 150 C33 117 43 100 60 100 C77 100 87 117 87 150 Z" : "M28 150 C28 115 40 99 60 99 C80 99 92 115 92 150 Z";
   const top = thm ? thm.top(tl, KC) : own ? TOPC[a.tc] || TOPC[0] : lv === 2 ? "#C9B37E" : lv === 3 || lv === 4 ? "#F4F1EA" : C;
+  if (opt.full) { const tpi = a.tp | 0; o.push(armsSVG(S, thm ? top : own ? (tpi === 10 ? "#E2B33C" : tpi === 11 ? "#C8453A" : tpi === 12 ? "#8E86F5" : top) : lv === 4 ? "#3E4A5C" : (lv === 3 || lv === 5) ? C : top, girl, thm ? false : own ? [0, 2, 3, 7].includes(tpi) : lv === 0, !!a.gd)); }
   o.push(`<path d="${body}" fill="${top}"/>`);
   if (!own && (lv === 3 || lv === 4)) { // open jacket
     o.push(`<path d="${body}" fill="${lv === 4 ? "#3E4A5C" : C}"/><path d="M50 101 L60 124 L70 101 C68 132 66 150 66 150 L54 150 C54 150 52 132 50 101 Z" fill="#F4F1EA"/>`); }
@@ -1730,7 +1744,7 @@ function choice({ title, prompt, note, options, answer, en, explain, xp = 10, af
     $("ch").appendChild(b);
   });
 }
-function typed({ title, prompt, note, answers, en, explain, hint, xp = 30, hintLabel }) {
+function typed({ title, prompt, note, answers, en, explain, hint, xp = 30, hintLabel, show }) {
   XKEY = String(title) + "|" + String(prompt);
   shell(title, `${topicChip(en)}<p class="prompt">${esc(prompt)}</p>${note ? `<p class="note">${esc(note)}</p>` : ""}${diffK() === "easy" ? `<p class="godhint">${esc(letters(answers[0]))}</p>` : ""}
     <form class="row" id="f"><input class="inp" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Type here">
@@ -1745,7 +1759,7 @@ function typed({ title, prompt, note, answers, en, explain, hint, xp = 30, hintL
     if (!ok) $("inp").classList.add("shake");
     const gain = h ? Math.max(5, xp - 10 * h) : xp;
     const dg = ok ? null : diagWord($("inp").value, answers, en); if (dg) noteErr(dg);
-    award(en, ok, gain); feedback(ok, answers.join(" / "), near ? "Almost. Watch the spelling: " + near + "." : explain, gain, "typed", dg);
+    award(en, ok, gain); feedback(ok, show || answers.join(" / "), near ? "Almost. Watch the spelling: " + near + "." : explain, gain, "typed", dg);
   });
   if (diffK() === "hard") $("hint").hidden = true;
   setTimeout(() => $("inp") && $("inp").focus(), 40);
@@ -1771,7 +1785,7 @@ function feedback(ok, answer, explain, xp, kind, dg) {
   $("go").addEventListener("click", () => { stopAuto(); RENDER[mode](); }); setTimeout(() => $("go") && $("go").focus(), 40);
   fbNext(ok, kind);
 }
-function others(right, key, n = 3) { return shuffle(WORDS.filter(w => key(w) !== key(right))).slice(0, n).map(key); }
+function others0(right, key, n = 3) { return shuffle(WORDS.filter(w => key(w) !== key(right))).slice(0, n).map(key); }
 
 // ---------- modes ----------
 const RENDER = {
@@ -1799,11 +1813,11 @@ const RENDER = {
   },
   type() {
     const w = pickWord(), de = Math.random() < 0.5;
-    typed({ title: "Type it", prompt: de ? w.de : w.def, note: de ? "Write it in English. You don’t need sth. or sb." : "What’s the word? You don’t need sth. or sb.", answers: [...new Set([w.en, w.en.replace(/[()]/g, ""), ...(w.en.includes("(") ? [] : w.en.split(" / "))])], en: w.en, explain: `${w.en} · ${w.de}` });
+    typed({ title: "Type it", prompt: de ? w.de : w.def, note: de ? "Write it in English. You don’t need sth. or sb." : "What’s the word? You don’t need sth. or sb.", answers: wAns(w), show: wShow(w), en: w.en, explain: `${w.en} · ${w.de}` });
   },
   defw() {
     const w = pickWord();
-    typed({ title: "Definitions", prompt: w.def, note: "Which word is it? Write it in English. You don’t need sth. or sb.", answers: [...new Set([w.en, w.en.replace(/[()]/g, ""), ...(w.en.includes("(") ? [] : w.en.split(" / "))])], en: w.en, explain: `${w.en} · ${w.de}`, hint: "In German: " + w.de, hintLabel: "Tip: German" });
+    typed({ title: "Definitions", prompt: w.def, note: "Which word is it? Write it in English. You don’t need sth. or sb.", answers: wAns(w), show: wShow(w), en: w.en, explain: `${w.en} · ${w.de}`, hint: "In German: " + w.de, hintLabel: "Tip: German" });
   },
   synant(after) {
     const P1 = bkWords().filter(x => x.syn || x.opp), P0 = P1.length >= 5 ? P1 : WORDS.filter(x => x.syn || x.opp), SRC = P0.length >= 5 ? WORDS : ALLW, w = pickWord(P0.length >= 5 ? P0 : ALLW.filter(x => x.syn || x.opp)), syn = w.syn && (!w.opp || Math.random() < 0.5), ans = syn ? w.syn : w.opp;
@@ -2596,7 +2610,7 @@ function genVoc() {
   const w = fromBag("uolw", WORDS, x => x.en), r = Math.random(), others = n => shuffle(WORDS.filter(x => x !== w)).slice(0, n);
   if (r < 0.34 && w.syn) return { k: "voc", id: "w_s_" + w.en, src: "Word list", q: "Same meaning as", t: plain(w.en), a: [w.syn], o: others(2).map(x => x.syn || plain(x.en)) };
   if (r < 0.67 && w.opp) return { k: "voc", id: "w_o_" + w.en, src: "Word list", q: "Opposite of", t: plain(w.en), a: [w.opp], o: others(2).map(x => x.opp || plain(x.en)) };
-  return { k: "voc", id: "w_d_" + w.en, src: "Word list", q: "What’s the word?", t: w.def, a: [plain(w.en)], o: others(2).map(x => plain(x.en)) };
+  return { k: "voc", id: "w_d_" + w.en, src: "Word list", q: "What’s the word?", t: w.def, a: [...new Set([...enForms(w), ...sameDe(w).flatMap(enForms)])], o: others(2).filter(x => x.de !== w.de).map(x => plain(x.en)) };
 }
 const UC = {};
 function cursor(key, make) {
@@ -3656,7 +3670,7 @@ function godDeck() {
   const word = (s, a, alts, skill, en) => ({ html: esc(s).replace("___", `<span class="ugap">……………</span>`), hint: letters(a), sol: a, skill, en, check: v => [a, ...(alts || [])].some(x => norm(x) === norm(v)) });
   const take = (key, n, make) => Array.from({ length: n }, () => cursor("god" + key, make));
   const ctx = take("c", 10, () => [...GODS.map((g, i) => ({ id: "gc" + i, g })), ...SENTS.map((x, i) => ({ id: "gs" + i, x }))]).map(o => o.g ? word(o.g[0], o.g[1], o.g[2], "sent") : word(o.x[0], o.x[1], null, "sent", o.x[2]));
-  const defs = take("d", 4, () => XWORDS.filter(w => w.def && /^[a-z-]{8,}$/i.test(plain(w.en))).map(w => ({ id: w.en, w }))).map(o => o.w).map(w => ({ html: `<small>Which word is it?</small> ${esc(w.def)}`, hint: letters(plain(w.en)), sol: plain(w.en), skill: "spell", en: w.en, check: v => norm(v) === norm(plain(w.en)) }));
+  const defs = take("d", 4, () => XWORDS.filter(w => w.def && /^[a-z-]{8,}$/i.test(plain(w.en))).map(w => ({ id: w.en, w }))).map(o => o.w).map(w => ({ html: `<small>Which word is it?</small> ${esc(w.def)}`, hint: letters(plain(w.en)), sol: plain(w.en), skill: "spell", en: w.en, check: v => [...enForms(w), ...sameDe(w).flatMap(enForms)].some(x => norm(x) === norm(v)) }));
   const irr = take("i", 3, () => Object.entries(IRR).filter(([b, f]) => b !== "be" && (f[0] !== b || f[1] !== b)).map(e => ({ id: e[0], e }))).map(o => o.e).map(([b, f]) => { const i = f[0] === b ? 1 : f[1] === b ? 0 : Math.random() < 0.5 ? 0 : 1;
     return { html: `<small>Irregular verb</small> ${b} → ${i ? "3rd form (past participle)" : "simple past"}`, hint: "", sol: f[i], skill: i ? "t_perf" : "t_spa", check: v => un(v) === f[i] }; });
   const tn = take("t", 3, () => [...TN2.mix.map((x, i) => Object.assign({ id: "m" + i, tnk: x.tn }, x)), ...["prog", "perf", "will"].flatMap(k => TN2[k].g.map((x, i) => Object.assign({ id: k + i, tnk: k }, x)))]).map(x => ({ html: `${gapHtml(x.s)} <b>(${esc(x.w)})</b>`, hint: "", sol: x.a[0], skill: "t_" + x.tnk, check: v => judgeText(v, x.a, x.o, 1).ok }));
@@ -4414,7 +4428,7 @@ function heroHtml(chips) {
 }
 function tabLearnVoc() {
   const gl = growList().growing.length;
-  return `${hidWrap("hw", hwCard(), "the homework")}${testCard()}
+  return `${hidWrap("hw", hwCard(), "the homework")}${testCard()}${fcCard()}
     ${topicsOpen() && !hidOn("ws") ? `<div class="setbox xwrap"><button class="xhide" type="button" data-hide="ws" aria-label="Hide your words for today" title="Hide for today">×</button><div><b>Your words: ${esc(setName())}</b><span class="note">${WORDS.length} words from ${setsOn().length} of ${SETIDS().length} topics${tbChip(setsOn().length)}</span></div><button class="btn small" type="button" data-go="sets">Choose topics</button></div>` : ""}
     <div class="sec">Practise</div>
     <div class="grid cmp" id="tiles"></div>
@@ -4441,7 +4455,7 @@ function fillLearnVoc() {
   });
 }
 function tabLearnGram() {
-  return `${hidWrap("hw", hwCard(), "the homework")}${testCard()}<div class="sec">Use of language</div><div class="grid cmp" id="gtiles2"></div>${diffBox()}<button class="btn" type="button" id="toVoc">Switch to lexis</button>`;
+  return `${hidWrap("hw", hwCard(), "the homework")}${testCard()}${fcCard()}<div class="sec">Use of language</div><div class="grid cmp" id="gtiles2"></div>${diffBox()}<button class="btn" type="button" id="toVoc">Switch to lexis</button>`;
 }
 function fillLearnGram() {
   UMODES.filter(m => m.area !== "voc").forEach(m => $("gtiles2").appendChild(uolTile(m)));
@@ -6622,7 +6636,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 68, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 69, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -7044,6 +7058,131 @@ function avFix() {
   } catch (e) {}
 }
 setTimeout(avFix, 1200); setInterval(avFix, 5000);
+
+
+// ====================================================================================================
+// v69 · Arms and hands for the whole figure · clearer word lists · connection warning in live lessons · final check for the class test
+// ====================================================================================================
+// ---------- arms and hands (only when the whole figure is shown) ----------
+function armsSVG(S, col, girl, short, noRH) {
+  const dx = girl ? 4 : 0, cd = shade(col, -0.12), sk = shade(S, -0.05);
+  const one = short
+    ? `<path d="M38 105 C30 109 26 117 24 127 L34 129 C35 121 38 115 43 112 Z" fill="${cd}"/><path d="M24 127 C22.5 135 21.5 143 21 151 L31 151 C31.3 143 32.4 136 34 129 Z" fill="${sk}"/>`
+    : `<path d="M38 105 C29 109 23 128 21 151 L31 151 C32 133 35 120 43 112 Z" fill="${cd}"/>`;
+  const hand = `<ellipse cx="26" cy="154.5" rx="5.6" ry="6" fill="${S}"/>`;
+  return `<g transform="translate(${dx} 0)">${one}${hand}</g><g transform="translate(${120 - dx} 0) scale(-1 1)">${one}${noRH ? "" : hand}</g>`;
+}
+
+// ---------- word lists: German forms that show singular or plural, two meanings of one German word kept apart ----------
+var DEFIX = { "wing": "der Flügel", "early bird": "Frühaufsteher(in)", "souvenir": "das Andenken", "landmark": "das Wahrzeichen", "skyscraper": "der Wolkenkratzer", "adventure": "das Abenteuer",
+  "victim": "das Opfer", "emperor": "der Kaiser", "crime": "das Verbrechen", "race": "das Rennen", "orchestra": "das Orchester", "fairy tale": "das Märchen", "scooter": "der Roller",
+  "bargain": "das Schnäppchen", "creature": "das Lebewesen, die Kreatur", "income": "das Einkommen", "tax": "die Steuer (Abgabe)", "handcart": "der Handwagen",
+  "appreciate sth.": "etw. schätzen, wertschätzen", "estimate sth.": "etw. schätzen (ungefähr berechnen)" };
+try { [...UNITW, ...XWORDS].forEach(w => { if (DEFIX[w.en]) w.de = DEFIX[w.en]; }); } catch (e) {}
+// every spelling of a list word that counts as right: "dairy (products)" = dairy, dairy products
+function enForms(w) {
+  const en = String(w.en), full = plain(en.replace(/\(([^)]*)\)/g, "$1")), o = [];
+  if (/\([a-z]+\)/.test(en) && !/\((sth|sb)\b/.test(en)) o.push(full);
+  o.push(plain(en), full); en.replace(/\s*\(.*?\)/g, "").split(" / ").forEach(x => o.push(plain(x)));
+  return [...new Set(o.filter(Boolean))];
+}
+// other list words with exactly the same German meaning (disease and illness, diet and nutrition): both count as right
+function sameDe(w) { try { return ALLW.filter(x => x !== w && x.en !== w.en && x.de === w.de); } catch (e) { return []; } }
+function wAns(w) { return [...new Set([w.en, ...enForms(w), ...sameDe(w).flatMap(enForms)])]; }
+function wShow(w) { return [w.en, ...sameDe(w).map(x => x.en)].join(" / "); }
+function others(right, key, n = 3) {
+  const seen = new Set([key(right)]), out = [];
+  for (const w of shuffle(WORDS.filter(w => w.de !== right.de && w.en !== right.en))) { const k = key(w); if (seen.has(k)) continue; seen.add(k); out.push(k); if (out.length >= n) break; }
+  return out;
+}
+
+// ---------- live lessons: a clear warning when the phone has no connection ----------
+var CONN = true, connSeen = false, connRef = null;
+function connWatch() { try { const d = getDb(); if (!d || connRef) return; connRef = d.ref(".info/connected"); connRef.on("value", s => { const v = !!s.val(); if (v) connSeen = true; CONN = v || !connSeen; connDraw(); }, () => {}); } catch (e) {} }
+function connDraw() {
+  try { let b = $("offBar"); const off = (!CONN || navigator.onLine === false) && !teacher && !!me && (liveActive() || mode === "lesson" || mode === "join");
+    if (!off) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement("div"); b.id = "offBar"; b.className = "offbar"; b.setAttribute("role", "alert"); document.body.appendChild(b); }
+    b.innerHTML = `<b>No internet connection.</b><span>Your points do not reach the board right now. Check your Wi-Fi or mobile data.</span>`; } catch (e) {}
+}
+setTimeout(connWatch, 1500); setInterval(() => { if (!connRef) connWatch(); connDraw(); }, 3000);
+window.addEventListener("online", connDraw); window.addEventListener("offline", connDraw);
+
+// ---------- final check for the class test: what you must be able to do, with the matching practice ----------
+var FC_UNTIL = new Date(2026, 11, 13, 23, 59, 59).getTime();
+var FC = [
+  ["Reading", [
+    ["B1", "True, false or not in the text", "Find the line in the text first. False means: the text says something different. Not in the text means: the text says nothing about it.", []],
+    ["B2", "Match the headings", "Read one part of the text, then choose its heading. Two headings are extra. Cross out the ones you have used.", []],
+    ["B3", "Finish the sentences", "Only one ending fits the text. Check who says it and in which line.", []],
+    ["B4", "Match people and statements", "Underline the names in the text. Two statements do not match anybody.", []],
+    ["B5", "Answer the questions", "Write complete sentences. Use the information from the text, not your own ideas.", []]]],
+  ["Use of language", [
+    ["C1", "Synonyms", "Find the word in the given lines of the text. It has the same meaning, is the same kind of word and has the same form.", [["m", "synant", "Synonyms & opposites"], ["u", "uolvoc", "Use of language: vocabulary"]]],
+    ["C2", "Opposites", "The opposite must fit the meaning in the text. An adjective stays an adjective, a verb stays a verb.", [["m", "synant", "Synonyms & opposites"]]],
+    ["C3", "Explain a word", "Write complete sentences: a definition, a synonym in a sentence or an example that explains the word. Do not just translate it.", [["x", "fcx", "Explain it: check yourself"], ["m", "defw", "Definitions"]]],
+    ["C4", "Word forms in a text", "Look at the words around the gap: tense, plural, comparison (faster), adverb (comfortably), preposition. Is the subject singular or plural?", [["u", "uolgram", "Grammar: fill in the text"], ["m", "family", "Word families"]]],
+    ["C5", "Paraphrasing", "Use two to five words. The word in brackets must be in your answer and you must not change it.", [["u", "para", "Paraphrasing"]]],
+    ["C6", "Asking questions", "Ask four questions with different question forms or tenses: Do …? Did …? Have you ever …? Will …? Why …? Do not forget do, does or did.", [["u", "tmix", "Tenses: all five mixed"]]]]],
+  ["Writing", [
+    ["D1", "Write a comment", "About 100 words: introduction, pros, cons and your own opinion with a reason. Use linking words like however, in addition, on the one hand.", [["s", "t12", "Linking words and phrases"], ["s", "t10", "Describing and evaluating"]]]]]
+];
+var FC_RATE = [[3, "I can do it", "ok"], [2, "Not sure", "mid"], [1, "Need practice", "no"]];
+function fcOpen() { try { return !teacher && Date.now() <= (CT && CT.date ? CT.date : FC_UNTIL); } catch (e) { return false; } }
+function fcAll() { return FC.flatMap(g => g[1]); }
+function fcCard() {
+  if (!fcOpen()) return ""; const r = st.fc || {}, n = fcAll().length, ok = fcAll().filter(x => r[x[0]] === 3).length;
+  return hidWrap("fc", `<button class="tile wide fccard" type="button" data-fc="open"><span class="ic" style="background:var(--lime)">${svg("ok")}</span><span class="txt"><b>Final check for the class test</b><span>${ok} of ${n} task types ticked · what you must be able to do, with practice</span></span></button>`, "the final check");
+}
+function fcScreen() {
+  if (ltBlock("fc")) return; mode = "fc"; stopSpeed(); stopAuto(); offRank(); stopGame(); document.body.classList.remove("wide");
+  const r = st.fc || {}, all = fcAll(), ok = all.filter(x => r[x[0]] === 3).length, weak = all.filter(x => r[x[0]] === 1 || r[x[0]] === 2);
+  const item = ([id, title, tip, pr]) => `<div class="fcit${r[id] ? " r" + r[id] : ""}"><div class="fchead"><span class="fcid">${id}</span><b>${esc(title)}</b></div><p class="note">${esc(tip)}</p>
+    <div class="fcrate">${FC_RATE.map(([v, n, c]) => `<button type="button" class="fcr ${c}${r[id] === v ? " on" : ""}" data-fc="rate" data-id="${id}" data-v="${v}">${n}</button>`).join("")}</div>
+    ${pr.length ? `<div class="row fcpr">${pr.map(([k, pid, n]) => `<button class="btn small go" type="button" data-fc="go" data-k="${k}" data-id="${pid}">Practise: ${esc(n)}</button>`).join("")}</div>` : `<p class="note fcpaper">Practise this with a text on paper, for example your practice test.</p>`}</div>`;
+  shell("Final check", `<div class="hwcard"><div class="hwtop"><b>${esc(CT && CT.title ? CT.title : "Class test")}</b><span>${CT && CT.date ? ctWhen() : "next week"}</span></div>
+      <div class="xpbar"><i style="width:${(ok / all.length * 100).toFixed(0)}%"></i></div><span class="note">${ok} of ${all.length} task types ticked with “I can do it”. Be honest: it is only for you.</span></div>
+    <div class="row"><button class="btn go" type="button" data-fc="go" data-k="u" data-id="uolmix">Quick check: mixed tasks from part C</button><button class="btn" type="button" data-fc="go" data-k="s" data-id="unit">Tourism words</button></div>
+    ${weak.length ? `<p class="note"><b>Practise first:</b> ${weak.map(x => x[0] + " " + esc(x[1])).join(" · ")}</p>` : ""}
+    ${FC.map(([g, items]) => `<div class="sec">${g}</div>${items.map(item).join("")}`).join("")}`);
+  window.scrollTo(0, 0);
+}
+function fcGo(k, id) {
+  if (k === "m") { st.area = "voc"; save(); drawTop(); return start(id); }
+  if (k === "u") return uolStart(id);
+  if (k === "x") return fcxStart();
+  if (k === "s") { const L = id === "unit" ? UNITW.slice() : XWORDS.filter(w => "t" + w.t === id); if (!L.length) return; st.area = "voc"; save(); drawTop(); FOCUS = L; return start("quiz"); }
+}
+// C3: explain a word in your own sentences, then compare with a model and judge yourself
+var fcx = null;
+function fcxStart() { if (ltBlock("fcx")) return; mode = "fcx"; stopSpeed(); stopAuto(); fcx = { n: 0 }; fcxNext(); window.scrollTo(0, 0); }
+function fcxNext() {
+  if (mode !== "fcx" || !fcx) return; const w = pickWord(UNITW.filter(x => x.def)); fcx.w = w; fcx.n++;
+  shell("Explain it", `<p class="note">Task C3 · Explain the word in complete sentences. Do not use the word itself and do not translate it.</p><p class="prompt">${esc(plain(w.en))}</p>
+    <textarea class="inp fcta" id="fcT" rows="3" maxlength="300" placeholder="Write one or two sentences" autocapitalize="sentences"></textarea>
+    <div class="row"><button class="btn go" type="button" id="fcC">Compare</button><button class="btn" type="button" id="fcB">Back to the final check</button></div><div id="fb"></div><div class="row" id="nx"></div>`);
+  $("fcB").addEventListener("click", fcScreen);
+  $("fcC").addEventListener("click", () => {
+    const v = $("fcT").value.trim(), words = v.split(/\s+/).filter(Boolean).length, used = norm(v).split(" ").includes(norm(plain(w.en)).split(" ")[0]);
+    if (words < 5) { toast(`<span><b>Write a complete sentence.</b><span>At least five words.</span></span>`); return; }
+    $("fcT").disabled = true; $("fcC").disabled = true;
+    $("fb").innerHTML = `<div class="fb ok pop"><div><b>A possible answer</b><div class="note">${esc(fcxModel(w))}</div>${used ? `<div class="note"><b>Careful:</b> you used the word itself. In the test you must explain it with other words.</div>` : ""}</div></div>`;
+    $("nx").innerHTML = `<button class="btn go" type="button" id="fcY">Mine says the same</button><button class="btn" type="button" id="fcN">Mine is not right yet</button>`;
+    $("fcY").addEventListener("click", () => { award(w.en, !used, 8); fcxNext(); }); $("fcN").addEventListener("click", () => { award(w.en, false, 8); fcxNext(); });
+  });
+  setTimeout(() => $("fcT") && $("fcT").focus(), 40);
+}
+function fcxModel(w) {
+  const p = plain(w.en), d = String(w.def).replace(/\.$/, ""), verb = / (sth|sb)\./.test(w.en);
+  return verb ? `To ${p} means to ${d}.` : `“${p.charAt(0).toUpperCase() + p.slice(1)}” means: ${d}.`;
+}
+document.addEventListener("click", e => {
+  const t = e.target && e.target.closest ? e.target.closest("[data-fc]") : null; if (!t) return; e.stopPropagation(); e.preventDefault();
+  const a = t.dataset.fc;
+  if (a === "open") return fcScreen();
+  if (a === "rate") { const id = t.dataset.id, v = +t.dataset.v, r = Object.assign({}, st.fc || {}); if (r[id] === v) delete r[id]; else r[id] = v; st.fc = r; save(); const y = window.scrollY; fcScreen(); window.scrollTo(0, y); return; }
+  if (a === "go") return fcGo(t.dataset.k, t.dataset.id);
+}, true);
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
