@@ -1547,14 +1547,14 @@ function avHero() {
 function avCalm() { return `<section class="hero calmonly">${avHero()}<div class="lvl"><div class="name">Your traveller</div><div class="meta">Tap to change your look.</div></div></section>`; }
 function bindAv() { document.querySelectorAll("[data-av]").forEach(b => b.addEventListener("click", avScreen)); }
 function avMini(av, xp, name, id) {
-  return av ? avatarSVG(av, lvOf(xp), { head: true, cls: "avmini", xp: xp || 0, crown: CROWN[id] }) : `<span class="avmini ph">${esc(String(name || "?").charAt(0).toUpperCase())}</span>`;
+  return avIs(av) ? avatarSVG(av, lvOf(xp), { head: true, cls: "avmini", xp: xp || 0, crown: CROWN[id] }) : `<span class="avmini ph">${esc(String(name || "?").charAt(0).toUpperCase())}</span>`;
 }
 function profileScreenOld(id, bk) {
   const u = rankData[id]; if (!u) return;
   if (ltBlock("profile")) return;
   mode = "profile"; offRank(); stopSpeed();
   const xp = u.xp || 0, lv = lvOf(xp), mine = !!(me && id === me.id);
-  const av = u.av ? avatarSVG(u.av, lv, { xp, crown: CROWN[id], full: true }) : `<span class="avmini ph big">${esc(String(u.name || "?").charAt(0).toUpperCase())}</span>`;
+  const av = avIs(mine ? st.av : u.av) ? avatarSVG(mine ? st.av : u.av, lv, { xp, crown: CROWN[id], full: true }) : `<span class="avmini ph big">${esc(String(u.name || "?").charAt(0).toUpperCase())}</span>`;
   let body;
   if (u.calm && !mine && !teacher) body = `<p class="note center">${esc(u.name)} is practising without ranking right now.</p>`;
   else {
@@ -1989,7 +1989,7 @@ function getDb() {
 }
 function payload() {
   const wk = weekKey();
-  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: st.av || null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, tgu: st.tgu || null, bal: st.bal || null, mt: st.mt || null, party: st.party || null, gq: st.gq || null, gf: st.gf || null, gd: st.gd || null, nch: st.nch || null, hx0: st.hx0 == null ? null : st.hx0, cc: st.cc || null, xa: st.xa || null, xpn: st.xp || 0, av: APPV, pet2: st.pet2 || null, tu: st.tu || null, tmd: st.tmd || null, setD: st.setD || null, t: Date.now() };
+  return { name: me.name, xp: st.xp, best: st.best, days: st.days, last: st.last, wk: st.wk === wk ? wk : wk, wxp: st.wk === wk ? st.wxp : 0, lvl: null, lvlJ: JSON.stringify(st.lvl), games: st.games || {}, uol: st.uol || {}, av: avIs(st.av) ? st.av : null, calm: st.calm ? 1 : null, bio: st.bio || null, rs: st.resetSeen || 0, sJ: learnJ(), hw: st.hw || null, hwn: st.hwn || null, dx: st.dx || null, bdg: st.bdg || null, kgn: st.kgn || null, kgd: st.kgd || null, pet: st.pet || null, home: st.home || null, spent: st.spent || null, own: st.own || null, gdn: st.gdn || null, gdk: st.gdk || null, nc: st.nc || null, tag: st.tag || null, tmn: st.tmn || null, tgu: st.tgu || null, bal: st.bal || null, mt: st.mt || null, party: st.party || null, gq: st.gq || null, gf: st.gf || null, gd: st.gd || null, nch: st.nch || null, hx0: st.hx0 == null ? null : st.hx0, cc: st.cc || null, xa: st.xa || null, xpn: st.xp || 0, apv: APPV, pet2: st.pet2 || null, tu: st.tu || null, tmd: st.tmd || null, setD: st.setD || null, t: Date.now() };
 }
 function scheduleSync() {
   if (!me) return;
@@ -2068,7 +2068,7 @@ function merge(a, b) {
   out.uol = Object.assign({}, a.uol || {}); Object.entries(b.uol || {}).forEach(([k, v]) => { out.uol[k] = Math.max(out.uol[k] || 0, v || 0); });
   out.games = Object.assign({}, a.games || {});
   Object.entries(b.games || {}).forEach(([k, v]) => { const g = GAMES.find(x => x.id === k); if (!g || !v) return; const c = out.games[k]; out.games[k] = !c ? v : g.low ? Math.min(c, v) : Math.max(c, v); });
-  if (!a.av && b.av) out.av = b.av;
+  out.av = avIs(a.av) ? a.av : avIs(b.av) ? b.av : null;
   if (!a.pet && b.pet) out.pet = b.pet;
   if (!a.home && b.home) out.home = b.home;
   if (a.nc == null && b.nc != null) out.nc = b.nc; if (a.tag == null && b.tag != null) out.tag = b.tag; if ((b.tmn || 0) > (a.tmn || 0)) out.tmn = b.tmn; if (b.tgu) out.tgu = Object.assign({}, b.tgu, a.tgu || {});
@@ -2927,7 +2927,7 @@ const live = { cur: null, players: {}, joinedId: null, xp: 0, refs: [], saveT: n
 try { const j = JSON.parse(localStorage.getItem("app-10c-live")); if (j) { live.joinedId = j.id; live.xp = j.xp || 0; } } catch (e) {}
 try { live.round = JSON.parse(localStorage.getItem("app-10c-live")).round || 0; } catch (e) { live.round = 0; }
 const liveStore = () => { try { localStorage.setItem("app-10c-live", JSON.stringify({ id: live.joinedId, xp: live.xp, round: live.round || 0 })); } catch (e) {} };
-const liveAv = r => r.av ? avatarSVG(r.av, r.lv, { head: true, cls: "avmini", crown: CROWN[r.id] }) : `<span class="avmini ph">${esc(String(r.name || "?").charAt(0).toUpperCase())}</span>`;
+const liveAv = r => avIs(r.av) ? avatarSVG(r.av, r.lv, { head: true, cls: "avmini", crown: CROWN[r.id] }) : `<span class="avmini ph">${esc(String(r.name || "?").charAt(0).toUpperCase())}</span>`;
 const inLive = () => !!(me && live.cur && live.joinedId === live.cur.id && live.players[me.id] && live.players[me.id].name && !(live.cur.kick && live.cur.kick[me.id]));
 const liveRunning = () => inLive() && live.cur.state === "running" && (!live.cur.ends || Date.now() < live.cur.ends);
 // ---- live lock: while a challenge with a chosen task is running, joined students can only open that task ----
@@ -2972,7 +2972,7 @@ function liveAddXP(n, done) {
   if (!done) n = Math.round(n * xpMult() * kingX() * diffX());
   live.xp += n; liveStore();
   clearTimeout(live.saveT);
-  live.saveT = setTimeout(() => { const d = getDb(); if (d && me) d.ref(LIVE + "/players/" + me.id).update({ xp: live.xp, av: st.av || null, lv: avLevel() }).catch(() => {}); }, 400);
+  live.saveT = setTimeout(() => { const d = getDb(); if (d && me) d.ref(LIVE + "/players/" + me.id).update({ xp: live.xp, av: avIs(st.av) ? st.av : null, lv: avLevel() }).catch(() => {}); }, 400);
 }
 function liveWatch() {
   const d = getDb(); if (!d || live.refs.length) return;
@@ -3057,7 +3057,7 @@ async function liveJoin() {
   if (v !== String(c.code)) { $("lErr").textContent = "Wrong code. Look at the board."; return; }
   const ex = live.players[me.id];
   live.joinedId = c.id; live.round = c.round || 0; live.xp = ex ? ex.xp || 0 : 0; liveStore();
-  await d.ref(LIVE + "/players/" + me.id).update({ name: me.name, xp: live.xp, t: Date.now(), av: st.av || null, lv: avLevel() });
+  await d.ref(LIVE + "/players/" + me.id).update({ name: me.name, xp: live.xp, t: Date.now(), av: avIs(st.av) ? st.av : null, lv: avLevel() });
   lessonScreen();
 }
 
@@ -3957,7 +3957,7 @@ function homeSVG(hh, lv, av, pet, petStg, vb) {
   if (h.fi) o.push(`<ellipse cx="108" cy="186" rx="26" ry="16" fill="url(#hglow)"/><path d="M96 190 L120 182 M96 182 L120 190" stroke="#6B4A2F" stroke-width="4.5" stroke-linecap="round"/><path d="M108 186 C100 178 104 170 106 166 C108 172 110 170 110 164 C116 170 116 180 108 186 Z" fill="#E8792B" class="hfl"/><path d="M108 186 C104 182 106 176 108 173 C110 177 112 182 108 186 Z" fill="#F2C14E" class="hfl" style="animation-delay:.3s"/>${[90, 98, 118, 126].map((x, i) => `<circle cx="${x}" cy="${191 + (i % 2) * 2}" r="3" fill="#8A939B"/>`).join("")}`);
   if (h.sw) o.push(`<g transform="${swTf(h)}"><circle cx="18" cy="190" r="11" fill="#FFFFFF" stroke="#C9D9E8"/><circle cx="18" cy="172" r="8" fill="#FFFFFF" stroke="#C9D9E8"/><circle cx="15.5" cy="170.5" r="1" fill="#1F1E1D"/><circle cx="20.5" cy="170.5" r="1" fill="#1F1E1D"/><path d="M18 173 l5 1.5 -5 1 z" fill="#E8792B"/><path d="M11 178 Q18 182 25 178 L25 181 Q18 185 11 181 Z" fill="#C8453A"/><path d="M12 164 h12 v-2 h-2 v-6 h-8 v6 h-2 z" fill="#1F1E1D"/>${swExtra(h)}</g>`);
   o.push(homeSkySVG(h) + homeX2SVG(h) + homeXSVG(h, has) + homeGdSVG(h, has, sn));
-  if (av) o.push(avatarSVG(av, lv, { full: true, noBg: true, cls: "hav" }).replace("<svg ", `<svg x="${has ? 128 : 132}" y="${has ? 128 : 124}" width="${has ? 32 : 34}" height="${has ? 61 : 64}" `));
+  if (avIs(av)) o.push(avatarSVG(av, lv, { full: true, noBg: true, cls: "hav" }).replace("<svg ", `<svg x="${has ? 128 : 132}" y="${has ? 128 : 124}" width="${has ? 32 : 34}" height="${has ? 61 : 64}" `));
   if (pet && PETS[pet.k]) o.push(petSVG(pet, petStg | 0, "hpet").replace("<svg ", `<svg x="${has ? 150 : 210}" y="${has ? 166 : 162}" width="26" height="26" `));
   if (pet && pet.b && PETS[pet.b.k]) o.push(petSVG(pet.b, pet.b.s | 0, "hpet").replace("<svg ", `<svg x="${has ? 192 : 232}" y="${has ? 170 : 166}" width="24" height="24" `));
   if (sn) o.push(Array.from({ length: 22 }, (_, i) => `<circle cx="${(i * 37 + 11) % 320}" cy="-4" r="${1 + (i % 3) * 0.5}" fill="#FFFFFF" class="hsf" style="animation-duration:${6 + (i % 5)}s;animation-delay:-${(i * 0.7) % 9}s"/>`).join(""));
@@ -4198,7 +4198,7 @@ function onlBeat() {
   const r = d.ref(ROOT + "/online/" + who.id);
   if (calmOn() || document.hidden) { if (onlOn) { onlOn = false; r.remove().catch(() => {}); } return; }
   if (!onlOn) { onlOn = true; try { r.onDisconnect().remove(); } catch (e) {} }
-  const T = myTeam(); r.set({ n: who.name, av: st.av || null, xp: st.xp || 0, tag: st.tag || null, nc: st.nc || null, t: Date.now(), tm: T ? T.id : null }).catch(() => {});
+  const T = myTeam(); r.set({ n: who.name, av: avIs(st.av) ? st.av : null, xp: st.xp || 0, tag: st.tag || null, nc: st.nc || null, t: Date.now(), tm: T ? T.id : null }).catch(() => {});
 }
 function watchOnline() {
   const d = getDb(); if (!d || onlRef) return;
@@ -4370,8 +4370,8 @@ document.addEventListener("click", e => {
   const eb = t.closest("[data-early]"); if (eb) { e.preventDefault(); earlyBuy(eb); return; }
   const sn = t.closest("[data-snack]"); if (sn) { if (!sn.disabled) petSnack(); return; }
   const tm = t.closest("[data-tm]"); if (tm) { if (!tm.disabled) teamAct(tm.dataset.tm, tm.dataset.id); return; }
-  const tg = t.closest("[data-tag]"); if (tg) { st.tag = tg.dataset.tag || null; save(); onlBeat(); const y = window.scrollY; meScreen(); window.scrollTo(0, y); return; }
-  const nc = t.closest("[data-nc]"); if (nc) { st.nc = +nc.dataset.nc || null; save(); onlBeat(); const y = window.scrollY; meScreen(); window.scrollTo(0, y); return; }
+  const tg = t.closest("[data-tag]"); if (tg) { st.tag = tg.dataset.tag || ""; save(); onlBeat(); const y = window.scrollY; meScreen(); window.scrollTo(0, y); return; }
+  const nc = t.closest("[data-nc]"); if (nc) { st.nc = +nc.dataset.nc || 0; save(); onlBeat(); const y = window.scrollY; meScreen(); window.scrollTo(0, y); return; }
   const x = t.closest("[data-x]"); if (!x) return;
   const f = { team: teamScreen, town: townScreen, stats: statsScreen, home: () => home(), av: () => avScreen(), prof: myProfile, tGod: godTeacher, gram: toGrammar, tMl: mlTeacher, rank: rankScreen, lesson: () => lessonScreen(), speed: () => start("speed"), boost: boostStart, wallet: () => shopScreen() }[x.dataset.x]; if (f) f();
 });
@@ -5214,7 +5214,7 @@ function profileScreen(id, bk, keep) {
   if (!keep) { pView = "all"; pSel = ""; giftId = ""; giftAsk = 0; }
   mode = "profile"; offRank(); stopSpeed(); pCtx = { id, bk: bk || null };
   const xp = u.xp || 0, lv = lvOf(xp), mine = !!(me && id === me.id), okn = lj(u).okn || 0;
-  const av = u.av ? avatarSVG(u.av, lv, { xp, crown: CROWN[id], full: true }) : `<span class="avmini ph big">${esc(String(u.name || "?").charAt(0).toUpperCase())}</span>`;
+  const av = avIs(mine ? st.av : u.av) ? avatarSVG(mine ? st.av : u.av, lv, { xp, crown: CROWN[id], full: true }) : `<span class="avmini ph big">${esc(String(u.name || "?").charAt(0).toUpperCase())}</span>`;
   const backTxt = bk === home ? "Back to start" : bk === townScreen ? "Back to " + TOWN_NAME : bk === teamScreen ? "Back to the team page" : bk ? "Back" : "Back to ranking";
   const head = `<div class="phead">${avMini(u.av, xp, u.name, id)}<div class="pwho"><div class="pname">${nmH(u.name, u.nc)}${mine ? " <small>(you)</small>" : ""}</div><div class="plv">Level ${lv + 1} · ${lvName(lv, (u.av || {}).th)}${tagName(u.tag) ? tagH(u.tag) : ""}</div>
     ${CROWN[id] || KING[id] ? `<div class="plv">${CROWN[id] ? ["1st", "2nd", "3rd"][CROWN[id] - 1] + " this week" : ""}${CROWN[id] && KING[id] ? " · " : ""}${KING[id] ? "King of the hill today" : ""}</div>` : ""}</div></div>`;
@@ -6622,7 +6622,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 67, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 68, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -6639,7 +6639,7 @@ setTimeout(ccvWatch, 1200); setInterval(ccvWatch, 5000);
 async function ccOldFill() {
   try { const box = $("ccOld"), d = getDb(), c = ccCfg(); if (!box || !d || !teacher) return; const U = (await d.ref(ROOT + "/users").get()).val() || {}; if (!$("ccOld")) return;
     const nm = id => esc((U[id] || {}).name || id), wait = Object.entries(CCU || {}).filter(([id, v]) => +v > 0 && !ccOk(id)).sort((a, b) => b[1] - a[1]);
-    const act = Object.entries(U).filter(([id, u]) => u && u.name && id !== "hees" && (u.xp || 0) > 0), old = act.filter(([id, u]) => !(+u.av >= CC_MINV));
+    const act = Object.entries(U).filter(([id, u]) => u && u.name && id !== "hees" && (u.xp || 0) > 0), old = act.filter(([id, u]) => !((+u.apv || (typeof u.av === "number" ? u.av : 0)) >= CC_MINV));
     $("ccOld").innerHTML = `<div class="sec">App version</div><p class="note">Only accounts with the current app version (v${CC_MINV}) count for the challenge. ${act.length - old.length} of ${act.length} accounts with XP have it.</p>
       ${wait.length ? `<p class="note"><b>XP that do not count yet:</b> ${wait.map(([id, v]) => nm(id) + " (" + num(v) + " XP)").join(", ")}. They count as soon as these students open the app again.</p>` : `<p class="note">No XP are waiting.</p>`}
       ${old.length ? `<details class="shophelp"><summary>${old.length} accounts still on an old version</summary><p class="note">${old.map(([id]) => nm(id)).join(", ")}</p></details>` : ""}`;
@@ -7026,6 +7026,24 @@ function fbNext(ok, kind) {
   const t = ++fbTok, m = mode, b = $("go");
   setTimeout(() => { try { if (t === fbTok && mode === m && b && document.body.contains(b)) { stopAuto(); b.click(); } } catch (e) {} }, FB_QUICK);
 }
+
+
+// ====================================================================================================
+// v68 · Repair: the avatar was overwritten on the server by the app version number (since v63) · tags and name colours can be switched off again
+// ====================================================================================================
+function avIs(a) { return !!a && typeof a === "object"; }
+var avFixDone = "";
+function avFix() {
+  try {
+    if (st.av != null && !avIs(st.av)) { st.av = null; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} if (mode === "home") home(); }
+    const d = getDb(); if (!me || teacher || !d || avFixDone === me.id) return; avFixDone = me.id; const who = me.id;
+    const isDef = a => { const z = avDef(); return avIs(a) && Object.keys(a).every(k => a[k] === z[k]); };
+    if (st.av && !isDef(st.av)) return;
+    d.ref(ROOT + "/avbak/" + who).get().then(s => { const b = s.val(); if (!me || me.id !== who || !avIs(b) || (st.av && !isDef(st.av))) return; if (isDef(b)) return;
+      st.av = b; save(); if (mode === "home") home(); toast(`<span><b>Your avatar is back.</b><span>It was missing because of a mistake in the app. Sorry!</span></span>`); }).catch(() => { avFixDone = ""; });
+  } catch (e) {}
+}
+setTimeout(avFix, 1200); setInterval(avFix, 5000);
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
