@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
-<script>(function(){function t(){var h=new Date().getHours(),d=h>=18||h<8,r=document.documentElement;r.setAttribute("data-theme",d?"dark":"light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?"#000000":"#FFFFFF";}t();setInterval(t,60000);document.addEventListener("visibilitychange",t);})();</script>
+<script>(function(){var S=[[8.2,16.8],[7.5,17.6],[6.6,18.4],[6.6,20.1],[5.7,20.9],[5.3,21.4],[5.6,21.2],[6.3,20.5],[7,19.4],[7.7,18.4],[7.5,16.7],[8.1,16.4]];function t(){var n=new Date(),h=n.getHours()+n.getMinutes()/60,u=S[n.getMonth()],d=h>=u[1]+0.25||h<u[0]-0.25,r=document.documentElement;r.setAttribute("data-theme",d?"dark":"light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?"#000000":"#FFFFFF";}t();setInterval(t,60000);document.addEventListener("visibilitychange",t);})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="10c">
@@ -1085,6 +1085,9 @@ body.walking { overflow: hidden; }
 .wkhint { top: calc(env(safe-area-inset-top) + 196px); }
 .wkcard .btn:not(.go) { background: #F3F1EE; color: #1F1E1D; }
 .wkcard .btn.go { color: #FFFFFF; }
+:root[data-theme="dark"] .wktop { background: rgba(22, 22, 22, .9); color: #F5F3F0; }
+:root[data-theme="dark"] .wkx, :root[data-theme="dark"] .wkm { background: #2A2A2A; color: #F5F3F0; border-color: #3A3A3A; }
+:root[data-theme="dark"] .wkmini { background: #1A1A1A; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -6882,7 +6885,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 87, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 88, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9001,7 +9004,7 @@ function wkCardHtml(force) {
 }
 // day and night: sunrise and sunset in Stuttgart, roughly, by month
 const WK_SUN = [[8.1, 16.9], [7.6, 17.6], [6.8, 18.4], [6.7, 20.2], [5.9, 20.9], [5.4, 21.4], [5.7, 21.3], [6.4, 20.6], [7.1, 19.6], [7.9, 18.5], [7.4, 16.9], [8.2, 16.5]];
-function wkNightLv() { const d = new Date(), h = d.getHours() + d.getMinutes() / 60, [sr, ss] = WK_SUN[d.getMonth()]; if (h >= ss + 0.6 || h <= sr - 0.6) return 1; if (h >= ss - 0.2) return Math.min(1, (h - ss + 0.2) / 0.8); if (h <= sr + 0.2) return Math.min(1, (sr + 0.2 - h) / 0.8); return 0; }
+function wkNightLv() { const d = new Date(), h = d.getHours() + d.getMinutes() / 60, [sr, ss] = SUN_MONTH[d.getMonth()]; if (h >= ss + 0.6 || h <= sr - 0.6) return 1; if (h >= ss - 0.2) return Math.min(1, (h - ss + 0.2) / 0.8); if (h <= sr + 0.2) return Math.min(1, (sr + 0.2 - h) / 0.8); return 0; }
 // the home of a classmate as a picture without sky: house, garden and everything that was bought
 function wkCut(u) {
   const h = homeU(u), lv = lvOf(u.xp || 0), okn = lj(u).okn || 0;
@@ -9061,7 +9064,7 @@ async function wk3dInit() {
   const av = await wkImg(avatarSVG(st.av, avLevel(), { full: true, noBg: true }), 120, 226); const me3 = av ? wkSprite(T, av, 2.9, 120 / 226) : null; if (me3) { me3.center.set(0.5, 0); me3.material.depthTest = false; me3.renderOrder = 10; scene.add(me3); }
   const ownPet = st.pet && PETS[st.pet.k] ? await wkImg(petSVG(st.pet, petStage(st.pet, st.okn)), 128, 128) : null; const op = ownPet ? wkSprite(T, ownPet, 1.5, 1) : null; if (op) { op.center.set(0.5, 0.05); op.material.depthTest = false; op.renderOrder = 9; scene.add(op); }
   if (!WK) return;
-  WK.r3 = { T, renderer, scene, cam, me3, op, N };
+  WK.r3 = { T, renderer, scene, cam, me3, op, N, snow: wkSnowOn() ? wkSnow3(T, scene) : null };
   WK.resize = () => { const r = S.getBoundingClientRect(); renderer.setSize(r.width, r.height); cam.aspect = r.width / Math.max(1, r.height); cam.fov = cam.aspect < 1 ? 70 : 52; cam.updateProjectionMatrix(); };
   WK.resize();
   // pictures and pets load one after the other, nearest first, so you can start walking at once
@@ -9080,6 +9083,7 @@ function wk3dFrame(dt) {
   const L = WK.look;
   if (L) { const hf = Math.tan(R.cam.fov * Math.PI / 360) * R.cam.aspect, dist = Math.min(40, Math.max(12, 8.4 / Math.max(0.1, hf))), f = -L.side, tx = L.x, tz = L.z + f * dist, c = R.cam.position; c.x += (tx - c.x) * Math.min(1, dt * 3); c.y += (3 - c.y) * Math.min(1, dt * 3); c.z += (tz - c.z) * Math.min(1, dt * 3); R.cam.lookAt(L.x, 2.7, L.z); }
   else { const tx = p.x + Math.sin(y) * 17, tz = p.z + Math.cos(y) * 17, c = R.cam.position; if (WK.camSet) { c.x += (tx - c.x) * Math.min(1, dt * 5); c.y += (14 - c.y) * Math.min(1, dt * 5); c.z += (tz - c.z) * Math.min(1, dt * 5); } else { c.set(tx, 14, tz); WK.camSet = 1; } R.cam.lookAt(p.x, 1.8, p.z); }
+  if (R.snow) wkSnow3Step(R.snow, p, dt);
   R.renderer.render(R.scene, R.cam);
 }
 
@@ -9123,6 +9127,7 @@ function wkIsoFrame() {
     X.fillStyle = `rgba(10,18,45,${(0.55 * N).toFixed(3)})`; X.fillRect(0, 0, cw, ch);
     if (N > 0.3) { X.save(); X.globalCompositeOperation = "lighter"; W.lamps.forEach(L => { const [a, b] = P(L.x, 0, L.z); [[b - 4.7 * S, 1.8 * S, 0.9], [b, 4.2 * S, 0.35]].forEach(([yy, r, al]) => { const g = X.createRadialGradient(a, yy, 0, a, yy, r); g.addColorStop(0, `rgba(255,214,130,${al * N})`); g.addColorStop(1, "rgba(255,214,130,0)"); X.fillStyle = g; X.fillRect(a - r, yy - r, 2 * r, 2 * r); }); }); X.restore(); }
   }
+  if (wkSnowOn()) wkSnowIso(X, cw, ch, d);
   W.dist.forEach(dd => { const [a, b] = P(-14, 0, dd.zc - 6); X.font = `bold ${13 * d}px system-ui, sans-serif`; X.fillStyle = N > 0.5 ? "#FFFFFF" : "#1F1E1D"; X.textAlign = "center"; X.fillText(dd.name, a, b); });
 }
 
@@ -9173,6 +9178,33 @@ async function hofScreen() {
   shell("Hall of fame", `<p class="note center">Today, ${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}. The God day runs from 13:00 to 13:00.</p>${h}<div class="row"><button class="btn" type="button" data-x="rank">Ranking</button><button class="btn go" type="button" data-x="home">Back to start</button></div>`);
   document.querySelectorAll("#app [data-u]").forEach(x => x.addEventListener("click", () => { rankData = Object.assign({}, rankData, { [x.dataset.u]: all[x.dataset.u] }); profileScreen(x.dataset.u, hofScreen); }));
   window.scrollTo(0, 0);
+}
+
+// ====================================================================================================
+// v88 · Snow in 10c Ville · dark mode follows sunset and sunrise everywhere
+// ====================================================================================================
+const wkSnowOn = () => { try { return holOn() && st.snow !== 0 && st.fx !== 0; } catch (e) { return false; } };
+function wkSnow3(T, scene) {
+  const n = 1400, pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { pos[i * 3] = (Math.random() - 0.5) * 70; pos[i * 3 + 1] = Math.random() * 30; pos[i * 3 + 2] = (Math.random() - 0.5) * 70; }
+  const geo = new T.BufferGeometry(); geo.setAttribute("position", new T.BufferAttribute(pos, 3));
+  const c = document.createElement("canvas"); c.width = c.height = 32; const x = c.getContext("2d"), g = x.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.6, "rgba(255,255,255,.7)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 32, 32);
+  const pts = new T.Points(geo, new T.PointsMaterial({ size: 0.32, map: new T.CanvasTexture(c), transparent: true, depthWrite: false, color: 0xffffff }));
+  pts.frustumCulled = false; scene.add(pts); return { pts, geo, pos, n, seed: Math.random() * 10 };
+}
+function wkSnow3Step(S, p, dt) {
+  const a = S.pos, t = performance.now() / 1000;
+  for (let i = 0; i < S.n; i++) {
+    const k = i * 3; a[k + 1] -= dt * (1.4 + (i % 5) * 0.25); a[k] += Math.sin(t * 0.7 + i) * dt * 0.35;
+    if (a[k + 1] < 0) { a[k + 1] += 30; a[k] = p.x + (Math.random() - 0.5) * 70; a[k + 2] = p.z + (Math.random() - 0.5) * 70; }
+    else { if (a[k] - p.x > 35) a[k] -= 70; else if (p.x - a[k] > 35) a[k] += 70; if (a[k + 2] - p.z > 35) a[k + 2] -= 70; else if (p.z - a[k + 2] > 35) a[k + 2] += 70; }
+  }
+  S.geo.attributes.position.needsUpdate = true;
+}
+function wkSnowIso(X, cw, ch, d) {
+  const I = WK.iso; if (!I.fl) I.fl = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2, v: 0.04 + Math.random() * 0.06, w: Math.random() * 6 }));
+  const t = performance.now() / 1000; X.fillStyle = "rgba(255,255,255,.9)";
+  I.fl.forEach(f => { f.y += f.v / 60; if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); } const x = (f.x + Math.sin(t * 0.8 + f.w) * 0.012) * cw; X.beginPath(); X.arc(x, f.y * ch, f.r * d, 0, 7); X.fill(); });
 }
 
 $("liveBar").addEventListener("click", () => lessonScreen());
