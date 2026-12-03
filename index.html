@@ -1021,6 +1021,28 @@ details.howto > p.note { margin: 0 0 10px; }
 .bkpi small { margin-left: auto; color: var(--soft); font-weight: 600; }
 .playtop .mode { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .playtop .bkchip { flex-shrink: 0; }
+.walk { position: fixed; inset: 0; z-index: 45; background: #BFE6F7; display: flex; flex-direction: column; touch-action: none; user-select: none; -webkit-user-select: none; }
+.wktop { display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top) + 8px) 12px 8px; background: rgba(255, 255, 255, .88); color: #1F1E1D; }
+.wkx { width: 40px; height: 40px; border-radius: 12px; border: 0; background: #F3F1EE; color: #1F1E1D; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.wkx svg { width: 22px; height: 22px; }
+.wktop b { flex: 1; font-size: 17px; }
+.wkm { border: 2px solid rgba(31, 30, 29, .15); background: #FFFFFF; color: #1F1E1D; border-radius: 12px; padding: 8px 12px; font: inherit; font-weight: 700; cursor: pointer; }
+.wkstage { position: relative; flex: 1; overflow: hidden; }
+.wkstage canvas { display: block; width: 100%; height: 100%; }
+.wkload { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #1F1E1D; margin: 0; }
+.wkjoy { position: fixed; left: 18px; bottom: calc(env(safe-area-inset-bottom) + 18px); width: 128px; height: 128px; border-radius: 50%; background: rgba(255, 255, 255, .35); border: 2px solid rgba(255, 255, 255, .85); touch-action: none; z-index: 46; }
+.wkjoy i { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(255, 255, 255, .95); box-shadow: 0 3px 10px rgba(0, 0, 0, .2); }
+.wkrot { position: fixed; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 26px); display: flex; gap: 10px; z-index: 46; }
+.wkrot[hidden] { display: none; }
+.wkrot button { width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .92); color: #1F1E1D; font-size: 24px; box-shadow: 0 3px 10px rgba(0, 0, 0, .2); cursor: pointer; }
+.wkcard { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 160px); display: flex; align-items: center; gap: 12px; background: #FFFFFF; color: #1F1E1D; border-radius: 16px; padding: 10px 12px 10px 16px; box-shadow: 0 6px 20px rgba(0, 0, 0, .2); z-index: 46; max-width: calc(100% - 32px); }
+.wkcard[hidden] { display: none; }
+.wkcard span { display: flex; flex-direction: column; }
+.wkcard small { color: #6B6560; }
+.wkhint { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 70px); transform: translateX(-50%); background: rgba(31, 30, 29, .82); color: #FFFFFF; padding: 8px 14px; border-radius: 12px; font-size: 14px; z-index: 46; width: max-content; max-width: calc(100% - 32px); text-align: center; transition: opacity .6s; margin: 0; }
+.wkhint.gone { opacity: 0; pointer-events: none; }
+body.walking { overflow: hidden; }
+.walktile .ic svg { color: #FFFFFF; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -4556,7 +4578,7 @@ function myProfile() {
   profileScreen(me.id, home);
 }
 function myLinks() {
-  return `<div class="mylinks"><button class="btn small" type="button" data-x="av">Change my look</button><button class="btn small" type="button" data-go="home">My home</button><button class="btn small" type="button" data-go="home" data-hv2="tree">Decorate my tree</button><button class="btn small" type="button" data-go="home" data-hv2="ranch">My ranch</button><button class="btn small" type="button" data-go="pet">My pet</button><button class="btn small" type="button" data-go="me">Progress, tags, name colour</button><button class="btn small" type="button" data-go="shop">XP shop</button><button class="btn small" type="button" data-x="town">${TOWN_NAME}</button><button class="btn small" type="button" data-nmchg="1">Change my name</button>${calmOn() ? "" : `<button class="btn small" type="button" data-x="team">Team challenge</button>`}</div>`;
+  return `<div class="mylinks"><button class="btn small" type="button" data-x="av">Change my look</button><button class="btn small" type="button" data-go="home">My home</button><button class="btn small" type="button" data-go="home" data-hv2="tree">Decorate my tree</button><button class="btn small" type="button" data-go="home" data-hv2="ranch">My ranch</button><button class="btn small" type="button" data-x="walk">Walk in 3D</button><button class="btn small" type="button" data-go="pet">My pet</button><button class="btn small" type="button" data-go="me">Progress, tags, name colour</button><button class="btn small" type="button" data-go="shop">XP shop</button><button class="btn small" type="button" data-x="town">${TOWN_NAME}</button><button class="btn small" type="button" data-nmchg="1">Change my name</button>${calmOn() ? "" : `<button class="btn small" type="button" data-x="team">Team challenge</button>`}</div>`;
 }
 
 document.addEventListener("click", e => {
@@ -4644,7 +4666,7 @@ function tabMe() {
   const lv = avLevel(), has = hsStage(lv, homeMe()) > 0, nb = Object.keys(st.bdg || {}).length;
   const scene = calmOn() ? "" : `<button class="homecard" type="button" data-go="home">${homeSVG(homeMe(), lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0, "0 0 320 210")}<span class="txt"><b>${has ? "My home" : "My camp"}</b><span>${has ? "Decorate your house, your tree and your garage" : `Decorate your tree. ${hsNextTxt()}`}</span></span></button>`;
   return `${scene}${petCard()}
-    <div class="qgrid q2">${qbtn('data-x="av"', "var(--coral)", qi("look"), "My look", "Avatar and clothes")}${calmOn() ? "" : qbtn('data-go="shop"', "var(--sun)", svg("shop"), "XP shop", "Wallet: " + wallet() + " XP")}${qbtn('data-go="me"', "var(--violet)", svg("trophy"), "My progress", nb + " of " + BADGES.length + " trophies")}${calmOn() ? "" : qbtn('data-go="home" data-hv2="tree"', "var(--lime)", qi("tree"), "My tree", "Decorate it")}</div>`;
+    <div class="qgrid q2">${qbtn('data-x="av"', "var(--coral)", qi("look"), "My look", "Avatar and clothes")}${calmOn() ? "" : qbtn('data-go="shop"', "var(--sun)", svg("shop"), "XP shop", "Wallet: " + wallet() + " XP")}${qbtn('data-go="me"', "var(--violet)", svg("trophy"), "My progress", nb + " of " + BADGES.length + " trophies")}${calmOn() ? "" : qbtn('data-go="home" data-hv2="tree"', "var(--lime)", qi("tree"), "My tree", "Decorate it")}${calmOn() ? "" : qbtn('data-go="home" data-hv2="ranch"', "#B5462F", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-6 9 6v9H3z" fill="currentColor"/><path d="M9 20v-6h6v6M9 14l6 6M15 14l-6 6" stroke="#B5462F" stroke-width="1.6" fill="none"/></svg>`, "My ranch", "Animals and a railway")}${calmOn() ? "" : qbtn('data-x="walk"', "#2E8B57", `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M10 21l2-6 3 3v3M9 10l3-2 3 3 3 1M12 8l-1 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`, "Walk in 3D", "Through " + TOWN_NAME)}</div>`;
 }
 function tabClass1() {
   return `${teamCard()}
@@ -5523,7 +5545,7 @@ async function townScreen() {
   const ok = await townLoad(); if (mode !== "town") return;
   if (!ok) { shell(TOWN_NAME, `<p class="note center">The town is not reachable right now. It needs internet.</p>`); return; }
   const G = townGroups(), n = G.reduce((s, g) => s + g[1].length, 0);
-  shell(TOWN_NAME, `${townSkyHtml()}${townMap(G)}<p class="note">${n} homes in three parts of the town. Where you live depends on the place you chose for your home. Tap a house to visit it, then walk on from door to door.</p>
+  shell(TOWN_NAME, `${townSkyHtml()}${walkBtn()}${townMap(G)}<p class="note">${n} homes in three parts of the town. Where you live depends on the place you chose for your home. Tap a house to visit it, then walk on from door to door.</p>
     ${G.map(([k, ids]) => { const P = TOWN_PL.find(x => x[0] === k);
       return `<div class="tdist td-${k}"><div class="thead2"><span class="tdi" style="background:${P[4]}"><svg viewBox="0 0 24 24" aria-hidden="true">${P[3]}</svg></span><b>${P[1]}</b><small>${P[2]} · ${ids.length} ${ids.length === 1 ? "home" : "homes"}</small></div>
         ${ids.length ? `<div class="tstreet"><div class="trow">${ids.map((id, i) => { const u = townU(id), mine = me && id === me.id;
@@ -6818,7 +6840,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 83, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 84, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -8808,6 +8830,227 @@ function bkPicker() {
 document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("#bkChip"); if (c) { e.stopPropagation(); bkPicker(); } }, true);
 BK_MODES.forEach(m => { const f = RENDER[m]; if (typeof f !== "function") return; RENDER[m] = function () { const a = arguments; if (!a.length) { try { bkCount(m); } catch (e) {} } const r = f.apply(RENDER, a); try { if (!a.length) bkChip(); } catch (e) {} return r; }; });
 try { new MutationObserver(() => { if (BK_MODES.includes(mode)) bkChip(); }).observe($("app"), { childList: true }); } catch (e) {}
+
+// ====================================================================================================
+// v84 · Walk through 10c Ville with your avatar and your pet: real 3D, or the view from above (for older phones)
+// ====================================================================================================
+var wkKey = () => {}, WK = null, THREE_URL = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+const WK_DIM = [[4.2, 4.2, 0], [5, 4.6, 2.6], [6.4, 5.4, 3.2], [8, 6.4, 4], [9, 7, 5.4], [10, 8, 6.4]];
+function wkLoadThree() {
+  if (window.THREE) return Promise.resolve(true);
+  return new Promise(res => { const s = document.createElement("script"); let done = false; const fin = ok => { if (!done) { done = true; res(ok && !!window.THREE); } };
+    s.src = THREE_URL; s.async = true; s.onload = () => fin(true); s.onerror = () => fin(false); document.head.appendChild(s); setTimeout(() => fin(false), 12000); });
+}
+function wkGL() { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch (e) { return false; } }
+function wkWeak() { try { return (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2); } catch (e) { return false; } }
+function wkImg(svg, w, h) {
+  return new Promise(res => {
+    try {
+      let s = svg.replace(/^<svg /, '<svg width="' + w + '" height="' + h + '" '); if (!/xmlns=/.test(s.slice(0, 300))) s = s.replace(/^<svg /, '<svg xmlns="http://www.w3.org/2000/svg" ');
+      const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h); res(c); }; img.onerror = () => res(null);
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
+    } catch (e) { res(null); }
+  });
+}
+// ---------- the town as data: the same for 3D and for the view from above ----------
+function wkWorld() {
+  const G = townGroups(), lots = [], dist = []; let maxX = 30;
+  G.forEach(([k, ids], di) => {
+    const zc = -di * 44, P = TOWN_PL.find(x => x[0] === k);
+    ids.forEach((id, i) => {
+      const u = townU(id); if (!u) return; const h = homeU(u), stg = Math.min(5, hsStage(0, h)), side = i % 2 ? 1 : -1, slot = Math.floor(i / 2), D = WK_DIM[stg];
+      const x = slot * 17 + (side > 0 ? 8.5 : 0) + 6, z = zc + side * 11.5;
+      lots.push({ id, u, h, k, stg, side, x, z, w: D[0], d: D[1], hgt: D[2], name: u.name || "", lv: lvOf(u.xp || 0),
+        wall: WALLC[h.wc] || WALLC[0], roof: ROOFC[h.rc] || ROOFC[0], door: DOORC[h.dc] || DOORC[0], mine: !!(me && id === me.id) });
+      maxX = Math.max(maxX, x + 14);
+    });
+    dist.push({ k, name: P[1], street: P[2], col: P[4], zc });
+  });
+  const trees = []; let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  dist.forEach(d => { const n = d.k === "forest" ? 46 : d.k === "country" ? 22 : 8;
+    for (let i = 0; i < n; i++) { const x = -14 + rnd() * (maxX + 20), z = d.zc + (rnd() < 0.5 ? -1 : 1) * (19 + rnd() * 3.5); trees.push({ x, z, s: 0.8 + rnd() * 0.7, k: d.k }); } });
+  return { lots, dist, trees, maxX, minZ: -(G.length - 1) * 44 - 22, maxZ: 22 };
+}
+function wkStart(W) { const m = W.lots.find(l => l.mine); return m ? { x: m.x + 3, z: m.z - m.side * 10.5 } : { x: -2, z: 0 }; }
+function wkCollide(W, p) {
+  W.lots.forEach(l => { const hw = l.w / 2 + 0.7, hd = l.d / 2 + 0.7, dx = p.x - l.x, dz = p.z - l.z;
+    if (Math.abs(dx) < hw && Math.abs(dz) < hd) { const ox = hw - Math.abs(dx), oz = hd - Math.abs(dz); if (ox < oz) p.x = l.x + Math.sign(dx || 1) * hw; else p.z = l.z + Math.sign(dz || 1) * hd; } });
+  p.x = Math.max(-16, Math.min(W.maxX + 6, p.x)); p.z = Math.max(W.minZ, Math.min(W.maxZ, p.z));
+}
+function wkNear(W, p) { let best = null, bd = 9; W.lots.forEach(l => { const fx = l.x, fz = l.z - l.side * (l.d / 2 + 1.5), d = Math.hypot(p.x - fx, p.z - fz); if (d < bd) { bd = d; best = l; } }); return best; }
+// pets of all homes walk around in front of their houses
+function wkPets(W) { return W.lots.filter(l => l.u.pet && PETS[l.u.pet.k]).map(l => ({ l, x: l.x + 2, z: l.z - l.side * (l.d / 2 + 2), tx: l.x, tz: l.z, wait: Math.random() * 2 })); }
+function wkPetStep(p, dt) {
+  const l = p.l; if (p.wait > 0) { p.wait -= dt; return; }
+  const dx = p.tx - p.x, dz = p.tz - p.z, d = Math.hypot(dx, dz);
+  if (d < 0.3) { p.tx = l.x + (Math.random() - 0.5) * (l.w + 4); p.tz = l.z - l.side * (l.d / 2 + 1 + Math.random() * 3.5); p.wait = 0.5 + Math.random() * 2.5; return; }
+  const s = Math.min(d, 1.6 * dt); p.x += dx / d * s; p.z += dz / d * s; p.fl = dx < 0;
+}
+
+// ---------- screen ----------
+function walkBtn() { return `<button class="tile wide walktile" type="button" data-x="walk"><span class="ic" style="background:#2E8B57"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M10 21l2-6 3 3v3M9 10l3-2 3 3 3 1M12 8l-1 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><b>Walk through ${esc(TOWN_NAME)}</b><span>With your avatar and your pet. Visit the other homes.</span></span></button>`; }
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest('[data-x="walk"]'); if (b) { e.stopPropagation(); walkScreen(); } }, true);
+async function walkScreen(force) {
+  if (ltBlock("town")) return; if (!me && !teacher) return joinScreen();
+  walkClose(true); mode = "walk"; stopSpeed(); stopAuto(); offRank();
+  const box = document.createElement("div"); box.id = "walk"; box.className = "walk";
+  box.innerHTML = `<div class="wktop"><button type="button" class="wkx" id="wkX" aria-label="Back">${svg("back")}</button><b>${esc(TOWN_NAME)}</b><button type="button" class="wkm" id="wkM"></button></div>
+    <div class="wkstage" id="wkStage"><p class="wkload">${esc(TOWN_NAME)} is loading …</p></div>
+    <div class="wkjoy" id="wkJoy"><i></i></div><div class="wkrot" id="wkRot"><button type="button" data-rot="-1" aria-label="Turn left">⟲</button><button type="button" data-rot="1" aria-label="Turn right">⟳</button></div>
+    <div class="wkcard" id="wkCard" hidden></div><p class="wkhint" id="wkHint">Move with the stick${matchMedia("(pointer:fine)").matches ? " or the arrow keys" : ""}. Walk to a front door to visit a home.</p>`;
+  document.body.appendChild(box); document.body.classList.add("walking");
+  $("wkX").addEventListener("click", () => { walkClose(); townScreen(); });
+  const ok = await townLoad(); if (!document.getElementById("walk")) return;
+  if (!ok) { $("wkStage").innerHTML = `<p class="wkload">The town needs internet.</p>`; return; }
+  const W = wkWorld(), P = wkStart(W);
+  WK = { W, p: P, yaw: 0, yawT: 0, joy: { x: 0, y: 0 }, keys: {}, pets: wkPets(W), raf: 0, last: 0, near: null, slow: 0, fr: 0, ft: 0 };
+  wkInput(box);
+  let m = force || st.wkm || (wkGL() && !wkWeak() ? "3d" : "iso");
+  if (m === "3d") { const has = wkGL() && await wkLoadThree(); if (!document.getElementById("walk")) return; if (!has) { m = "iso"; toast(`<b>3D does not work here</b><span>You see ${esc(TOWN_NAME)} from above.</span>`); } }
+  WK.m = m; $("wkM").textContent = m === "3d" ? "View from above" : "3D"; $("wkRot").hidden = m !== "3d";
+  $("wkM").onclick = () => { st.wkm = m === "3d" ? "iso" : "3d"; save(); walkScreen(st.wkm); };
+  try { if (m === "3d") await wk3dInit(); else await wkIsoInit(); } catch (e) { if (m === "3d") { st.wkm = "iso"; return walkScreen("iso"); } }
+  WK.last = performance.now(); WK.raf = requestAnimationFrame(wkLoop);
+  setTimeout(() => { const h = $("wkHint"); if (h) h.classList.add("gone"); }, 6000);
+}
+function walkClose(quiet) {
+  if (WK) { cancelAnimationFrame(WK.raf); try { if (WK.r3) { WK.r3.renderer.dispose(); WK.r3.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); } }); } } catch (e) {} window.removeEventListener("resize", WK.onRs); WK = null; }
+  const b = $("walk"); if (b) b.remove(); document.body.classList.remove("walking");
+}
+function wkInput(box) {
+  const J = $("wkJoy"), K = J.querySelector("i"); let id = null, cx = 0, cy = 0, R = 46;
+  const set = (x, y) => { const d = Math.hypot(x, y), k = d > R ? R / d : 1; x *= k; y *= k; K.style.transform = `translate(${x}px, ${y}px)`; if (WK) WK.joy = { x: x / R, y: y / R }; };
+  J.addEventListener("pointerdown", e => { id = e.pointerId; const r = J.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; R = r.width * 0.36; J.setPointerCapture(id); set(e.clientX - cx, e.clientY - cy); e.preventDefault(); });
+  J.addEventListener("pointermove", e => { if (e.pointerId === id) set(e.clientX - cx, e.clientY - cy); });
+  const up = e => { if (e.pointerId === id) { id = null; set(0, 0); } }; J.addEventListener("pointerup", up); J.addEventListener("pointercancel", up);
+  box.addEventListener("click", e => { const r = e.target.closest("[data-rot]"); if (r && WK) WK.yawT += (+r.dataset.rot) * Math.PI / 4; const v = e.target.closest("[data-wkv]"); if (v) { const id = v.dataset.wkv; walkClose(); townVisit(id); } });
+  const kd = e => { if (!WK || !$("walk")) return; const k = e.key.toLowerCase(); if (["arrowup", "arrowdown", "arrowleft", "arrowright", "w", "a", "s", "d", "q", "e"].includes(k)) { WK.keys[k] = e.type === "keydown"; e.preventDefault(); } if (e.type === "keydown" && WK.near && k === "enter") { const id = WK.near.id; walkClose(); townVisit(id); } };
+  if (!window.__wkK) { window.__wkK = 1; window.addEventListener("keydown", e => wkKey(e)); window.addEventListener("keyup", e => wkKey(e)); } wkKey = kd;
+  WK.onRs = () => { if (WK && WK.resize) WK.resize(); }; window.addEventListener("resize", WK.onRs);
+}
+function wkLoop(t) {
+  if (!WK || !$("walk") || mode !== "walk") { if (WK && mode !== "walk") walkClose(true); return; }
+  const dt = Math.min(0.1, (t - WK.last) / 1000); WK.last = t;
+  const K = WK.keys; let jx = WK.joy.x + (K.arrowright || K.d ? 1 : 0) - (K.arrowleft || K.a ? 1 : 0), jy = WK.joy.y + (K.arrowdown || K.s ? 1 : 0) - (K.arrowup || K.w ? 1 : 0);
+  if (K.q) WK.yawT -= dt * 1.6; if (K.e) WK.yawT += dt * 1.6;
+  WK.yaw += (WK.yawT - WK.yaw) * Math.min(1, dt * 6);
+  const mag = Math.min(1, Math.hypot(jx, jy)), p = WK.p;
+  if (mag > 0.08) {
+    const y = WK.m === "3d" ? WK.yaw : 0, fx = -Math.sin(y), fz = -Math.cos(y), rx = Math.cos(y), rz = -Math.sin(y);
+    let mx = rx * jx - fx * jy, mz = rz * jx - fz * jy; if (WK.m !== "3d") { const a = jx, b = jy; mx = (a + b) * 0.7071; mz = (b - a) * 0.7071; }
+    const l = Math.hypot(mx, mz) || 1, sp = 7.5 * mag * dt; p.x += mx / l * sp; p.z += mz / l * sp; p.fl = mx < 0; p.walk = (p.walk || 0) + dt * 9;
+    wkCollide(WK.W, p);
+  }
+  const own = WK.own || (WK.own = { x: p.x + 1.5, z: p.z + 1.5 }), od = Math.hypot(p.x - own.x, p.z - own.z);
+  if (od > 2.2) { own.x += (p.x - own.x) * Math.min(1, dt * 3); own.z += (p.z - own.z) * Math.min(1, dt * 3); own.fl = p.x < own.x; }
+  WK.pets.forEach(q => wkPetStep(q, dt));
+  const n = wkNear(WK.W, p); if (n !== WK.near) { WK.near = n; const c = $("wkCard"); if (c) { c.hidden = !n; if (n) c.innerHTML = `<span><b>${n.mine ? "Your home" : esc(n.name) + "’s home"}</b><small>Level ${n.lv + 1}${n.stg ? "" : " · tent"}</small></span><button type="button" class="btn go small" data-wkv="${esc(n.id)}">${n.mine ? "Go in" : "Visit"}</button>`; } }
+  try { if (WK.m === "3d") wk3dFrame(dt); else wkIsoFrame(dt); } catch (e) {}
+  if (WK.m === "3d") { WK.fr++; WK.ft += dt; if (WK.ft > 4) { const fps = WK.fr / WK.ft; WK.fr = 0; WK.ft = 0; if (fps < 18 && !WK.warned) { WK.warned = 1; st.wkm = "iso"; save(); toast(`<b>Your phone is a bit slow for 3D</b><span>Now you see ${esc(TOWN_NAME)} from above.</span>`); return walkScreen("iso"); } } }
+  WK.raf = requestAnimationFrame(wkLoop);
+}
+
+// ---------- real 3D ----------
+async function wk3dInit() {
+  const T = window.THREE, S = $("wkStage"); S.innerHTML = ""; const W = WK.W, snow = !!(holOn() && homeMe().sn);
+  const renderer = new T.WebGLRenderer({ antialias: (window.devicePixelRatio || 1) < 2 }); renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  S.appendChild(renderer.domElement);
+  const scene = new T.Scene(), sky = snow ? 0xCFE3F2 : 0xBFE6F7; scene.background = new T.Color(sky); scene.fog = new T.Fog(sky, 60, 140);
+  const cam = new T.PerspectiveCamera(50, 1, 0.5, 400);
+  scene.add(new T.HemisphereLight(0xffffff, snow ? 0xb8c8d8 : 0x6a8f5a, 0.95)); const sun = new T.DirectionalLight(0xffffff, 0.6); sun.position.set(30, 60, 20); scene.add(sun);
+  const M = c => new T.MeshLambertMaterial({ color: new T.Color(c) });
+  const box = (w, h, d, c, x, y, z, g) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), M(c)); m.position.set(x, y, z); (g || scene).add(m); return m; };
+  const ground = new T.Mesh(new T.PlaneGeometry(800, 800), M(snow ? "#EEF3F8" : "#8CC56A")); ground.rotation.x = -Math.PI / 2; scene.add(ground);
+  const len = W.maxX + 30;
+  W.dist.forEach(d => {
+    const g = new T.Mesh(new T.PlaneGeometry(len, 40), M(snow ? "#E6EEF6" : d.k === "city" ? "#B9C0C6" : d.k === "forest" ? "#6FAE4F" : "#9BCB6A")); g.rotation.x = -Math.PI / 2; g.position.set(len / 2 - 18, 0.01, d.zc); scene.add(g);
+    box(len, 0.06, 6, "#6B7280", len / 2 - 18, 0.04, d.zc); for (let x = -16; x < len - 18; x += 6) box(2.4, 0.07, 0.25, "#FFFFFF", x, 0.06, d.zc);
+    const sign = wkSprite(T, wkText(d.name + " · " + d.street, d.col), 1.6); sign.position.set(-10, 4.5, d.zc - 4); scene.add(sign); box(0.25, 4, 0.25, "#5A6068", -10, 2, d.zc - 4);
+  });
+  box(6, 0.06, Math.abs(W.minZ) + 30, "#6B7280", -6, 0.045, W.minZ / 2);
+  W.lots.forEach(l => {
+    const g = new T.Group(); g.position.set(l.x, 0, l.z); scene.add(g); const f = -l.side;
+    if (!l.stg) { const tent = new T.Mesh(new T.ConeGeometry(2.6, 3, 4), M("#E8792B")); tent.rotation.y = Math.PI / 4; tent.position.y = 1.5; g.add(tent); box(1, 1.6, 0.1, "#2A2220", 0, 0.8, f * 1.6, g); }
+    else {
+      box(l.w, l.hgt, l.d, l.wall, 0, l.hgt / 2, 0, g);
+      const rh = Math.max(1.6, l.w * 0.32), sh = new T.Shape(); sh.moveTo(-l.d / 2 - 0.4, 0); sh.lineTo(l.d / 2 + 0.4, 0); sh.lineTo(0, rh); sh.lineTo(-l.d / 2 - 0.4, 0);
+      const rg = new T.ExtrudeGeometry(sh, { depth: l.w + 0.6, bevelEnabled: false }); const roof = new T.Mesh(rg, M(l.roof)); roof.rotation.y = Math.PI / 2; roof.position.set(-(l.w + 0.6) / 2, l.hgt, 0); g.add(roof);
+      box(0.7, rh + 0.6, 0.7, "#7A6A5A", l.w * 0.25, l.hgt + rh * 0.6, 0, g);
+      box(1.1, 2, 0.12, l.door, 0, 1, f * (l.d / 2 + 0.02), g);
+      const wins = l.stg >= 4 ? [[-l.w * 0.3, 1.6], [l.w * 0.3, 1.6], [-l.w * 0.3, 3.8], [l.w * 0.3, 3.8], [0, 3.8]] : [[-l.w * 0.3, 1.6], [l.w * 0.3, 1.6]];
+      wins.forEach(([x, y]) => box(1, 0.9, 0.1, "#CFEFFF", x, y, f * (l.d / 2 + 0.03), g));
+      if (l.h.li) { const lg = new T.Mesh(new T.BoxGeometry(l.w, 0.12, 0.12), new T.MeshBasicMaterial({ color: 0xF2C14E })); lg.position.set(0, l.hgt, f * (l.d / 2 + 0.3)); g.add(lg); }
+    }
+    if (l.h.tr) { const tg = new T.Group(); tg.position.set(-l.w / 2 - 2.2, 0, f * (l.d / 2 + 0.5)); g.add(tg); box(0.4, 1, 0.4, "#6B4426", 0, 0.5, 0, tg); [[1.6, 1.8, 1.6], [1.25, 1.5, 2.8], [0.85, 1.2, 3.8]].forEach(([r, h, y]) => { const c = new T.Mesh(new T.ConeGeometry(r, h, 8), M("#2E7D4F")); c.position.y = y; tg.add(c); }); const st2 = new T.Mesh(new T.SphereGeometry(0.25, 6, 6), new T.MeshBasicMaterial({ color: 0xF2C14E })); st2.position.y = 4.6; tg.add(st2); }
+    if (l.h.sw) { const s1 = new T.Mesh(new T.SphereGeometry(0.7, 10, 8), M("#FFFFFF")); s1.position.set(l.w / 2 + 1.2, 0.7, f * (l.d / 2 + 1.2)); g.add(s1); const s2 = new T.Mesh(new T.SphereGeometry(0.48, 10, 8), M("#FFFFFF")); s2.position.set(l.w / 2 + 1.2, 1.7, f * (l.d / 2 + 1.2)); g.add(s2); }
+    if (l.h.car >= 0 && l.stg >= 2) { const cg = new T.Group(); cg.position.set(l.w / 2 + 2.4, 0, f * (l.d / 2 - 1)); g.add(cg); box(1.8, 0.8, 3.4, CARC[l.h.cc | 0] || "#C8453A", 0, 0.7, 0, cg); box(1.6, 0.7, 1.8, "#CFEFFF", 0, 1.4, -0.2, cg); [[-0.9, -1.1], [0.9, -1.1], [-0.9, 1.1], [0.9, 1.1]].forEach(([x, z]) => box(0.3, 0.6, 0.6, "#2A2220", x, 0.3, z, cg)); }
+    const nm = wkSprite(T, wkText((l.mine ? "You · " : "") + l.name, l.mine ? "#D97757" : "#1F1E1D"), 1.15); nm.position.set(0, (l.hgt || 3) + Math.max(1.6, l.w * 0.32) + 1.4, 0); g.add(nm);
+  });
+  const trunkG = new T.CylinderGeometry(0.25, 0.3, 1.6, 6), crownG = new T.ConeGeometry(1.6, 3.4, 7), roundG = new T.SphereGeometry(1.5, 8, 6), trM = M("#6B4426"), crM = M(snow ? "#3F7A55" : "#2E7D4F"), rdM = M("#4F9A44");
+  W.trees.forEach(t => { const tr = new T.Mesh(trunkG, trM); tr.position.set(t.x, 0.8 * t.s, t.z); tr.scale.setScalar(t.s); scene.add(tr); const c = new T.Mesh(t.k === "forest" ? crownG : roundG, t.k === "forest" ? crM : rdM); c.position.set(t.x, (t.k === "forest" ? 3.2 : 2.6) * t.s, t.z); c.scale.setScalar(t.s); scene.add(c); });
+  // avatar and pets as figures that always face you
+  const av = await wkImg(avatarSVG(st.av, avLevel(), { full: true, noBg: true }), 120, 226); const me3 = av ? wkSprite(T, av, 2.9, 120 / 226) : null; if (me3) { me3.center.set(0.5, 0); me3.material.depthTest = false; me3.renderOrder = 10; scene.add(me3); }
+  const ownPet = st.pet && PETS[st.pet.k] ? await wkImg(petSVG(st.pet, petStage(st.pet, st.okn)), 128, 128) : null; const op = ownPet ? wkSprite(T, ownPet, 1.5, 1) : null; if (op) { op.center.set(0.5, 0.05); op.material.depthTest = false; op.renderOrder = 9; scene.add(op); }
+  for (const q of WK.pets) { if (q.l.mine) { q.skip = 1; continue; } const c = await wkImg(petSVG(q.l.u.pet, petStage(q.l.u.pet, lj(q.l.u).okn || 0)), 128, 128); if (!c || !WK) continue; q.sp = wkSprite(T, c, 1.4, 1); q.sp.center.set(0.5, 0.05); scene.add(q.sp); }
+  if (!WK) return;
+  WK.r3 = { T, renderer, scene, cam, me3, op };
+  WK.resize = () => { const r = S.getBoundingClientRect(); renderer.setSize(r.width, r.height); cam.aspect = r.width / Math.max(1, r.height); cam.fov = cam.aspect < 1 ? 70 : 52; cam.updateProjectionMatrix(); };
+  WK.resize();
+}
+function wkText(txt, col) { const c = document.createElement("canvas"), x = c.getContext("2d"); c.width = 512; c.height = 96; x.font = "bold 44px system-ui, sans-serif"; const w = Math.min(500, x.measureText(txt).width + 40); x.fillStyle = "rgba(255,255,255,.92)"; const x0 = (512 - w) / 2; x.beginPath(); if (x.roundRect) x.roundRect(x0, 8, w, 76, 22); else x.rect(x0, 8, w, 76); x.fill(); x.fillStyle = col || "#1F1E1D"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(txt, 256, 48, 480); return c; }
+function wkSprite(T, canvas, h, aspect) { const tex = new T.CanvasTexture(canvas); const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true })); const a = aspect || canvas.width / canvas.height; sp.scale.set(h * a, h, 1); return sp; }
+function wk3dFrame(dt) {
+  const R = WK.r3; if (!R) return; const p = WK.p, y = WK.yaw, bob = p.walk ? Math.abs(Math.sin(p.walk)) * 0.18 : 0;
+  if (R.me3) R.me3.position.set(p.x, bob, p.z); if (R.op && WK.own) R.op.position.set(WK.own.x, 0, WK.own.z);
+  WK.pets.forEach(q => { if (q.sp) q.sp.position.set(q.x, Math.abs(Math.sin(performance.now() / 180 + q.l.x)) * (q.wait > 0 ? 0 : 0.2), q.z); });
+  R.cam.position.set(p.x + Math.sin(y) * 17, 14, p.z + Math.cos(y) * 17); R.cam.lookAt(p.x, 1.8, p.z);
+  R.renderer.render(R.scene, R.cam);
+}
+
+// ---------- view from above (works on every phone) ----------
+async function wkIsoInit() {
+  const S = $("wkStage"); S.innerHTML = `<canvas class="wkiso"></canvas>`; const c = S.querySelector("canvas");
+  const av = await wkImg(avatarSVG(st.av, avLevel(), { full: true, noBg: true }), 120, 226), op = st.pet && PETS[st.pet.k] ? await wkImg(petSVG(st.pet, petStage(st.pet, st.okn)), 96, 96) : null;
+  for (const q of WK.pets) { if (q.l.mine) { q.skip = 1; continue; } q.img = await wkImg(petSVG(q.l.u.pet, petStage(q.l.u.pet, lj(q.l.u).okn || 0)), 96, 96); }
+  if (!WK) return;
+  WK.iso = { c, x: c.getContext("2d"), av, op, snow: !!(holOn() && homeMe().sn) };
+  WK.resize = () => { const r = S.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); c.width = r.width * d; c.height = r.height * d; c.style.width = r.width + "px"; c.style.height = r.height + "px"; WK.iso.d = d; };
+  WK.resize();
+}
+function wkIsoFrame() {
+  const I = WK.iso; if (!I) return; const X = I.x, c = I.c, d = I.d, S = 15 * d, W = WK.W, p = WK.p, cw = c.width, ch = c.height;
+  const P = (x, y, z) => [cw / 2 + ((x - p.x) - (z - p.z)) * 0.866 * S, ch * 0.56 + ((x - p.x) + (z - p.z)) * 0.5 * S - y * S];
+  const poly = (pts, fill, line) => { X.beginPath(); pts.forEach((q, i) => { const [a, b] = P(q[0], q[1], q[2]); i ? X.lineTo(a, b) : X.moveTo(a, b); }); X.closePath(); X.fillStyle = fill; X.fill(); if (line) { X.strokeStyle = line; X.lineWidth = d; X.stroke(); } };
+  X.fillStyle = I.snow ? "#EEF3F8" : "#8CC56A"; X.fillRect(0, 0, cw, ch);
+  const len = W.maxX + 30;
+  W.dist.forEach(dd => { poly([[-18, 0, dd.zc - 20], [len - 18, 0, dd.zc - 20], [len - 18, 0, dd.zc + 20], [-18, 0, dd.zc + 20]], I.snow ? "#E6EEF6" : dd.k === "city" ? "#B9C0C6" : dd.k === "forest" ? "#6FAE4F" : "#9BCB6A");
+    poly([[-18, 0, dd.zc - 3], [len - 18, 0, dd.zc - 3], [len - 18, 0, dd.zc + 3], [-18, 0, dd.zc + 3]], "#6B7280"); });
+  poly([[-9, 0, W.minZ], [-3, 0, W.minZ], [-3, 0, W.maxZ], [-9, 0, W.maxZ]], "#6B7280");
+  const items = [];
+  W.lots.forEach(l => items.push({ k: l.x + l.z + l.d / 2, f: () => wkIsoHouse(X, P, poly, l, d) }));
+  W.trees.forEach(t => items.push({ k: t.x + t.z, f: () => { const [a, b] = P(t.x, 0, t.z), r = 1.5 * t.s * S; X.fillStyle = "#6B4426"; X.fillRect(a - 0.2 * S, b - 1.6 * t.s * S, 0.4 * S, 1.6 * t.s * S); X.fillStyle = t.k === "forest" ? "#2E7D4F" : "#4F9A44"; X.beginPath(); if (t.k === "forest") { X.moveTo(a, b - 4.6 * t.s * S); X.lineTo(a + r, b - 1.2 * t.s * S); X.lineTo(a - r, b - 1.2 * t.s * S); } else X.arc(a, b - 2.8 * t.s * S, r, 0, 7); X.fill(); } }));
+  const spr = (img, x, z, h, fl, bob) => { if (!img) return; const [a, b] = P(x, 0, z), H = h * S, w = H * img.width / img.height; X.save(); X.translate(a, b - (bob || 0)); if (fl) X.scale(-1, 1); X.drawImage(img, -w / 2, -H, w, H); X.restore(); };
+  WK.pets.forEach(q => { if (!q.skip) items.push({ k: q.x + q.z, f: () => spr(q.img, q.x, q.z, 1.4, q.fl, q.wait > 0 ? 0 : Math.abs(Math.sin(performance.now() / 180 + q.l.x)) * 3 * d) }); });
+  if (WK.own) items.push({ k: WK.own.x + WK.own.z, f: () => spr(I.op, WK.own.x, WK.own.z, 1.5, WK.own.fl, 0) });
+  items.push({ k: p.x + p.z, f: () => { const [a, b] = P(p.x, 0, p.z); X.fillStyle = "rgba(0,0,0,.18)"; X.beginPath(); X.ellipse(a, b, 0.9 * S, 0.45 * S, 0, 0, 7); X.fill(); spr(I.av, p.x, p.z, 2.9, false, p.walk ? Math.abs(Math.sin(p.walk)) * 4 * d : 0); } });
+  items.sort((a, b) => a.k - b.k).forEach(it => it.f());
+  W.dist.forEach(dd => { const [a, b] = P(-12, 0, dd.zc - 6); X.font = `bold ${13 * d}px system-ui, sans-serif`; X.fillStyle = "#1F1E1D"; X.textAlign = "center"; X.fillText(dd.name, a, b); });
+}
+function wkIsoHouse(X, P, poly, l, d) {
+  const x0 = l.x - l.w / 2, x1 = l.x + l.w / 2, z0 = l.z - l.d / 2, z1 = l.z + l.d / 2, H = l.hgt, sh = (c, k) => shade(c, k);
+  if (!l.stg) { poly([[l.x - 2, 0, z1], [l.x + 2, 0, z1], [l.x, 3, l.z]], "#E8792B"); poly([[x1, 0, z0], [x1, 0, z1], [l.x, 3, l.z]], "#C4621D"); }
+  else {
+    poly([[x0, 0, z1], [x1, 0, z1], [x1, H, z1], [x0, H, z1]], l.wall, sh(l.wall, -0.35));
+    poly([[x1, 0, z0], [x1, 0, z1], [x1, H, z1], [x1, H, z0]], sh(l.wall, -0.18), sh(l.wall, -0.35));
+    const R = Math.max(1.6, l.w * 0.32), zm = l.z;
+    poly([[x1, H, z0], [x1, H, z1], [x1, H + R, zm]], sh(l.wall, -0.1), sh(l.wall, -0.35));
+    poly([[x0, H, z1], [x1, H, z1], [x1, H + R, zm], [x0, H + R, zm]], l.roof, sh(l.roof, -0.3));
+    if (l.side < 0) { poly([[l.x - 0.55, 0, z1], [l.x + 0.55, 0, z1], [l.x + 0.55, 2, z1], [l.x - 0.55, 2, z1]], l.door); [[x0 + l.w * 0.2, 1.2], [x1 - l.w * 0.2 - 1, 1.2]].forEach(([wx, wy]) => poly([[wx, wy, z1], [wx + 1, wy, z1], [wx + 1, wy + 0.9, z1], [wx, wy + 0.9, z1]], "#CFEFFF")); }
+    else poly([[x1, 0, l.z - 0.55], [x1, 0, l.z + 0.55], [x1, 2, l.z + 0.55], [x1, 2, l.z - 0.55]], sh(l.door, -0.1));
+  }
+  const [a, b] = P(l.x, (H || 3) + Math.max(1.6, l.w * 0.32) + 1, l.z); X.font = `bold ${12 * d}px system-ui, sans-serif`; X.textAlign = "center"; const t = (l.mine ? "You · " : "") + l.name, w = X.measureText(t).width + 12 * d;
+  X.fillStyle = "rgba(255,255,255,.9)"; X.fillRect(a - w / 2, b - 12 * d, w, 17 * d); X.fillStyle = l.mine ? "#D97757" : "#1F1E1D"; X.fillText(t, a, b);
+}
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
