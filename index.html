@@ -1009,6 +1009,18 @@ details.howto > p.note { margin: 0 0 10px; }
 .lvrwi small { font-size: 12px; line-height: 1.25; }
 .lvrwi .soft { color: var(--soft); }
 .ranchsvg .hit { cursor: pointer; }
+.bkchip { --bk: #2C7FC0; margin-left: auto; display: inline-flex; flex-direction: column; align-items: flex-end; gap: 0; padding: 5px 10px; border-radius: 12px; border: 2px solid var(--bk); background: var(--card); color: var(--ink); font: inherit; cursor: pointer; max-width: 46%; }
+.bkchip span { font-size: 13px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.bkchip small { font-size: 11px; color: var(--soft); text-decoration: underline; }
+.bkpick { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 60; display: flex; align-items: flex-end; justify-content: center; padding: 16px; }
+.bkpbox { background: var(--card); color: var(--ink); border-radius: 22px; padding: 16px; width: min(520px, 100%); max-height: 80vh; overflow: auto; }
+.bkpbox > b { display: block; font-size: 18px; margin-bottom: 10px; }
+.bkplist { display: grid; gap: 8px; margin-bottom: 10px; }
+.bkpi { --bk: #2C7FC0; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; border: 2px solid var(--line); background: var(--bg2); color: var(--ink); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.bkpi.on { border-color: var(--bk); }
+.bkpi small { margin-left: auto; color: var(--soft); font-weight: 600; }
+.playtop .mode { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.playtop .bkchip { flex-shrink: 0; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -6806,7 +6818,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 82, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 83, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -8750,6 +8762,52 @@ function lvRwCheck() {
   } catch (e) {}
 }
 setInterval(lvRwCheck, 5000); setTimeout(lvRwCheck, 2500);
+
+// ====================================================================================================
+// v83 · Topic blocks: switch earlier when the words of a topic were done twice · choose the next topic yourself
+// ====================================================================================================
+var BK_PASSES = 2;
+bkList = function (list, enf) { try { if (!bkActive() || !BK) return list; const ids = new Set(WORDS.filter(w => bkOf(w) === BK.id).map(w => w.en)), L = list.filter(x => ids.has(enf(x))); return L.length >= 4 ? L : list; } catch (e) { return list; } };
+function bkPool(m) {
+  try {
+    if (m === "coll") return bkList(COLLS, x => x[2]).length;
+    if (m === "family") return bkList(FAMILIES, x => x[3]).length;
+    return bkWords().length;
+  } catch (e) { return 99; }
+}
+function bkCount(m) {
+  if (!bkActive() || !BK || BK.due) return;
+  BK.q = BK.q || {}; BK.q[m] = (BK.q[m] || 0) + 1;
+  const pool = bkPool(m);
+  if (pool > 0 && BK.q[m] > pool * BK_PASSES) {
+    BK.due = 1; BK.nx = BK.nx || bkPick();
+    if (BK.nx !== BK.id) toast(`<span><b>You know these words now</b><span>You did all of them twice. Next topic: ${esc(bkInfo(BK.nx).name)}.</span></span>`);
+  }
+}
+function bkChip() {
+  try {
+    if (!bkActive() || !BK || $("bkChip")) return; const top = document.querySelector(".playtop"); if (!top) return;
+    const t = bkInfo(BK.id), b = document.createElement("button");
+    b.type = "button"; b.id = "bkChip"; b.className = "bkchip"; b.style.setProperty("--bk", t.col);
+    b.innerHTML = `<span>${esc(t.name.replace(/^Unit: /, ""))}</span><small>change</small>`;
+    top.appendChild(b);
+  } catch (e) {}
+}
+function bkPicker() {
+  const on = setsOn(), m = mode, cur = BK && BK.id;
+  let box = $("bkPick"); if (box) box.remove();
+  box = document.createElement("div"); box.id = "bkPick"; box.className = "bkpick";
+  box.innerHTML = `<div class="bkpbox"><b>Which topic next?</b><div class="bkplist">${on.map(id => { const t = bkInfo(id); return `<button type="button" class="bkpi${id === cur ? " on" : ""}" data-bkp="${id}" style="--bk:${t.col}">${tpIcon(t.ic, t.col)}<span>${esc(t.name)}</span>${id === cur ? "<small>now</small>" : ""}</button>`; }).join("")}</div><div class="row"><button class="btn" type="button" data-bkp="">Stay here</button></div></div>`;
+  document.body.appendChild(box);
+  box.addEventListener("click", e => {
+    const b = e.target.closest("[data-bkp]"); if (!b && e.target !== box) return; box.remove(); if (!b || !b.dataset.bkp || b.dataset.bkp === cur) return;
+    const id = b.dataset.bkp; BKQ = BKQ.filter(x => x !== id); BK = { id, s: 0 }; mode = m;
+    bkScene(() => { mode = m; RENDER[m](); });
+  });
+}
+document.addEventListener("click", e => { const c = e.target.closest && e.target.closest("#bkChip"); if (c) { e.stopPropagation(); bkPicker(); } }, true);
+BK_MODES.forEach(m => { const f = RENDER[m]; if (typeof f !== "function") return; RENDER[m] = function () { const a = arguments; if (!a.length) { try { bkCount(m); } catch (e) {} } const r = f.apply(RENDER, a); try { if (!a.length) bkChip(); } catch (e) {} return r; }; });
+try { new MutationObserver(() => { if (BK_MODES.includes(mode)) bkChip(); }).observe($("app"), { childList: true }); } catch (e) {}
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
