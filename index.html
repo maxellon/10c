@@ -1292,6 +1292,17 @@ body { background: var(--bg); background: color-mix(in srgb, var(--mc, var(--bg)
 .hero .stats { flex-wrap: wrap; } .hero .stats .chip.hx { display: inline-flex; } .hero .stats .hshop { cursor: pointer; border: 1.5px solid var(--sun); font: inherit; font-size: 12.5px; font-weight: 700; }
 
 .tdhd { align-items: center; gap: 8px; } .tdhd span { margin-left: auto; } .tdx { border: 0; background: var(--bg2); color: var(--ink); width: 30px; height: 30px; border-radius: 50%; font-size: 18px; line-height: 1; cursor: pointer; }
+/* v124 Word Runner */
+.wrun .wkstage { position: relative; flex: 1; }
+.wrq { position: absolute; left: 50%; transform: translateX(-50%); top: calc(env(safe-area-inset-top) + 66px); z-index: 47; width: min(420px, calc(100% - 24px)); background: rgba(255,255,255,.94); color: #1F1E1D; border-radius: 18px; padding: 10px 14px; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,.18); display: flex; flex-direction: column; gap: 2px; }
+.wrq small { color: #6B6A64; font-size: 13px; } .wrq b { font: 700 22px var(--display); line-height: 1.2; }
+.wrt { font: 700 16px var(--text); color: #2E9E63; } .wrt.hurry { color: #C8453A; } .wrt.good { color: #2E9E63; } .wrt.bad { color: #C8453A; }
+.wrlv { margin-left: auto; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.wrbar { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 14px); z-index: 47; display: flex; justify-content: center; align-items: center; gap: 10px; padding: 0 12px; flex-wrap: wrap; }
+.wrb { width: 64px; height: 64px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #1F1E1D; font-size: 26px; box-shadow: 0 4px 14px rgba(0,0,0,.2); cursor: pointer; }
+.wrslow { border: 0; border-radius: 99px; padding: 12px 16px; background: #FFFFFF; color: #1F1E1D; font: 700 14px var(--text); box-shadow: 0 4px 14px rgba(0,0,0,.2); cursor: pointer; } .wrslow.on { background: #7D5BC4; color: #FFFFFF; } .wrslow:disabled { opacity: .5; }
+.wrbar .note { color: #FFFFFF; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -7088,7 +7099,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 123, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 124, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9550,6 +9561,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [124, "New game: Word Runner · run or ride a bike, go left or right"],
   [121, "Start page: all XP and shop XP · tap shop XP for the shop"],
   [120, "Music switch at the top · 3D town: word stars, a football, homes look different · tap your home: fly into 3D"],
   [119, "3D town: you, the others, pets, horse and bird in 3D"],
@@ -12406,6 +12418,140 @@ mlDecor = function () {
   return r;
 };
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".tdx"); if (!b) return; e.stopPropagation(); TD_X = true; const t = b.closest(".today"); if (t) t.remove(); });
+
+// ---------- v124 · Word Runner: run or ride a bike in 3D, a word question at the top, go left or right within 5 seconds ----------
+let WRN = null;
+const WR_LANE = 1.7, WR_T = 5, WR_LIVES = 3, WR_SLOW = 2, WR_XPDAY = 60;
+const wrDay = () => { const d = dayStr(); if (!st.wrd || st.wrd.d !== d) st.wrd = { d, xp: 0 }; return st.wrd; };
+function wrTile() { return `<button class="tile" type="button" data-wrun="1"><span class="ic" style="background:#2E9E63;font-size:22px">🏃</span><b>Word Runner</b><span>Left or right · 5 seconds</span></button>`; }
+var mlDecor0r = mlDecor;
+mlDecor = function () { const r = mlDecor0r.apply(this, arguments); try { const g = document.querySelector('#app .pgd[data-pg="prac"] .grid'); if (g && !g.querySelector("[data-wrun]")) g.insertAdjacentHTML("afterbegin", wrTile()); } catch (e) {} return r; };
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-wrun]"); if (b) { e.stopPropagation(); wrStart(); } }, true);
+function wrQ() {
+  const pool = (WORDS.length > 6 ? WORDS : ALLW).filter(w => w.en && w.de && w.de.length < 40), w = rnd(pool), k = Math.random() < 0.7 ? "de" : "def";
+  if (k === "def" && (!w.def || w.def.length > 70)) return wrQ();
+  const ans = plain(w.en), wrong = plain(others(w, x => plain(x.en), 1)[0] || rnd(pool).en), left = Math.random() < 0.5;
+  return { w, prompt: k === "de" ? w.de : w.def, note: k === "de" ? "In English?" : "Which word?", L: left ? ans : wrong, R: left ? wrong : ans, ok: left ? -1 : 1 };
+}
+async function wrStart(bike) {
+  if (!me && !teacher) return joinScreen();
+  if (bike === undefined) bike = !!st.wrBike;
+  wrClose(); mode = "wrun"; try { stopSpeed(); stopAuto(); } catch (e) {}
+  const box = document.createElement("div"); box.id = "wrun"; box.className = "walk wrun";
+  box.innerHTML = `<div class="wktop"><button type="button" class="wkx" id="wrX" aria-label="Back">${svg("back")}</button><b>Word Runner</b><span class="wrlv" id="wrLv"></span><button type="button" class="wkm" id="wrV">${bike ? "🚲 Bike" : "🏃 Run"}</button></div>
+    <div class="wrq" id="wrQ"><small>Get ready …</small><b>&nbsp;</b><span class="wrt" id="wrT"></span></div>
+    <div class="wkstage" id="wrStage"><p class="wkload">Loading …</p></div>
+    <div class="wrbar"><button type="button" class="wrb" id="wrL">◀</button><button type="button" class="wrslow" id="wrS">🐢 Slow motion · ${WR_SLOW}</button><button type="button" class="wrb" id="wrR">▶</button></div>`;
+  document.body.appendChild(box); document.body.classList.add("walking");
+  $("wrX").addEventListener("click", () => { wrClose(); home(); });
+  $("wrV").addEventListener("click", () => { st.wrBike = bike ? 0 : 1; save(); wrStart(!bike); });
+  if (!wkGL() || !(await wkLoadThree())) { $("wrStage").innerHTML = `<p class="wkload">3D does not work on this device.</p>`; return; }
+  if (!document.getElementById("wrun")) return;
+  const T = window.THREE, S = $("wrStage"); S.innerHTML = "";
+  const renderer = new T.WebGLRenderer({ antialias: (window.devicePixelRatio || 1) < 2 }); renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); S.appendChild(renderer.domElement);
+  const scene = new T.Scene(), sky = new T.Color(0xBFE6F7); scene.background = sky; scene.fog = new T.Fog(sky, 40, 110);
+  const cam = new T.PerspectiveCamera(60, 1, 0.3, 200); cam.position.set(0, 4.6, 7.5); cam.lookAt(0, 1.2, -12);
+  scene.add(new T.HemisphereLight(0xffffff, 0x6a8f5a, 0.8)); const sun = new T.DirectionalLight(0xffffff, 0.75); sun.position.set(10, 20, 8); scene.add(sun);
+  const M = c => new T.MeshLambertMaterial({ color: new T.Color(c) });
+  // track: two lanes with lines that move
+  const cv = document.createElement("canvas"); cv.width = 64; cv.height = 256; const x = cv.getContext("2d"); x.fillStyle = bike ? "#7A8089" : "#C9875A"; x.fillRect(0, 0, 64, 256); x.fillStyle = "rgba(255,255,255,.85)"; x.fillRect(29, 0, 6, 110);
+  const tex = new T.CanvasTexture(cv); tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.repeat.set(1, 30);
+  const track = new T.Mesh(new T.PlaneGeometry(7, 240), new T.MeshLambertMaterial({ map: tex })); track.rotation.x = -Math.PI / 2; track.position.set(0, 0.02, -100); scene.add(track);
+  const grass = new T.Mesh(new T.PlaneGeometry(200, 260), M("#8CC56A")); grass.rotation.x = -Math.PI / 2; grass.position.set(0, 0, -100); scene.add(grass);
+  [-1, 1].forEach(s => { const k = new T.Mesh(new T.BoxGeometry(0.3, 0.25, 240), M("#F3F1EC")); k.position.set(s * 3.65, 0.12, -100); scene.add(k); });
+  // trees and houses at the side
+  const deco = [], dG = new T.ConeGeometry(1.2, 3, 7), tG = new T.CylinderGeometry(0.18, 0.22, 1.2, 6), bG = new T.IcosahedronGeometry(1.2, 0);
+  const ph = c => new T.MeshPhongMaterial({ color: new T.Color(c), flatShading: true, shininess: 0 });
+  for (let i = 0; i < 26; i++) { const g = new T.Group(), s = i % 2 ? 1 : -1, kind = i % 5; g.position.set(s * (6 + (i * 37 % 7)), 0, -i * 8);
+    if (kind === 4) { const h = new T.Mesh(new T.BoxGeometry(3, 2.4, 3), M(["#F3E9D8", "#C8453A", "#3D7EC2", "#E8C268"][i % 4])); h.position.y = 1.2; g.add(h); const r = new T.Mesh(new T.ConeGeometry(2.5, 1.4, 4), M("#7A3B2E")); r.position.y = 3.1; r.rotation.y = Math.PI / 4; g.add(r); }
+    else { const t = new T.Mesh(tG, M("#6B4426")); t.position.y = 0.6; g.add(t); const c = new T.Mesh(kind % 2 ? dG : bG, ph(kind % 2 ? "#2E7D4F" : "#4F9A44")); c.position.y = kind % 2 ? 2.4 : 2; g.add(c); }
+    scene.add(g); deco.push(g); }
+  // you: the 3D figure, running or on a bike
+  const av = await wkImg(avatarSVG(st.av, avLevel(), { full: true, noBg: true }), 120, 226); if (!document.getElementById("wrun")) return;
+  const fig = wkFig(T, av, AV.skin[avOf(st.av).sk] || null); fig.rotation.y = Math.PI; scene.add(fig);
+  let bk = null; if (bike) { bk = wrBike(T); bk.rotation.y = Math.PI; scene.add(bk); }
+  const blobC = document.createElement("canvas"); blobC.width = blobC.height = 64; { const g = blobC.getContext("2d"), r = g.createRadialGradient(32, 32, 2, 32, 32, 31); r.addColorStop(0, "rgba(0,0,0,.4)"); r.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); }
+  const blob = new T.Mesh(new T.PlaneGeometry(1.6, 1.1), new T.MeshBasicMaterial({ map: new T.CanvasTexture(blobC), transparent: true, depthWrite: false })); blob.rotation.x = -Math.PI / 2; blob.position.y = 0.04; scene.add(blob);
+  WRN = { T, renderer, scene, cam, tex, deco, fig, bk, blob, bike, lane: 0, x: 0, speed: bike ? 11 : 8, score: 0, combo: 0, lives: WR_LIVES, slow: WR_SLOW, slowOn: false, q: null, gate: null, n: 0, xp: 0, raf: 0, last: performance.now(), walk: 0, wait: 1.2, busy: 0, seen: [] };
+  WRN.resize = () => { const r = S.getBoundingClientRect(); renderer.setSize(r.width, r.height); cam.aspect = r.width / Math.max(1, r.height); cam.fov = cam.aspect < 1 ? 66 : 55; cam.updateProjectionMatrix(); };
+  WRN.resize(); window.addEventListener("resize", WRN.resize);
+  const go = d => { if (!WRN) return; WRN.lane = Math.max(-1, Math.min(1, d)); };
+  $("wrL").addEventListener("click", () => go(-1)); $("wrR").addEventListener("click", () => go(1));
+  $("wrS").addEventListener("click", () => { if (!WRN || WRN.slow <= 0 || WRN.slowOn || !WRN.gate) return; WRN.slow--; WRN.slowOn = true; wrBar(); });
+  WRN.key = e => { if (!WRN) return; const k = e.key; if (k === "ArrowLeft" || k === "a") go(-1); if (k === "ArrowRight" || k === "d") go(1); if (k === "s" || k === "ArrowDown") $("wrS").click(); }; window.addEventListener("keydown", WRN.key);
+  let sx = null; S.addEventListener("pointerdown", e => { sx = e.clientX; }); S.addEventListener("pointerup", e => { if (sx == null) return; const dx = e.clientX - sx; if (Math.abs(dx) > 30) go(dx > 0 ? 1 : -1); else go(e.clientX < S.getBoundingClientRect().left + S.clientWidth / 2 ? -1 : 1); sx = null; });
+  wrBar(); WRN.raf = requestAnimationFrame(wrLoop);
+}
+function wrBike(T) {
+  const G = new T.Group(), fr = new T.MeshLambertMaterial({ color: new T.Color(CARC[(homeMe().cc | 0)] || "#3D7EC2") }), tyre = new T.MeshLambertMaterial({ color: 0x202326 }), w = [];
+  [[0, 0.85], [0, -0.85]].forEach(([x0, z]) => { const r = new T.Mesh(new T.TorusGeometry(0.48, 0.07, 8, 20), tyre); r.rotation.y = Math.PI / 2; r.position.set(0, 0.5, z); G.add(r); w.push(r);
+    const hub = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.12, 8), fr); hub.rotation.z = Math.PI / 2; hub.position.set(0, 0.5, z); G.add(hub); });
+  const bar = (len, x, y, z, rx) => { const m = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, len, 8), fr); m.position.set(x, y, z); m.rotation.x = rx; G.add(m); };
+  bar(1.3, 0, 0.85, 0.05, Math.PI / 2 - 0.25); bar(0.8, 0, 0.8, -0.45, 0.6); bar(0.7, 0, 0.85, 0.75, -0.3); bar(0.55, 0, 1.12, 0.92, 0);
+  const hb = new T.Mesh(new T.CylinderGeometry(0.04, 0.04, 0.7, 8), new T.MeshLambertMaterial({ color: 0x1F1E1D })); hb.rotation.z = Math.PI / 2; hb.position.set(0, 1.38, 0.88); G.add(hb);
+  const seat = new T.Mesh(new T.BoxGeometry(0.22, 0.08, 0.38), new T.MeshLambertMaterial({ color: 0x1F1E1D })); seat.position.set(0, 1.22, -0.48); G.add(seat);
+  G.scale.setScalar(1.35); G.userData.w = w; return G;
+}
+function wrBar() {
+  if (!WRN) return; const s = $("wrS"); if (s) { s.textContent = `🐢 Slow motion · ${WRN.slow}`; s.disabled = WRN.slow <= 0 || WRN.slowOn; s.classList.toggle("on", WRN.slowOn); }
+  const lv = $("wrLv"); if (lv) lv.textContent = `${"❤️".repeat(Math.max(0, WRN.lives))}${"🤍".repeat(Math.max(0, WR_LIVES - WRN.lives))} · ${WRN.score}`;
+}
+function wrText(T, txt, col) {
+  const c = document.createElement("canvas"), x = c.getContext("2d"); c.width = 512; c.height = 128; x.font = "bold 54px system-ui, sans-serif"; let f = 54; while (x.measureText(txt).width > 470 && f > 24) { f -= 4; x.font = `bold ${f}px system-ui, sans-serif`; }
+  x.fillStyle = col; const r = 26; x.beginPath(); x.moveTo(r, 4); x.arcTo(508, 4, 508, 124, r); x.arcTo(508, 124, 4, 124, r); x.arcTo(4, 124, 4, 4, r); x.arcTo(4, 4, 508, 4, r); x.fill();
+  x.fillStyle = "#FFFFFF"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(txt, 256, 66); const t = new T.CanvasTexture(c); t.anisotropy = 4; return t;
+}
+function wrGate(q) {
+  const T = WRN.T, G = new T.Group(), dist = WRN.speed * WR_T;
+  [[-1, q.L, "#3D7EC2"], [1, q.R, "#E8792B"]].forEach(([s, w, c]) => { const m = new T.MeshLambertMaterial({ color: new T.Color(c) });
+    [-1, 1].forEach(p => { const post = new T.Mesh(new T.BoxGeometry(0.22, 3.2, 0.22), m); post.position.set(s * WR_LANE + p * 1.45, 1.6, 0); G.add(post); });
+    const sign = new T.Mesh(new T.PlaneGeometry(3.2, 0.8), new T.MeshBasicMaterial({ map: wrText(T, w, c), transparent: true })); sign.position.set(s * WR_LANE, 3.5, 0.05); G.add(sign);
+    const beam = new T.Mesh(new T.BoxGeometry(3.2, 0.9, 0.12), m); beam.position.set(s * WR_LANE, 3.5, -0.05); G.add(beam); });
+  G.position.z = -dist; WRN.scene.add(G); return G;
+}
+function wrNext() {
+  if (!WRN) return; let q = wrQ(), k = 0; while (WRN.seen.includes(q.w.en) && k++ < 8) q = wrQ(); WRN.seen.push(q.w.en); if (WRN.seen.length > 30) WRN.seen.shift();
+  WRN.q = q; WRN.gate = wrGate(q); WRN.slowOn = false; WRN.n++; wrBar();
+  const Q = $("wrQ"); if (Q) Q.innerHTML = `<small>${esc(q.note)} · ${WRN.n}</small><b>${esc(q.prompt)}</b><span class="wrt" id="wrT"></span>`;
+}
+function wrHit() {
+  const q = WRN.q, ok = WRN.lane === q.ok, Q = $("wrQ"); try { trackWord(q.w.en, ok); } catch (e) {}
+  if (ok) { WRN.combo++; WRN.score += 10 + Math.min(20, WRN.combo * 2); WRN.speed = Math.min(WRN.bike ? 22 : 17, WRN.speed + 0.35);
+    const D = wrDay(); if (D.xp < WR_XPDAY) { const g = Math.min(3, WR_XPDAY - D.xp); D.xp += g; WRN.xp += g; addXP(g); save(); }
+    if (Q) Q.innerHTML = `<small>Right ✓</small><b>${esc(q.ok < 0 ? q.L : q.R)}</b><span class="wrt good">+${10 + Math.min(20, WRN.combo * 2)}</span>`; }
+  else { WRN.combo = 0; WRN.lives--; WRN.hurt = 0.6; if (Q) Q.innerHTML = `<small>Not quite · ${esc(q.prompt)}</small><b>${esc(q.ok < 0 ? q.L : q.R)}</b><span class="wrt bad">−❤️</span>`; }
+  WRN.scene.remove(WRN.gate); WRN.gate = null; WRN.q = null; WRN.wait = 1.4; wrBar();
+  if (WRN.lives <= 0) setTimeout(wrEnd, 900);
+}
+function wrLoop(t) {
+  if (!WRN || !document.getElementById("wrun")) return; const dt = Math.min(0.05, (t - WRN.last) / 1000); WRN.last = t;
+  const sc = WRN.slowOn ? 0.5 : 1, v = WRN.speed * sc * (WRN.lives > 0 ? 1 : 0.3), d = v * dt;
+  WRN.tex.offset.y += d / 8; WRN.deco.forEach(g => { g.position.z += d; if (g.position.z > 10) g.position.z -= 26 * 8; });
+  WRN.x += (WRN.lane * WR_LANE - WRN.x) * Math.min(1, dt * 10);
+  WRN.walk += dt * v * 1.1; WRN.fig.position.x = WRN.x; WRN.blob.position.x = WRN.x;
+  if (WRN.bk) { WRN.bk.position.set(WRN.x, 0, 0); WRN.bk.rotation.z = (WRN.lane * WR_LANE - WRN.x) * 0.15; WRN.bk.userData.w.forEach(w => { w.rotation.x -= d / 0.48; });
+    WRN.fig.position.set(WRN.x, 1.22 * 1.35 - 1.12 + 0.02, 0.62); wrPedal(WRN.fig, WRN.walk); }
+  else { WRN.fig.position.y = Math.abs(Math.sin(WRN.walk)) * 0.12; wkFigPose(WRN.fig, WRN.walk, false); }
+  if (WRN.hurt > 0) { WRN.hurt -= dt; WRN.fig.visible = Math.floor(WRN.hurt * 12) % 2 === 0; } else WRN.fig.visible = true;
+  if (WRN.lives > 0) {
+    if (WRN.gate) { WRN.gate.position.z += d; const left = Math.max(0, -WRN.gate.position.z / (WRN.speed * sc)); const tt = $("wrT"); if (tt) { tt.textContent = left.toFixed(1) + " s"; tt.classList.toggle("hurry", left < 1.5); } if (WRN.gate.position.z >= 0) wrHit(); }
+    else { WRN.wait -= dt; if (WRN.wait <= 0) wrNext(); }
+  }
+  WRN.cam.position.x += (WRN.x * 0.5 - WRN.cam.position.x) * Math.min(1, dt * 4); WRN.cam.lookAt(WRN.x * 0.3, 1.2, -12);
+  WRN.renderer.render(WRN.scene, WRN.cam); WRN.raf = requestAnimationFrame(wrLoop);
+}
+function wrPedal(f, a) { const u = f.userData; if (!u.legs) return; u.legs[0].rotation.x = -1.0 + Math.sin(a) * 0.5; u.legs[1].rotation.x = -1.0 - Math.sin(a) * 0.5; u.arms.forEach(x => { x.rotation.x = -1.1; }); }
+function wrEnd() {
+  if (!WRN) return; const sc = WRN.score, xp = WRN.xp, best = Math.max(st.wrBest || 0, sc), nb = sc > (st.wrBest || 0); st.wrBest = best; save();
+  const Q = $("wrQ"); if (Q) Q.innerHTML = `<small>Game over</small><b>${sc} points${nb ? " · new best!" : ""}</b><span class="wrt">${xp ? "+" + xp + " XP" : ""}</span>`;
+  const bar = document.querySelector(".wrbar"); if (bar) bar.innerHTML = `<button type="button" class="btn go" id="wrA">▶ Again</button><button type="button" class="btn" id="wrB">Back</button><span class="note">Best: ${best}</span>`;
+  $("wrA").addEventListener("click", () => wrStart()); $("wrB").addEventListener("click", () => { wrClose(); home(); });
+}
+function wrClose() {
+  if (WRN) { cancelAnimationFrame(WRN.raf); window.removeEventListener("resize", WRN.resize); window.removeEventListener("keydown", WRN.key);
+    try { WRN.renderer.dispose(); WRN.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); }); } catch (e) {} WRN = null; }
+  const b = document.getElementById("wrun"); if (b) b.remove(); if (!document.getElementById("walk")) document.body.classList.remove("walking");
+}
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
