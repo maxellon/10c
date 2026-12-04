@@ -1304,6 +1304,13 @@ body { background: var(--bg); background: color-mix(in srgb, var(--mc, var(--bg)
 .wrbar .note { color: #FFFFFF; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
 
 .wlseg { justify-content: center; margin: 4px 0 10px; } .wlq { width: 100%; margin: 0 0 8px; } tr.wlh th { text-align: left; padding: 14px 6px 6px; font: 700 15px var(--display); color: var(--coral); border-bottom: 2px solid var(--line); }
+.fbpop { position: fixed; inset: 0; z-index: 210; background: rgba(0,0,0,.45); display: grid; place-items: center; padding: 16px; }
+.fbbox { width: min(400px, 100%); background: var(--card); color: var(--ink); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 10px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+.fbbox > small { color: var(--soft); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; } .fbbox > b { font: 700 18px var(--display); }
+.fbi { display: flex; flex-direction: column; align-items: center; gap: 2px; } .fbi .fbe { font-size: 46px; line-height: 1.1; } .fbi b { font: 700 20px var(--display); }
+.fbq { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; } .fbq .chip { cursor: pointer; }
+.fblist { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; } .fbrow { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 14px; } .fbrow .fbe { font-size: 22px; } .fbrow span:nth-child(2) { flex: 1; font-weight: 600; } .fbrow small { color: var(--soft); }
+.fbtl { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; } .fbtr { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 14px; } .fbtn { flex: 1; display: flex; flex-direction: column; } .fbtn small { color: var(--soft); font-size: 12.5px; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -7100,7 +7107,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 126, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 128, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9562,6 +9569,8 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [128, "Feedback from Mr H: a thumbs up or a short message"],
+  [127, "Word Runner harder: same kind of word, less time with every level (5 s down to 1.5 s)"],
   [126, "Word list A–Z: by topic or all words, with a search"],
   [125, "Word Runner in winter: snow, snowmen, falling snow"],
   [124, "New game: Word Runner · run or ride a bike, go left or right"],
@@ -12634,6 +12643,86 @@ RENDER.list = function () {
   $("wlQ").addEventListener("input", e => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll("tr[data-wl]").forEach(r => { r.hidden = !!q && !r.dataset.wl.includes(q); });
     document.querySelectorAll("tr[data-wlh]").forEach(h => { let n = h.nextElementSibling, any = false; while (n && !n.dataset.wlh) { if (!n.hidden) { any = true; break; } n = n.nextElementSibling; } h.hidden = !any; }); });
 };
+
+// ---------- v127 · Word Runner harder: wrong word of the same kind (and topic if possible), less time with every right answer (5 s → 1.5 s), faster, more definitions ----------
+const wrTime = () => Math.max(1.5, 5 - 0.25 * ((WRN && WRN.lvl) || 0));
+const wrSpeedFor = (bike, t) => (bike ? 11 : 8) * Math.pow(5 / t, 0.75);
+wrQ = function () {
+  const lv = (WRN && WRN.lvl) || 0, pool = (WORDS.length > 6 ? WORDS : ALLW).filter(w => w.en && w.de && w.de.length < 40), w = rnd(pool), useDef = Math.random() < Math.min(0.65, 0.2 + lv * 0.035);
+  if (useDef && (!w.def || w.def.length > 70)) return wrQ();
+  const ans = plain(w.en), c = wcOf(w), obj = x => /\b(sth|sb)\./.test(x.en || ""), A = typeof ALLW !== "undefined" ? ALLW : WORDS;
+  const ok = x => x && x !== w && x.en && plain(x.en) !== ans && x.de !== w.de && wcOf(x) === c;
+  const tiers = [WORDS.filter(x => ok(x) && x.topic === w.topic && obj(x) === obj(w)), WORDS.filter(x => ok(x) && obj(x) === obj(w)), WORDS.filter(ok), A.filter(ok)];
+  const P = tiers.find(t => t.length) || []; const d = P.length ? rnd(P) : rnd(pool.filter(x => x !== w)); const wrong = plain(d.en), left = Math.random() < 0.5;
+  return { w, prompt: useDef ? w.def : w.de, note: useDef ? "Which word?" : "In English?", L: left ? ans : wrong, R: left ? wrong : ans, ok: left ? -1 : 1 };
+};
+var wrGate0h = wrGate;
+wrGate = function () { const G = wrGate0h.apply(this, arguments); try { WRN.tq = wrTime(); WRN.speed = wrSpeedFor(WRN.bike, WRN.tq); G.position.z = -WRN.speed * WRN.tq; } catch (e) {} return G; };
+var wrHit0h = wrHit;
+wrHit = function () {
+  const q = WRN && WRN.q, right = q && WRN.lane === q.ok; const r = wrHit0h.apply(this, arguments);
+  try { if (WRN) { if (right) WRN.lvl = (WRN.lvl || 0) + 1; WRN.speed = wrSpeedFor(WRN.bike, wrTime()); WRN.wait = right ? Math.max(0.5, 1.4 - (WRN.lvl || 0) * 0.06) : 1.4; wrBar(); } } catch (e) {}
+  return r;
+};
+var wrBar0h = wrBar;
+wrBar = function () { const r = wrBar0h.apply(this, arguments); try { const lv = $("wrLv"); if (lv && WRN) lv.textContent += ` · Lv ${(WRN.lvl || 0) + 1}`; } catch (e) {} return r; };
+
+// ---------- v128 · feedback from the teacher: a thumbs up or a short message (effort, not marks) ----------
+const FB_Q = [["👍", ""], ["⭐", "Keep it up!"], ["💪", "Great effort!"], ["📈", "Very consistent!"], ["🚀", "Impressive progress!"], ["🎯", "Very accurate work!"], ["👏", "Well done!"], ["🌟", "I'm proud of you!"]];
+let FB_L = null, FB_ON = "";
+// students: receive
+function fbListen() {
+  try { const d = getDb(); if (!d || !me || teacher || FB_ON === me.id) return; FB_ON = me.id;
+    d.ref(ROOT + "/fb/" + me.id).on("value", s => { const v = s.val() || {}; FB_L = Object.values(v).filter(x => x && x.t).sort((a, b) => b.t - a.t).slice(0, 20); fbShow(); }, () => {}); } catch (e) {}
+}
+setInterval(() => { try { if (me && !teacher && FB_ON !== me.id) fbListen(); } catch (e) {} }, 3000);
+function fbShow() {
+  if (!FB_L || !FB_L.length || $("fbPop")) return; const seen = st.fbSeen || 0, n = FB_L.filter(x => x.t > seen); if (!n.length) return;
+  const p = document.createElement("div"); p.id = "fbPop"; p.className = "fbpop";
+  p.innerHTML = `<div class="fbbox"><small>Message from Mr H</small>${n.slice(0, 3).map(x => `<div class="fbi"><span class="fbe">${esc(x.e || "👍")}</span>${x.x ? `<b>${esc(x.x)}</b>` : ""}</div>`).join("")}<button type="button" class="btn go" id="fbOk">Thanks! 😊</button></div>`;
+  document.body.appendChild(p); try { confetti(); } catch (e) {}
+  $("fbOk").addEventListener("click", () => { st.fbSeen = FB_L[0].t; save(); p.remove(); });
+}
+var tabMe0f = tabMe;
+tabMe = function () { const s = tabMe0f.apply(this, arguments); if (!FB_L || !FB_L.length) return s;
+  const dt = t => new Date(t).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" });
+  return s + `<div class="sec">From Mr H</div><div class="fblist">${FB_L.slice(0, 5).map(x => `<div class="fbrow"><span class="fbe">${esc(x.e || "👍")}</span><span>${x.x ? esc(x.x) : "Thumbs up!"}</span><small>${dt(x.t)}</small></div>`).join("")}</div>`; };
+// teacher: give
+function fbSend(id, e, x) { try { return getDb().ref(ROOT + "/fb/" + id).push({ t: Date.now(), e: e || "👍", x: String(x || "").slice(0, 80) }); } catch (err) { return Promise.reject(err); } }
+function fbAsk(id, name, done) {
+  let m = $("fbModal"); if (m) m.remove(); m = document.createElement("div"); m.id = "fbModal"; m.className = "fbpop";
+  m.innerHTML = `<div class="fbbox"><b>Feedback for ${esc(name)}</b><div class="fbq">${FB_Q.map(([e, t], i) => `<button type="button" class="chip" data-fbq="${i}">${e}${t ? " " + esc(t) : ""}</button>`).join("")}</div>
+    <input class="inp" id="fbX" maxlength="80" placeholder="or a short message (optional)"><div class="row center"><button type="button" class="btn go" id="fbS">Send</button><button type="button" class="btn" id="fbC">Cancel</button></div><p class="note" id="fbF"></p></div>`;
+  document.body.appendChild(m); let sel = 0;
+  m.querySelectorAll("[data-fbq]").forEach(b => b.addEventListener("click", () => { sel = +b.dataset.fbq; m.querySelectorAll("[data-fbq]").forEach(x => x.classList.toggle("on", x === b)); }));
+  m.querySelector('[data-fbq="0"]').classList.add("on");
+  $("fbC").addEventListener("click", () => m.remove());
+  $("fbS").addEventListener("click", () => { const [e, t] = FB_Q[sel], x = $("fbX").value.trim() || t; fbSend(id, e, x).then(() => { m.remove(); toast(`<b>Sent to ${esc(name)}</b><span>${e} ${esc(x)}</span>`); if (done) done(); }, () => { $("fbF").textContent = "Did not work. Check the internet."; }); });
+}
+async function tFbScreen() {
+  mode = "tfb"; shell("Feedback for students", `<p class="note center">Loading …</p>`);
+  let U = {}, F = {}; try { U = (await getDb().ref(ROOT + "/users").get()).val() || {}; F = (await getDb().ref(ROOT + "/fb").get()).val() || {}; } catch (e) {}
+  if (mode !== "tfb") return;
+  const wk = weekKey(), dt = t => t ? new Date(t).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) : "–";
+  const L = Object.entries(U).filter(([id, u]) => u && u.name && id !== ADMIN_ID && !badName(u.name)).map(([id, u]) => { const f = Object.values(F[id] || {}).sort((a, b) => b.t - a.t)[0];
+    return { id, n: u.name, w: u.wk === wk ? (u.wxp || 0) : 0, d: u.days || 0, a: Array.isArray(u.aca) && (u.aca[0] + u.aca[1]) > 0 ? u.aca[0] / (u.aca[0] + u.aca[1]) * 100 : null, last: u.last, f }; }).sort((a, b) => a.n.localeCompare(b.n, "de"));
+  const act = L.filter(x => x.w > 0);
+  shell("Feedback for students", `<p class="sphow">👍 or a short message for effort. Students see it the next time they open the app.</p>
+    ${act.length ? `<button type="button" class="btn go" id="fbAll" style="width:100%">👍 to all ${act.length} who practised this week</button>` : ""}
+    <div class="fbtl">${L.map(x => `<div class="fbtr"><span class="fbtn"><b>${esc(x.n)}</b><small>This week ${x.w} XP${x.a != null ? ` · ${Math.round(x.a)} % right` : ""} · last ${esc(String(x.last || "–").replace(/^\d{4}-(\d{1,2})-(\d{1,2})$/, (m, mo, d) => d.padStart(2, "0") + "." + mo.padStart(2, "0") + "."))}${x.f ? ` · sent ${dt(x.f.t)} ${esc(x.f.e || "")}` : ""}</small></span><button type="button" class="btn small" data-fbto="${esc(x.id)}" data-fbn="${esc(x.n)}">👍 Feedback</button></div>`).join("") || `<p class="note">No students yet.</p>`}</div>
+    <div class="row"><button class="btn" type="button" id="fbBack">Back</button></div>`);
+  document.querySelectorAll("[data-fbto]").forEach(b => b.addEventListener("click", () => fbAsk(b.dataset.fbto, b.dataset.fbn, tFbScreen)));
+  if ($("fbAll")) $("fbAll").addEventListener("click", () => { if (!$("fbAll").dataset.sure) { $("fbAll").dataset.sure = 1; $("fbAll").textContent = `Sure? Tap again to send 👍 to ${act.length}`; return; }
+    Promise.all(act.map(x => fbSend(x.id, "👍", "Keep it up!"))).then(() => { toast(`<b>Sent</b><span>👍 to ${act.length} students</span>`); tFbScreen(); }); });
+  $("fbBack").addEventListener("click", teacherHome); window.scrollTo(0, 0);
+}
+var teacherHome0f = teacherHome;
+teacherHome = function () { const r = teacherHome0f.apply(this, arguments);
+  try { const a = $("tVcB") || $("tRdB") || $("tAiB"); if (a && !$("tFbB")) { a.insertAdjacentHTML("afterend", `<button class="tile wide big" type="button" id="tFbB"><span class="ic" style="background:var(--sun)">👍</span><span class="txt"><b>Feedback for students</b><span>Thumbs up or a short message for effort</span></span></button>`); $("tFbB").addEventListener("click", tFbScreen); } } catch (e) {} return r; };
+// teacher on a student's profile
+var profileScreen0g = profileScreen;
+profileScreen = function (id) { const r = profileScreen0g.apply(this, arguments);
+  try { if (teacher && id && !document.querySelector("[data-fbp]")) { const h = document.querySelector(".prof .phead"); const u = (rankData || {})[id] || {}; if (h) { h.insertAdjacentHTML("afterend", `<button type="button" class="btn go" data-fbp="1" style="width:100%;margin:8px 0">👍 Feedback for ${esc(u.name || "")}</button>`); document.querySelector("[data-fbp]").addEventListener("click", () => fbAsk(id, u.name || "")); } } } catch (e) {} return r; };
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
