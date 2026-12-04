@@ -1303,6 +1303,7 @@ body { background: var(--bg); background: color-mix(in srgb, var(--mc, var(--bg)
 .wrslow { border: 0; border-radius: 99px; padding: 12px 16px; background: #FFFFFF; color: #1F1E1D; font: 700 14px var(--text); box-shadow: 0 4px 14px rgba(0,0,0,.2); cursor: pointer; } .wrslow.on { background: #7D5BC4; color: #FFFFFF; } .wrslow:disabled { opacity: .5; }
 .wrbar .note { color: #FFFFFF; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
 
+.wlseg { justify-content: center; margin: 4px 0 10px; } .wlq { width: 100%; margin: 0 0 8px; } tr.wlh th { text-align: left; padding: 14px 6px 6px; font: 700 15px var(--display); color: var(--coral); border-bottom: 2px solid var(--line); }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -7099,7 +7100,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 125, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 126, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9561,6 +9562,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [126, "Word list A–Z: by topic or all words, with a search"],
   [125, "Word Runner in winter: snow, snowmen, falling snow"],
   [124, "New game: Word Runner · run or ride a bike, go left or right"],
   [121, "Start page: all XP and shop XP · tap shop XP for the shop"],
@@ -12610,6 +12612,27 @@ wrLoop = function (t) {
     for (let i = 0; i < a.length; i += 3) { a[i + 1] -= dt * (1.4 + (i % 7) * 0.12); a[i + 2] += v * dt; a[i] += Math.sin(t / 900 + i) * dt * 0.3; if (a[i + 1] < 0 || a[i + 2] > 10) { a[i + 1] = 10 + Math.random() * 6; a[i + 2] = -70 + Math.random() * 30; a[i] = (Math.random() - 0.5) * 30; } }
     p.needsUpdate = true; } } catch (e) {}
   return wrLoop0w.apply(this, arguments);
+};
+
+// ---------- v126 · word list in alphabetical order: by topic (A–Z inside each topic) or all words A–Z, with a search · only the list, the games keep their order ----------
+const wlKey = w => plain(String(w.en || "")).replace(/^\(re\)/i, "").replace(/^[^A-Za-zÄÖÜäöü0-9]+/, "").replace(/^to\s+/i, "").toLowerCase();
+const wlCmp = (a, b) => wlKey(a.w).localeCompare(wlKey(b.w), "en", { sensitivity: "base" }) || String(a.w.en).localeCompare(String(b.w.en));
+RENDER.list = function () {
+  const col = ["var(--line)", "var(--sun)", "var(--sun)", "var(--lime)"], txt = ["new", "learning", "learning", "known"], v = st.wlv === "az" ? "az" : "topic";
+  const items = WORDS.map((w, i) => ({ w, i })), row = ({ w, i }) => `<tr data-wl="${esc((plain(w.en) + " " + w.de).toLowerCase())}"><td><span class="dot" style="background:${col[level(w)]}" title="${txt[level(w)]}"></span>${esc(w.en)}<div style="margin-top:6px"><button class="btn small" type="button" data-i="${i}" aria-label="Listen to ${esc(plain(w.en))}">${svg("speaker", 'width="18" height="18"')}</button></div></td><td>${esc(w.de)}<div class="note">${esc(w.def)}</div></td></tr>`;
+  let body = "";
+  if (v === "az") { const L = items.slice().sort(wlCmp); let cur = "";
+    L.forEach(x => { const c0 = (wlKey(x.w)[0] || "#").toUpperCase(), c = /[A-Z]/.test(c0) ? c0 : "#"; if (c !== cur) { cur = c; body += `<tr class="wlh" data-wlh="1"><th colspan="2">${esc(c)}</th></tr>`; } body += row(x); }); }
+  else { const T = []; items.forEach(x => { const t = x.w.topic || "Other"; let g = T.find(y => y[0] === t); if (!g) T.push(g = [t, []]); g[1].push(x); });
+    T.sort((a, b) => a[0].localeCompare(b[0], "en", { sensitivity: "base" })).forEach(([t, L]) => { body += `<tr class="wlh" data-wlh="1"><th colspan="2">${esc(t)} · ${L.length}</th></tr>` + L.slice().sort(wlCmp).map(row).join(""); }); }
+  shell("Word list", `<div class="spseg wlseg"><button type="button" data-wlv="topic"${v === "topic" ? ' class="on"' : ""}>By topic</button><button type="button" data-wlv="az"${v === "az" ? ' class="on"' : ""}>All words A–Z</button></div>
+    <input class="inp wlq" id="wlQ" type="search" placeholder="Search a word (English or German)" autocomplete="off">
+    <p class="note"><span class="dot" style="background:var(--lime)"></span>known <span class="dot" style="background:var(--sun);margin-left:10px"></span>learning <span class="dot" style="background:var(--line);margin-left:10px"></span>new</p>
+    <div class="tablewrap"><table class="list"><tbody>${body}</tbody></table></div>`);
+  document.querySelectorAll("[data-i]").forEach(b => b.addEventListener("click", () => speak(WORDS[+b.dataset.i].en)));
+  document.querySelectorAll("[data-wlv]").forEach(b => b.addEventListener("click", () => { st.wlv = b.dataset.wlv; save(); RENDER.list(); }));
+  $("wlQ").addEventListener("input", e => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll("tr[data-wl]").forEach(r => { r.hidden = !!q && !r.dataset.wl.includes(q); });
+    document.querySelectorAll("tr[data-wlh]").forEach(h => { let n = h.nextElementSibling, any = false; while (n && !n.dataset.wlh) { if (!n.hidden) { any = true; break; } n = n.nextElementSibling; } h.hidden = !any; }); });
 };
 
 $("liveBar").addEventListener("click", () => lessonScreen());
