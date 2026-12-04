@@ -4925,7 +4925,7 @@ function tabMe() {
   const lv = avLevel(), has = hsStage(lv, homeMe()) > 0, nb = Object.keys(st.bdg || {}).length;
   const scene = calmOn() ? "" : `<button class="homecard" type="button" data-go="home">${homeSVG(homeMe(), lv, st.av, st.pet, st.pet ? petStage(st.pet, st.okn) : 0, "0 0 320 210")}<span class="txt"><b>${has ? "My home" : "My camp"}</b><span>${has ? "Decorate your house, your tree and your garage" : `Decorate your tree. ${hsNextTxt()}`}</span></span></button>`;
   return `${scene}${petCard()}
-    <div class="qgrid q2">${qbtn('data-x="av"', "var(--coral)", qi("look"), "My look", "Avatar and clothes")}${calmOn() ? "" : qbtn('data-go="shop"', "var(--sun)", svg("shop"), "XP shop", "Wallet: " + wallet() + " XP")}${qbtn('data-go="me"', "var(--violet)", svg("trophy"), "My trophies", nb + " of " + BADGES.length + " trophies")}${calmOn() ? "" : qbtn('data-go="home" data-hv2="tree"', "var(--lime)", qi("tree"), "My tree", "Decorate it")}${calmOn() ? "" : qbtn('data-go="home" data-hv2="ranch"', "#B5462F", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-6 9 6v9H3z" fill="currentColor"/><path d="M9 20v-6h6v6M9 14l6 6M15 14l-6 6" stroke="#B5462F" stroke-width="1.6" fill="none"/></svg>`, "My ranch", "Animals and a railway")}${calmOn() ? "" : qbtn('data-x="walk"', "#2E8B57", `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M10 21l2-6 3 3v3M9 10l3-2 3 3 3 1M12 8l-1 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`, "Walk in 3D", "Through " + TOWN_NAME)}</div>`;
+    <div class="qgrid q2">${qbtn('data-x="av"', "var(--coral)", qi("look"), "My look", "Avatar and clothes")}${calmOn() ? "" : qbtn('data-go="shop"', "var(--sun)", svg("shop"), "XP shop", "Wallet: " + wallet() + " XP")}${qbtn('data-go="me"', "var(--violet)", svg("trophy"), "My trophies", nb + " of " + BADGES.length + " trophies")}${calmOn() ? "" : qbtn('data-go="home" data-hv2="ranch"', "#B5462F", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-6 9 6v9H3z" fill="currentColor"/><path d="M9 20v-6h6v6M9 14l6 6M15 14l-6 6" stroke="#B5462F" stroke-width="1.6" fill="none"/></svg>`, "My ranch", "Animals and a railway")}${calmOn() ? "" : qbtn('data-x="walk"', "#2E8B57", `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M10 21l2-6 3 3v3M9 10l3-2 3 3 3 1M12 8l-1 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`, "Walk in 3D", "Through " + TOWN_NAME)}</div>`;
 }
 function tabClass1() {
   return `${teamCard()}
@@ -7099,7 +7099,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 124, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 125, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9561,6 +9561,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [125, "Word Runner in winter: snow, snowmen, falling snow"],
   [124, "New game: Word Runner · run or ride a bike, go left or right"],
   [121, "Start page: all XP and shop XP · tap shop XP for the shop"],
   [120, "Music switch at the top · 3D town: word stars, a football, homes look different · tap your home: fly into 3D"],
@@ -12552,6 +12553,64 @@ function wrClose() {
     try { WRN.renderer.dispose(); WRN.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); }); } catch (e) {} WRN = null; }
   const b = document.getElementById("wrun"); if (b) b.remove(); if (!document.getElementById("walk")) document.body.classList.remove("walking");
 }
+
+// ---------- v125 · Word Runner in winter: snow, snowy trees and roofs, snowmen, falling snow, a scarf ----------
+const wrWinter = () => { try { const m = new Date().getMonth(); return holOn() || m === 11 || m === 0 || m === 1; } catch (e) { return false; } };
+function wrSnowman(T) {
+  const G = new T.Group(), w = new T.MeshLambertMaterial({ color: 0xF7FAFC }), k = new T.MeshBasicMaterial({ color: 0x1F1E1D });
+  [[0.75, 0.75], [0.52, 1.85], [0.36, 2.6]].forEach(([r, y]) => { const s = new T.Mesh(new T.SphereGeometry(r, 14, 10), w); s.position.y = y; G.add(s); });
+  const n = new T.Mesh(new T.ConeGeometry(0.07, 0.38, 8), new T.MeshLambertMaterial({ color: 0xE8792B })); n.rotation.x = Math.PI / 2; n.position.set(0, 2.6, 0.45); G.add(n);
+  [-0.12, 0.12].forEach(x => { const e = new T.Mesh(new T.SphereGeometry(0.045, 6, 6), k); e.position.set(x, 2.72, 0.32); G.add(e); });
+  const hat = new T.Mesh(new T.CylinderGeometry(0.26, 0.26, 0.42, 12), k); hat.position.y = 3.08; G.add(hat); const br = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 0.05, 14), k); br.position.y = 2.88; G.add(br);
+  const sc = new T.Mesh(new T.TorusGeometry(0.4, 0.09, 8, 16), new T.MeshLambertMaterial({ color: 0xC8453A })); sc.rotation.x = Math.PI / 2; sc.position.y = 2.28; G.add(sc);
+  return G;
+}
+function wrSnowify() {
+  const R = WRN, T = R.T, sc = R.scene, snow = new T.Color("#F2F6FA"), sky = new T.Color("#D6E4EF");
+  sc.background = sky; sc.fog.color = sky; sc.children.forEach(o => { if (o.isHemisphereLight) { o.groundColor = new T.Color(0xDDE6EE); o.intensity = 0.85; } });
+  // ground, kerbs as snow banks, the track as packed snow
+  sc.children.forEach(o => { if (!o.isMesh || !o.geometry) return; const p = o.geometry.parameters || {};
+    if (o.geometry.type === "PlaneGeometry" && p.width === 200) o.material.color = snow;
+    if (o.geometry.type === "BoxGeometry" && p.depth === 240) { o.material.color = new T.Color("#FFFFFF"); o.scale.set(3, 2.2, 1); o.position.y = 0.25; } });
+  const cv = R.tex.image, x = cv.getContext("2d"); x.fillStyle = R.bike ? "#B9C6D2" : "#DCE6EE"; x.fillRect(0, 0, 64, 256);
+  for (let i = 0; i < 60; i++) { x.fillStyle = `rgba(255,255,255,${0.3 + Math.random() * 0.5})`; x.fillRect(Math.random() * 64, Math.random() * 256, 2 + Math.random() * 4, 2 + Math.random() * 4); }
+  x.fillStyle = "rgba(120,140,160,.55)"; x.fillRect(29, 0, 6, 110); R.tex.needsUpdate = true;
+  // snow on the trees and the roofs
+  const capM = new T.MeshLambertMaterial({ color: 0xFFFFFF });
+  R.deco.forEach(g => { const add = []; g.children.forEach(m => { const t = m.geometry && m.geometry.type, p = m.geometry.parameters || {};
+      if (t === "ConeGeometry" && p.radius === 1.2) { const c = new T.Mesh(new T.ConeGeometry(0.7, 1.1, 7), capM); c.position.set(m.position.x, m.position.y + 1.05, m.position.z); add.push(c); }
+      if (t === "IcosahedronGeometry") { const c = new T.Mesh(new T.IcosahedronGeometry(0.95, 0), capM); c.scale.y = 0.45; c.position.set(m.position.x, m.position.y + 0.75, m.position.z); add.push(c); }
+      if (t === "ConeGeometry" && p.radius === 2.5) m.material = new T.MeshLambertMaterial({ color: 0xF4F7FA }); });
+    add.forEach(c => g.add(c)); });
+  // snowmen at the side
+  for (let i = 0; i < 6; i++) { const s = wrSnowman(T), side = i % 2 ? 1 : -1; s.position.set(side * (4.9 + (i % 3) * 0.6), 0, -12 - i * 33); s.rotation.y = side > 0 ? -0.5 : 0.5; sc.add(s); R.deco.push(s); }
+  // falling snow
+  const N = 700, pos = new Float32Array(N * 3); for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - 0.5) * 30; pos[i * 3 + 1] = Math.random() * 16; pos[i * 3 + 2] = -70 + Math.random() * 80; }
+  const geo = new T.BufferGeometry(); geo.setAttribute("position", new T.BufferAttribute(pos, 3));
+  const fc = document.createElement("canvas"); fc.width = fc.height = 32; { const g = fc.getContext("2d"), r = g.createRadialGradient(16, 16, 0, 16, 16, 16); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 32, 32); }
+  R.flakes = new T.Points(geo, new T.PointsMaterial({ size: 0.28, map: new T.CanvasTexture(fc), transparent: true, depthWrite: false })); sc.add(R.flakes);
+  // a red scarf for you
+  const sf = new T.Mesh(new T.BoxGeometry(0.9, 0.18, 0.52), new T.MeshLambertMaterial({ color: 0xC8453A })); sf.position.set(0, 2.08, 0); R.fig.add(sf);
+  const end = new T.Mesh(new T.BoxGeometry(0.18, 0.5, 0.06), new T.MeshLambertMaterial({ color: 0xC8453A })); end.position.set(0.2, 1.85, -0.27); R.fig.add(end);
+  R.winter = 1;
+}
+var wrStart0w = wrStart;
+wrStart = async function () { const r = await wrStart0w.apply(this, arguments); try { if (WRN && !WRN.winter && wrWinter()) wrSnowify(); } catch (e) {} return r; };
+var wrGate0w = wrGate;
+wrGate = function () {
+  const G = wrGate0w.apply(this, arguments);
+  try { if (WRN && WRN.winter) { const T = WRN.T, w = new T.MeshLambertMaterial({ color: 0xFFFFFF }), red = new T.MeshLambertMaterial({ color: 0xC8453A }), grn = new T.MeshLambertMaterial({ color: 0x2E7D4F });
+    [-1, 1].forEach(s => { const top = new T.Mesh(new T.BoxGeometry(3.35, 0.16, 0.34), w); top.position.set(s * WR_LANE, 4.02, -0.05); G.add(top);
+      for (let i = 0; i < 7; i++) { const b = new T.Mesh(new T.SphereGeometry(0.09, 8, 6), i % 2 ? red : grn); b.position.set(s * WR_LANE - 1.45 + i * 0.48, 3.0, 0.08); G.add(b); } }); } } catch (e) {}
+  return G;
+};
+var wrLoop0w = wrLoop;
+wrLoop = function (t) {
+  try { if (WRN && WRN.flakes) { const dt = Math.min(0.05, (t - WRN.last) / 1000), v = WRN.speed * (WRN.slowOn ? 0.5 : 1) * (WRN.lives > 0 ? 1 : 0.3), p = WRN.flakes.geometry.attributes.position, a = p.array;
+    for (let i = 0; i < a.length; i += 3) { a[i + 1] -= dt * (1.4 + (i % 7) * 0.12); a[i + 2] += v * dt; a[i] += Math.sin(t / 900 + i) * dt * 0.3; if (a[i + 1] < 0 || a[i + 2] > 10) { a[i + 1] = 10 + Math.random() * 6; a[i + 2] = -70 + Math.random() * 30; a[i] = (Math.random() - 0.5) * 30; } }
+    p.needsUpdate = true; } } catch (e) {}
+  return wrLoop0w.apply(this, arguments);
+};
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
