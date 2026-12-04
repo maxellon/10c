@@ -1311,6 +1311,10 @@ body { background: var(--bg); background: color-mix(in srgb, var(--mc, var(--bg)
 .fbq { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; } .fbq .chip { cursor: pointer; }
 .fblist { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; } .fbrow { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 14px; } .fbrow .fbe { font-size: 22px; } .fbrow span:nth-child(2) { flex: 1; font-weight: 600; } .fbrow small { color: var(--soft); }
 .fbtl { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; } .fbtr { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 14px; } .fbtn { flex: 1; display: flex; flex-direction: column; } .fbtn small { color: var(--soft); font-size: 12.5px; }
+.fbleg { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--soft); margin: 0 0 10px; }
+.fbtr { flex-direction: column; align-items: stretch; transition: background .3s; } .fbtr.fbok { background: color-mix(in srgb, var(--lime) 18%, transparent); }
+.fbch { display: flex; flex-wrap: wrap; gap: 6px; } .fbc { width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-size: 20px; cursor: pointer; touch-action: manipulation; } .fbc:active { transform: scale(.92); } .fbc:disabled { opacity: .5; }
+.fbown { display: flex; gap: 6px; } .fbown .inp { flex: 1; } .fbsent { color: var(--lime) !important; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -7107,7 +7111,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 128, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 129, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -12723,6 +12727,39 @@ teacherHome = function () { const r = teacherHome0f.apply(this, arguments);
 var profileScreen0g = profileScreen;
 profileScreen = function (id) { const r = profileScreen0g.apply(this, arguments);
   try { if (teacher && id && !document.querySelector("[data-fbp]")) { const h = document.querySelector(".prof .phead"); const u = (rankData || {})[id] || {}; if (h) { h.insertAdjacentHTML("afterend", `<button type="button" class="btn go" data-fbp="1" style="width:100%;margin:8px 0">👍 Feedback for ${esc(u.name || "")}</button>`); document.querySelector("[data-fbp]").addEventListener("click", () => fbAsk(id, u.name || "")); } } } catch (e) {} return r; };
+
+// ---------- v129 · feedback: tap a message in the student's row and it is sent at once (no extra window) ----------
+tFbScreen = async function () {
+  mode = "tfb"; shell("Feedback for students", `<p class="note center">Loading …</p>`);
+  let U = {}, F = {}; try { U = (await getDb().ref(ROOT + "/users").get()).val() || {}; } catch (e) {} try { F = (await getDb().ref(ROOT + "/fb").get()).val() || {}; } catch (e) {}
+  if (mode !== "tfb") return;
+  const wk = weekKey(), dt = t => t ? new Date(t).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) : "";
+  const dd = v => String(v || "–").replace(/^\d{4}-(\d{1,2})-(\d{1,2})$/, (m, mo, d) => d.padStart(2, "0") + "." + mo.padStart(2, "0") + ".");
+  const L = Object.entries(U).filter(([id, u]) => u && u.name && id !== ADMIN_ID && !badName(u.name)).map(([id, u]) => { const f = Object.values(F[id] || {}).sort((a, b) => b.t - a.t)[0];
+    return { id, n: u.name, w: u.wk === wk ? (u.wxp || 0) : 0, a: Array.isArray(u.aca) && (u.aca[0] + u.aca[1]) > 0 ? u.aca[0] / (u.aca[0] + u.aca[1]) * 100 : null, last: u.last, f }; }).sort((a, b) => a.n.localeCompare(b.n, "de"));
+  const act = L.filter(x => x.w > 0);
+  shell("Feedback for students", `<p class="sphow">Tap a message: it is sent at once.</p>
+    <div class="fbleg">${FB_Q.map(([e, t]) => `<span>${e} ${t ? esc(t) : "Thumbs up"}</span>`).join("")}</div>
+    ${act.length ? `<button type="button" class="btn go" data-fball="1" style="width:100%">👍 to all ${act.length} who practised this week</button>` : ""}
+    <div class="fbtl">${L.map(x => `<div class="fbtr" data-fbrow="${esc(x.id)}"><div class="fbtn"><b>${esc(x.n)}</b><small>This week ${x.w} XP${x.a != null ? ` · ${Math.round(x.a)} % right` : ""} · last ${esc(dd(x.last))}</small><small class="fbsent">${x.f ? `Last sent ${dt(x.f.t)}: ${esc(x.f.e || "")} ${esc(x.f.x || "")}` : ""}</small></div>
+      <div class="fbch">${FB_Q.map(([e, t], i) => `<button type="button" class="fbc" data-fbsend="${esc(x.id)}" data-fbi="${i}" data-fbn="${esc(x.n)}" title="${esc(t || "Thumbs up")}">${e}</button>`).join("")}<button type="button" class="fbc" data-fbown="${esc(x.id)}" data-fbn="${esc(x.n)}" title="Own message">✏️</button></div>
+      <div class="fbown" hidden><input class="inp" maxlength="80" placeholder="Short message (max. 80)"><button type="button" class="btn small go" data-fbownsend="${esc(x.id)}" data-fbn="${esc(x.n)}">Send</button></div></div>`).join("") || `<p class="note">No students yet.</p>`}</div>
+    <div class="row"><button class="btn" type="button" data-fbback="1">Back</button></div>`);
+  window.scrollTo(0, 0);
+};
+function fbMark(id, e, x) { const r = document.querySelector(`[data-fbrow="${CSS.escape(id)}"]`); if (!r) return; const s = r.querySelector(".fbsent"); if (s) s.textContent = `Sent just now ✓ ${e} ${x}`; r.classList.add("fbok"); setTimeout(() => r.classList.remove("fbok"), 1200); }
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("[data-fbsend],[data-fbown],[data-fbownsend],[data-fball],[data-fbback]"); if (!t || !teacher) return; e.stopPropagation(); e.preventDefault();
+  if (t.dataset.fbback) return teacherHome();
+  if (t.dataset.fbsend) { const [em, tx] = FB_Q[+t.dataset.fbi] || FB_Q[0], id = t.dataset.fbsend; t.disabled = true;
+    fbSend(id, em, tx).then(() => { t.disabled = false; fbMark(id, em, tx); toast(`<b>Sent to ${esc(t.dataset.fbn)}</b><span>${em} ${esc(tx || "Thumbs up")}</span>`); }, () => { t.disabled = false; toast(`<b>Not sent</b><span>Check the internet.</span>`); }); return; }
+  if (t.dataset.fbown) { const r = t.closest(".fbtr"), o = r && r.querySelector(".fbown"); if (o) { o.hidden = !o.hidden; if (!o.hidden) o.querySelector("input").focus(); } return; }
+  if (t.dataset.fbownsend) { const r = t.closest(".fbtr"), i = r.querySelector(".fbown input"), x = i.value.trim(), id = t.dataset.fbownsend; if (!x) { i.focus(); return; }
+    fbSend(id, "✏️", x).then(() => { i.value = ""; r.querySelector(".fbown").hidden = true; fbMark(id, "✏️", x); toast(`<b>Sent to ${esc(t.dataset.fbn)}</b><span>${esc(x)}</span>`); }, () => toast(`<b>Not sent</b><span>Check the internet.</span>`)); return; }
+  if (t.dataset.fball) { if (!t.dataset.sure) { t.dataset.sure = 1; t.textContent = "Sure? Tap again to send 👍 Keep it up!"; return; }
+    const ids = [...document.querySelectorAll("[data-fbrow]")].map(r => r.dataset.fbrow); getDb().ref(ROOT + "/users").get().then(s => { const U = s.val() || {}, wk = weekKey(); const act = ids.filter(id => U[id] && U[id].wk === wk && (U[id].wxp || 0) > 0);
+      return Promise.all(act.map(id => fbSend(id, "👍", "Keep it up!").then(() => fbMark(id, "👍", "Keep it up!")))).then(() => toast(`<b>Sent</b><span>👍 to ${act.length} students</span>`)); }).catch(() => toast(`<b>Not sent</b><span>Check the internet.</span>`)); }
+}, true);
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
