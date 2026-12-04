@@ -1291,6 +1291,7 @@ body { background: var(--bg); background: color-mix(in srgb, var(--mc, var(--bg)
 /* v121 total XP and shop XP in the hero */
 .hero .stats { flex-wrap: wrap; } .hero .stats .chip.hx { display: inline-flex; } .hero .stats .hshop { cursor: pointer; border: 1.5px solid var(--sun); font: inherit; font-size: 12.5px; font-weight: 700; }
 
+.tdhd { align-items: center; gap: 8px; } .tdhd span { margin-left: auto; } .tdx { border: 0; background: var(--bg2); color: var(--ink); width: 30px; height: 30px; border-radius: 50%; font-size: 18px; line-height: 1; cursor: pointer; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -7087,7 +7088,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 122, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 123, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -12395,6 +12396,16 @@ heroHtml = function (chips) {
   return heroHtml0w.call(this, (chips || "") + `<span class="chip hx" title="All your XP (ranking)">⭐ ${n(st.xp)} XP</span><button type="button" class="chip hx hshop" data-hshop="1" title="Open the shop">🛍️ ${n(wallet())} shop XP</button>`);
 };
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-hshop]"); if (!b) return; e.stopPropagation(); e.preventDefault(); shopScreen(); }, true);
+
+// ---------- v123 · “Today” can be closed with × until the app is opened again ----------
+let TD_X = false;
+var mlDecor0x = mlDecor;
+mlDecor = function () {
+  const r = mlDecor0x.apply(this, arguments);
+  try { const t = document.querySelector("#app .today"); if (t) { if (TD_X) t.remove(); else if (!t.querySelector(".tdx")) { const h = t.querySelector(".tdhd"); if (h) h.insertAdjacentHTML("beforeend", `<button type="button" class="tdx" aria-label="Close">×</button>`); } } } catch (e) {}
+  return r;
+};
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".tdx"); if (!b) return; e.stopPropagation(); TD_X = true; const t = b.closest(".today"); if (t) t.remove(); });
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
