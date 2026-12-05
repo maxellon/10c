@@ -7150,7 +7150,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 133, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 134, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9612,6 +9612,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [134, "More trees, bushes and hedges in the 3D town, different in every part"],
   [133, "Santa flies around the world: Australia, India, Kenya, Egypt, Italy, England, Germany and home to Weinstadt"],
   [132, "Christmas challenge: Santa's Delivery. Help Santa with the presents!"],
   [131, "No more clouds: sunshine and snow"],
@@ -13166,6 +13167,63 @@ function sdAnnounce() {
 }
 var home1s = home;
 home = function () { const r = home1s.apply(this, arguments); setTimeout(() => { try { sdAnnounce(); } catch (e) {} }, 900); return r; };
+
+// ---------- v134 · more and changing plants in the 3D world: many kinds of trees, bushes and hedges ----------
+// all plants of one part of the town are one mesh with vertex colours: fast on phones
+const VG_G = {};
+function vgGeo(T, key, mk) { if (!VG_G[key]) { const g = mk(); VG_G[key] = g.index ? g.toNonIndexed() : g; } return VG_G[key]; }
+function vgPush(B, T, g, col, x, y, z, sx, sy, sz, rx, ry, rz) {
+  const m = new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx || 0, ry || 0, rz || 0)), new T.Vector3(sx, sy, sz)), nm = new T.Matrix3().getNormalMatrix(m);
+  const p = g.attributes.position, n = g.attributes.normal, c = new T.Color(col), v = new T.Vector3();
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m); B.p.push(v.x, v.y, v.z); v.fromBufferAttribute(n, i).applyMatrix3(nm).normalize(); B.n.push(v.x, v.y, v.z); B.c.push(c.r, c.g, c.b); }
+}
+function vgMesh(T, B, sh) {
+  const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(B.p, 3)); g.setAttribute("normal", new T.Float32BufferAttribute(B.n, 3)); g.setAttribute("color", new T.Float32BufferAttribute(B.c, 3)); g.computeBoundingSphere();
+  const m = new T.Mesh(g, new T.MeshPhongMaterial({ vertexColors: true, flatShading: true, shininess: 0 })); m.castShadow = !!sh; m.receiveShadow = false; return m;
+}
+const VG_GREEN = ["#2E7D4F", "#3F7A55", "#2A6B48", "#356E4E"], VG_LEAF = ["#4F9A44", "#5FA84E", "#6E9E3E", "#3E8A4A"];
+// one plant: kind, place, size, snow, a number for small differences
+function vgPlant(B, T, k, x, z, s, snow, h) {
+  const cone = vgGeo(T, "cone", () => new T.ConeGeometry(1, 1, 7)), cyl = vgGeo(T, "cyl", () => new T.CylinderGeometry(1, 1, 1, 6)), ball = vgGeo(T, "ball", () => new T.IcosahedronGeometry(1, 0)), ball1 = vgGeo(T, "ball1", () => new T.IcosahedronGeometry(1, 1)), box = vgGeo(T, "box", () => new T.BoxGeometry(1, 1, 1));
+  const W = "#F4F8FB", trunk = "#6B4426", gr = VG_GREEN[h % 4], lf = VG_LEAF[(h >> 2) % 4], ry = (h % 628) / 100, P = (g, c, a, b, d, sx, sy, sz, rx, rz) => vgPush(B, T, g, c, x + a * s, b * s, z + d * s, sx * s, sy * s, sz * s, rx, ry, rz);
+  if (k === "fir" || k === "spruce") { const c = k === "spruce" ? "#4A7A72" : gr; P(cyl, trunk, 0, 0.8, 0, 0.25, 1.6, 0.25); [[1.7, 2.4, 2.0], [1.3, 2.0, 3.1], [0.9, 1.7, 4.0]].forEach(([r, hh, y], i) => { P(cone, c, 0, y, 0, r, hh, r); if (snow) P(cone, W, 0, y + hh * 0.28, 0, r * 0.62, hh * 0.45, r * 0.62); }); }
+  else if (k === "pine") { P(cyl, "#7A4A2E", 0, 1.6, 0, 0.2, 3.2, 0.2); [[1.2, 1.8, 3.6], [0.9, 1.5, 4.6]].forEach(([r, hh, y]) => { P(cone, gr, 0, y, 0, r, hh, r); if (snow) P(cone, W, 0, y + hh * 0.3, 0, r * 0.55, hh * 0.4, r * 0.55); }); }
+  else if (k === "round") { P(cyl, trunk, 0, 0.9, 0, 0.22, 1.8, 0.22); P(ball1, lf, 0, 2.7, 0, 1.4, 1.3, 1.4); P(ball, VG_LEAF[(h >> 4) % 4], 0.8, 2.4, 0.3, 0.8, 0.8, 0.8); P(ball, lf, -0.6, 3.1, -0.4, 0.8, 0.7, 0.8); if (snow) P(ball1, W, 0, 3.6, 0, 1.0, 0.35, 1.0); }
+  else if (k === "birch") { P(cyl, "#F1EEE8", 0, 1.8, 0, 0.14, 3.6, 0.14); [0.7, 1.5, 2.3, 3.0].forEach(y => P(cyl, "#2A2A2A", 0, y, 0, 0.15, 0.08, 0.15));
+    if (snow) [[-1, 2.4], [1, 2.9], [-1, 3.3]].forEach(([d, y]) => P(cyl, "#8A7A6A", d * 0.45, y + 0.3, 0, 0.05, 1.0, 0.05, 0, -d * 0.7)); else { P(ball, "#9CC25A", 0, 3.6, 0, 0.9, 1.1, 0.9); P(ball, "#B5CF6A", 0.4, 3.0, 0.2, 0.6, 0.7, 0.6); } }
+  else if (k === "bare") { P(cyl, "#5A3A24", 0, 1.3, 0, 0.24, 2.6, 0.24); [[-1, 2.2, 0], [1, 2.6, 0.3], [0, 3.0, -1], [-0.6, 3.1, 0.8], [0.7, 2.0, -0.6]].forEach(([a, y, d]) => { P(cyl, "#5A3A24", a * 0.5, y + 0.5, d * 0.4, 0.07, 1.4, 0.07, d * 0.6, -a * 0.7); if (snow) P(ball, W, a * 0.95, y + 1.05, d * 0.75, 0.16, 0.08, 0.16); }); }
+  else if (k === "bush" || k === "holly") { const c = k === "holly" ? "#1E5E3F" : lf; [[-0.5, 0.45, 0.1, 0.6], [0.5, 0.45, -0.1, 0.6], [0, 0.65, 0, 0.7]].forEach(([a, y, d, r]) => { P(ball, c, a, y, d, r, r * 0.85, r); if (snow) P(ball, W, a, y + r * 0.6, d, r * 0.6, r * 0.25, r * 0.6); });
+    if (k === "holly") [[-0.4, 0.7, 0.5], [0.4, 0.8, 0.45], [0, 1.0, 0.55], [0.6, 0.5, 0.4]].forEach(([a, y, d]) => P(ball, "#D6303A", a, y, d, 0.09, 0.09, 0.09)); }
+  else if (k === "hedge") { P(box, "#2F7D4F", 0, 0.5, 0, 3.0, 1.0, 0.8); if (snow) P(box, W, 0, 1.03, 0, 3.05, 0.1, 0.85); }
+  else if (k === "xmas") { P(cyl, trunk, 0, 0.5, 0, 0.2, 1, 0.2); [[1.3, 1.8, 1.6], [1.0, 1.5, 2.6], [0.65, 1.2, 3.4]].forEach(([r, hh, y]) => P(cone, gr, 0, y, 0, r, hh, r)); P(ball, "#F2C14E", 0, 4.1, 0, 0.22, 0.22, 0.22);
+    ["#E5484D", "#3D7EC2", "#F2C14E", "#E5484D", "#9B6BD6"].forEach((c, i) => { const a = i * 1.3, r = 1.0 - (i % 3) * 0.25; P(ball, c, Math.cos(a) * r, 1.7 + (i % 3) * 0.8, Math.sin(a) * r, 0.13, 0.13, 0.13); }); }
+}
+// which plants grow where: each part of the town has its own mix, and the mix changes along the street
+const VG_MIX = { city: [["round", "hedge", "bush", "birch"], ["birch", "bush", "round", "holly"], ["round", "round", "hedge", "xmas"]], country: [["round", "bush", "bare", "birch"], ["fir", "round", "bush", "holly"], ["bare", "birch", "bush", "round"]], forest: [["fir", "pine", "fir", "spruce"], ["pine", "birch", "fir", "bush"], ["spruce", "fir", "bare", "fir"]] };
+function vgMix(kind, x) { const L = VG_MIX[kind] || VG_MIX.country; return L[(wkHash(kind + Math.floor((x + 400) / 52)) >>> 3) % L.length]; }
+function wkVeg(R) {
+  if (!R || R.veg || !WK) return; R.veg = 1; const T = R.T, W = WK.W, snow = !!R.snow, sh = typeof WK_SH === "function" && WK_SH();
+  let seed = 4242; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const busy = (x, z) => { if (x > -10.5 && x < -1.5) return true; for (const l of W.lots) { if (Math.abs(x - l.x) > 12.6) continue; const s = l.side, near = l.z - s * 5, far = l.z + s * ((l.h && l.h.rch) ? 6.5 + WK_RD + 1.5 + (l.h.fbp ? 11.5 : 0) : 8.5); if ((z - near) * (z - far) <= 0) return true; } return false; };
+  W.dist.forEach(d => {
+    const B = { p: [], n: [], c: [] }, kind = d.k;
+    // trees and bushes along the pavements, between the houses
+    [-1, 1].forEach(side => { for (let sl = -1; sl * WK_DX < W.maxX + 10; sl++) { const px = sl * WK_DX + (side > 0 ? WK_DX / 2 : 0) + 6 + WK_DX / 2, h = wkHash(kind + side + ":" + sl) >>> 0, mix = vgMix(kind, px), k = mix[h % mix.length], small = k === "hedge" || k === "bush" || k === "holly";
+      if (W.lots.some(l => Math.abs(px - l.x) < 8.2 && Math.sign(l.z - d.zc) === side)) continue;
+      vgPlant(B, T, k, px, d.zc + side * (small ? 5.4 : 6.0), small ? 0.9 : 0.55 + (h % 30) / 100, snow, h); if (!small && h % 3 === 0) vgPlant(B, T, "bush", px + 1.6, d.zc + side * 5.3, 0.6, snow, h >> 3); } });
+    // the land behind the houses and ranches: small woods, bushes and single trees
+    const dens = kind === "forest" ? 0.85 : kind === "country" ? 0.6 : 0.45;
+    for (let x = -16; x < W.maxX + 24; x += 4.2) [-1, 1].forEach(side => { for (let r = 0; r < 5; r++) { if (rnd() > dens) continue; const z = d.zc + side * (17 + r * 6 + rnd() * 4), px = x + rnd() * 3; if (Math.abs(z - d.zc) > WK_DH - 2 || busy(px, z)) continue;
+      const mix = vgMix(kind, px), h = (rnd() * 1e9) >>> 0, k = mix[h % mix.length]; vgPlant(B, T, k, px, z, k === "hedge" ? 0.9 : 0.7 + rnd() * 0.6, snow, h); } });
+    // along the long road at the start of the town
+    for (let z = d.zc - WK_DH + 4; z < d.zc + WK_DH - 4; z += 5.5) { if (Math.abs(z - d.zc) < 6) continue; const h = wkHash("road" + z) >>> 0, mix = vgMix(kind, -14); vgPlant(B, T, mix[h % mix.length], -13.2 - (h % 3), z, 0.7 + (h % 40) / 100, snow, h); }
+    // the end of the street
+    for (let i = 0; i < 18; i++) { const x = W.maxX + 8 + rnd() * 18, z = d.zc + (rnd() - 0.5) * (WK_DH * 1.8), h = (rnd() * 1e9) >>> 0, mix = vgMix(kind, x); if (Math.abs(z - d.zc) < 5) continue; vgPlant(B, T, mix[h % mix.length], x, z, 0.8 + rnd() * 0.5, snow, h); }
+    if (B.p.length) R.scene.add(vgMesh(T, B, sh));
+  });
+}
+var wk3dInit0g = wk3dInit;
+wk3dInit = async function () { const r = await wk3dInit0g.apply(this, arguments); try { if (WK && WK.r3) wkVeg(WK.r3); } catch (e) {} return r; };
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
