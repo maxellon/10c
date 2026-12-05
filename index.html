@@ -1351,6 +1351,7 @@ body { background: var(--bg); background: color-mix(in srgb, var(--mc, var(--bg)
 .sdban .sdbe { font-size: 30px; animation: sdwig 2.4s ease-in-out infinite; }
 @keyframes sdwig { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(-12deg); } 90% { transform: rotate(10deg); } }
 .sdqi { font-size: 24px; line-height: 1; }
+.sdtrip { font-size: 15px !important; font-weight: 700; color: #1F4E7A; }
 .sdcard .btn:not(.go) { background: #F3F1EE; color: #1F1E1D; }
 .sdann { z-index: 96; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
@@ -7149,7 +7150,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 132, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 133, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9611,6 +9612,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [133, "Santa flies around the world: Australia, India, Kenya, Egypt, Italy, England, Germany and home to Weinstadt"],
   [132, "Christmas challenge: Santa's Delivery. Help Santa with the presents!"],
   [131, "No more clouds: sunshine and snow"],
   [130, "Weather changes in the 3D town: sunshine, clouds and snow"],
@@ -12877,14 +12879,14 @@ const sdClassN = () => Object.values(SD_CLS || {}).reduce((s, v) => s + Math.max
 function sdGoalHtml() { const n = sdClassN(); return `<div class="sdgoal"><small>Class goal: ${SD_GOAL.toLocaleString("en")} presents by Christmas Eve</small><div class="sdbar"><i style="width:${Math.min(100, n / SD_GOAL * 100)}%"></i></div><b>🎁 ${n.toLocaleString("en")} delivered</b></div>`; }
 function sdIntro() {
   const o = $("sdOv"); if (!o) return; const best = (st.sdb || 0), dd = sdDay();
-  o.hidden = false; o.innerHTML = `<div class="sdcard"><div class="sdbig">🎅🎁</div><h3>Santa's Delivery</h3><p>Santa needs help! Tap the house with the right word. The present flies into the chimney.</p>
+  o.hidden = false; o.innerHTML = `<div class="sdcard"><div class="sdbig">🎅🎁</div><h3>Santa's Delivery</h3><p>Santa needs help! Tap the house with the right word. The present flies into the chimney.</p><p class="sdtrip">🇦🇺 → 🇮🇳 → 🇰🇪 → 🇪🇬 → 🇮🇹 → 🇬🇧 → 🇩🇪 → 📍 Weinstadt</p>
     <ul><li>Right: 🎁 + points · 3 in a row = more points</li><li>Wrong or missed: −1 ❤️</li><li>⭐ Golden stars: tap them for bonus points</li></ul>
     ${sdGoalHtml()}<p class="sdsm">Your best: ${best} · XP today: ${dd.xp}/${SD_XP_DAY}</p><button type="button" class="btn go" id="sdGo">▶ Start</button></div>`;
   $("sdGo").addEventListener("click", sdStart);
 }
 function sdStart() {
   if (!SD) return; const o = $("sdOv"); o.hidden = true; o.innerHTML = "";
-  Object.assign(SD, { run: 1, t: 0, left: SD_TIME, hearts: 3, score: 0, combo: 0, ok: 0, bad: 0, xp: 0, v: 75, houses: [], deco: [], hc: 0, bio: Math.floor(Math.random() * SD_BIO.length), groups: [], gifts: [], fx: [], stars: [], nextX: 0, used: {}, last: performance.now(), sleighY: 0, flakes: SD.flakes || sdFlakes() });
+  Object.assign(SD, { run: 1, t: 0, cs: -1, ban: null, land: 0, left: SD_TIME, hearts: 3, score: 0, combo: 0, ok: 0, bad: 0, xp: 0, v: 75, houses: [], deco: [], hc: 0, bio: Math.floor(Math.random() * SD_BIO.length), groups: [], gifts: [], fx: [], stars: [], nextX: 0, used: {}, last: performance.now(), sleighY: 0, flakes: SD.flakes || sdFlakes() });
   SD.nextX = SD.W + 40; for (let i = 0; i < 2; i++) sdFill(false); sdGroup(); sdGroup();
   SD.raf = requestAnimationFrame(sdLoop); sdHud();
 }
@@ -12897,21 +12899,20 @@ const SD_TYPES = ["gable", "steep", "low", "flat", "mansard", "round", "stepped"
 const SD_BIO = [["pine", "pine", "fir", "bush"], ["birch", "bush", "holly", "birch"], ["bare", "hedge", "bare", "bush"], ["round", "fir", "holly", "pine"], ["fir", "bare", "bush", "round"], ["pine", "birch", "hedge", "holly"]];
 const SD_TREES = ["pine", "fir", "birch", "bare", "round"];
 const sdR = a => a[Math.floor(Math.random() * a.length)];
-function sdPlantAdd(x, k, s, front) { SD.deco.push({ x, k, s, f: front ? 1 : 0, v: Math.random() }); }
+function sdPlantAdd(x, k, s, front, snow) { SD.deco.push({ x, k, s, f: front ? 1 : 0, v: Math.random(), snow: snow == null ? 1 : snow }); }
 function sdHouse(label, g) {
   SD.hc = (SD.hc || 0) + 1; if (SD.hc % 7 === 0) SD.bio = (SD.bio + 1 + Math.floor(Math.random() * 3)) % SD_BIO.length;
-  const ty = sdR(SD_TYPES), r = Math.random; let w = 98 + Math.floor(r() * 16), h = 92 + Math.floor(r() * 40);
-  if (ty === "steep") { w = 92 + Math.floor(r() * 8); h = 118 + Math.floor(r() * 28); } else if (ty === "low") { w = 114; h = 76 + Math.floor(r() * 14); } else if (ty === "flat") h = 128 + Math.floor(r() * 30); else if (ty === "tower") w = 112;
-  let wall = ty === "timber" ? "#F4EFE6" : ty === "log" ? "#9A6A48" : sdR(SD_WALL), roof = sdR(SD_ROOF); if (wall === roof) roof = SD_ROOF[0];
+  const r = Math.random, S0 = SD_ST[sdStageAt(SD.nextX)]; let ty = sdR(S0.ty); if (ty === "church" && label) ty = "timber"; let w = 98 + Math.floor(r() * 16), h = 92 + Math.floor(r() * 40);
+  if (ty === "steep") { w = 92 + Math.floor(r() * 8); h = 118 + Math.floor(r() * 28); } else if (ty === "low") { w = 114; h = 76 + Math.floor(r() * 14); } else if (ty === "flat") h = 128 + Math.floor(r() * 30); else if (ty === "tower") w = 112; else if (ty === "church") { w = 118; h = 110; }
+  let wall = ty === "timber" ? "#F4EFE6" : ty === "log" ? "#9A6A48" : ty === "church" ? "#F1E6CF" : sdR(S0.wall), roof = sdR(S0.roof); if (wall === roof) roof = SD_ROOF[0];
   const cx = ty === "tower" ? 0.48 + r() * 0.22 : 0.18 + r() * 0.5;
-  const H = { x: SD.nextX, w, h, ty, wall, roof, door: sdR(SD_DOOR), cx, label, g, st: "", dark: Math.floor(r() * 16), sh: r() < 0.4, brick: ty !== "timber" && ty !== "log" && r() < 0.2, dp: 0.3 + r() * 0.4 };
+  const H = { x: SD.nextX, w, h, ty, wall, roof, door: sdR(SD_DOOR), cx, label, g, st: "", dark: Math.floor(r() * 16), sh: r() < 0.4, brick: ty !== "timber" && ty !== "log" && ty !== "church" && r() < (S0.brick ? 0.7 : 0.2), dp: 0.3 + r() * 0.4, snow: S0.snow };
   SD.houses.push(H);
-  const B = SD_BIO[SD.bio || 0], trees = B.filter(k => SD_TREES.includes(k));
-  const tree = r() < 0.7, gap = tree ? 26 + r() * 16 : 12 + r() * 8; if (tree) sdPlantAdd(H.x + w + gap / 2, sdR(trees.length ? trees : ["pine"]), 1.0 + r() * 0.55, false);
-  if (r() < 0.65) sdPlantAdd(H.x + w * (r() < 0.5 ? 0.05 : 0.85), sdR(B.filter(k => !SD_TREES.includes(k)).concat(["snowman", "lamp"])), 0.8 + r() * 0.3, true);
+  const tree = r() < 0.7, gap = tree ? 26 + r() * 16 : 12 + r() * 8; if (tree) sdPlantAdd(H.x + w + gap / 2, sdR(S0.tr), 1.0 + r() * 0.55, false, S0.snow);
+  if (r() < 0.65) sdPlantAdd(H.x + w * (r() < 0.5 ? 0.05 : 0.85), sdR(S0.fr), 0.8 + r() * 0.3, true, S0.snow);
   SD.nextX += w + gap; return H;
 }
-function sdGarden() { const w = 46 + Math.random() * 44, B = SD_BIO[SD.bio || 0], x0 = SD.nextX; for (let i = 0; i < 2 + Math.floor(Math.random() * 2); i++) sdPlantAdd(x0 + 6 + Math.random() * (w - 12), sdR(B), 0.9 + Math.random() * 0.5, i > 1); if (Math.random() < 0.3) sdPlantAdd(x0 + w / 2, sdR(["snowman", "lamp", "bench"]), 1, true); SD.nextX += w + 10; }
+function sdGarden() { const w = 46 + Math.random() * 44, x0 = SD.nextX, S0 = SD_ST[sdStageAt(x0)]; for (let i = 0; i < 2 + Math.floor(Math.random() * 2); i++) sdPlantAdd(x0 + 6 + Math.random() * (w - 12), sdR(i > 1 ? S0.fr : S0.tr), 0.9 + Math.random() * 0.5, i > 1, S0.snow); if (Math.random() < 0.3) sdPlantAdd(x0 + w / 2, sdR(S0.fr), 1, true, S0.snow); SD.nextX += w + 10; }
 function sdFill(n) { if (n === false || Math.random() < 0.55) sdHouse(null, null); else sdGarden(); }
 // roof shape: height of the roof above the walls at f (0 = left, 1 = right)
 function sdRoofH(h) { const w = h.w; return { gable: w * 0.42, steep: w * 0.68, low: w * 0.22, flat: 0, mansard: w * 0.3, round: w * 0.36, stepped: w * 0.5, shed: w * 0.38, tower: w * 0.34, timber: w * 0.46, log: w * 0.38 }[h.ty] || w * 0.42; }
@@ -12933,8 +12934,12 @@ function sdHouseDraw(x, h, gy, G) {
   // tower on the left side
   if (h.ty === "tower") { const tw = w * 0.32, th = h.h + 34; x.fillStyle = h.wall; x.fillRect(X - 4, gy - th, tw, th); x.fillStyle = h.roof; x.beginPath(); x.moveTo(X - 10, gy - th + 2); x.lineTo(X - 4 + tw / 2, gy - th - 44); x.lineTo(X + tw + 2, gy - th + 2); x.closePath(); x.fill();
     x.strokeStyle = "#FFFFFF"; x.lineWidth = 5; x.beginPath(); x.moveTo(X - 9, gy - th + 1); x.lineTo(X - 4 + tw / 2, gy - th - 43); x.lineTo(X + tw + 1, gy - th + 1); x.stroke(); x.fillStyle = "#FFD978"; x.beginPath(); x.arc(X - 4 + tw / 2, gy - th + 20, 7, 0, 7); x.fill(); }
+  // church: a tower with a pointed roof and a clock
+  if (h.ty === "church") { h.w = Math.min(h.w, 118); const tx = X + w * 0.66, tw = w * 0.3, th = h.h + 70; x.fillStyle = "#F1E6CF"; x.fillRect(tx, gy - th, tw, th); x.fillStyle = h.roof; x.beginPath(); x.moveTo(tx - 4, gy - th + 2); x.lineTo(tx + tw / 2, gy - th - 70); x.lineTo(tx + tw + 4, gy - th + 2); x.closePath(); x.fill();
+    if (h.snow) { x.strokeStyle = "#FFFFFF"; x.lineWidth = 4; x.beginPath(); x.moveTo(tx - 3, gy - th + 1); x.lineTo(tx + tw / 2, gy - th - 69); x.lineTo(tx + tw + 3, gy - th + 1); x.stroke(); }
+    x.fillStyle = "#F2C14E"; x.fillRect(tx + tw / 2 - 1.5, gy - th - 86, 3, 18); x.fillStyle = "#FFFFFF"; x.beginPath(); x.arc(tx + tw / 2, gy - th + 22, 10, 0, 7); x.fill(); x.strokeStyle = "#1F1E1D"; x.lineWidth = 2; x.beginPath(); x.moveTo(tx + tw / 2, gy - th + 22); x.lineTo(tx + tw / 2, gy - th + 15); x.moveTo(tx + tw / 2, gy - th + 22); x.lineTo(tx + tw / 2 + 5, gy - th + 22); x.stroke(); }
   // chimney
-  x.fillStyle = "#8E3B2E"; x.fillRect(C.l, C.y, 26, C.base - C.y); x.fillStyle = "#FFFFFF"; sdRR(x, C.l - 3, C.y - 6, 32, 9, 4); x.fill();
+  if (h.ty !== "church") { x.fillStyle = "#8E3B2E"; x.fillRect(C.l, C.y, 26, C.base - C.y); x.fillStyle = "#FFFFFF"; sdRR(x, C.l - 3, C.y - 6, 32, 9, 4); x.fill(); }
   if (h.st === "ok") { x.fillStyle = "rgba(255,255,255,.6)"; for (let i = 0; i < 3; i++) { x.beginPath(); x.arc(C.x + Math.sin(t * 3 + i) * 5, C.y - 14 - i * 14, 6 + i * 2, 0, 7); x.fill(); } }
   // walls
   x.fillStyle = h.wall; x.fillRect(X, top, w, h.h);
@@ -12943,9 +12948,9 @@ function sdHouseDraw(x, h, gy, G) {
   if (h.ty === "timber") { x.strokeStyle = "#5A3A24"; x.lineWidth = 4; x.beginPath(); [0, 0.33, 0.66, 1].forEach(f => { x.moveTo(X + w * f, top); x.lineTo(X + w * f, gy); }); x.moveTo(X, top + h.h * 0.5); x.lineTo(X + w, top + h.h * 0.5); x.moveTo(X, top); x.lineTo(X + w * 0.33, top + h.h * 0.5); x.moveTo(X + w, top); x.lineTo(X + w * 0.66, top + h.h * 0.5); x.stroke(); }
   // roof with snow on it
   const pts = []; for (let i = 0; i <= 40; i++) { const f = i / 40; pts.push([X + w * f, top - sdRoofY(h, f)]); }
-  if (h.ty === "flat") { x.fillStyle = h.roof; x.fillRect(X - 4, top - 8, w + 8, 10); x.fillStyle = "#FFFFFF"; sdRR(x, X - 5, top - 12, w + 10, 7, 3); x.fill(); }
+  if (h.ty === "flat") { x.fillStyle = h.roof; x.fillRect(X - 4, top - 8, w + 8, 10); x.fillStyle = h.snow ? "#FFFFFF" : "rgba(255,255,255,.25)"; sdRR(x, X - 5, top - 12, w + 10, 7, 3); x.fill(); }
   else { x.fillStyle = h.roof; x.beginPath(); x.moveTo(X - 8, top + 3); pts.forEach(([a, b]) => x.lineTo(a, b)); x.lineTo(X + w + 8, top + 3); x.closePath(); x.fill();
-    x.strokeStyle = "#FFFFFF"; x.lineWidth = 7; x.lineJoin = "round"; x.beginPath(); x.moveTo(X - 9, top + 3); pts.forEach(([a, b]) => x.lineTo(a, b - 1)); x.lineTo(X + w + 9, top + 3); x.stroke(); }
+    x.strokeStyle = h.snow ? "#FFFFFF" : "rgba(255,255,255,.22)"; x.lineWidth = h.snow ? 7 : 3; x.lineJoin = "round"; x.beginPath(); x.moveTo(X - 9, top + 3); pts.forEach(([a, b]) => x.lineTo(a, b - 1)); x.lineTo(X + w + 9, top + 3); x.stroke(); }
   // windows and door
   const floors = h.ty === "flat" ? 3 : h.h > 118 ? 2 : 1, nw = w > 104 ? 3 : 2, fh = (h.h - 10) / floors, dx = X + w * h.dp, dw = 18, dh = Math.min(38, fh * 0.75);
   let k = 0; for (let fl = 0; fl < floors; fl++) for (let i = 0; i < nw; i++) { const wx = X + w * (i + 0.5) / nw - 9, wy = top + 10 + fl * fh, isDoor = fl === floors - 1 && wx < dx + dw && wx + 18 > dx; k++; if (isDoor) continue;
@@ -12962,7 +12967,7 @@ function sdHouseDraw(x, h, gy, G) {
 }
 // plants and other things in the gardens
 function sdPlant(x, p, gy) {
-  const X = p.x, s = p.s, k = p.k, snow = "#FFFFFF";
+  const X = p.x, s = p.s, k = p.k, snow = p.snow ? "#FFFFFF" : "rgba(255,255,255,0)";
   x.save(); x.translate(X, gy); x.scale(s, s);
   if (k === "pine" || k === "fir") { const n = k === "fir" ? 4 : 3, wd = k === "fir" ? 22 : 34, ht = k === "fir" ? 96 : 80; x.fillStyle = "#6B4022"; x.fillRect(-4, -14, 8, 14);
     for (let i = 0; i < n; i++) { const yb = -12 - i * (ht - 12) / n * 0.9, ww = wd * (1 - i * 0.2), hh = (ht - 12) / n * 1.4; x.fillStyle = i % 2 ? "#2F7D4F" : "#245E3E"; x.beginPath(); x.moveTo(-ww, yb); x.lineTo(0, yb - hh); x.lineTo(ww, yb); x.closePath(); x.fill();
@@ -12975,19 +12980,59 @@ function sdPlant(x, p, gy) {
   else if (k === "bush" || k === "holly") { const c = k === "holly" ? "#1E5E3F" : "#3E8E5A"; [[-12, -10, 12], [10, -10, 12], [0, -16, 14]].forEach(([a, b, r]) => { x.fillStyle = c; x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); x.fillStyle = snow; x.beginPath(); x.ellipse(a, b - r * 0.7, r * 0.7, r * 0.3, 0, 0, 7); x.fill(); });
     if (k === "holly") { x.fillStyle = "#E5484D"; [[-6, -8], [8, -12], [2, -4], [-14, -4]].forEach(([a, b]) => { x.beginPath(); x.arc(a, b, 2.6, 0, 7); x.fill(); }); } }
   else if (k === "hedge") { x.fillStyle = "#2F7D4F"; sdRR(x, -26, -22, 52, 22, 8); x.fill(); x.fillStyle = snow; sdRR(x, -27, -25, 54, 8, 4); x.fill(); }
-  else if (k === "snowman") { x.fillStyle = snow; [[0, -12, 12], [0, -32, 9], [0, -47, 7]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); }); x.fillStyle = "#1F1E1D"; x.fillRect(-6, -60, 12, 7); x.fillRect(-9, -54, 18, 2); x.fillStyle = "#F08A24"; x.beginPath(); x.moveTo(2, -47); x.lineTo(11, -45); x.lineTo(2, -44); x.fill(); x.fillStyle = "#C8453A"; x.fillRect(-8, -40, 16, 3); }
+  else if (k === "snowman") { x.fillStyle = "#FFFFFF"; [[0, -12, 12], [0, -32, 9], [0, -47, 7]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); }); x.fillStyle = "#1F1E1D"; x.fillRect(-6, -60, 12, 7); x.fillRect(-9, -54, 18, 2); x.fillStyle = "#F08A24"; x.beginPath(); x.moveTo(2, -47); x.lineTo(11, -45); x.lineTo(2, -44); x.fill(); x.fillStyle = "#C8453A"; x.fillRect(-8, -40, 16, 3); }
   else if (k === "lamp") { x.fillStyle = "#2B2B2B"; x.fillRect(-2, -58, 4, 58); x.fillStyle = "rgba(255,217,120,.35)"; x.beginPath(); x.arc(0, -62, 14, 0, 7); x.fill(); x.fillStyle = "#FFD978"; x.fillRect(-5, -68, 10, 11); x.fillStyle = snow; x.fillRect(-7, -71, 14, 3); }
+  else if (k === "palm" || k === "date") { x.strokeStyle = "#8A6A44"; x.lineWidth = 7; x.lineCap = "round"; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(k === "palm" ? 14 : 4, -50, k === "palm" ? 6 : 2, -92); x.stroke(); const tx = k === "palm" ? 6 : 2, ty = -92;
+    x.fillStyle = k === "palm" ? "#2E9E63" : "#3E8E5A"; [-2.6, -2.0, -1.2, -0.5, 0.2, 0.8].forEach(a => { x.save(); x.translate(tx, ty); x.rotate(a); x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(22, -12, 44, 8); x.quadraticCurveTo(22, -2, 0, 4); x.fill(); x.restore(); });
+    x.fillStyle = k === "palm" ? "#6B4022" : "#E8792B"; [[-4, 4], [4, 6], [0, 9]].forEach(([a, b]) => { x.beginPath(); x.arc(tx + a, ty + b, 4, 0, 7); x.fill(); }); }
+  else if (k === "banana") { x.fillStyle = "#6E8A3A"; x.fillRect(-4, -40, 8, 40); x.fillStyle = "#3E9A4A"; [-1, 1, -0.4, 0.5].forEach((d, i) => { x.save(); x.translate(0, -38 - i * 4); x.rotate(d * 0.9); x.beginPath(); x.ellipse(0, -22, 9, 26, 0, 0, 7); x.fill(); x.restore(); }); }
+  else if (k === "euca") { x.strokeStyle = "#E4DCCB"; x.lineWidth = 6; x.lineCap = "round"; x.beginPath(); x.moveTo(0, 0); x.lineTo(-2, -50); x.moveTo(-1, -34); x.lineTo(12, -56); x.stroke(); x.fillStyle = "#8AA37A"; [[-12, -60, 16], [8, -66, 18], [-2, -78, 14], [16, -54, 11]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); }); }
+  else if (k === "acacia") { x.strokeStyle = "#5A3A24"; x.lineWidth = 5; x.lineCap = "round"; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -40); x.lineTo(-16, -62); x.moveTo(0, -40); x.lineTo(14, -64); x.stroke(); x.fillStyle = "#6E8A3A"; x.beginPath(); x.ellipse(0, -68, 46, 11, 0, 0, 7); x.fill(); x.fillStyle = "#86A24A"; x.beginPath(); x.ellipse(-6, -72, 32, 7, 0, 0, 7); x.fill(); }
+  else if (k === "grass" || k === "dry") { x.strokeStyle = k === "dry" ? "#B89A5A" : "#9AAE5A"; x.lineWidth = 2.5; x.beginPath(); for (let i = -12; i <= 12; i += 3) { x.moveTo(i, 0); x.lineTo(i * 1.4 + Math.sin(i) * 3, -14 - Math.abs(Math.cos(i)) * 10); } x.stroke(); if (k === "dry") { x.fillStyle = "#A88A4A"; x.beginPath(); x.arc(0, -8, 10, Math.PI, 0); x.fill(); } }
+  else if (k === "cypress") { x.fillStyle = "#6B4022"; x.fillRect(-3, -10, 6, 10); x.fillStyle = "#2A5A3E"; x.beginPath(); x.ellipse(0, -52, 12, 46, 0, 0, 7); x.fill(); x.fillStyle = "#336B48"; x.beginPath(); x.ellipse(-3, -50, 6, 38, 0, 0, 7); x.fill(); }
+  else if (k === "olive") { x.strokeStyle = "#6B5A44"; x.lineWidth = 6; x.lineCap = "round"; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(-8, -18, 2, -32); x.stroke(); x.fillStyle = "#8A9A7A"; [[-14, -40, 14], [10, -42, 15], [-2, -52, 14]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); }); }
+  else if (k === "phonebox") { x.fillStyle = "#C8302A"; sdRR(x, -11, -56, 22, 56, 4); x.fill(); x.fillStyle = "#FFE7A0"; for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) x.fillRect(-7 + c * 8, -46 + r * 12, 6, 9); x.fillStyle = "#A8241F"; x.fillRect(-12, -60, 24, 6); }
+  else if (k === "vine") { x.strokeStyle = "#6B4022"; x.lineWidth = 2; x.beginPath(); x.moveTo(-24, -26); x.lineTo(24, -26); x.moveTo(-24, -16); x.lineTo(24, -16); x.stroke(); x.fillStyle = "#5A3A24"; [-24, 0, 24].forEach(a => x.fillRect(a - 2, -34, 4, 34));
+    x.strokeStyle = "#7A5A3A"; x.lineWidth = 2.5; x.beginPath(); [-12, 12].forEach(a => { x.moveTo(a, 0); x.lineTo(a, -16); x.quadraticCurveTo(a - 10, -24, a - 14, -26); x.moveTo(a, -16); x.quadraticCurveTo(a + 10, -24, a + 14, -26); }); x.stroke(); x.fillStyle = snow; [-24, 0, 24].forEach(a => x.fillRect(a - 3, -37, 6, 3)); x.fillRect(-24, -28, 48, 2); }
   else if (k === "bench") { x.fillStyle = "#7A4A2E"; x.fillRect(-18, -14, 36, 4); x.fillRect(-18, -24, 36, 4); x.fillRect(-15, -14, 3, 14); x.fillRect(12, -14, 3, 14); x.fillStyle = snow; x.fillRect(-18, -17, 36, 3); }
   x.restore();
 }
 // a row of dark trees far behind the houses
-function sdMid(x, W, gy, t, v) {
+function sdMid(x, W, gy, t, v) { const L = SD.look; if (!L) return sdMid0(x, W, gy, t, v, "pine", "#3C5A8C", 1, 1);
+  x.globalAlpha = 1 - L.k; sdMid0(x, W, gy, t, v, L.A.mid[0], L.A.mid[1], L.A.snow, 1 - L.k); if (L.k > 0) { x.globalAlpha = L.k; sdMid0(x, W, gy, t, v, L.B.mid[0], L.B.mid[1], L.B.snow, L.k); } x.globalAlpha = 1; }
+function sdMid0(x, W, gy, t, v, kind, col, snowy, al) {
+  if (kind === "dune") { const off = (t * v * 0.45) % 260; x.fillStyle = col; x.beginPath(); x.moveTo(0, gy); for (let i = -1; i < W / 130 + 3; i++) { const bx = i * 130 - off % 130; x.quadraticCurveTo(bx + 65, gy - 46 - (Math.abs(i) % 2) * 18, bx + 130, gy); } x.lineTo(W, gy); x.closePath(); x.fill(); return; }
+  if (kind === "vine") { const off = (t * v * 0.45) % 300; x.fillStyle = col; x.beginPath(); x.moveTo(0, gy); for (let i = -1; i < W / 150 + 3; i++) { const bx = i * 150 - off % 150; x.quadraticCurveTo(bx + 75, gy - 120, bx + 150, gy); } x.lineTo(W, gy); x.closePath(); x.fill();
+    x.fillStyle = "rgba(255,255,255,.55)"; for (let r = 0; r < 6; r++) for (let i = -1; i < W / 14 + 2; i++) { const px = i * 14 - (off % 14), ph = ((px + off) % 150 + 150) % 150, hy = gy - 4 * 120 / 4 * (ph / 75) * (2 - ph / 75) * 0.5; const yy = gy - (gy - hy) * (r + 0.5) / 6.5; if (yy < gy - 4) x.fillRect(px, yy, 2, 6); } return; }
   const sp = 38, off = t * v * 0.55, i0 = Math.floor(off / sp);
   for (let i = -1; i < W / sp + 2; i++) { const id = i0 + i, hs = Math.imul(id + 7919, 2654435761) >>> 0, X = i * sp - (off % sp), ht = 36 + (hs % 40), k = (hs >> 8) % 5;
-    if (k === 4) continue; x.fillStyle = (hs >> 4) % 2 ? "#3C5A8C" : "#4A6A9E";
+    if (k === 4) continue; x.fillStyle = col;
+    if (kind === "palm") { x.strokeStyle = col; x.lineWidth = 4; x.beginPath(); x.moveTo(X, gy); x.quadraticCurveTo(X + 8, gy - ht * 0.6, X + 4, gy - ht); x.stroke(); for (let a = -2.6; a < 1; a += 0.7) { x.save(); x.translate(X + 4, gy - ht); x.rotate(a); x.beginPath(); x.ellipse(14, 0, 15, 4, 0, 0, 7); x.fill(); x.restore(); } continue; }
+    if (kind === "acacia") { x.fillRect(X - 1.5, gy - ht * 0.8, 3, ht * 0.8); x.beginPath(); x.ellipse(X, gy - ht * 0.82, ht * 0.5, ht * 0.12, 0, 0, 7); x.fill(); continue; }
+    if (kind === "cypress") { x.beginPath(); x.ellipse(X, gy - ht * 0.6, ht * 0.12, ht * 0.6, 0, 0, 7); x.fill(); continue; }
+    if (kind === "euca" || kind === "round") { x.fillRect(X - 2, gy - ht * 0.45, 4, ht * 0.45); x.beginPath(); x.arc(X, gy - ht * 0.62, ht * 0.32, 0, 7); x.fill(); continue; }
     if (k === 3) { x.beginPath(); x.arc(X, gy - ht * 0.6, ht * 0.38, 0, 7); x.fill(); x.fillRect(X - 2, gy - ht * 0.4, 4, ht * 0.4); }
-    else { x.beginPath(); x.moveTo(X - ht * 0.28, gy); x.lineTo(X, gy - ht); x.lineTo(X + ht * 0.28, gy); x.closePath(); x.fill(); x.fillStyle = "rgba(255,255,255,.55)"; x.beginPath(); x.moveTo(X - ht * 0.09, gy - ht * 0.7); x.lineTo(X, gy - ht); x.lineTo(X + ht * 0.09, gy - ht * 0.7); x.closePath(); x.fill(); } }
+    else { x.beginPath(); x.moveTo(X - ht * 0.28, gy); x.lineTo(X, gy - ht); x.lineTo(X + ht * 0.28, gy); x.closePath(); x.fill(); x.fillStyle = snowy ? "rgba(255,255,255,.55)" : "rgba(255,255,255,0)"; x.beginPath(); x.moveTo(X - ht * 0.09, gy - ht * 0.7); x.lineTo(X, gy - ht); x.lineTo(X + ht * 0.09, gy - ht * 0.7); x.closePath(); x.fill(); } }
 }
+// ---------- Santa's trip around the world: countries with their own plants, houses and sky, at the end snow and Weinstadt ----------
+// sky (top, middle, bottom), ground, far hills, trees far away (kind, colour), snow, house kinds, walls, roofs, trees, small plants
+const SD_ST = [
+  { n: "🇦🇺 Australia", sky: ["#1B2A5C", "#7A4E8C", "#F2A65A"], gr: ["#D9A066", "#C48A50"], hill: "#B36F4A", mid: ["euca", "#8A6A5A"], snow: 0, ty: ["low", "shed", "gable", "flat"], wall: ["#F1E6CF", "#B8D8F0", "#9FD6B5", "#F4C7A1", "#FFFFFF"], roof: ["#8A9099", "#5B6B7D", "#C86F4A"], tr: ["palm", "euca", "palm"], fr: ["dry", "grass", "dry"] },
+  { n: "🇮🇳 India", sky: ["#2A1E4E", "#8C3F6E", "#F08A5D"], gr: ["#C9B37A", "#B39A5E"], hill: "#9A6A5A", mid: ["palm", "#5E3A5E"], snow: 0, ty: ["flat", "round", "mansard", "flat"], wall: ["#E88FA8", "#2BA39A", "#E9B949", "#F08A24", "#9B6BD6", "#3D7EC2"], roof: ["#C86F4A", "#8E2C24", "#E9B949"], tr: ["palm", "banana", "palm"], fr: ["bush", "banana", "grass"] },
+  { n: "🇰🇪 Kenya", sky: ["#1E2450", "#7A4A6E", "#F2B45A"], gr: ["#C8A060", "#B08848"], hill: "#8E6A4A", mid: ["acacia", "#5E4A4E"], snow: 0, ty: ["round", "low", "flat"], wall: ["#D9C2A0", "#C86F4A", "#F1E6CF", "#9FD6B5"], roof: ["#6B4022", "#8A9099", "#C9A36A"], tr: ["acacia", "acacia", "euca"], fr: ["grass", "dry", "grass"] },
+  { n: "🇪🇬 Egypt", sky: ["#101A3E", "#2E3A74", "#6A6AA0"], gr: ["#E8C88A", "#D4B070"], hill: "#C9A46A", mid: ["dune", "#B8925A"], snow: 0, ty: ["flat", "round", "flat"], wall: ["#E8D3A8", "#D9C2A0", "#F1E6CF", "#C8A97E"], roof: ["#C8A97E", "#B08A5A"], tr: ["date", "date", "palm"], fr: ["grass", "dry", "dry"] },
+  { n: "🇮🇹 Italy", sky: ["#0E1A3E", "#24407A", "#4A6AA0"], gr: ["#9DB87A", "#86A264"], hill: "#5E7A5A", mid: ["cypress", "#2E4A4A"], snow: 0, ty: ["gable", "low", "mansard", "tower"], wall: ["#E9B949", "#F1E6CF", "#E8A87C", "#D9C2A0", "#C86F4A"], roof: ["#C86F4A", "#B5523A"], tr: ["cypress", "olive", "cypress"], fr: ["bush", "bush", "lamp"] },
+  { n: "🇬🇧 England", sky: ["#0E1730", "#22345E", "#4A5F85"], gr: ["#8FAE7A", "#7A9A66"], hill: "#4E6A5A", mid: ["round", "#2E4458"], snow: 0, ty: ["steep", "gable", "timber", "stepped"], wall: ["#9E4A3A", "#B5523A", "#F1E6CF", "#5B6B7D", "#8E5A44"], roof: ["#4A5260", "#3A3836"], brick: 1, tr: ["bare", "bare", "round"], fr: ["hedge", "holly", "phonebox"] },
+  { n: "🇩🇪 Germany", sky: ["#0E1A33", "#22386A", "#4A5F95"], gr: ["#E9F1F8", "#D3E0EC"], hill: "#3A4E80", mid: ["pine", "#3C5A8C"], snow: 1, ty: ["timber", "steep", "gable", "log", "mansard"], wall: SD_WALL, roof: SD_ROOF, tr: ["pine", "fir", "birch"], fr: ["bush", "snowman", "lamp"] },
+  { n: "📍 Weinstadt", sky: ["#0E1A33", "#22386A", "#4A5F95"], gr: ["#EEF3F8", "#D3E0EC"], hill: "#41588A", mid: ["vine", "#4A6A9E"], snow: 1, ty: ["timber", "steep", "gable", "timber", "church"], wall: ["#F4EFE6", "#F1E6CF", "#E9B949", "#B8D8F0", "#E88FA8", "#FFFFFF"], roof: ["#8E2C24", "#4A5260", "#6B4022"], tr: ["fir", "pine", "vine"], fr: ["vine", "snowman", "lamp"] }
+];
+const sdStage = t => Math.max(0, Math.min(SD_ST.length - 1, Math.floor(t / (SD_TIME / SD_ST.length))));
+const sdHex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const sdMix = (a, b, k) => { const A = sdHex(a), B = sdHex(b); return "rgb(" + A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(",") + ")"; };
+function sdLook(t) { const n = SD_TIME / SD_ST.length, s = sdStage(t), f = (t - s * n) / n, k = s < SD_ST.length - 1 ? Math.max(0, (f - 0.82) / 0.18) : 0, A = SD_ST[s], B = SD_ST[Math.min(SD_ST.length - 1, s + 1)], m = (p, q) => sdMix(p, q, k);
+  return { s, k, sky: A.sky.map((c, i) => m(c, B.sky[i])), gr: [m(A.gr[0], B.gr[0]), m(A.gr[1], B.gr[1])], hill: m(A.hill, B.hill), snow: A.snow + (B.snow - A.snow) * k, A, B }; }
+// where will this house be when it is in the middle of the screen?
+const sdStageAt = x => sdStage((SD.t || 0) + Math.max(0, x - SD.W * 0.5) / (SD.v || 75));
 function sdGroup() { const q = sdQ(); if (!q) return; const G = { q, st: "", hs: [] }; SD.groups.push(G); q.opts.forEach(o => G.hs.push(sdHouse(o, G))); sdFill(); }
 function sdActive() { return (SD.groups || []).find(g => !g.st); }
 function sdTap(e) {
@@ -13029,32 +13074,39 @@ function sdLoop(t) {
     SD.stars.forEach(s => { s.x -= s.vx * dt; s.ph += dt * 4; }); SD.stars = SD.stars.filter(s => s.x > -40 && !s.got);
     SD.sleighY = Math.sin(SD.t * 1.6) * 8;
     if ((SD.lh || 0) !== Math.ceil(SD.left)) { SD.lh = Math.ceil(SD.left); sdHud(); }
-    if (SD.left <= 0 || SD.hearts <= 0) { sdDraw(dt); return sdEnd(); }
-  }
+    if (SD.hearts <= 0) { sdDraw(dt); return sdEnd(); }
+    if (SD.left <= 0) { SD.run = 3; SD.land = 0; SD.gifts = []; const q = $("sdQ"); if (q) q.innerHTML = ""; }
+  } else if (SD.run === 3) { SD.land += dt; SD.v = Math.max(0, SD.v - 70 * dt); SD.houses.forEach(h => { h.x -= SD.v * dt; }); SD.deco.forEach(p => { p.x -= SD.v * dt; }); SD.t += dt * 0.0001; SD.fx.forEach(f => { f.t += dt; }); SD.fx = SD.fx.filter(f => f.t < 1.4);
+    if (SD.land > 3.6) { sdDraw(dt); return sdEnd(); } }
   sdDraw(dt); SD.raf = requestAnimationFrame(sdLoop);
 }
 // ---------- drawing ----------
 function sdRR(x, X, y, w, h, r) { x.beginPath(); x.moveTo(X + r, y); x.arcTo(X + w, y, X + w, y + h, r); x.arcTo(X + w, y + h, X, y + h, r); x.arcTo(X, y + h, X, y, r); x.arcTo(X, y, X + w, y, r); x.closePath(); }
 function sdDraw(dt) {
   const x = SD.x, d = SD.d, W = SD.W, H = SD.H, gy = SD.gy, t = (SD.t || 0); x.setTransform(d, 0, 0, d, 0, 0);
-  const sky = x.createLinearGradient(0, 0, 0, gy); sky.addColorStop(0, "#0E1A33"); sky.addColorStop(0.65, "#22386A"); sky.addColorStop(1, "#4A5F95"); x.fillStyle = sky; x.fillRect(0, 0, W, H);
+  const L = SD.look = sdLook(SD.run === 3 ? SD_TIME - 0.01 : Math.min(SD_TIME - 0.01, t)), sky = x.createLinearGradient(0, 0, 0, gy); sky.addColorStop(0, L.sky[0]); sky.addColorStop(0.65, L.sky[1]); sky.addColorStop(1, L.sky[2]); x.fillStyle = sky; x.fillRect(0, 0, W, H);
   // stars and moon
   x.fillStyle = "rgba(255,255,255,.8)"; for (let i = 0; i < 40; i++) { const sx = (i * 97.3) % W, sy = (i * 53.7) % (gy * 0.55); x.globalAlpha = 0.4 + 0.4 * Math.sin(t * 2 + i); x.fillRect(sx, sy, 1.6, 1.6); } x.globalAlpha = 1;
-  x.fillStyle = "#FFF6D8"; x.beginPath(); x.arc(W * 0.82, H * 0.14, 26, 0, 7); x.fill(); x.fillStyle = "#22386A"; x.beginPath(); x.arc(W * 0.82 + 11, H * 0.14 - 6, 22, 0, 7); x.fill();
+  const warm = L.s < 3 ? 1 - (L.s === 2 ? L.k : 0) : 0; if (warm > 0) { x.globalAlpha = warm; x.fillStyle = "#FFC46B"; x.beginPath(); x.arc(W * 0.78, gy - 70, 40, 0, 7); x.fill(); x.globalAlpha = 1; }
+  x.globalAlpha = 1 - warm; x.fillStyle = "#FFF6D8"; x.beginPath(); x.arc(W * 0.82, H * 0.14, 26, 0, 7); x.fill(); x.fillStyle = L.sky[0]; x.beginPath(); x.arc(W * 0.82 + 11, H * 0.14 - 6, 22, 0, 7); x.fill(); x.globalAlpha = 1;
   // hills far away
-  const off = (t * (SD.v || 75) * 0.25) % 400; x.fillStyle = "#3A4E80"; x.beginPath(); x.moveTo(0, gy); for (let i = -1; i < W / 200 + 3; i++) { const bx = i * 200 - off % 200; x.quadraticCurveTo(bx + 100, gy - 90 - (i % 2) * 30, bx + 200, gy); } x.lineTo(W, H); x.lineTo(0, H); x.fill();
-  x.fillStyle = "#E9F1F8"; x.fillRect(0, gy, W, H - gy); x.fillStyle = "#D3E0EC"; x.fillRect(0, gy, W, 6);
+  const off = (t * (SD.v || 75) * 0.25) % 400; x.fillStyle = L.hill; x.beginPath(); x.moveTo(0, gy); for (let i = -1; i < W / 200 + 3; i++) { const bx = i * 200 - off % 200; x.quadraticCurveTo(bx + 100, gy - 90 - (i % 2) * 30, bx + 200, gy); } x.lineTo(W, H); x.lineTo(0, H); x.fill();
+  x.fillStyle = L.gr[0]; x.fillRect(0, gy, W, H - gy); x.fillStyle = L.gr[1]; x.fillRect(0, gy, W, 6);
+  if (SD.cs !== L.s && SD.run === 1) { SD.cs = L.s; SD.ban = { txt: SD_ST[L.s].n, t: 0 }; }
   // houses
-  const G = sdActive();
+  const G = SD.run === 3 ? null : sdActive();
   sdMid(x, W, gy, t, SD.v || 75); (SD.deco || []).forEach(p => { if (!p.f) sdPlant(x, p, gy); }); (SD.houses || []).forEach(h => sdHouseDraw(x, h, gy, G)); (SD.deco || []).forEach(p => { if (p.f) sdPlant(x, p, gy + 4); });
   // sleigh with Santa and two reindeer
-  sdSleigh(x, W * 0.26, H * 0.2 + (SD.sleighY || 0), t);
+  { const k = SD.run === 3 ? Math.min(1, (SD.land || 0) / 2.6) : 0, e = k * k * (3 - 2 * k); sdSleigh(x, W * (0.26 + 0.12 * e), H * 0.2 + (SD.sleighY || 0) * (1 - e) + (gy - 34 - H * 0.2) * e, t * (1 - e * 0.9)); }
   // presents in the air
   (SD.gifts || []).forEach(g => { const k = Math.min(1, g.t / g.T), px = g.sx + (g.tx - g.sx) * k, py = g.sy + (g.ty - g.sy) * k - Math.sin(k * Math.PI) * 60; x.save(); x.translate(px, py); x.rotate(k * 6); x.fillStyle = "#E5484D"; x.fillRect(-9, -9, 18, 18); x.fillStyle = "#F2C14E"; x.fillRect(-2, -9, 4, 18); x.fillRect(-9, -2, 18, 4); x.restore(); });
   // golden stars
   (SD.stars || []).forEach(s => { x.save(); x.translate(s.x, s.y); x.rotate(s.ph * 0.3); x.fillStyle = "#F2C14E"; x.shadowColor = "#FFE08A"; x.shadowBlur = 14; x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 7 : 17; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fill(); x.restore(); });
   // falling snow
-  (SD.flakes || (SD.flakes = sdFlakes())).forEach(f => { f.y += f.s * (dt || 0.016); f.x -= 0.01 * (dt || 0.016); if (f.y > 1) { f.y = 0; f.x = Math.random(); } if (f.x < 0) f.x += 1; x.fillStyle = "rgba(255,255,255,.85)"; x.beginPath(); x.arc(f.x * W, f.y * H, f.r, 0, 7); x.fill(); });
+  x.globalAlpha = L.snow; (SD.flakes || (SD.flakes = sdFlakes())).forEach(f => { f.y += f.s * (dt || 0.016); f.x -= 0.01 * (dt || 0.016); if (f.y > 1) { f.y = 0; f.x = Math.random(); } if (f.x < 0) f.x += 1; x.fillStyle = "rgba(255,255,255,.85)"; x.beginPath(); x.arc(f.x * W, f.y * H, f.r, 0, 7); x.fill(); }); x.globalAlpha = 1;
+  // the country we fly over now
+  if (SD.ban && SD.ban.t < 2.8) { SD.ban.t += dt || 0; const a = Math.min(1, SD.ban.t * 3, (2.8 - SD.ban.t) * 2); x.globalAlpha = Math.max(0, a); x.font = "800 20px system-ui, sans-serif"; x.textAlign = "center"; const tw = x.measureText(SD.ban.txt).width + 36; x.fillStyle = "rgba(255,255,255,.95)"; sdRR(x, W / 2 - tw / 2, H * 0.36, tw, 40, 20); x.fill(); x.fillStyle = "#1F1E1D"; x.textBaseline = "middle"; x.fillText(SD.ban.txt, W / 2, H * 0.36 + 21); x.textBaseline = "alphabetic"; x.globalAlpha = 1; }
+  if (SD.run === 3) sdSign(x, W, gy);
   // points
   (SD.fx || []).forEach(f => { x.globalAlpha = Math.max(0, 1 - f.t / 1.4); x.font = "800 18px system-ui, sans-serif"; x.textAlign = "center"; x.lineWidth = 4; x.strokeStyle = "rgba(255,255,255,.9)"; x.strokeText(f.txt, f.x, f.y - f.t * 40); x.fillStyle = f.col; x.fillText(f.txt, f.x, f.y - f.t * 40); x.globalAlpha = 1; });
 }
@@ -13080,13 +13132,16 @@ function sdSleigh(x, X, Y, t) {
   x.restore();
 }
 // ---------- end of a round ----------
+function sdSign(x, W, gy) { const k = Math.min(1, (SD.land || 0) / 1.2), X = W - 172 + (1 - k) * 200, Y = gy - 118; x.fillStyle = "#6B7280"; x.fillRect(X + 18, Y + 50, 5, 68); x.fillRect(X + 125, Y + 50, 5, 68);
+  x.fillStyle = "#F2C230"; sdRR(x, X, Y, 148, 56, 6); x.fill(); x.strokeStyle = "#1F1E1D"; x.lineWidth = 3; sdRR(x, X + 5, Y + 5, 138, 46, 4); x.stroke(); x.fillStyle = "#1F1E1D"; x.textAlign = "center"; x.font = "800 22px system-ui, sans-serif"; x.fillText("Weinstadt", X + 74, Y + 32); x.font = "600 10px system-ui, sans-serif"; x.fillText("Rems-Murr-Kreis", X + 74, Y + 45);
+  if (SD.land > 1.4) { x.globalAlpha = Math.min(1, (SD.land - 1.4) * 2); x.font = "800 22px system-ui, sans-serif"; x.lineWidth = 5; x.strokeStyle = "rgba(255,255,255,.95)"; x.strokeText("Welcome home, Santa! 🎄", W / 2, SD.H * 0.42); x.fillStyle = "#C8453A"; x.fillText("Welcome home, Santa! 🎄", W / 2, SD.H * 0.42); x.globalAlpha = 1; } }
 function sdEnd() {
   if (!SD) return; SD.run = 2; const best0 = st.sdb || 0, best = Math.max(best0, SD.score);
   st.sdb = best; st.sdn = (st.sdn || 0) + SD.ok; save(); if (SD.xp) addXP(SD.xp);
   try { const d = getDb(); if (d && me) { const v = { b: best, n: st.sdn, t: Date.now() }; d.ref(ROOT + "/xmas/s/" + me.id).set(v).catch(() => {}); SD_CLS = Object.assign({}, SD_CLS || {}, { [me.id]: v }); } } catch (e) {}
   let rank = ""; try { const L = Object.values(SD_CLS || {}).map(v => +(v && v.b) || 0).filter(b => b > 0).sort((a, b) => b - a); if (me && best > 0) rank = `Place ${L.indexOf(best) + 1} of ${L.length} in the class`; } catch (e) {}
   const o = $("sdOv"); o.hidden = false;
-  o.innerHTML = `<div class="sdcard"><div class="sdbig">${SD.hearts > 0 ? "🎅🎉" : "🎅💤"}</div><h3>${SD.hearts > 0 ? "Time is up!" : "No hearts left"}</h3>
+  o.innerHTML = `<div class="sdcard"><div class="sdbig">${SD.hearts > 0 ? "🎅🎉" : "🎅💤"}</div><h3>${SD.hearts > 0 ? "Santa landed in Weinstadt!" : "No hearts left"}</h3>${SD.hearts > 0 ? "" : `<p class="sdsm">Santa had to stop in ${esc(SD_ST[sdStage(SD.t)].n.replace(/^\S+\s/, ""))}.</p>`}
     <div class="sdres"><span><b>${SD.score}</b><small>points</small></span><span><b>${SD.ok}</b><small>presents</small></span><span><b>+${SD.xp}</b><small>XP</small></span></div>
     <p class="sdsm">${SD.score > best0 && best0 ? "🏆 New best! " : ""}Your best: ${best}${rank ? " · " + rank : ""}</p>${sdGoalHtml()}
     <div class="row center"><button type="button" class="btn go" id="sdGo">Play again</button><button type="button" class="btn" id="sdHome">Back</button></div></div>`;
