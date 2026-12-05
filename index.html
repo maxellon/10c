@@ -7113,7 +7113,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 132, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 133, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -12834,10 +12834,8 @@ var ccOk0g = ccOk;
 ccOk = function (id) { if (isGuest(id)) return !!(me && id === me.id); return ccOk0g.apply(this, arguments); };
 var ccPush0g = ccPush;
 ccPush = function () { if (meGuest()) return; return ccPush0g.apply(this, arguments); };
-// no team challenges for guests
-var teamCard0g = teamCard;
-teamCard = function () { if (meGuest()) return `<span id="onlCard"></span>`; return teamCard0g.apply(this, arguments); };
-document.addEventListener("click", e => { const b = e.target.closest && e.target.closest('[data-x="team"],[data-tm]'); if (b && meGuest()) { e.stopPropagation(); e.preventDefault(); toast(`<b>Not for guests</b><span>Team challenges are only for the class.</span>`); } }, true);
+// guests can open and read the team challenge, but they cannot take part (so nothing they do counts)
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest('[data-tm="inv"],[data-tm="start"],[data-tm="yes"]'); if (b && meGuest()) { e.stopPropagation(); e.preventDefault(); toast(`<b>Guests can only watch</b><span>Team challenges count only for the class.</span>`); } }, true);
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
