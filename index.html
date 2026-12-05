@@ -7113,7 +7113,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 131, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 132, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -12806,6 +12806,38 @@ wrLoop = function (t) {
     if (WRN.flakes) { WRN.flakes.visible = WRN.wxs > 0.03; WRN.flakes.material.opacity = WRN.wxs; } } } catch (e) {}
   return wrLoop0x.apply(this, arguments);
 };
+
+// ---------- guest accounts (seminar): only in a time window, not in team or class challenges, hidden for the class ----------
+let GUEST = null, GUEST_ON = 0;
+const isGuest = id => !!(id && GUEST && GUEST.ids && GUEST.ids[id]);
+const guestOpen = () => !!(GUEST && Date.now() >= (GUEST.from || 0) && Date.now() < (GUEST.to || 0));
+const meGuest = () => !!(me && isGuest(me.id));
+function guestWatch() { try { const d = getDb(); if (!d || GUEST_ON) return; GUEST_ON = 1; d.ref(ROOT + "/config/guest").on("value", s => { GUEST = s.val(); guestCheck(); }, () => {}); } catch (e) {} }
+setInterval(() => { guestWatch(); guestCheck(); }, 15000); setTimeout(guestWatch, 1500);
+// the time is over: the guest leaves, nothing stays on the phone
+function guestCheck() {
+  if (!me || !GUEST || !isGuest(me.id) || guestOpen()) return;
+  try { clearTimeout(syncT); syncT = null; offRank(); } catch (e) {}
+  me = null; try { localStorage.removeItem(ME_KEY); localStorage.removeItem(KEY); } catch (e) {}
+  st = load(); try { drawTop(); } catch (e) {} joinScreen("The guest access is over. Thank you for joining!");
+}
+var doJoin0g = doJoin;
+doJoin = async function () {
+  try { const id = nameId(cleanName($("jName").value)); if (isGuest(id) && !guestOpen()) { joinScreen("This guest access is not open right now."); return; } } catch (e) {}
+  return doJoin0g.apply(this, arguments);
+};
+// guests are not shown to the class (ranking, hall of fame, town, online list); guests see each other and themselves
+var badName0g = badName;
+badName = function (n) { try { const id = slug(String(n || "")); if (isGuest(id) && !meGuest() && !teacher) return true; } catch (e) {} return badName0g.apply(this, arguments); };
+// not part of the class challenge
+var ccOk0g = ccOk;
+ccOk = function (id) { if (isGuest(id)) return !!(me && id === me.id); return ccOk0g.apply(this, arguments); };
+var ccPush0g = ccPush;
+ccPush = function () { if (meGuest()) return; return ccPush0g.apply(this, arguments); };
+// no team challenges for guests
+var teamCard0g = teamCard;
+teamCard = function () { if (meGuest()) return `<span id="onlCard"></span>`; return teamCard0g.apply(this, arguments); };
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest('[data-x="team"],[data-tm]'); if (b && meGuest()) { e.stopPropagation(); e.preventDefault(); toast(`<b>Not for guests</b><span>Team challenges are only for the class.</span>`); } }, true);
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
