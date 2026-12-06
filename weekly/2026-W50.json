@@ -1,0 +1,579 @@
+{
+ "wk": "2026-W50",
+ "r": [
+  {
+   "id": "w2650r1",
+   "tp": "tech",
+   "lv": 1,
+   "t": "Real or fake? Checking pictures online",
+   "p": [
+    "Every day, millions of photos and videos are shared on social media. Many of them are real, but a growing number are not. Some pictures are edited to make a person look thinner or a holiday beach look emptier. Others are made completely by computer programs that use artificial intelligence (AI). These programs can create a photo of a place that does not exist or a video of a person saying words they never said. For young people who spend hours online, this is becoming a real problem.",
+    "Only a few years ago, fake pictures were often easy to spot. People had six fingers, the writing in the background made no sense, or shadows went in the wrong direction. Today the programs have improved so much that even experts sometimes make mistakes. In a class experiment at a school in northern England, pupils were shown twenty photos. Most of them recognised only about eleven correctly as real or fake. \"I was sure I would get them all right,\" said one 15-year-old. \"I was wrong about half of them.\"",
+    "Fake pictures are not always harmless fun. They can spread false news very quickly, for example about a storm, an accident or a famous person. Once a fake photo has been shared thousands of times, it is very difficult to stop it. Some fake images are also used to bully people. A pupil might find an embarrassing picture of themselves online that was never really taken. Experts say that this kind of fake can hurt as much as a real photo, because other people believe it.",
+    "So what can you do? Media teacher Laura Kent, who runs workshops for teenagers, has three simple tips. \"First, stop before you share. Strong feelings like anger or surprise are a warning sign. Second, look at the source. Who posted the picture first, and is it a person or an organisation you know? Third, search for the picture online. If it is real, news websites will often show the same photo.\" She says that these three steps only take about two minutes.",
+    "Some schools have started to include these skills in their lessons. In Finland, for example, children learn how to check information online from primary school onwards, and the country often does very well in international studies about media skills. Other countries are now following this example. In some British schools, pupils even create their own fake pictures in class. This way they understand how easy it is to make them and how the tricks work.",
+    "In the end, technology alone will not solve the problem. Some apps now add a small label to pictures that were made with AI, but these labels can be removed. That is why Laura Kent believes that the most important tool is in our own heads. \"We don't need to be afraid of every picture,\" she says. \"But we should ask questions. A good question is often better than a quick click.\""
+   ],
+   "h": [
+    "Learning it at school",
+    "More than just a joke",
+    "Governments ban AI programs",
+    "Harder to spot than ever",
+    "Thinking is the best tool",
+    "Not everything is real",
+    "Three steps before you share"
+   ],
+   "ha": [
+    5,
+    3,
+    1,
+    6,
+    0,
+    4
+   ],
+   "q": [
+    [
+     "t",
+     "Some photos are edited to make a beach look emptier.",
+     "T"
+    ],
+    [
+     "t",
+     "In the past, mistakes in fake pictures were often easy to see.",
+     "T"
+    ],
+    [
+     "t",
+     "In the class experiment, most pupils recognised all twenty photos correctly.",
+     "F"
+    ],
+    [
+     "t",
+     "Laura Kent has written a book about fake news.",
+     "N"
+    ],
+    [
+     "t",
+     "In Finland, children only learn how to check information online at secondary school.",
+     "F"
+    ],
+    [
+     "m",
+     "According to the text, AI programs can ...",
+     [
+      "only change the colours of a photo.",
+      "create pictures of places that are not real.",
+      "find out who took a photo."
+     ],
+     1
+    ],
+    [
+     "m",
+     "Why is it hard to stop a fake photo?",
+     [
+      "because it has often been shared many times",
+      "because the police are not interested in it",
+      "because nobody is allowed to delete it"
+     ],
+     0
+    ],
+    [
+     "m",
+     "Why do pupils in some British schools make fake pictures in class?",
+     [
+      "to win a competition",
+      "to understand how the tricks work",
+      "to post them on social media"
+     ],
+     1
+    ],
+    [
+     "s",
+     "How many photos did the pupils see in the experiment? (number)",
+     [
+      "20",
+      "twenty"
+     ]
+    ],
+    [
+     "s",
+     "Name one strong feeling that is a warning sign, according to Laura Kent.",
+     [
+      "anger",
+      "surprise"
+     ]
+    ],
+    [
+     "s",
+     "How many minutes do Laura Kent's three steps take? (number)",
+     [
+      "2",
+      "two"
+     ]
+    ],
+    [
+     "s",
+     "Find a word in paragraph B that means 'to see or notice'.",
+     [
+      "spot"
+     ]
+    ],
+    [
+     "s",
+     "Find a word in paragraph F that means 'taken away'.",
+     [
+      "removed"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "w2650r2",
+   "tp": "work",
+   "lv": 1,
+   "t": "The pupils who run their own café",
+   "p": [
+    "Every Tuesday and Thursday at break time, a long queue forms outside a small room next to the library at Westbridge High School. Inside, five pupils in green aprons are busy making hot chocolate, selling fruit cups and counting change. The Green Cup Café is not run by the school kitchen or by the teachers. It is a real business, and it belongs to a group of fifteen pupils who started it two years ago as part of a school project.",
+    "The idea came from 15-year-old Amira Hassan. \"Our school had no place where you could buy a healthy snack at break,\" she explains. \"There was only a machine with crisps and sweets.\" Together with her friends, she wrote a business plan and presented it to the head teacher. At first, the answer was no. The school was worried about hygiene rules and about pupils missing lessons. But the group did not give up and came back a month later with a better plan.",
+    "In the new plan, every member of the team agreed to do a food hygiene course. They also promised to work only during breaks and at lunchtime, never during lessons. The school lent them £300 to buy cups, a kettle and a small fridge. \"We paid the money back after just four months,\" says Amira proudly. \"That was the moment we knew that our café could really work.\"",
+    "Running a café is hard work. The team has to order food, plan who works on which day and keep a record of all the money that comes in and goes out. There are also problems to solve. Last winter, the fridge broke down during an exam week and the team lost a lot of milk and yoghurt. \"We were really stressed,\" remembers team member Josh. \"But we learned that you always need a plan B.\"",
+    "The pupils do not keep the money they make. After paying for new food and equipment, they give their profit to good causes. Last year, they gave £850 to a local animal shelter and bought new books for the school library. Every few months, the whole school can vote online for the project that should get the money next. \"Pupils love that they can decide,\" says Amira.",
+    "Teachers say that the café has changed the pupils who work there. Many of them have become more confident and better at working in a team. Some have even found out what they want to do after school. Josh, for example, now wants to start an apprenticeship as a chef. \"You can learn a lot in a classroom,\" he says, \"but here we learn things you can't find in any book.\""
+   ],
+   "h": [
+    "Money for others",
+    "A difficult start",
+    "Lessons for life",
+    "Teachers in the kitchen",
+    "A business at break time",
+    "Not always easy",
+    "A second chance"
+   ],
+   "ha": [
+    4,
+    1,
+    6,
+    5,
+    0,
+    2
+   ],
+   "q": [
+    [
+     "t",
+     "The café is open every day of the week.",
+     "F"
+    ],
+    [
+     "t",
+     "Before the café opened, pupils could only buy unhealthy snacks at school.",
+     "T"
+    ],
+    [
+     "t",
+     "The head teacher liked the first plan immediately.",
+     "F"
+    ],
+    [
+     "t",
+     "Josh is the youngest member of the team.",
+     "N"
+    ],
+    [
+     "t",
+     "The whole school can choose which project gets the money next.",
+     "T"
+    ],
+    [
+     "m",
+     "Who owns the Green Cup Café?",
+     [
+      "the school kitchen",
+      "a group of pupils",
+      "the teachers"
+     ],
+     1
+    ],
+    [
+     "m",
+     "What did the team promise the school?",
+     [
+      "to work only outside lesson time",
+      "to sell only cold drinks",
+      "to give the teachers free coffee"
+     ],
+     0
+    ],
+    [
+     "m",
+     "What happened last winter?",
+     [
+      "The café had to close for a month.",
+      "The fridge stopped working.",
+      "Somebody stole money from the café."
+     ],
+     1
+    ],
+    [
+     "s",
+     "How many pupils does the café belong to? (number)",
+     [
+      "15",
+      "fifteen"
+     ]
+    ],
+    [
+     "s",
+     "How much money did the school lend the pupils? (number)",
+     [
+      "£300",
+      "300",
+      "three hundred",
+      "300 pounds",
+      "three hundred pounds"
+     ]
+    ],
+    [
+     "s",
+     "Which job does Josh want to learn after school?",
+     [
+      "chef",
+      "a chef"
+     ]
+    ],
+    [
+     "s",
+     "Find a word in paragraph D that means 'worried and under pressure'.",
+     [
+      "stressed"
+     ]
+    ],
+    [
+     "s",
+     "Find a word in paragraph F that means 'sure of yourself'.",
+     [
+      "confident"
+     ]
+    ]
+   ]
+  }
+ ],
+ "l": [
+  {
+   "id": "w2650l1",
+   "tp": "life",
+   "lv": 1,
+   "t": "Radio interview: young and old swap skills",
+   "x": [
+    "A: Welcome back to Young Voices, the show about teenagers who make a difference. My guest today is Ella Moore. She is sixteen and she helps to run a project called Skill Swap at the community centre in Millbrook. Ella, what exactly is Skill Swap?",
+    "B: It's very simple. Once a week, on Wednesday afternoons, teenagers and older people meet at the community centre. Everybody teaches something and everybody learns something. Most of the older people are between seventy and ninety.",
+    "A: And what do the teenagers teach?",
+    "B: Mostly things with technology. We show people how to make video calls with their grandchildren, how to send photos or how to buy a train ticket online. Last week I helped a man of eighty-five to write his first email.",
+    "A: That sounds great. And what do the young people learn in return?",
+    "B: Oh, lots of things! I've learned how to knit, and my friend Tom can now bake really good bread. One lady even taught us how to repair a bike. She worked as a mechanic for forty years.",
+    "A: How did the project start?",
+    "B: It was actually my grandma's idea. She was tired of asking me for help with her phone every weekend, so she said, \"Why don't you teach a whole group?\" We started with six people two years ago. Now about thirty people come every week.",
+    "A: Wow. What's the best thing about it for you?",
+    "B: The stories. The older people have had such interesting lives. Some of them have become real friends.",
+    "A: And what if listeners want to join?",
+    "B: Just come along! It's free, and we start at four o'clock. You don't need to bring anything, only a bit of patience."
+   ],
+   "q": [
+    [
+     "m",
+     "How old is Ella?",
+     [
+      "fifteen",
+      "sixteen",
+      "seventeen"
+     ],
+     1
+    ],
+    [
+     "m",
+     "When does Skill Swap meet?",
+     [
+      "on Monday mornings",
+      "on Wednesday afternoons",
+      "at the weekend"
+     ],
+     1
+    ],
+    [
+     "t",
+     "Most of the older people are over ninety.",
+     "F"
+    ],
+    [
+     "m",
+     "What did Ella help a man of eighty-five to do?",
+     [
+      "make a video call",
+      "write his first email",
+      "buy a train ticket"
+     ],
+     1
+    ],
+    [
+     "t",
+     "Tom has learned how to bake bread.",
+     "T"
+    ],
+    [
+     "m",
+     "The lady who taught them how to repair a bike was ...",
+     [
+      "a teacher.",
+      "a mechanic.",
+      "a cook."
+     ],
+     1
+    ],
+    [
+     "t",
+     "The idea for the project came from Ella's teacher.",
+     "F"
+    ],
+    [
+     "m",
+     "How many people come to Skill Swap every week now?",
+     [
+      "about six",
+      "about twenty",
+      "about thirty"
+     ],
+     2
+    ],
+    [
+     "t",
+     "Visitors to Skill Swap do not have to pay.",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "w2650l2",
+   "tp": "tech",
+   "t": "Phone call: a cracked screen",
+   "x": [
+    "A: Good morning, Fix-It Corner, this is Sam speaking. How can I help you?",
+    "B: Hello. I dropped my phone on the floor at school yesterday and now the screen is cracked. Can you repair it?",
+    "A: Yes, we can. Does the phone still work, or is the screen black?",
+    "B: It still works, but there's a big crack across the top, and I can't read my messages very well.",
+    "A: OK. A new screen costs between sixty and ninety pounds. It depends on the model. The repair usually takes about two hours.",
+    "B: That's more than I thought. Can I come today?",
+    "A: We close at six today, so if you come before four, you can pick it up this evening. And please bring your charger.",
+    "B: Great, I'll come straight after school at half past three. Thanks a lot!"
+   ],
+   "q": [
+    [
+     "t",
+     "The caller dropped the phone at home.",
+     "F"
+    ],
+    [
+     "m",
+     "What is the problem with the phone?",
+     [
+      "It doesn't switch on.",
+      "The screen is cracked, but the phone works.",
+      "The battery is empty."
+     ],
+     1
+    ],
+    [
+     "m",
+     "How much does a new screen cost?",
+     [
+      "between £16 and £19",
+      "between £60 and £90",
+      "exactly £90"
+     ],
+     1
+    ],
+    [
+     "t",
+     "The repair usually takes about two hours.",
+     "T"
+    ],
+    [
+     "m",
+     "When does the shop close today?",
+     [
+      "at four o'clock",
+      "at half past three",
+      "at six o'clock"
+     ],
+     2
+    ],
+    [
+     "m",
+     "When will the caller come to the shop?",
+     [
+      "at half past three",
+      "at four o'clock",
+      "at six o'clock"
+     ],
+     0
+    ]
+   ]
+  }
+ ],
+ "s": [
+  {
+   "id": "w2650s1",
+   "tp": "work",
+   "t": "Training to be a lifeguard",
+   "x": "When Mia Collins was fourteen, she got into trouble in the sea during a family holiday in Cornwall. A lifeguard swam out and helped her back to the beach. \"From that day on, I wanted to do the same job,\" she says. Now, at sixteen, Mia is training to become a beach lifeguard. The course is not easy. Before she could start, she had to pass a swimming test and swim 400 metres in less than eight minutes. Every Saturday morning she practises with her team in the pool and, when the weather is good, in the sea. She also learns first aid and how to use a radio. Next summer, Mia hopes to get her first paid job on a beach near her home. \"It's a big responsibility,\" she says, \"but it feels good to know that you can help people.\"",
+   "q": [
+    [
+     "What happened to Mia when she was fourteen?",
+     [
+      "She had a problem in the sea.",
+      "She lost her family on the beach.",
+      "She broke her leg on holiday."
+     ],
+     0
+    ],
+    [
+     "What did Mia have to do before the course?",
+     [
+      "work on a beach for a summer",
+      "pass a swimming test",
+      "buy her own radio"
+     ],
+     1
+    ],
+    [
+     "When does Mia practise with her team?",
+     [
+      "every evening",
+      "on Saturday mornings",
+      "only in the summer holidays"
+     ],
+     1
+    ],
+    [
+     "What does Mia hope to do next summer?",
+     [
+      "go on holiday in Cornwall",
+      "start her first paid job as a lifeguard",
+      "teach swimming to children"
+     ],
+     1
+    ]
+   ],
+   "tf": [
+    [
+     "t",
+     "A lifeguard helped Mia back to the beach.",
+     "T"
+    ],
+    [
+     "t",
+     "In the swimming test, Mia had to swim 800 metres.",
+     "F"
+    ],
+    [
+     "t",
+     "Mia's best friend trains in the same team.",
+     "N"
+    ],
+    [
+     "t",
+     "Mia also learns first aid.",
+     "T"
+    ]
+   ]
+  },
+  {
+   "id": "w2650s2",
+   "tp": "tech",
+   "t": "The town where phones go quiet",
+   "x": "In the hills of West Virginia, USA, there is a small town called Green Bank. Life here is a little different from most places in the world: mobile phones hardly work. The reason is a giant radio telescope, one of the largest of its kind on Earth. Scientists use it to listen to very weak signals from space, for example radio waves from distant stars. Signals from mobile phones, Wi-Fi or even microwave ovens can disturb these measurements. That is why the town lies in a special \"quiet zone\", which was created in 1958. Many people in Green Bank still use landline phones, and friends often simply meet in person instead of chatting online. Some visitors find this strange, but others come on purpose. For them, a few days without messages feel like a real holiday.",
+   "q": [
+    [
+     "Where is Green Bank?",
+     [
+      "in the hills of West Virginia",
+      "near the sea in California",
+      "in a big city"
+     ],
+     0
+    ],
+    [
+     "What do scientists use the telescope for?",
+     [
+      "to watch planes",
+      "to listen to signals from space",
+      "to send messages to other countries"
+     ],
+     1
+    ],
+    [
+     "Why is there a \"quiet zone\"?",
+     [
+      "because the people want more sleep",
+      "because signals can disturb the telescope",
+      "because there is no electricity"
+     ],
+     1
+    ],
+    [
+     "How do some visitors feel about Green Bank?",
+     [
+      "A few days without messages feel like a holiday.",
+      "They get angry and leave early.",
+      "They want to build a new telescope."
+     ],
+     0
+    ]
+   ],
+   "tf": [
+    [
+     "t",
+     "Mobile phones work very well in Green Bank.",
+     "F"
+    ],
+    [
+     "t",
+     "Microwave ovens can disturb the telescope.",
+     "T"
+    ],
+    [
+     "t",
+     "The quiet zone was created in 1958.",
+     "T"
+    ],
+    [
+     "t",
+     "Green Bank has a big shopping centre.",
+     "N"
+    ]
+   ]
+  }
+ ],
+ "spk": [
+  "🕹️ Esports: a real sport?",
+  "🧹 Should teens get paid for housework?",
+  "🌆 City or countryside?",
+  "📸 Posting photos of friends online",
+  "🗺️ Travelling alone at 16",
+  "👵 What can we learn from older people?",
+  "📝 Should homework be banned?",
+  "🧑‍🏫 Pupils as teachers for a day"
+ ],
+ "jam": [
+  "🍎 Apples",
+  "🧸 Toys",
+  "🎈 Parties",
+  "🕰️ Clocks",
+  "🐴 Horses",
+  "🍿 Popcorn",
+  "🚪 My room",
+  "🌻 Flowers",
+  "🏔️ Mountains",
+  "🎲 Board games",
+  "☂️ Umbrellas",
+  "📕 Libraries"
+ ]
+}
