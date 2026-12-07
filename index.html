@@ -7203,7 +7203,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 137, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 138, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9665,6 +9665,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [138, "Start: choose from all six areas, also Listening and Writing"],
   [137, "New game: Tank Wars. 8 winter levels, a boss in every level, ammo for right answers"],
   [134, "Christmas challenge: Santa's Delivery. Fly around the world with Santa and deliver the presents!"],
   [131, "No more clouds: sunshine and snow"],
@@ -13573,6 +13574,22 @@ function tkAnnounce() {
   document.body.appendChild(o);
   $("tkAGo").addEventListener("click", () => { o.remove(); tkOpen(); }); $("tkALater").addEventListener("click", () => o.remove());
 }
+
+// ---------- v138 · first choice after Home or Lesson: all six areas with symbol and a short explanation ----------
+Object.assign(AREAD, { voc: "Words and phrases: cards, quiz, games", gram: "Tenses, fill in the text, paraphrasing", read: "Texts with tasks like in the exam", listen: "Listen to a text and answer", speak: "Just a Minute · Spin & Speak", write: "Comment, emails, mediation" });
+var areaPick0a = areaPick;
+areaPick = function (next, calmOpt) {
+  areaPick0a.apply(this, arguments);
+  try {
+    const sec = document.querySelector("#app section"); if (!sec) return;
+    sec.querySelectorAll("#aVoc, #aGram, [data-ap]").forEach(b => b.remove());
+    const p = sec.querySelector(".prompt"), cur = st.area || "voc";
+    const html = `<div class="apick">${AREAS.map(([k, n]) => `<button type="button" class="apb${k === cur ? " on" : ""}" style="--c:${AREAC[k]}" data-ap2="${k}"><span class="nvi">${qi(AREAI[k])}</span><span><b>${esc(n)}</b><small>${esc(AREAD[k])}</small></span></button>`).join("")}</div>`;
+    if (p) p.insertAdjacentHTML("afterend", html); else sec.insertAdjacentHTML("afterbegin", html);
+    sec.querySelectorAll("[data-ap2]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.ap2; st.area = k; save(); drawTop();
+      if (k === "voc" && calmOpt && topicsOpen() && st.setD !== dayStr()) setScreen(next); else next(); }));
+  } catch (e) {}
+};
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
