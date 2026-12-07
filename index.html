@@ -1299,7 +1299,7 @@ body { background: var(--bg); background: color-mix(in srgb, var(--mc, var(--bg)
 .wrt { font: 700 16px var(--text); color: #2E9E63; } .wrt.hurry { color: #C8453A; } .wrt.good { color: #2E9E63; } .wrt.bad { color: #C8453A; }
 .wrlv { margin-left: auto; font-weight: 700; font-size: 14px; white-space: nowrap; }
 .wrbar { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 14px); z-index: 47; display: flex; justify-content: center; align-items: center; gap: 10px; padding: 0 12px; flex-wrap: wrap; }
-.wrb { width: 64px; height: 64px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #1F1E1D; font-size: 26px; box-shadow: 0 4px 14px rgba(0,0,0,.2); cursor: pointer; }
+.wrbar .wrb { width: 64px; height: 64px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #1F1E1D; font-size: 26px; box-shadow: 0 4px 14px rgba(0,0,0,.2); cursor: pointer; }
 .wrslow { border: 0; border-radius: 99px; padding: 12px 16px; background: #FFFFFF; color: #1F1E1D; font: 700 14px var(--text); box-shadow: 0 4px 14px rgba(0,0,0,.2); cursor: pointer; } .wrslow.on { background: #7D5BC4; color: #FFFFFF; } .wrslow:disabled { opacity: .5; }
 .wrbar .note { color: #FFFFFF; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
 
@@ -1362,6 +1362,51 @@ body.sdon #snow { display: none !important; }
 .sdban .sdbic { width: 46px; height: 46px; flex: 0 0 auto; background: rgba(255, 255, 255, .92); border-radius: 50%; padding: 3px; }
 .sdban .sdbe { font-size: 20px; animation: none; background: rgba(255, 255, 255, .22); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
 .qbtn .ic .sdsanta { width: 34px; height: 34px; }
+.tkw { background: #1F2A33; }
+.tkst { margin-left: auto; font-weight: 800; }
+.tkstage { position: relative; flex: 1; overflow: hidden; background: #E9EFF4; }
+.tkstage canvas { position: absolute; inset: 0; display: block; touch-action: none; }
+.tklist { position: absolute; inset: 0; overflow-y: auto; padding: 14px 14px 30px; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(#DCE8F2, #F4F8FB); }
+.tknote { color: #5A6570; font-size: 13.5px; margin: 0 0 4px; line-height: 1.4; }
+.tklv { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 0; border-radius: 18px; background: #FFFFFF; color: #1F1E1D; text-align: left; font: inherit; cursor: pointer; box-shadow: 0 3px 10px rgba(30, 50, 70, .12); }
+.tklv.lock { opacity: .6; }
+.tklv .tke { font-size: 30px; width: 42px; text-align: center; }
+.tklv .tkt { flex: 1; display: flex; flex-direction: column; }
+.tklv b { font: 700 17px var(--display); }
+.tklv small { color: #5A6570; font-size: 13px; }
+.tkstar { font-size: 15px; letter-spacing: 1px; }
+.tkhud { position: absolute; left: 8px; right: 8px; top: 8px; display: flex; gap: 6px; flex-wrap: wrap; pointer-events: none; }
+.tkhud span { background: rgba(255, 255, 255, .9); color: #1F1E1D; border-radius: 12px; padding: 4px 9px; font-weight: 800; font-size: 14px; }
+.tkhud .tkno { background: #E5484D; color: #FFFFFF; }
+.tkov { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; pointer-events: none; }
+.tkov:not(:empty) { background: rgba(14, 26, 51, .5); pointer-events: auto; }
+.tkcard { background: #FFFFFF; color: #1F1E1D; border-radius: 22px; padding: 18px; max-width: 360px; width: 100%; text-align: center; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 16px 40px rgba(0, 0, 0, .3); }
+.tkcard h3 { margin: 0; font: 700 22px var(--display); }
+.tkcard p { margin: 0; font-size: 15px; line-height: 1.4; }
+.tkcard .row { justify-content: center; }
+.tkbig { font-size: 44px; line-height: 1.1; }
+.tkq small { color: #5A6570; font-weight: 700; }
+.tkq h3 { font-size: 21px; }
+.tkopts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.tkop { min-height: 52px; padding: 8px; border: 2px solid #DCE3EA; border-radius: 14px; background: #F6F8FA; color: #1F1E1D; font: 700 15px var(--body, inherit); cursor: pointer; }
+.tkop.ok { background: #D8F3DF; border-color: #2E9E63; }
+.tkop.bad { background: #FBE0E0; border-color: #E5484D; }
+.tkfb { min-height: 22px; } .tkfb .good { color: #2E9E63; } .tkfb .bad { color: #C8453A; }
+.tkpad { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 10px); display: flex; justify-content: space-between; align-items: flex-end; padding: 0 12px; pointer-events: none; }
+.tkdp { position: relative; width: 156px; height: 156px; pointer-events: auto; }
+.tkb { position: absolute; width: 54px; height: 54px; border-radius: 16px; border: 0; background: rgba(255, 255, 255, .85); color: #1F1E1D; font-size: 20px; box-shadow: 0 3px 10px rgba(0, 0, 0, .2); touch-action: none; -webkit-user-select: none; user-select: none; cursor: pointer; }
+.tkb.on { background: #F2C14E; }
+.tkb.up { left: 51px; top: 0; } .tkb.dn { left: 51px; bottom: 0; } .tkb.lf { left: 0; top: 51px; } .tkb.rt { right: 0; top: 51px; }
+.tkfr { display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: auto; }
+.tkfire { width: 86px; height: 86px; border-radius: 50%; border: 0; background: #E5484D; color: #FFFFFF; font: 800 17px var(--display); box-shadow: 0 5px 14px rgba(0, 0, 0, .3); touch-action: none; -webkit-user-select: none; user-select: none; cursor: pointer; }
+.tkfire:active { transform: scale(.95); }
+.tkam { border: 0; border-radius: 14px; padding: 8px 12px; background: rgba(255, 255, 255, .9); color: #1F1E1D; font-weight: 800; font-size: 14px; cursor: pointer; }
+.tkam.pulse { background: #F2C14E; animation: tkp 0.9s infinite; }
+@keyframes tkp { 50% { transform: scale(1.08); } }
+.tkban { background: linear-gradient(135deg, #4E6B3A, #2F4A2A) !important; }
+.tkbic { font-size: 26px; display: flex; align-items: center; justify-content: center; }
+body.tkon #musFab { display: none !important; }
+body.tkon #toasts { bottom: auto; top: calc(env(safe-area-inset-top) + 100px); }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -7158,7 +7203,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 135, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 137, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9620,6 +9665,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [137, "New game: Tank Wars. 8 winter levels, a boss in every level, ammo for right answers"],
   [134, "Christmas challenge: Santa's Delivery. Fly around the world with Santa and deliver the presents!"],
   [131, "No more clouds: sunshine and snow"],
   [130, "Weather changes in the 3D town: sunshine, clouds and snow"],
@@ -11169,7 +11215,7 @@ function rdTopic(tp) {
 }
 function rdRow(x) {
   const it = x.it, b = exBest(it.id), n = exQN(it), ic = x.k === "l" ? "🎧" : x.k === "s" ? "📄" : "📰", ex = it.lv ? `<i class="rdex">Exam level</i>` : "";
-  if (!x.open) return `<button type="button" class="tile wide extile rdlock" disabled><span class="txt"><b>🔒 ${esc(it.t)}</b><span>Finish the text before</span></span></button>`;
+  if (!x.open) return `<button type="button" class="tile wide extile rdlock" data-rlock="1" aria-disabled="true"><span class="txt"><b>🔒 ${esc(it.t)}</b><span>Finish the text before</span></span></button>`;
   return `<button type="button" class="tile wide extile" data-ex="${x.k}:${it.id}"><span class="txt"><b>${ic} ${esc(it.t)}${ex}</b><span>${n} tasks${b !== "" ? ` · your best: ${b} of ${n}` : " · new"}</span></span></button>`;
 }
 tabRead = function () {
@@ -13232,6 +13278,301 @@ function sdAnnounce() {
 }
 var home1s = home;
 home = function () { const r = home1s.apply(this, arguments); setTimeout(() => { try { sdAnnounce(); } catch (e) {} }, 900); return r; };
+
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-rlock]"); if (b) toast(`<b>🔒 Not open yet</b><span>Get half of the tasks right in the text before. Then this text opens.</span>`); });
+// ---------- v137 · Tank Wars: drive a tank through 8 winter levels, ammo only for right English answers ----------
+// tiles: 0 snow, 1 road, 2 water, 3 bridge, 4 house, 5 crate, 6 tree, 7 rock, 8 ice
+const TK_TS = 40, TK_XPDAY = 60, TK_COLS = 15, TK_ROWS = 34;
+const TK_LV = [
+  { n: "Snow Field", e: "❄️", kills: 8, mix: ["robot", "robot", "tank"], max: 3, trees: 0.05, crates: 0.03, sub: "Robots and a few tanks" },
+  { n: "Frozen River", e: "🌊", kills: 10, mix: ["robot", "tank", "tank"], max: 3, river: 1, trees: 0.05, crates: 0.03, sub: "Cross the bridges" },
+  { n: "Pine Forest", e: "🌲", kills: 12, mix: ["tank", "robot", "drone", "tank"], max: 4, trees: 0.2, crates: 0.02, sub: "Many trees · drones fly over them" },
+  { n: "Village", e: "🏘️", kills: 14, mix: ["tank", "robot", "tank", "drone"], max: 4, river: 1, houses: 9, crates: 0.06, trees: 0.04, sub: "Houses and crates" },
+  { n: "Ice Lake", e: "🧊", kills: 14, mix: ["tank", "drone", "robot", "tank"], max: 4, ice: 1, trees: 0.03, sub: "Slippery ice: brake early" },
+  { n: "Mountain Pass", e: "⛰️", kills: 16, mix: ["tank", "tank", "drone", "robot"], max: 5, rocks: 1, trees: 0.05, crates: 0.03, sub: "Narrow passes between rocks" },
+  { n: "Night Patrol", e: "🌙", kills: 16, mix: ["tank", "drone", "tank", "robot"], max: 5, night: 1, river: 1, trees: 0.08, crates: 0.03, sub: "Dark: you only see near you" },
+  { n: "North Pole Base", e: "🎅", kills: 20, mix: ["tank", "drone", "tank", "robot", "drone"], max: 5, river: 1, houses: 6, rocks: 1, crates: 0.04, trees: 0.04, sub: "Everything · the big boss" }
+];
+const TK_REQ = [3, 4, 5, 6, 8, 10, 12, 14]; // app level you need for each game level
+const TK_DIR = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+const TK_SPEC = { tank: { hp: 2, sp: 70, r: 15, col: "#8A5A44" }, robot: { hp: 1, sp: 62, r: 12, col: "#6B7A8F" }, drone: { hp: 2, sp: 58, r: 13, col: "#9B6BD6" }, boss: { hp: 16, sp: 46, r: 26, col: "#B5372E" } };
+const TK_LOOT = [["hp", "❤️"], ["rapid", "⚡"], ["spread", "✳️"], ["heavy", "💣"], ["shield", "🛡️"], ["ammo", "📦"]];
+let TK = null;
+const tkDay = () => { const d = dayStr(); st.tk = Object.assign({ u: 0, best: {} }, st.tk || {}); if (st.tk.d !== d) { st.tk.d = d; st.tk.xp = 0; } return st.tk; };
+const tkLvOk = i => teacher || (i <= (tkDay().u || 0) && lvOf(st.xp) + 1 >= TK_REQ[i]);
+function tkTile() { return `<button class="tile" type="button" data-tkw="1"><span class="ic" style="background:#4E6B3A;font-size:22px">🛡️</span><b>Tank Wars</b><span>8 levels · ammo for right answers</span></button>`; }
+var mlDecor0t = mlDecor;
+mlDecor = function () { const r = mlDecor0t.apply(this, arguments); try { const g = document.querySelector('#app .pgd[data-pg="prac"] .grid'); if (g && !g.querySelector("[data-tkw]")) g.insertAdjacentHTML("afterbegin", tkTile()); } catch (e) {} return r; };
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-tkw]"); if (b) { e.stopPropagation(); tkOpen(); } }, true);
+
+// ----- the screen: level list, game, questions -----
+function tkOpen() {
+  if (!me && !teacher) return joinScreen();
+  tkClose(); mode = "tank"; try { stopSpeed(); stopAuto(); } catch (e) {}
+  const box = document.createElement("div"); box.id = "tkw"; box.className = "walk tkw";
+  box.innerHTML = `<div class="wktop"><button type="button" class="wkx" id="tkX" aria-label="Back">${svg("back")}</button><b id="tkTt">Tank Wars</b><span class="tkst" id="tkSt"></span></div><div class="wkstage tkstage" id="tkStage"></div>`;
+  document.body.appendChild(box); document.body.classList.add("walking", "tkon");
+  $("tkX").addEventListener("click", () => { if (TK && TK.run) { tkStop(); tkLevels(); } else { tkClose(); home(); } });
+  tkLevels();
+}
+function tkLevels() {
+  const S = $("tkStage"); if (!S) return; const D = tkDay(), lv = lvOf(st.xp) + 1; $("tkTt").textContent = "Tank Wars"; $("tkSt").textContent = "";
+  S.innerHTML = `<div class="tklist"><p class="tknote">Destroy the enemies, then the boss. You get ammo for right answers. Today: ${D.xp || 0} of ${TK_XPDAY} XP.</p>${TK_LV.map((L, i) => {
+    const ok = tkLvOk(i), b = D.best[i], why = i > (D.u || 0) ? `Win level ${i} first` : `From app level ${TK_REQ[i]} · you: ${lv}`;
+    return `<button type="button" class="tklv${ok ? "" : " lock"}" data-tklv="${i}"${ok ? "" : ` aria-disabled="true"`}><span class="tke">${ok ? L.e : "🔒"}</span><span class="tkt"><b>${i + 1} · ${esc(L.n)}</b><small>${ok ? esc(L.sub) : why}</small></span><span class="tkstar">${b ? "⭐".repeat(b) : ""}</span></button>`; }).join("")}</div>`;
+  S.querySelectorAll("[data-tklv]").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.tklv; if (!tkLvOk(i)) { toast(`<b>🔒 ${esc(TK_LV[i].n)}</b><span>${i > (tkDay().u || 0) ? "Win level " + i + " first." : "You need app level " + TK_REQ[i] + "."}</span>`); return; } tkStart(i); }));
+}
+function tkClose() { tkStop(); const b = $("tkw"); if (b) b.remove(); document.body.classList.remove("tkon"); if (!document.getElementById("walk") && !document.getElementById("wrun")) document.body.classList.remove("walking"); }
+function tkStop() { if (!TK) return; TK.run = false; cancelAnimationFrame(TK.raf); window.removeEventListener("keydown", TK.kd); window.removeEventListener("keyup", TK.ku); window.removeEventListener("resize", TK.rs); document.removeEventListener("visibilitychange", TK.vis); TK = null; }
+
+// ----- the map of one level -----
+function tkSeed(n) { let s = n * 7919 + 13; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
+function tkMap(li) {
+  const L = TK_LV[li], R = tkSeed(li + 1 + Math.floor(Math.random() * 1000)), C = TK_COLS, H = TK_ROWS, m = [];
+  for (let y = 0; y < H; y++) { m.push([]); for (let x = 0; x < C; x++) m[y].push(L.ice ? 8 : 0); }
+  const set = (x, y, v) => { if (x >= 0 && y >= 0 && x < C && y < H) m[y][x] = v; }, get = (x, y) => (x >= 0 && y >= 0 && x < C && y < H) ? m[y][x] : 7;
+  const rc = 3 + Math.floor(R() * (C - 6)); for (let y = 0; y < H; y++) set(rc, y, 1);
+  for (let y = 5; y < H - 3; y += 8 + Math.floor(R() * 3)) for (let x = 0; x < C; x++) set(x, y, 1);
+  if (L.rocks) for (let y = 7; y < H - 6; y += 9) { const g1 = 1 + Math.floor(R() * (C - 4)), g2 = (g1 + 4 + Math.floor(R() * 5)) % (C - 2) + 1; for (let x = 0; x < C; x++) if (Math.abs(x - g1) > 1 && Math.abs(x - g2) > 1) { set(x, y, 7); if (R() < 0.5) set(x, y + 1, 7); } }
+  if (L.river) { const rivers = li === 7 ? [10, 22] : [12 + Math.floor(R() * 8)]; rivers.forEach(ry => { for (let x = 0; x < C; x++) { set(x, ry, 2); set(x, ry + 1, 2); } const b1 = 1 + Math.floor(R() * 5), b2 = C - 2 - Math.floor(R() * 5); [b1, b2, rc].forEach(bx => { set(bx, ry, 3); set(bx, ry + 1, 3); }); }); }
+  for (let i = 0; i < (L.houses || 0); i++) { const x = Math.floor(R() * (C - 2)), y = 2 + Math.floor(R() * (H - 8)); let free = true; for (let a = -1; a < 3; a++) for (let b = -1; b < 3; b++) if (![0, 8].includes(get(x + a, y + b)) && !(get(x + a, y + b) === 7 && (x + a < 0 || x + a >= C))) free = false; if (free) { set(x, y, 4); set(x + 1, y, 4); set(x, y + 1, 4); set(x + 1, y + 1, 4); } }
+  for (let y = 0; y < H; y++) for (let x = 0; x < C; x++) { if (![0, 8].includes(m[y][x])) continue; const r = R(); if (r < (L.trees || 0)) m[y][x] = 6; else if (r < (L.trees || 0) + (L.crates || 0)) m[y][x] = 5; }
+  for (let y = H - 4; y < H; y++) for (let x = rc - 2; x <= rc + 2; x++) if (get(x, y) !== 1) set(x, y, L.ice ? 8 : 0);
+  return { m, C, H, rc, hp: {} };
+}
+const tkSolid = (v, bullet) => bullet ? (v === 4 || v === 5 || v === 6 || v === 7) : (v === 2 || v === 4 || v === 5 || v === 6 || v === 7);
+function tkAt(px, py) { const M = TK.map, x = Math.floor(px / TK_TS), y = Math.floor(py / TK_TS); return (x < 0 || y < 0 || x >= M.C || y >= M.H) ? 7 : M.m[y][x]; }
+function tkFree(x, y, r) { return [[-r, -r], [r, -r], [-r, r], [r, r]].every(([a, b]) => !tkSolid(tkAt(x + a, y + b))); }
+
+// ----- a game -----
+function tkStart(li) {
+  tkStop(); const S = $("tkStage"); if (!S) return; const L = TK_LV[li];
+  $("tkTt").textContent = `${li + 1} · ${L.n}`;
+  S.innerHTML = `<canvas id="tkCv"></canvas><div class="tkhud" id="tkHud"></div><div class="tkov" id="tkOv"></div>
+    <div class="tkpad"><div class="tkdp"><button type="button" class="tkb up" data-k="0" aria-label="Up">▲</button><button type="button" class="tkb lf" data-k="3" aria-label="Left">◀</button><button type="button" class="tkb rt" data-k="1" aria-label="Right">▶</button><button type="button" class="tkb dn" data-k="2" aria-label="Down">▼</button></div>
+    <div class="tkfr"><button type="button" class="tkam" id="tkAm">📦 Ammo</button><button type="button" class="tkfire" id="tkFire">FIRE</button></div></div>`;
+  const map = tkMap(li), cv = $("tkCv"), ctx = cv.getContext("2d");
+  TK = { li, L, map, cv, ctx, run: true, raf: 0, last: performance.now(), t: 0, keys: new Set(), fire: false,
+    p: { x: (map.rc + 0.5) * TK_TS, y: (map.H - 1.5) * TK_TS, d: 0, vx: 0, vy: 0, hp: 5, ammo: 10, sh: 2, cd: 0, pw: null, pn: 0 },
+    en: [], bu: [], fx: [], loot: [], kills: 0, boss: null, won: false, spawnT: 1.5, cam: { x: 0, y: 0 }, sc: 1, paused: false, repairs: 0, right: 0, xp: 0, score: 0, shake: 0 };
+  TK.rs = () => { const r = S.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = r.width * dpr; cv.height = r.height * dpr; cv.style.width = r.width + "px"; cv.style.height = r.height + "px"; TK.dpr = dpr; TK.vw = r.width; TK.vh = r.height; TK.sc = Math.min(1.4, r.width / (10 * TK_TS)); };
+  TK.rs(); window.addEventListener("resize", TK.rs);
+  const KM = { ArrowUp: 0, w: 0, ArrowRight: 1, d: 1, ArrowDown: 2, s: 2, ArrowLeft: 3, a: 3 };
+  TK.kd = e => { if (!TK) return; if (KM[e.key] != null) { TK.keys.add(KM[e.key]); e.preventDefault(); } if (e.key === " ") { TK.fire = true; e.preventDefault(); } };
+  TK.ku = e => { if (!TK) return; if (KM[e.key] != null) TK.keys.delete(KM[e.key]); if (e.key === " ") TK.fire = false; };
+  window.addEventListener("keydown", TK.kd); window.addEventListener("keyup", TK.ku);
+  TK.vis = () => { if (document.hidden && TK && !TK.paused) tkPause(true); }; document.addEventListener("visibilitychange", TK.vis);
+  S.querySelectorAll(".tkb").forEach(b => { const k = +b.dataset.k, on = e => { e.preventDefault(); if (!TK) return; TK.keys.clear(); TK.keys.add(k); b.classList.add("on"); }, off = e => { e.preventDefault(); if (TK) TK.keys.delete(k); b.classList.remove("on"); };
+    b.addEventListener("pointerdown", on); b.addEventListener("pointerup", off); b.addEventListener("pointercancel", off); b.addEventListener("pointerleave", off); b.addEventListener("contextmenu", e => e.preventDefault()); });
+  const fb = $("tkFire"); fb.addEventListener("pointerdown", e => { e.preventDefault(); if (TK) TK.fire = true; }); ["pointerup", "pointercancel", "pointerleave"].forEach(ev => fb.addEventListener(ev, () => { if (TK) TK.fire = false; }));
+  $("tkAm").addEventListener("click", () => { if (TK && !TK.paused) tkQuiz("ammo"); });
+  tkIntro(); tkHud(); TK.raf = requestAnimationFrame(tkLoop);
+}
+function tkIntro() {
+  const L = TK.L; TK.paused = true;
+  $("tkOv").innerHTML = `<div class="tkcard"><div class="tkbig">${L.e}</div><h3>Level ${TK.li + 1} · ${esc(L.n)}</h3><p>${esc(L.sub)}</p><p>Destroy <b>${L.kills} enemies</b>, then the boss.</p><p class="tknote">▲▼◀▶ drive · FIRE shoot · 📦 Ammo: 3 questions, 5 shells for each right answer</p><button type="button" class="btn go" id="tkGo">Start</button></div>`;
+  $("tkGo").addEventListener("click", () => { $("tkOv").innerHTML = ""; TK.paused = false; TK.last = performance.now(); });
+}
+function tkPause(show) { if (!TK) return; TK.paused = true; TK.keys.clear(); TK.fire = false; if (show) { $("tkOv").innerHTML = `<div class="tkcard"><h3>Paused</h3><button type="button" class="btn go" id="tkGo">Go on</button></div>`; $("tkGo").addEventListener("click", () => { $("tkOv").innerHTML = ""; TK.paused = false; TK.last = performance.now(); }); } }
+function tkHud() {
+  if (!TK) return; const p = TK.p, L = TK.L, h = $("tkHud");
+  const pw = p.pw ? ` · ${({ rapid: "⚡", spread: "✳️", heavy: "💣" })[p.pw]} ${p.pn}` : "";
+  if (h) h.innerHTML = `<span>${"❤️".repeat(Math.max(0, p.hp))}${"🤍".repeat(Math.max(0, 5 - p.hp))}</span><span class="${p.ammo ? "" : "tkno"}">🔸 ${p.ammo}${pw}</span><span>🎯 ${Math.min(TK.kills, L.kills)}/${L.kills}${TK.boss ? " · BOSS" : ""}</span>`;
+  const s = $("tkSt"); if (s) s.textContent = TK.score + " P";
+  const a = $("tkAm"); if (a) a.classList.toggle("pulse", p.ammo === 0);
+}
+
+// ----- questions: right answer = ammo, or repair -----
+function tkQ() {
+  const pool = (WORDS.length > 6 ? WORDS : ALLW).filter(w => w.en && w.de && w.de.length < 40), w = rnd(pool), def = w.def && w.def.length < 80 && Math.random() < 0.35;
+  const ans = plain(w.en), wrong = others(w, x => plain(x.en), 3).filter(x => x !== ans).slice(0, 3);
+  while (wrong.length < 3) { const x = plain(rnd(pool).en); if (x !== ans && !wrong.includes(x)) wrong.push(x); }
+  return { w, prompt: def ? w.def : w.de, note: def ? "Which word?" : "In English?", ans, opts: shuffle([ans, ...wrong]) };
+}
+function tkQuiz(kind) {
+  if (!TK) return; TK.paused = true; TK.keys.clear(); TK.fire = false; const Z = { kind, n: 0, ok: 0, need: kind === "fix" ? 5 : 3 }; TK.quiz = Z;
+  const next = () => {
+    if (!TK) return; const q = tkQ(); Z.n++;
+    const head = kind === "fix" ? `Repair: ${Z.ok} of ${Z.need} right` : `Ammo depot · question ${Z.n} of ${Z.need}`;
+    $("tkOv").innerHTML = `<div class="tkcard tkq"><small>${head}</small><p class="tknote">${esc(q.note)}</p><h3>${esc(q.prompt)}</h3><div class="tkopts">${q.opts.map((o, i) => `<button type="button" class="tkop" data-i="${i}">${esc(o)}</button>`).join("")}</div><div class="tkfb" id="tkFb"></div></div>`;
+    $("tkOv").querySelectorAll(".tkop").forEach(b => b.addEventListener("click", () => {
+      if (Z.lock) return; Z.lock = 1; const ok = q.opts[+b.dataset.i] === q.ans; try { trackWord(q.w.en, ok); } catch (e) {}
+      $("tkOv").querySelectorAll(".tkop").forEach(x => { if (q.opts[+x.dataset.i] === q.ans) x.classList.add("ok"); }); if (!ok) b.classList.add("bad");
+      if (ok) { Z.ok++; TK.right++; if (kind === "ammo") TK.p.ammo += 5; const D = tkDay(); if ((D.xp || 0) < TK_XPDAY) { const g = Math.min(2, TK_XPDAY - (D.xp || 0)); D.xp = (D.xp || 0) + g; TK.xp += g; addXP(g); save(); } }
+      $("tkFb").innerHTML = ok ? `<b class="good">Right!${kind === "ammo" ? " +5 shells" : ""}</b>` : `<b class="bad">Not quite: ${esc(q.ans)}</b>`; tkHud();
+      setTimeout(() => { Z.lock = 0; if (!TK) return; if (kind === "fix" ? Z.ok >= Z.need : Z.n >= Z.need) return done(); next(); }, ok ? 800 : 1700);
+    }));
+  };
+  const done = () => { if (!TK) return; if (kind === "fix") { TK.p.hp = 3; TK.p.sh = 3; TK.repairs++; } $("tkOv").innerHTML = ""; TK.quiz = null; TK.paused = false; TK.last = performance.now(); tkHud(); };
+  next();
+}
+
+// ----- the loop -----
+function tkLoop(t) {
+  if (!TK || !TK.run) return; const dt = Math.min(0.04, (t - TK.last) / 1000); TK.last = t;
+  if (!TK.paused) tkUpdate(dt); tkDraw(); TK.raf = requestAnimationFrame(tkLoop);
+}
+function tkMove(o, dx, dy, r) {
+  // slide along walls and help into gaps: move one axis at a time, nudge towards the middle of the lane
+  if (dx) { if (tkFree(o.x + dx, o.y, r)) o.x += dx; else { const cy = (Math.floor(o.y / TK_TS) + 0.5) * TK_TS, n = Math.sign(cy - o.y) * Math.min(Math.abs(cy - o.y), Math.abs(dx)); if (n && tkFree(o.x, o.y + n, r)) o.y += n; else { o.vx = 0; return false; } } }
+  if (dy) { if (tkFree(o.x, o.y + dy, r)) o.y += dy; else { const cx = (Math.floor(o.x / TK_TS) + 0.5) * TK_TS, n = Math.sign(cx - o.x) * Math.min(Math.abs(cx - o.x), Math.abs(dy)); if (n && tkFree(o.x + n, o.y, r)) o.x += n; else { o.vy = 0; return false; } } }
+  return true;
+}
+function tkShoot(o, side, ang, sp, heavy) { TK.bu.push({ x: o.x + Math.cos(ang) * (o.r || 15) * 1.4, y: o.y + Math.sin(ang) * (o.r || 15) * 1.4, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, side, life: 1.7, heavy: !!heavy, r: heavy ? 7 : 4 }); }
+const tkAng = d => Math.atan2(TK_DIR[d][1], TK_DIR[d][0]);
+function tkBoom(x, y, big) { for (let i = 0; i < (big ? 22 : 10); i++) { const a = Math.random() * 6.28, s = 40 + Math.random() * (big ? 160 : 90); TK.fx.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0.5 + Math.random() * 0.4, c: ["#F2C14E", "#E8743B", "#B5372E", "#FFFFFF"][i % 4] }); } TK.shake = big ? 0.4 : 0.15; }
+function tkUpdate(dt) {
+  const p = TK.p, L = TK.L; TK.t += dt; p.sh = Math.max(0, p.sh - dt); p.cd = Math.max(0, p.cd - dt); TK.shake = Math.max(0, TK.shake - dt);
+  // you
+  const k = [...TK.keys].pop(); let tx = 0, ty = 0; if (k != null) { p.d = k; tx = TK_DIR[k][0] * 150; ty = TK_DIR[k][1] * 150; }
+  const onIce = tkAt(p.x, p.y) === 8, f = onIce ? 1.6 : 18; p.vx += (tx - p.vx) * Math.min(1, f * dt); p.vy += (ty - p.vy) * Math.min(1, f * dt);
+  tkMove(Object.assign(p, { r: 15 }), p.vx * dt, p.vy * dt, 15);
+  if (TK.fire && p.cd <= 0) { if (p.ammo > 0) { const a = tkAng(p.d); p.ammo--; p.cd = p.pw === "rapid" ? 0.16 : 0.38;
+      if (p.pw === "spread") [-0.25, 0, 0.25].forEach(o => tkShoot(p, "me", a + o, 430)); else tkShoot(p, "me", a, 430, p.pw === "heavy");
+      if (p.pw && --p.pn <= 0) p.pw = null; tkHud(); }
+    else { p.cd = 0.6; TK.fire = false; tkQuiz("ammo"); return; } }
+  // enemies come
+  TK.spawnT -= dt; const alive = TK.en.filter(e => !e.dead && e.k !== "boss").length;
+  if (!TK.boss && TK.kills < L.kills && TK.spawnT <= 0 && alive < L.max) { TK.spawnT = 1.6 + Math.random() * 1.6; tkSpawn(rnd(L.mix)); }
+  if (!TK.boss && TK.kills >= L.kills && alive === 0) { TK.boss = tkSpawn("boss", true); toast(`<b>The boss is coming!</b><span>Watch out for its three shots.</span>`); }
+  TK.en.forEach(e => {
+    if (e.dead) return; const S = TK_SPEC[e.k], dx = p.x - e.x, dy = p.y - e.y, dist = Math.hypot(dx, dy); e.cd -= dt; e.th -= dt;
+    if (e.k === "drone") { const a = Math.atan2(dy, dx) + Math.sin(TK.t * 2 + e.id) * 0.8; if (dist > 120) { e.x += Math.cos(a) * S.sp * dt; e.y += Math.sin(a) * S.sp * dt; } e.x = Math.max(10, Math.min(TK.map.C * TK_TS - 10, e.x)); e.y = Math.max(10, Math.min(TK.map.H * TK_TS - 10, e.y));
+      if (e.cd <= 0 && dist < 360) { e.cd = 2.6 - TK.li * 0.12; tkShoot(e, "en", Math.atan2(dy, dx), 190); } return; }
+    if (e.th <= 0) { e.th = 0.5 + Math.random() * 0.9; const chase = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0); e.d = Math.random() < 0.7 ? chase : Math.floor(Math.random() * 4); }
+    const sp = S.sp * (e.k === "boss" && e.hp < e.max / 2 ? 1.5 : 1) * (1 + TK.li * 0.04);
+    if (!tkMove(e, TK_DIR[e.d][0] * sp * dt, TK_DIR[e.d][1] * sp * dt, S.r)) e.th = 0;
+    if (e.k === "robot") { if (dist < S.r + 16) { e.dead = 1; tkBoom(e.x, e.y); tkHit(); } return; }
+    const aligned = (Math.abs(dx) < 20 && Math.sign(dy) === TK_DIR[e.d][1] && TK_DIR[e.d][1]) || (Math.abs(dy) < 20 && Math.sign(dx) === TK_DIR[e.d][0] && TK_DIR[e.d][0]);
+    if (e.k === "tank" && aligned && e.cd <= 0 && dist < 400) { e.cd = 1.8 - TK.li * 0.08; tkShoot(e, "en", tkAng(e.d), 240); }
+    if (e.k === "tank" && !aligned && e.cd <= 0 && dist < 300 && (Math.abs(dx) < 20 || Math.abs(dy) < 20)) { e.d = Math.abs(dx) < 20 ? (dy > 0 ? 2 : 0) : (dx > 0 ? 1 : 3); e.th = 0.6; }
+    if (e.k === "boss" && e.cd <= 0 && dist < 460) { e.cd = e.hp < e.max / 2 ? 1.0 : 1.5; const a = Math.atan2(dy, dx); [-0.3, 0, 0.3].forEach(o => tkShoot(e, "en", a + o, 220)); }
+  });
+  // shots
+  TK.bu.forEach(b => {
+    b.life -= dt; b.x += b.vx * dt; b.y += b.vy * dt; if (b.life <= 0) return;
+    const tx = Math.floor(b.x / TK_TS), ty = Math.floor(b.y / TK_TS), v = tkAt(b.x, b.y);
+    if (tkSolid(v, true)) { b.life = 0; tkBoom(b.x, b.y); if (v === 5 || v === 6) { const key = tx + ":" + ty, M = TK.map; M.hp[key] = (M.hp[key] || (v === 5 ? 2 : 3)) - (b.heavy ? 3 : 1); if (M.hp[key] <= 0) { M.m[ty][tx] = TK.L.ice ? 8 : 0; if (v === 5 && Math.random() < 0.5) tkDrop((tx + 0.5) * TK_TS, (ty + 0.5) * TK_TS); } } return; }
+    if (b.side === "me") { for (const e of TK.en) { if (e.dead) continue; const r = TK_SPEC[e.k].r; if (Math.hypot(b.x - e.x, b.y - e.y) < r + b.r) { b.life = 0; e.hp -= b.heavy ? 3 : 1; e.flash = 0.12; if (e.hp <= 0) tkKill(e); else tkBoom(b.x, b.y); break; } } }
+    else if (Math.hypot(b.x - p.x, b.y - p.y) < 16 + b.r) { b.life = 0; tkBoom(b.x, b.y); tkHit(); }
+  });
+  TK.bu = TK.bu.filter(b => b.life > 0);
+  TK.fx.forEach(f => { f.life -= dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= 0.92; f.vy *= 0.92; }); TK.fx = TK.fx.filter(f => f.life > 0);
+  TK.en.forEach(e => { if (e.flash) e.flash = Math.max(0, e.flash - dt); }); TK.en = TK.en.filter(e => !e.dead);
+  TK.loot = TK.loot.filter(l => { l.t -= dt; if (Math.hypot(l.x - p.x, l.y - p.y) < 26) { tkGet(l.k); return false; } return l.t > 0; });
+  if (TK.boss && TK.boss.dead && !TK.won) tkWin();
+}
+function tkSpawn(k, boss) {
+  const p = TK.p, M = TK.map, S = TK_SPEC[k];
+  for (let i = 0; i < 60; i++) {
+    const x = (Math.floor(Math.random() * M.C) + 0.5) * TK_TS, y = (Math.floor(Math.random() * M.H) + 0.5) * TK_TS, d = Math.hypot(x - p.x, y - p.y);
+    if (d < 300 || d > 720 || (k !== "drone" && !tkFree(x, y, S.r))) continue;
+    const hp = boss ? S.hp + TK.li * 3 : S.hp + (k === "tank" && TK.li >= 5 ? 1 : 0), e = { k, x, y, d: 2, hp, max: hp, cd: 1.5, th: 0, r: S.r, id: Math.random() * 9 };
+    TK.en.push(e); return e;
+  }
+  return null;
+}
+function tkKill(e) {
+  e.dead = 1; tkBoom(e.x, e.y, e.k === "boss" || e.k === "tank"); if (e.k !== "boss") TK.kills++;
+  TK.score += e.k === "boss" ? 100 : e.k === "robot" ? 5 : 10; if (e.k !== "boss" && Math.random() < 0.28) tkDrop(e.x, e.y); tkHud();
+}
+function tkDrop(x, y) { const L = TK.p.hp < 3 ? [["hp", "❤️"], ...TK_LOOT] : TK_LOOT; const [k, ic] = rnd(L); TK.loot.push({ x, y, k, ic, t: 12 }); }
+function tkGet(k) {
+  const p = TK.p; if (k === "hp") p.hp = Math.min(5, p.hp + 1); else if (k === "shield") p.sh = 5; else if (k === "ammo") p.ammo += 4; else { p.pw = k; p.pn = k === "rapid" ? 14 : 6; }
+  tkHud(); TK.fx.push({ x: p.x, y: p.y - 20, vx: 0, vy: -30, life: 0.8, txt: ({ hp: "+❤️", shield: "🛡️", ammo: "+4", rapid: "⚡", spread: "✳️", heavy: "💣" })[k] });
+}
+function tkHit() {
+  const p = TK.p; if (p.sh > 0) return; p.hp--; p.sh = 1.5; TK.shake = 0.3; tkHud();
+  if (p.hp <= 0) { tkBoom(p.x, p.y, true); TK.paused = true; TK.keys.clear(); TK.fire = false;
+    $("tkOv").innerHTML = `<div class="tkcard"><div class="tkbig">💥</div><h3>Your tank is broken</h3><p>Repair it with 5 right answers and go on.</p><div class="row"><button type="button" class="btn go" id="tkFix">🔧 Repair</button><button type="button" class="btn" id="tkEnd">Give up</button></div></div>`;
+    $("tkFix").addEventListener("click", () => tkQuiz("fix")); $("tkEnd").addEventListener("click", () => tkEnd(false)); }
+}
+function tkWin() {
+  TK.won = true; TK.paused = true; const D = tkDay(), li = TK.li, stars = TK.repairs ? 1 : TK.p.hp >= 3 ? 3 : 2, first = (D.u || 0) <= li;
+  D.best[li] = Math.max(D.best[li] || 0, stars); if (first) D.u = li + 1; let bonus = 0; if (first) { bonus = 10 + li * 5; addXP(bonus); TK.xp += bonus; } save();
+  try { confetti(); } catch (e) {}
+  $("tkOv").innerHTML = `<div class="tkcard"><div class="tkbig">🏆</div><h3>Level ${li + 1} won!</h3><p class="tkstar">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</p><p>${TK.score} points · ${TK.right} right answers${TK.xp ? ` · +${TK.xp} XP` : ""}${bonus ? ` (bonus ${bonus})` : ""}</p>
+    <div class="row">${li < TK_LV.length - 1 ? `<button type="button" class="btn go" id="tkNx">Next level</button>` : ""}<button type="button" class="btn" id="tkLs">All levels</button></div></div>`;
+  const nx = $("tkNx"); if (nx) nx.addEventListener("click", () => { if (tkLvOk(li + 1)) tkStart(li + 1); else { toast(`<b>🔒 Level ${li + 2}</b><span>You need app level ${TK_REQ[li + 1]}.</span>`); tkStop(); tkLevels(); } });
+  $("tkLs").addEventListener("click", () => { tkStop(); tkLevels(); });
+}
+function tkEnd() { const xp = TK ? TK.xp : 0; tkStop(); tkLevels(); if (xp) toast(`<b>+${xp} XP</b><span>for your right answers</span>`); }
+
+// ----- drawing -----
+const TK_PAL = [["#EEF3F8", "#DCE6EF"], ["#EAF1F6", "#D8E4EE"], ["#E4EEE8", "#D2E2D8"], ["#F0F0EC", "#E0E2DC"], ["#D8ECF6", "#C2E0F0"], ["#E8ECEF", "#D4DADF"], ["#E6ECF4", "#D2DCE8"], ["#F2F6FA", "#E0E8F0"]];
+function tkDraw() {
+  const c = TK.ctx, p = TK.p, sc = TK.sc * TK.dpr, M = TK.map, vw = TK.vw / TK.sc, vh = TK.vh / TK.sc;
+  TK.cam.x = Math.max(0, Math.min(M.C * TK_TS - vw, p.x - vw / 2)); TK.cam.y = Math.max(0, Math.min(M.H * TK_TS - vh, p.y - vh * 0.6));
+  if (M.C * TK_TS < vw) TK.cam.x = (M.C * TK_TS - vw) / 2;
+  const sx = TK.shake > 0 ? (Math.random() - 0.5) * 8 : 0, sy = TK.shake > 0 ? (Math.random() - 0.5) * 8 : 0;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = "#3A4E5E"; c.fillRect(0, 0, TK.cv.width, TK.cv.height);
+  c.setTransform(sc, 0, 0, sc, (-TK.cam.x + sx) * sc, (-TK.cam.y + sy) * sc);
+  const pal = TK_PAL[TK.li], x0 = Math.max(0, Math.floor(TK.cam.x / TK_TS)), x1 = Math.min(M.C - 1, Math.ceil((TK.cam.x + vw) / TK_TS)), y0 = Math.max(0, Math.floor(TK.cam.y / TK_TS)), y1 = Math.min(M.H - 1, Math.ceil((TK.cam.y + vh) / TK_TS));
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) tkTileDraw(c, M.m[y][x], x * TK_TS, y * TK_TS, (x * 31 + y * 17) % 7, pal);
+  TK.loot.forEach(l => { c.fillStyle = "rgba(255,255,255,.9)"; c.beginPath(); c.arc(l.x, l.y + Math.sin(TK.t * 4) * 2, 13, 0, 6.3); c.fill(); c.font = "16px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(l.ic, l.x, l.y + 1 + Math.sin(TK.t * 4) * 2); });
+  TK.en.forEach(e => { if (e.k === "drone") return; e.k === "robot" ? tkRobot(c, e) : tkTank(c, e.x, e.y, e.d, TK_SPEC[e.k].col, e.k === "boss" ? 1.75 : 1, e.flash, e.k === "boss"); });
+  if (p.hp > 0 && !(p.sh > 0 && Math.floor(TK.t * 12) % 2)) tkTank(c, p.x, p.y, p.d, "#4E8A3A", 1, 0, false, true);
+  TK.en.forEach(e => { if (e.k === "drone") tkDrone(c, e); if (e.k === "boss" || e.max > 1) { const w = e.k === "boss" ? 56 : 26; c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(e.x - w / 2, e.y - e.r - 10, w, 4); c.fillStyle = "#E5484D"; c.fillRect(e.x - w / 2, e.y - e.r - 10, w * Math.max(0, e.hp) / e.max, 4); } });
+  TK.bu.forEach(b => { c.fillStyle = b.side === "me" ? (b.heavy ? "#1F1E1D" : "#F2C14E") : "#E5484D"; c.beginPath(); c.arc(b.x, b.y, b.r, 0, 6.3); c.fill(); });
+  TK.fx.forEach(f => { if (f.txt) { c.globalAlpha = Math.min(1, f.life * 2); c.font = "bold 16px sans-serif"; c.textAlign = "center"; c.fillStyle = "#1F1E1D"; c.fillText(f.txt, f.x, f.y); c.globalAlpha = 1; return; } c.globalAlpha = Math.min(1, f.life * 2); c.fillStyle = f.c; c.beginPath(); c.arc(f.x, f.y, 3 + f.life * 5, 0, 6.3); c.fill(); c.globalAlpha = 1; });
+  if (TK.L.night) { c.setTransform(1, 0, 0, 1, 0, 0); const px = (p.x - TK.cam.x) * sc, py = (p.y - TK.cam.y) * sc, g = c.createRadialGradient(px, py, 60 * sc, px, py, 190 * sc); g.addColorStop(0, "rgba(6,10,30,0)"); g.addColorStop(1, "rgba(6,10,30,.9)"); c.fillStyle = g; c.fillRect(0, 0, TK.cv.width, TK.cv.height); }
+  if (!TK.paused && TK.boss && !TK.boss.dead) { c.setTransform(1, 0, 0, 1, 0, 0); const b = TK.boss, bx = (b.x - TK.cam.x) * sc, by = (b.y - TK.cam.y) * sc; if (bx < 0 || by < 0 || bx > TK.cv.width || by > TK.cv.height) { const a = Math.atan2(by - TK.cv.height / 2, bx - TK.cv.width / 2), r = Math.min(TK.cv.width, TK.cv.height) * 0.42; c.save(); c.translate(TK.cv.width / 2 + Math.cos(a) * r, TK.cv.height / 2 + Math.sin(a) * r); c.rotate(a); c.fillStyle = "#E5484D"; c.beginPath(); c.moveTo(16 * TK.dpr, 0); c.lineTo(-8 * TK.dpr, -10 * TK.dpr); c.lineTo(-8 * TK.dpr, 10 * TK.dpr); c.fill(); c.restore(); } }
+}
+function tkTileDraw(c, v, x, y, h, pal) {
+  const T = TK_TS; c.fillStyle = v === 8 ? "#CFE7F3" : pal[h % 2 ? 0 : 1]; c.fillRect(x, y, T, T);
+  if (v === 8) { c.strokeStyle = "rgba(255,255,255,.8)"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x + 6 + h, y + 8); c.lineTo(x + 26 + h, y + 18); c.stroke(); }
+  else if (v === 0 && h < 2) { c.fillStyle = "rgba(255,255,255,.9)"; c.fillRect(x + 8 + h * 9, y + 12 + h * 5, 3, 3); }
+  if (v === 1) { c.fillStyle = "#A9B2BB"; c.fillRect(x, y, T, T); c.fillStyle = "rgba(255,255,255,.7)"; c.fillRect(x + T / 2 - 2, y + 6, 4, 12); c.fillRect(x + 6, y + T / 2 - 2, 12, 4); }
+  else if (v === 2) { c.fillStyle = "#4A8EC2"; c.fillRect(x, y, T, T); c.fillStyle = "rgba(255,255,255,.55)"; c.fillRect(x + 4 + h * 3, y + 8 + h * 2, 12, 5); }
+  else if (v === 3) { c.fillStyle = "#4A8EC2"; c.fillRect(x, y, T, T); c.fillStyle = "#8A5A3A"; c.fillRect(x + 3, y, T - 6, T); c.fillStyle = "#6B4426"; for (let i = 0; i < 4; i++) c.fillRect(x + 3, y + i * 10 + 4, T - 6, 2); }
+  else if (v === 4) { c.fillStyle = ["#C8453A", "#3D7EC2", "#E9B949", "#8E5A44"][h % 4]; c.fillRect(x + 1, y + 1, T - 2, T - 2); c.fillStyle = "rgba(255,255,255,.85)"; c.fillRect(x + 1, y + 1, T - 2, 10); c.fillStyle = "rgba(0,0,0,.15)"; c.fillRect(x + 1, y + T - 6, T - 2, 5); }
+  else if (v === 5) { c.fillStyle = "#B07A45"; c.fillRect(x + 6, y + 6, T - 12, T - 12); c.strokeStyle = "#7A4E28"; c.lineWidth = 3; c.strokeRect(x + 7, y + 7, T - 14, T - 14); c.beginPath(); c.moveTo(x + 8, y + 8); c.lineTo(x + T - 8, y + T - 8); c.moveTo(x + T - 8, y + 8); c.lineTo(x + 8, y + T - 8); c.stroke(); }
+  else if (v === 6) { c.fillStyle = "rgba(0,0,0,.12)"; c.beginPath(); c.arc(x + T / 2 + 3, y + T / 2 + 4, 15, 0, 6.3); c.fill(); c.fillStyle = h % 2 ? "#2E6B48" : "#3F7A55"; c.beginPath(); c.arc(x + T / 2, y + T / 2, 16, 0, 6.3); c.fill(); c.fillStyle = "#FFFFFF"; c.beginPath(); c.arc(x + T / 2 - 4, y + T / 2 - 5, 7, 0, 6.3); c.fill(); }
+  else if (v === 7) { c.fillStyle = "#7D8791"; c.beginPath(); c.moveTo(x + 3, y + T - 4); c.lineTo(x + 8, y + 6); c.lineTo(x + T / 2, y + 2); c.lineTo(x + T - 5, y + 9); c.lineTo(x + T - 2, y + T - 3); c.closePath(); c.fill(); c.fillStyle = "#F4F8FB"; c.beginPath(); c.moveTo(x + 9, y + 8); c.lineTo(x + T / 2, y + 4); c.lineTo(x + T - 7, y + 10); c.lineTo(x + T / 2, y + 14); c.fill(); }
+}
+function tkTank(c, x, y, d, col, s, flash, boss, mine) {
+  c.save(); c.translate(x, y); c.rotate(d * Math.PI / 2); c.scale(s, s);
+  c.fillStyle = "rgba(0,0,0,.18)"; c.fillRect(-14, -14, 32, 32);
+  c.fillStyle = "#2A2D30"; c.fillRect(-17, -16, 8, 32); c.fillRect(9, -16, 8, 32); c.fillStyle = "#4A4F55"; for (let i = -14; i < 16; i += 6) { c.fillRect(-17, i, 8, 2); c.fillRect(9, i, 8, 2); }
+  c.fillStyle = flash ? "#FFFFFF" : col; c.fillRect(-10, -13, 20, 26);
+  c.fillStyle = "rgba(255,255,255,.18)"; c.fillRect(-10, -13, 20, 6);
+  c.fillStyle = "#2A2D30"; if (boss) { c.fillRect(-6, -30, 4, 22); c.fillRect(2, -30, 4, 22); } else c.fillRect(-2.5, -28, 5, 20);
+  c.fillStyle = flash ? "#FFFFFF" : col; c.beginPath(); c.arc(0, 0, 8, 0, 6.3); c.fill(); c.strokeStyle = "rgba(0,0,0,.3)"; c.lineWidth = 1.5; c.stroke();
+  if (mine) { c.fillStyle = "#F2C14E"; c.beginPath(); c.arc(0, 0, 3, 0, 6.3); c.fill(); }
+  if (boss) { c.fillStyle = "#F2C14E"; c.beginPath(); for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2.513; c.lineTo(Math.cos(a) * 4.5, Math.sin(a) * 4.5); c.lineTo(Math.cos(a + 1.256) * 2, Math.sin(a + 1.256) * 2); } c.fill(); }
+  c.restore();
+}
+function tkRobot(c, e) {
+  const b = Math.sin(TK.t * 10 + e.id) * 1.5; c.save(); c.translate(e.x, e.y);
+  c.fillStyle = "rgba(0,0,0,.15)"; c.beginPath(); c.ellipse(2, 10, 12, 5, 0, 0, 6.3); c.fill();
+  c.fillStyle = "#3A4048"; c.fillRect(-9, 4 + b, 6, 8); c.fillRect(3, 4 - b, 6, 8);
+  c.fillStyle = e.flash ? "#FFFFFF" : TK_SPEC.robot.col; c.beginPath(); c.arc(0, -1, 11, 0, 6.3); c.fill();
+  c.fillStyle = "#1F1E1D"; c.fillRect(-7, -6, 14, 6); c.fillStyle = "#7CE0FF"; c.fillRect(-5, -5, 3, 3); c.fillRect(2, -5, 3, 3);
+  c.strokeStyle = "#3A4048"; c.lineWidth = 2; c.beginPath(); c.moveTo(0, -12); c.lineTo(0, -17); c.stroke(); c.fillStyle = "#E5484D"; c.beginPath(); c.arc(0, -18, 2.5, 0, 6.3); c.fill();
+  c.restore();
+}
+function tkDrone(c, e) {
+  c.save(); c.translate(e.x, e.y); c.fillStyle = "rgba(0,0,0,.12)"; c.beginPath(); c.ellipse(6, 18, 14, 6, 0, 0, 6.3); c.fill();
+  c.strokeStyle = "#3A4048"; c.lineWidth = 3; c.beginPath(); c.moveTo(-12, -12); c.lineTo(12, 12); c.moveTo(12, -12); c.lineTo(-12, 12); c.stroke();
+  [[-12, -12], [12, -12], [-12, 12], [12, 12]].forEach(([a, b]) => { c.fillStyle = "rgba(200,210,220,.6)"; c.beginPath(); c.ellipse(a, b, 8, 3, TK.t * 30, 0, 6.3); c.fill(); });
+  c.fillStyle = e.flash ? "#FFFFFF" : TK_SPEC.drone.col; c.beginPath(); c.arc(0, 0, 8, 0, 6.3); c.fill(); c.fillStyle = "#F2C14E"; c.beginPath(); c.arc(0, 0, 3, 0, 6.3); c.fill();
+  c.restore();
+}
+
+// ----- on the start page: a banner until you have played, and an announcement once on every device -----
+function tkBan() { return `<button type="button" class="sdban tkban" id="tkBan" data-tkw="1"><span class="sdbic tkbic">🛡️</span><span class="sdbt"><b>New: Tank Wars</b><small>8 winter levels · ammo for right answers</small></span><span class="sdbe">▶</span></button>`; }
+var home0tk = home;
+home = function () { const r = home0tk.apply(this, arguments);
+  try { if (hTab === "learn" && !$("tkBan") && (me || teacher) && !calmOn() && !(st.tk && st.tk.d)) { const h = $("sdBan") || $("hofStrip") || document.querySelector(".hero.pz"); if (h) h.insertAdjacentHTML("afterend", tkBan()); } } catch (e) {}
+  setTimeout(() => { try { tkAnnounce(); } catch (e) {} }, 1300); return r; };
+function tkAnnounce() {
+  if (st.tkAnn || $("tkAnn") || $("sdAnn") || $("ccPop") || calmOn() || (!me && !teacher) || mode !== "home") return;
+  st.tkAnn = 1; save(); const o = document.createElement("div"); o.id = "tkAnn"; o.className = "sdov sdann";
+  o.innerHTML = `<div class="sdcard"><div class="sdbig">🛡️💥❄️</div><h3>New game: Tank Wars!</h3><p>Drive your tank through <b>8 winter levels</b>: snow field, frozen river, forest, village, ice lake and more. At the end of every level a boss is waiting.</p>
+    <div class="sdgoal"><small>No shells, no fun:</small><b>Answer English questions for ammo</b></div><div class="row center"><button type="button" class="btn go" id="tkAGo">▶ Play now</button><button type="button" class="btn" id="tkALater">Later</button></div></div>`;
+  document.body.appendChild(o);
+  $("tkAGo").addEventListener("click", () => { o.remove(); tkOpen(); }); $("tkALater").addEventListener("click", () => o.remove());
+}
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
