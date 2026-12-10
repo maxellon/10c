@@ -7303,7 +7303,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 141, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 142, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -8217,7 +8217,7 @@ function petFeed(arg) {
   const pic = document.querySelector(".petstage .pet"); if (pic) { pic.classList.add("eat"); setTimeout(() => pic.classList.remove("eat"), 900); }
   if (petForm(s1) !== petForm(s0)) petEvolve(p, s0, s1);
   else if (md0 === 5 && petMood(p) === 5) toast(`<span><b>${nm} opens one eye.</b><span>${PET_REV - (p.rv | 0)} more ${PET_REV - (p.rv | 0) === 1 ? "meal" : "meals"} and it gets up again.</span></span>`);
-  else if (md0 === 5) { try { confetti(); } catch (e) {} toast(`<span><b>${nm} is back!</b><span>Feed it every day and this does not happen again.</span></span>`); }
+  else if (md0 === 5) { try { confetti(); } catch (e) {} toast(`<span><b>${nm} is back!</b><span>Feed it once a week and this does not happen again.</span></span>`); }
   else if (s1 !== s0) { try { confetti(); } catch (e) {} toast(`<span><b>${nm} has grown!</b><span>Now: ${PET_ST[s1][1].toLowerCase()}.</span></span>`); }
   else if (main) { const w1 = petW(p), ch = w1 > w0 ? "It gets a bit fatter." : w1 < w0 ? "It gets a bit thinner." : "Its shape stays the same."; toast(`<span><b>${dish[1]}: yummy! +${n}</b><span>${ch} Shape now: ${petShape(w1)}.</span></span>`); }
   else toast(`<span><b>Yummy! +${n}</b><span>${petNextTxt(p, s1)}.</span></span>`);
@@ -9765,6 +9765,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [142, "Feeding: zoo animals and your pet need food once a week now"],
   [141, "The class test is written: the final check is gone"],
   [140, "Clearer app: tabs at the bottom, new tab Play for worlds and games · new: 10c Winter Zoo (tap the giraffe at the top)"],
   [139, "Fixes: more different paraphrasing tasks · topic bonus on the tiles and in the games · Reading: Hard and 10 in a row count · Talk together: sound check · homework done = 1 hour double XP"],
@@ -13889,7 +13890,7 @@ const zLv = () => lvOf(st.xp || 0) + 1;
 const zMine = () => { const z = st.zoo || {}; return { a: Object.assign({}, z.a || {}), d: (z.d || []).slice(), f: z.f || "" }; };
 const zCount = a => Object.values(a || {}).reduce((s, n) => s + (+n || 0), 0);
 const zPot = () => Object.values((ZOO && ZOO.g) || {}).reduce((s, n) => s + Math.max(0, +n || 0), 0);
-const zFedToday = d => !!(d && d.f === dayStr());
+const zFedToday = d => zFedWk(d && d.f);
 function zStudents() {
   const all = Object.assign({}, townData || {}); if (me) all[me.id] = Object.assign({}, all[me.id] || {}, payload());
   return Object.entries(all).filter(([id, u]) => u && u.name && id !== ADMIN_ID && !badName(u.name) && (!u.calm || (me && id === me.id)))
@@ -14180,7 +14181,7 @@ function zLod() {
   const R = ZOO.r3, p = ZOO.p; if (!R) return; const fed = dayStr();
   Object.values(R.encl).forEach(X => { const d = Math.hypot(X.e.x - p.x, X.e.z - p.z), data = zData(X.e.id);
     if (d < 52) zEnclFill(R, X); else if (d > 60) zEnclDrop(R, X);
-    X.hu.visible = d < 60 && zCount(data.a) > 0 && data.f !== fed; });
+    X.hu.visible = d < 60 && zCount(data.a) > 0 && !zFedWk(data.f); });
 }
 // animals walk around: inside their enclosure or on the path
 function zWalkStep(a, dt, box) {
@@ -14200,7 +14201,7 @@ function zAnimate(a, dt, happy) {
 }
 function zAnimals(dt) {
   const R = ZOO.r3, fed = dayStr();
-  Object.values(R.encl).forEach(X => { if (!X.G) return; const e = X.e, happy = zData(e.id).f === fed, box = { x0: e.x - ZE_W / 2 + 1.1, x1: e.x + ZE_W / 2 - 1.1, z0: e.z - ZE_D / 2 + 1.1, z1: e.z + ZE_D / 2 - 1.1 };
+  Object.values(R.encl).forEach(X => { if (!X.G) return; const e = X.e, happy = zFedWk(zData(e.id).f), box = { x0: e.x - ZE_W / 2 + 1.1, x1: e.x + ZE_W / 2 - 1.1, z0: e.z - ZE_D / 2 + 1.1, z1: e.z + ZE_D / 2 - 1.1 };
     X.an.forEach(a => { if (!a.mv && a.wait <= 0 && !happy && Math.random() < 0.5) a.wait = 2 + Math.random() * 4; zWalkStep(a, dt * (happy ? 1 : 0.6), box); zAnimate(a, dt, happy); });
     X.ro.forEach(a => { zWalkStep(a, dt, a.road); zAnimate(a, dt, happy); }); });
 }
@@ -14318,7 +14319,7 @@ function zCardHtml() {
   ZOO.near = n && n.e ? n.e : null; if (key === ZOO.ck) return; ZOO.ck = key; c.hidden = !n; if (!n) return;
   if (n.t === "board") { c.innerHTML = `<span><b>📋 Class projects</b><small>${zPot().toLocaleString("en")} XP together</small></span><button type="button" class="btn go small" data-zc="proj">Open</button>`; return; }
   const e = n.e, D = zData(e.id), cnt = zCount(D.a), fed = zFedToday(D);
-  if (e.mine) c.innerHTML = `<span><b>Your enclosure</b><small>${cnt}/${ZA_MAX} animals${cnt ? fed ? " · fed today ✓" : " · hungry!" : ""}</small></span>${cnt && !fed ? `<button type="button" class="btn small zfeed" data-zc="feed">🍖 Feed</button>` : ""}<button type="button" class="btn go small" data-zc="build">🔨 Build</button>`;
+  if (e.mine) c.innerHTML = `<span><b>Your enclosure</b><small>${cnt}/${ZA_MAX} animals${cnt ? fed ? " · fed this week ✓" : " · hungry!" : ""}</small></span>${cnt && !fed ? `<button type="button" class="btn small zfeed" data-zc="feed">🍖 Feed</button>` : ""}<button type="button" class="btn go small" data-zc="build">🔨 Build</button>`;
   else c.innerHTML = `<span><b>${esc(e.name)}’s enclosure</b><small>${cnt} animal${cnt === 1 ? "" : "s"} · ❤️ ${zLikes(e.id)}</small></span>${me ? `<button type="button" class="btn small${zLiked(e.id) ? " go" : ""}" data-zc="like" data-zid="${esc(e.id)}">❤️ ${zLiked(e.id) ? "Liked" : "Like"}</button>` : ""}${teacher ? `<button type="button" class="btn small" data-zc="clr" data-zid="${esc(e.id)}">Clear</button>` : ""}`;
 }
 function zCardAct(a, id) {
@@ -14377,7 +14378,7 @@ function zQuiz(title, sub, n, need, done, opt = {}) {
 }
 function zFeed() {
   zQuiz("🍖 Feeding time", "4 of 5 right: your animals are full", 5, 4, (ok, n, pass) => {
-    if (pass) { const z = zMine(), first = z.f !== dayStr(); z.f = dayStr(); zSave(z); if (first && me) { addXP(10); zGive(20); }
+    if (pass) { const z = zMine(), first = !zFedWk(z.f); z.f = dayStr(); zSave(z); if (first && me) { addXP(10); zGive(20); }
       zPanel(`<h3>😊 Your animals are happy!</h3><p class="zsub">${ok} of ${n} right${first ? " · +10 XP for you · +20 XP for the class projects" : ""}</p><button type="button" class="btn go" data-zpx="1">Back to the zoo</button>`); try { confetti(); } catch (e) {} }
     else zPanel(`<h3>Still hungry 🍖</h3><p class="zsub">${ok} of ${n} right. You need 4.</p><div class="row center"><button type="button" class="btn go" id="zAgain">Try again</button><button type="button" class="btn" data-zpx="1">Later</button></div>`).querySelector("#zAgain").addEventListener("click", zFeed);
   });
@@ -14547,7 +14548,7 @@ zPush = function () { const r = zPush141.apply(this, arguments); try { const d =
 function zAsk141() {
   return new Promise(res => {
     const o = document.createElement("div"); o.className = "zask"; o.innerHTML = `<div class="zaskb" role="dialog" aria-modal="true" aria-labelledby="zaskT"><div class="zaskg">${typeof GIRAFFE !== "undefined" ? GIRAFFE : "🦒"}</div>
-      <h3 id="zaskT">Your own enclosure?</h3><ul><li>Build it with animals and things</li><li>Feed your animals every day</li><li>Help with the class projects</li></ul>
+      <h3 id="zaskT">Your own enclosure?</h3><ul><li>Build it with animals and things</li><li>Feed your animals once a week</li><li>Help with the class projects</li></ul>
       <button type="button" class="btn go" data-za="y">Yes, I’m in</button><button type="button" class="btn" data-za="n">Just look around</button></div>`;
     document.body.appendChild(o);
     o.addEventListener("click", e => { const b = e.target.closest("[data-za]"); if (!b) return; o.remove(); res(b.dataset.za === "y"); });
@@ -14558,6 +14559,22 @@ zooScreen = async function () {
   if (me && !teacher && !zMeIn141()) { const yes = await zAsk141(); if (yes) { st.zj = 1; save(); try { scheduleSync(); } catch (e) {} try { zPush(); } catch (e) {} } }
   try { const d = getDb(); if (d) { const s = await Promise.race([d.ref(ROOT + "/zoo/e").get(), new Promise(r => setTimeout(() => r(null), 4000))]); if (s) ZE141 = s.val() || {}; } } catch (e) {}
   return zooScreen141.apply(this, arguments);
+};
+
+// ---------- v142 · feeding once a week: zoo animals and your own pet ----------
+// zoo: fed if the last meal (day string Y-M-D) was less than 7 days ago
+function zFedWk(f) { try { if (!f) return false; const [y, m, d] = String(f).split("-").map(Number), t = new Date(y, m - 1, d).getTime(), n = new Date(); n.setHours(0, 0, 0, 0); return (n.getTime() - t) / 86400000 < 7; } catch (e) { return false; } }
+// pet: the hunger clock counts weeks instead of days (1 week hungry, 2 very hungry, 3 weak, 4–5 close to death, 6 collapsed)
+petDays = function (p) { if (!p || !p.h0) return 0; return Math.floor(Math.max(0, petDayN() - petDayN(Math.max(+p.lf || 0, +p.h0 || 0))) / 7); };
+petMood = function (p) { if (!p || !p.h0) return 0; const D = petDays(p); if (D === 0) return p.lf && petDayN() - petDayN(+p.lf) < 7 ? 0 : 1; return D <= 2 ? D : D < PET_CRIT ? 3 : D < PET_OUT ? 4 : 5; };
+petHunger = function (p) {
+  const md = petMood(p), D = petDays(p), nm = esc(PET_NM[p.n] || "Your pet"), left = PET_OUT - D, wk = n => n + (n === 1 ? " week" : " weeks");
+  if (md === 5) return ["out", `${nm} has collapsed.`, `No food for ${wk(D)}. Give it ${PET_REV - (p.rv | 0)} ${PET_REV - (p.rv | 0) === 1 ? "more meal" : "meals"} and it gets up again.`];
+  if (md === 4) return ["crit", `${nm} is close to death!`, `No food for ${wk(D)}. Feed it now. ${left <= 1 ? "Next week" : "In " + wk(left)} it collapses.`];
+  if (md === 3) return ["weak", `${nm} is weak.`, `No food for ${wk(D)}. Please feed it now.`];
+  if (md === 2) return ["hung", `${nm} is very hungry.`, "It got nothing last week. Feed it now."];
+  if (md === 1) return ["hung", `${nm} is hungry.`, "It needs one meal every week."];
+  return ["ok", `${nm} is full.`, "Fed this week. Come back next week."];
 };
 
 $("liveBar").addEventListener("click", () => lessonScreen());
