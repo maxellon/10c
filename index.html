@@ -1500,6 +1500,13 @@ details.prfold > summary small { color: var(--soft); font-size: 13px; margin-lef
 details.prfold[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 12px; }
 details.prfold[open] { padding: 0 10px 10px; }
 details.prfold[open] > summary { margin: 0 -10px 12px; }
+.zask { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 20px; background: rgba(20, 18, 16, .45); }
+.zaskb { width: min(360px, 100%); padding: 22px 20px 18px; border-radius: 22px; background: var(--card); color: var(--ink); text-align: center; box-shadow: 0 12px 40px rgba(0, 0, 0, .25); }
+.zaskg { width: 64px; height: 64px; margin: 0 auto 8px; padding: 6px; border-radius: 50%; background: #FFF4DC; }
+.zaskg svg { width: 100%; height: 100%; }
+.zaskb h3 { margin: 0 0 10px; font-size: 20px; }
+.zaskb ul { margin: 0 0 16px; padding: 0; list-style: none; color: var(--soft); font-size: 15px; line-height: 1.6; }
+.zaskb .btn { display: block; width: 100%; margin-top: 8px; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -7296,7 +7303,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 140, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 141, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9758,6 +9765,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [141, "The class test is written: the final check is gone"],
   [140, "Clearer app: tabs at the bottom, new tab Play for worlds and games · new: 10c Winter Zoo (tap the giraffe at the top)"],
   [139, "Fixes: more different paraphrasing tasks · topic bonus on the tiles and in the games · Reading: Hard and 10 in a row count · Talk together: sound check · homework done = 1 hour double XP"],
   [138, "Start: choose from all six areas, also Listening and Writing"],
@@ -14520,6 +14528,37 @@ home = function () { const r = home140.apply(this, arguments); try { tidy140(); 
 function bnavSync140() { try { const on = mode === "home" && !!document.querySelector("#app .bnav"); if (document.body.classList.contains("bnav-on") !== on) document.body.classList.toggle("bnav-on", on); } catch (e) {} }
 try { new MutationObserver(bnavSync140).observe($("app"), { childList: true }); } catch (e) {} setInterval(bnavSync140, 250);
 setTimeout(() => { try { zfab140(); } catch (e) {} }, 1500);
+
+// ---------- v141 · the class test is written: no final check and no class test card any more (a new class test from the teacher shows again) ----------
+fcOpen = function () { return false; };
+var testCard141 = testCard;
+testCard = function () { try { const t = new Date(); t.setHours(24, 0, 0, 0); if (CT && CT.date && CT.date < t.getTime()) return ""; } catch (e) {} return testCard141.apply(this, arguments); };
+// ---------- v141 · zoo: an enclosure only for students who said yes (popup when they enter the zoo) or who already built something ----------
+var ZE141 = null;
+const zAct141 = e => { if (!e) return false; if (e.j) return true; let n = 0; try { n = zCount(e.a || {}); } catch (x) { n = Object.keys(e.a || {}).length; } return n > 0 || (e.d || []).length > 0; };
+const zMeIn141 = () => !!(me && (st.zj || zAct141(st.zoo || {})));
+var zStudents141 = zStudents;
+zStudents = function () {
+  const S = zStudents141.apply(this, arguments); if (!ZE141) return S;
+  return S.filter(s => me && s.id === me.id ? zMeIn141() : zAct141(ZE141[s.id]));
+};
+var zPush141 = zPush;
+zPush = function () { const r = zPush141.apply(this, arguments); try { const d = getDb(); if (d && me && st.zj) d.ref(ROOT + "/zoo/e/" + me.id + "/j").set(1).catch(() => {}); } catch (e) {} return r; };
+function zAsk141() {
+  return new Promise(res => {
+    const o = document.createElement("div"); o.className = "zask"; o.innerHTML = `<div class="zaskb" role="dialog" aria-modal="true" aria-labelledby="zaskT"><div class="zaskg">${typeof GIRAFFE !== "undefined" ? GIRAFFE : "🦒"}</div>
+      <h3 id="zaskT">Your own enclosure?</h3><ul><li>Build it with animals and things</li><li>Feed your animals every day</li><li>Help with the class projects</li></ul>
+      <button type="button" class="btn go" data-za="y">Yes, I’m in</button><button type="button" class="btn" data-za="n">Just look around</button></div>`;
+    document.body.appendChild(o);
+    o.addEventListener("click", e => { const b = e.target.closest("[data-za]"); if (!b) return; o.remove(); res(b.dataset.za === "y"); });
+  });
+}
+var zooScreen141 = zooScreen;
+zooScreen = async function () {
+  if (me && !teacher && !zMeIn141()) { const yes = await zAsk141(); if (yes) { st.zj = 1; save(); try { scheduleSync(); } catch (e) {} try { zPush(); } catch (e) {} } }
+  try { const d = getDb(); if (d) { const s = await Promise.race([d.ref(ROOT + "/zoo/e").get(), new Promise(r => setTimeout(() => r(null), 4000))]); if (s) ZE141 = s.val() || {}; } } catch (e) {}
+  return zooScreen141.apply(this, arguments);
+};
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
