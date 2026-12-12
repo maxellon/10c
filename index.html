@@ -1971,7 +1971,7 @@ const SHOP = [
   { id: "g_game", k: "gd", v: 6, n: "Game console", p: 2500 }, { id: "b_gal", k: "bg", v: 9, n: "Galaxy background", p: 3500 },
   { id: "h_wizard", k: "hat", v: "wizard", n: "Wizard hat for your pet", p: 2000 }, { id: "c_royal", k: "sc", v: "royal", n: "Royal scarf for your pet", p: 1200 }
 ];
-const shopLive = it => (!it.until || Date.now() <= it.until) && (!it.from || Date.now() >= it.from) && (!it.th || it.th.includes(myTh()));
+const shopLive = it => shopKeep143(it) && (!it.until || Date.now() <= it.until) && (!it.from || Date.now() >= it.from) && (!it.th || it.th.includes(myTh()));
 const owns = id => { const it = SHOP.find(x => x.id === id); if (it && it.rep) return false; return !it || !!(st.own && st.own[id]) || (it.lv != null && lvOf(st.xp) >= it.lv) || !!(it.free && it.free()); };
 const wallet = () => Math.max(0, (st.xp || 0) - (st.spent || 0) + giftIn());
 const petShop = k => SHOP.find(x => x.k === "pet" && x.v === k);
@@ -7303,7 +7303,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 142, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 143, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9765,6 +9765,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [143, "Leaner app: fewer tiles and shop items, class challenge done · Talk together asks for the microphone when you call"],
   [142, "Feeding: zoo animals and your pet need food once a week now"],
   [141, "The class test is written: the final check is gone"],
   [140, "Clearer app: tabs at the bottom, new tab Play for worlds and games · new: 10c Winter Zoo (tap the giraffe at the top)"],
@@ -14576,6 +14577,103 @@ petHunger = function (p) {
   if (md === 1) return ["hung", `${nm} is hungry.`, "It needs one meal every week."];
   return ["ok", `${nm} is full.`, "Fed this week. Come back next week."];
 };
+
+// ---------- v143 · leaner app: no Pet arena, no Elder dragon, no daily challenge, no class challenge, fewer tiles, shop only with things that people buy · usage counter · Talk together: microphone first, relay server possible, call log ----------
+// ---- usage counter: which tile or screen each student opens (count and last time), saved with the profile ----
+(function () {
+  const ATTR = ["data-m", "data-x", "data-x3", "data-go", "data-play", "data-spg", "data-wr", "data-vcl", "data-ex", "data-zfab", "data-hv2", "data-htab", "data-tkw", "data-sd", "data-zoo", "data-wrun"];
+  const last = {};
+  document.addEventListener("click", e => {
+    try { if (!me || teacher || !e.target.closest) return; let key = null;
+      for (const a of ATTR) { const el = e.target.closest("[" + a + "]"); if (el) { const v = el.getAttribute(a); key = a.slice(5) + ":" + (a === "data-ex" ? String(v).split(":")[0] : v); break; } }
+      if (!key) return; const now = Date.now(); if (last[key] && now - last[key] < 2000) return; last[key] = now;
+      const u = st.use = st.use || {}, x = u[key] || [0, 0, now]; x[0]++; x[1] = now; u[key] = x; save(); } catch (err) {}
+  }, true);
+})();
+var payload143 = payload;
+payload = function () { const p = payload143.apply(this, arguments); try { p.use = st.use || null; } catch (e) {} return p; };
+
+// ---- out: Pet arena, Elder dragon (no more invitations either), daily challenge ----
+arWatch = function () {}; arSync = function () {}; rdWatch = function () {}; rdSync = function () {};
+dcOn = function () { return false; };
+// the class challenge is done: no card any more
+ccCard = function () { return `<span id="ccCard"></span>`; };
+// ---- out: tiles that are rarely used or twice in the app ----
+const GONE143 = ['[data-ar]', '[data-rd]', '[data-x="town"]', '[data-x="walk"]', '[data-x="speed"]', '[data-x="boost"]', '[data-go="grow"]', '[data-play="g:conn"]', '[data-play="g:build"]', '[data-dc]'];
+function gone143() { try { if (hTab === "learn") document.querySelectorAll("#app #gtiles").forEach(g => { const p = g.previousElementSibling; if (p && p.matches(".sec") && /games/i.test(p.textContent)) p.remove(); g.remove(); }); document.querySelectorAll("#app " + GONE143.join(", #app ")).forEach(b => { const w = b.closest(".tile, .qbtn, .prow, button") || b; w.remove(); }); } catch (e) {} }
+var home143 = home;
+home = function () { const r = home143.apply(this, arguments); gone143(); return r; };
+
+// ---- shop: only things that somebody bought (and New Year things that come later); armour and weapons for the arena are gone; what you own stays yours ----
+var BOUGHT143 = new Set("a_reindeer t_xmas s_snow b_snow a_dragon a_unicorn n8 n5 n6 n7 b10 b12 b13 b14 b15 x_horn x_crown x_ant x_led x_star g_disco g_chick g_wand g_banana g_paper y_gnome y_flam y_ufo x_nothing n9 au2 y_fw y_aur tg_vip tg_boss y_disco u_pet2 y_swglass y_swbroom y_swlight y_swbig car11 y_gar1 y_tune q_rt2 q_rt5 q_rt7 q_rx4 q_mt q_rb q_ca q_di q_flw q_pnd q_shp q_fen q_crp q_brd q_cld q_pig q_blp q_slg q_bhs q_cac q_gnp q_snf q_mbx q_bbq q_rmp q_bee q_vol q_rcs q_sst q_kit q_ppl q_wch q_plt q_par q_rx10 r_kart".split(" "));
+function shopKeep143(it) {
+  try { if (!it) return true; if (["pet", "p2", "key", "sc", "hat"].includes(it.k)) return true;
+    if (["ar", "wp", "pset", "chr", "chrp"].includes(it.k)) return false;
+    if (it.from && Date.now() < it.from) return true;
+    if (it.from && it.until && it.from >= NY_FROM) return true;
+    return BOUGHT143.has(it.id); } catch (e) { return true; }
+}
+
+// ---- Talk together ----
+var VC_PRE = null, VC_TURN = null, VC_LOG = null;
+async function vcTurn143() {
+  if (VC_TURN) return VC_TURN;
+  try { const d = getDb(); const c = d ? (await Promise.race([d.ref(ROOT + "/config/turn").get(), new Promise(r => setTimeout(() => r(null), 3000))])) : null, v = c && c.val ? c.val() : null;
+    if (v && v.ice) VC_TURN = v.ice;
+    else if (v && v.url) VC_TURN = await Promise.race([fetch(v.url).then(r => r.json()), new Promise(r => setTimeout(() => r(null), 4000))]); } catch (e) {}
+  return VC_TURN || [];
+}
+const micMsg143 = e => { const n = e && e.name; return n === "NotAllowedError" || n === "SecurityError" ? "The microphone is blocked. Allow it for this app in the phone settings (Safari / Chrome → Microphone) and try again." : n === "NotFoundError" ? "No microphone found on this device." : n === "NotReadableError" ? "Another app is using the microphone. Close it and try again." : "The microphone does not start (" + (n || "error") + ")."; };
+async function micGet143() {
+  if (VC_PRE && VC_PRE.getAudioTracks().some(t => t.readyState === "live")) return VC_PRE;
+  VC_PRE = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); return VC_PRE;
+}
+function vcLog143(x) { try { VC_LOG = Object.assign(VC_LOG || {}, x); } catch (e) {} }
+function vcLogSave143() { try { const L = VC_LOG; VC_LOG = null; if (!L || !me) return; const d = getDb(); if (!d) return; L.v = APPV; L.ua = (navigator.userAgent || "").replace(/\s+/g, " ").slice(0, 140); L.t = Date.now(); d.ref(ROOT + "/vc/log/" + L.t + "_" + me.id).set(L).catch(() => {}); } catch (e) {} }
+// the microphone is asked for when you tap "call" (on phones this only works right after a tap)
+var vcRequest143 = vcRequest;
+vcRequest = async function (to, n) {
+  VC_LOG = { role: "a", to };
+  try { await micGet143(); vcLog143({ mic: "ok" }); } catch (e) { vcLog143({ mic: (e && e.name) || "err" }); vcLogSave143(); toast(`<b>No microphone</b><span>${esc(micMsg143(e))}</span>`); return; }
+  vcTurn143();
+  return vcRequest143.apply(this, arguments);
+};
+vcGo = async function (room, other, otherN, caller) {
+  const d = getDb(), R = d.ref(ROOT + "/vc/room/" + room);
+  if (!caller) VC_LOG = { role: "b", to: other };
+  const au = document.createElement("audio"); au.autoplay = true; au.playsInline = true; au.setAttribute("playsinline", ""); au.style.display = "none"; document.body.appendChild(au);
+  try { au.play().catch(() => {}); } catch (e) {}
+  let stream = null; try { stream = await micGet143(); vcLog143({ mic: "ok" }); }
+  catch (e) { au.remove(); vcLog143({ mic: (e && e.name) || "err", room }); vcLogSave143(); toast(`<b>No microphone</b><span>${esc(micMsg143(e))}</span>`); R.child("end").set(me.id).catch(() => {}); return; }
+  const turn = await vcTurn143(), cfg = { iceServers: [...(VC_ICE.iceServers || []), ...(Array.isArray(turn) ? turn : [])] };
+  vcLog143({ room, turn: Array.isArray(turn) && turn.length ? 1 : 0 });
+  const pc = new RTCPeerConnection(cfg);
+  VC = { room, other, otherN, caller, pc, stream, au, R, t0: Date.now(), mute: false, me: caller ? "a" : "b" };
+  try { muDuck(true); } catch (e) {}
+  stream.getTracks().forEach(t => pc.addTrack(t, stream));
+  pc.ontrack = e => { const s = e.streams && e.streams[0] ? e.streams[0] : new MediaStream([e.track]); if (au.srcObject !== s) au.srcObject = s; au.muted = false; au.volume = 1; au.play().catch(() => { vcSnd139(true); }); };
+  const mine = caller ? "a" : "b", theirs = caller ? "b" : "a", pend = [], lt = {}, rt = {};
+  const hasRemote = () => !!(pc.remoteDescription && pc.remoteDescription.type);
+  const flush = () => { while (pend.length) pc.addIceCandidate(pend.shift()).catch(() => {}); };
+  pc.onicecandidate = e => { if (e.candidate) { const ty = (String(e.candidate.candidate).match(/ typ (\w+)/) || [])[1] || "?"; lt[ty] = (lt[ty] || 0) + 1; R.child("ice/" + mine).push(JSON.stringify(e.candidate)).catch(() => {}); } };
+  R.child("ice/" + theirs).on("child_added", s => { try { const c = JSON.parse(s.val()), ty = (String(c.candidate).match(/ typ (\w+)/) || [])[1] || "?"; rt[ty] = (rt[ty] || 0) + 1; if (hasRemote()) pc.addIceCandidate(c).catch(() => {}); else pend.push(c); } catch (e) {} });
+  pc.onconnectionstatechange = () => { const s = pc.connectionState, el = $("vcSt"); vcLog143({ st: s, lt, rt }); if (el) el.textContent = s === "connected" ? "connected ✓" : s === "failed" ? "no connection" : s === "disconnected" ? "connection lost …" : "connecting …";
+    if (s === "connected") { try { au.play().catch(() => {}); } catch (e) {} }
+    if (s === "failed") toast(`<b>No connection</b><span>The network blocks the call. Try mobile data or another Wi-Fi.</span>`); vcSnd139(); };
+  if (caller) { const off = await pc.createOffer({ offerToReceiveAudio: true }); await pc.setLocalDescription(off); await R.child("offer").set(JSON.stringify(off)).catch(() => {});
+    R.child("answer").on("value", async s => { const v = s.val(); if (v && !hasRemote()) { try { await pc.setRemoteDescription(JSON.parse(v)); flush(); } catch (e) {} } }); }
+  else R.child("offer").on("value", async s => { const v = s.val(); if (!v || hasRemote()) return; try { await pc.setRemoteDescription(JSON.parse(v)); flush(); const ans = await pc.createAnswer(); await pc.setLocalDescription(ans); await R.child("answer").set(JSON.stringify(ans)); } catch (e) { vcLog143({ err: String(e && e.name || e).slice(0, 60) }); } });
+  R.child("end").on("value", s => { const v = s.val(); if (v && VC && VC.room === room) vcEnd(v === me.id ? "" : `<b>${esc(otherN)} has left</b><span>The talk has ended.</span>`); });
+  R.child("topic").on("value", s => { const el = $("vcTop"); if (el && s.val()) el.textContent = s.val(); });
+  R.child("clock").on("value", s => { if (VC) { VC.clock = s.val(); vcClockDraw(); } });
+  R.child("fb").on("child_added", s => { const v = s.val() || {}, L = $("vcFbL"); if (L) L.insertAdjacentHTML("afterbegin", `<div class="vcfbi"><b>${esc(v.n || "")}</b> ${esc(v.x || "")}</div>`); });
+  vcCall(); VC.iv = setInterval(() => { vcClockDraw(); vcPill(); if (VC && Date.now() - VC.t0 > VC_MAX) { toast(`<b>20 minutes are over</b><span>Well done! Take a break.</span>`); vcLeave(); } }, 500);
+  VC.iv2 = setInterval(vcStats139, 1000);
+};
+// when a talk ends: write a short log (state, kind of connection, sound received) and free the microphone
+var vcEnd143 = vcEnd;
+vcEnd = function () { const v = VC; try { if (v) vcLog143({ dur: Math.round((Date.now() - v.t0) / 1000), rx: v.rb || 0, heard: v.heard ? 1 : 0, st: v.pc ? v.pc.connectionState : "" }); } catch (e) {}
+  const r = vcEnd143.apply(this, arguments); vcLogSave143(); try { if (VC_PRE) { VC_PRE.getTracks().forEach(t => t.stop()); VC_PRE = null; } } catch (e) {} return r; };
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
