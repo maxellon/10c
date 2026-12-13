@@ -1,0 +1,589 @@
+{
+ "wk": "2026-W51",
+ "r": [
+  {
+   "id": "w2651r1",
+   "tp": "env",
+   "lv": 1,
+   "t": "A highway for hedgehogs",
+   "p": [
+    "Last October, fifteen-year-old Ellie Morgan was taking the rubbish out after dinner when she heard a strange snuffling noise near the garden shed. When she shone her torch into the bushes, she saw a small brown ball of spines. 'I had never seen a wild hedgehog before,' she says. 'I stood there for ten minutes and just watched it.' That evening Ellie decided to find out more about her shy visitor, and what she learned surprised her.",
+    "Hedgehogs were once a common sight in British gardens, but their numbers have fallen sharply. Experts believe that in the countryside there are now far fewer hedgehogs than there were at the start of this century. There are several reasons for this. Many hedges and fields have disappeared, roads cut through the places where hedgehogs live, and gardens are often closed off with high walls and fences. Pesticides also kill the insects and worms that hedgehogs need to eat.",
+    "Hedgehogs are night animals. They sleep during the day and come out after dark to look for food such as beetles, caterpillars and worms. To find enough to eat, a hedgehog can walk one or two kilometres in a single night, often through many different gardens. In winter, when there is little food, they hibernate. They build a nest of leaves and sleep until the weather gets warmer, usually in March or April.",
+    "This is where Ellie's idea came in. She read about 'hedgehog highways', small holes at the bottom of garden fences that let the animals move freely from one garden to the next. A hole of just 13 centimetres by 13 centimetres is big enough for a hedgehog but too small for most pets. Ellie asked her parents if she could cut one in their fence. Then she knocked on her neighbours' doors and explained her plan.",
+    "Not everyone was keen at first. One neighbour was worried that a hole would let his dog escape, so Ellie showed him how small it really was. In the end, eleven households on her street agreed to take part. Ellie's younger brother made little wooden signs saying 'Hedgehog Highway' to put above each hole. Since then, a camera in the Morgans' garden has filmed at least three different hedgehogs passing through on spring nights.",
+    "Ellie now gives advice to anyone who wants to help. 'Leave a wild corner in your garden with a pile of leaves or logs,' she says. 'Put out a shallow dish of water, but never give hedgehogs milk, because it can make them ill.' She also asks people to check long grass carefully before they use a lawnmower. Her next goal is to persuade her school to build a hedgehog house in the school garden."
+   ],
+   "h": [
+    "A whole street joins in",
+    "Life after sunset",
+    "A trip to the animal hospital",
+    "A surprise in the dark",
+    "How you can help",
+    "Why there are fewer hedgehogs",
+    "A small hole with a big purpose"
+   ],
+   "ha": [
+    3,
+    5,
+    1,
+    6,
+    0,
+    4
+   ],
+   "q": [
+    [
+     "t",
+     "Ellie first noticed the hedgehog because she heard a noise.",
+     "T"
+    ],
+    [
+     "t",
+     "According to the text, there are more hedgehogs in the countryside today than in the year 2000.",
+     "F"
+    ],
+    [
+     "t",
+     "Hedgehogs usually look for food during the day.",
+     "F"
+    ],
+    [
+     "t",
+     "Ellie's father cut the hole in the family's fence.",
+     "N"
+    ],
+    [
+     "t",
+     "Ellie's brother made signs for the holes.",
+     "T"
+    ],
+    [
+     "m",
+     "How did Ellie feel when she first saw the hedgehog?",
+     [
+      "She was fascinated and watched it for a while.",
+      "She was scared and ran back into the house.",
+      "She was worried that it was ill."
+     ],
+     0
+    ],
+    [
+     "m",
+     "Which of these is NOT given as a reason why there are fewer hedgehogs?",
+     [
+      "roads",
+      "cold winters",
+      "pesticides"
+     ],
+     1
+    ],
+    [
+     "m",
+     "Why was one neighbour against the idea at first?",
+     [
+      "He thought hedgehogs were dangerous.",
+      "He was afraid that his dog could get out.",
+      "He did not want to damage his new fence."
+     ],
+     1
+    ],
+    [
+     "s",
+     "What do hedgehogs do in winter when there is little food?",
+     [
+      "hibernate",
+      "they hibernate",
+      "hibernating",
+      "sleep",
+      "they sleep"
+     ]
+    ],
+    [
+     "s",
+     "How many centimetres wide is a hedgehog highway? (number)",
+     [
+      "13",
+      "thirteen",
+      "13 cm",
+      "13 centimetres",
+      "thirteen centimetres"
+     ]
+    ],
+    [
+     "s",
+     "How many households on Ellie's street took part? (number)",
+     [
+      "11",
+      "eleven"
+     ]
+    ],
+    [
+     "s",
+     "Find a word in paragraph B that means 'specialists'.",
+     [
+      "experts"
+     ]
+    ],
+    [
+     "s",
+     "Find a word in paragraph F that means 'not deep'.",
+     [
+      "shallow"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "w2651r2",
+   "tp": "life",
+   "lv": 1,
+   "t": "Hands that speak: my year with sign language",
+   "p": [
+    "Hi everyone, my name is Jamie, I'm sixteen and I live in Leeds. This blog post is a bit different from my usual ones about football. A year ago, my little cousin Ruby, who was born deaf, moved to our town with her family. At family parties she always sat with her parents and signed to them, but the rest of us just smiled and waved. I felt terrible that I couldn't really talk to her.",
+    "So last September I signed up for a beginners' course in British Sign Language, or BSL, at our local community centre. The classes take place every Tuesday evening and last two hours. There are twelve people in my group, and I'm the youngest by far. Our teacher, Mrs Patel, is deaf herself. She never uses her voice in class, so from the very first minute we had to communicate only with our hands and faces.",
+    "The first surprise for me was that BSL is not just English with hand signs. It is a language of its own with its own grammar. For example, you often show the place or the topic first and then say what happens. Another surprise was that sign languages are not the same all over the world. Someone who uses American Sign Language would not automatically understand BSL. Even the alphabet is different: in BSL you spell words with two hands, not one.",
+    "The hardest part has been using my face. In BSL, your facial expressions are part of the grammar. If you ask a question, for example, you move your eyebrows. At first I felt really silly pulling faces in front of strangers, and I kept forgetting to do it. Mrs Patel just laughed and said, 'A sign without a face is like a sentence without words.' Slowly I got better, and now it feels quite natural.",
+    "The best moment so far came at Ruby's eighth birthday party in March. I walked up to her and signed, 'Happy birthday! Do you like your cake?' She stared at me for a second and then her face lit up. She grabbed my hand and pulled me over to show me all her presents. We 'talked' for almost an hour. My signing was slow and full of mistakes, but she was very patient with me.",
+    "Learning BSL has changed how I see things. I now notice how often deaf people are left out, for example when videos have no subtitles or when announcements at the station are only spoken. Since 2022, BSL has been officially recognised as a language in the UK, which I think is a great step. My next aim is to pass the Level 1 exam in the summer. After that, who knows? Maybe I'll work as an interpreter one day."
+   ],
+   "h": [
+    "Talking with your face",
+    "Looking ahead",
+    "Why I wanted to learn",
+    "Learning online for free",
+    "A conversation at last",
+    "More than just English",
+    "Back to the classroom"
+   ],
+   "ha": [
+    2,
+    6,
+    5,
+    0,
+    4,
+    1
+   ],
+   "q": [
+    [
+     "t",
+     "Ruby has been deaf since she was born.",
+     "T"
+    ],
+    [
+     "t",
+     "Jamie is the oldest person in his BSL group.",
+     "F"
+    ],
+    [
+     "t",
+     "Mrs Patel has taught BSL for more than twenty years.",
+     "N"
+    ],
+    [
+     "t",
+     "People who use American Sign Language can easily understand BSL.",
+     "F"
+    ],
+    [
+     "t",
+     "Jamie and Ruby communicated for nearly an hour at the party.",
+     "T"
+    ],
+    [
+     "m",
+     "What is special about Mrs Patel's lessons?",
+     [
+      "She only uses her hands and face to teach.",
+      "She teaches the class online.",
+      "She speaks English and signs at the same time."
+     ],
+     0
+    ],
+    [
+     "m",
+     "How did Jamie feel about using facial expressions at first?",
+     [
+      "He found it easy.",
+      "He felt embarrassed.",
+      "He thought it was unimportant."
+     ],
+     1
+    ],
+    [
+     "m",
+     "What does Jamie say about deaf people in everyday life?",
+     [
+      "They are often left out, for example when videos have no subtitles.",
+      "They usually prefer to watch videos without sound.",
+      "They always get help at train stations."
+     ],
+     0
+    ],
+    [
+     "s",
+     "On which day of the week does the BSL course take place?",
+     [
+      "Tuesday",
+      "on Tuesday",
+      "Tuesdays",
+      "on Tuesdays",
+      "Tuesday evening",
+      "on Tuesday evenings"
+     ]
+    ],
+    [
+     "s",
+     "How many hands do you use to spell words in BSL? (number)",
+     [
+      "2",
+      "two",
+      "two hands",
+      "2 hands"
+     ]
+    ],
+    [
+     "s",
+     "How old did Ruby turn at her birthday party in March? (number)",
+     [
+      "8",
+      "eight"
+     ]
+    ],
+    [
+     "s",
+     "Find a word in paragraph C that means 'by itself, without any effort'.",
+     [
+      "automatically"
+     ]
+    ],
+    [
+     "s",
+     "Find a word in paragraph F that means 'a person who translates what someone says into another language'.",
+     [
+      "interpreter",
+      "an interpreter"
+     ]
+    ]
+   ]
+  }
+ ],
+ "l": [
+  {
+   "id": "w2651l1",
+   "tp": "tech",
+   "lv": 1,
+   "t": "Radio interview: a young game designer",
+   "x": [
+    "A: Good afternoon and welcome to Young Voices. My guest today is nineteen-year-old Leo Brandt, who has just published his first video game. Leo, what's your game called?",
+    "B: It's called Lighthouse Keeper. You play an old woman who looks after a lighthouse on a small island. Every night you have to keep the light working so that ships don't hit the rocks.",
+    "A: That sounds quite calm for a video game.",
+    "B: Exactly. There's no fighting at all. I wanted to make something relaxing. Lots of players tell me they play it in the evening before they go to sleep.",
+    "A: How long did it take you to make it?",
+    "B: About two and a half years. I started when I was still at school, in Year 11. I worked on it in the evenings and at weekends.",
+    "A: Did you do everything on your own?",
+    "B: Most of it. I wrote the code and drew the pictures myself, but my friend Sam wrote the music. He plays the piano really well.",
+    "A: How did you learn to program?",
+    "B: Mostly from free videos online. I also joined a coding club at our local library. That helped a lot, because I could ask other people when I got stuck.",
+    "A: And how is the game doing?",
+    "B: Better than I expected! More than twenty thousand people have downloaded it so far. In September I'm starting a course in game design at college, and I'd love to make a second game, maybe about a ship's cat.",
+    "A: Well, good luck, Leo. Thanks for coming in."
+   ],
+   "q": [
+    [
+     "m",
+     "How old is Leo?",
+     [
+      "17",
+      "19",
+      "21"
+     ],
+     1
+    ],
+    [
+     "m",
+     "Who is the main character in Leo's game?",
+     [
+      "a young sailor",
+      "an old woman",
+      "a ship's cat"
+     ],
+     1
+    ],
+    [
+     "t",
+     "In the game, the player must keep the light working at night.",
+     "T"
+    ],
+    [
+     "t",
+     "Leo's game has a lot of fighting in it.",
+     "F"
+    ],
+    [
+     "m",
+     "How long did Leo work on the game?",
+     [
+      "one and a half years",
+      "two years",
+      "two and a half years"
+     ],
+     2
+    ],
+    [
+     "t",
+     "Leo started making the game while he was still at school.",
+     "T"
+    ],
+    [
+     "m",
+     "What did Leo's friend Sam do?",
+     [
+      "He wrote the code.",
+      "He drew the pictures.",
+      "He wrote the music."
+     ],
+     2
+    ],
+    [
+     "m",
+     "Where did Leo find a coding club?",
+     [
+      "at his school",
+      "at the local library",
+      "at a college"
+     ],
+     1
+    ],
+    [
+     "m",
+     "How many people have downloaded the game so far?",
+     [
+      "more than 2,000",
+      "more than 12,000",
+      "more than 20,000"
+     ],
+     2
+    ]
+   ]
+  },
+  {
+   "id": "w2651l2",
+   "tp": "place",
+   "t": "Announcement: welcome to Dunmore Castle",
+   "x": [
+    "A: Good morning, ladies and gentlemen, and welcome to Dunmore Castle. My name is Fiona and I'll be your guide today.",
+    "A: Our tour starts in ten minutes here in the main hall and takes about one hour.",
+    "A: Please note that you may take photos everywhere except in the library, because bright light can damage the old books.",
+    "A: The castle was built more than six hundred years ago, and the same family lived here until 1950.",
+    "A: There are one hundred and twelve steps up to the tower, so please wear comfortable shoes. If you cannot climb the stairs, you can watch a short film about the view in the gift shop.",
+    "A: The café in the old kitchen is open until five o'clock, and today all pupils get a free hot chocolate with their school ticket.",
+    "A: Finally, please stay with the group and don't touch the paintings. Enjoy your visit!"
+   ],
+   "q": [
+    [
+     "m",
+     "How long does the tour take?",
+     [
+      "about 30 minutes",
+      "about one hour",
+      "about two hours"
+     ],
+     1
+    ],
+    [
+     "t",
+     "Visitors may take photos in the library.",
+     "F"
+    ],
+    [
+     "m",
+     "Until when did the same family live in the castle?",
+     [
+      "1905",
+      "1950",
+      "1960"
+     ],
+     1
+    ],
+    [
+     "m",
+     "How many steps are there up to the tower?",
+     [
+      "102",
+      "112",
+      "120"
+     ],
+     1
+    ],
+    [
+     "t",
+     "Visitors who can't climb the stairs can watch a film instead.",
+     "T"
+    ],
+    [
+     "t",
+     "Pupils get a free drink in the café today.",
+     "T"
+    ]
+   ]
+  }
+ ],
+ "s": [
+  {
+   "id": "w2651s1",
+   "tp": "env",
+   "t": "Counting birds for science",
+   "x": "Every January, thousands of people in Britain take part in a bird count. They spend one hour watching a garden, a park or a schoolyard and write down the birds they see. Last winter, Class 9B at Hilltop School in Bristol joined in for the first time. Before the big day, the pupils hung up bird feeders and learned to recognise the most common species with the help of a free app. On the morning of the count it was cold and foggy, and at first no birds came at all. Then a robin landed on the fence, followed by a group of noisy sparrows. In the end the class counted 47 birds of nine different species. They sent their results to a nature organisation, which uses the numbers from all over the country to find out which birds are doing well and which need help.",
+   "q": [
+    [
+     "How long do people watch the birds?",
+     [
+      "ten minutes",
+      "one hour",
+      "a whole day"
+     ],
+     1
+    ],
+    [
+     "What did the pupils do before the count?",
+     [
+      "They hung up bird feeders.",
+      "They built a bird house.",
+      "They visited a zoo."
+     ],
+     0
+    ],
+    [
+     "What was the weather like on the morning of the count?",
+     [
+      "sunny and warm",
+      "rainy and windy",
+      "cold and foggy"
+     ],
+     2
+    ],
+    [
+     "Why does the nature organisation collect the numbers?",
+     [
+      "to sell bird food",
+      "to see which birds are doing well or need help",
+      "to choose the best school"
+     ],
+     1
+    ]
+   ],
+   "tf": [
+    [
+     "t",
+     "Class 9B had taken part in the bird count many times before.",
+     "F"
+    ],
+    [
+     "t",
+     "The pupils used an app to learn the names of birds.",
+     "T"
+    ],
+    [
+     "t",
+     "The first bird the pupils saw was a robin.",
+     "T"
+    ],
+    [
+     "t",
+     "The class won a prize for counting the most birds.",
+     "N"
+    ]
+   ]
+  },
+  {
+   "id": "w2651s2",
+   "tp": "tech",
+   "t": "The pupils behind the microphone",
+   "x": "At Riverside School in Cardiff, five pupils from Year 10 have started their own podcast. It is called 'The Corridor', and a new episode comes out every two weeks. Each episode is about twenty minutes long. The pupils interview teachers, talk about school events and give tips for exams. In one popular episode, the head teacher talked about the worst job she ever had: selling ice cream on a rainy beach. The team records in a quiet music room after school, using two microphones and a laptop. The school paid for all the equipment. 'At first I hated hearing my own voice,' says Mia, who edits the episodes. 'Now I don't even notice it.' The podcast has helped the pupils with more than just technology. They say they have become more confident when they speak in front of other people.",
+   "q": [
+    [
+     "How often does a new episode come out?",
+     [
+      "every week",
+      "every two weeks",
+      "every month"
+     ],
+     1
+    ],
+    [
+     "What did the head teacher talk about in one episode?",
+     [
+      "her worst job",
+      "her favourite holiday",
+      "her own school days"
+     ],
+     0
+    ],
+    [
+     "Where does the team record the podcast?",
+     [
+      "in the library",
+      "in a music room",
+      "at Mia's house"
+     ],
+     1
+    ],
+    [
+     "What else has the podcast helped the pupils with?",
+     [
+      "getting better marks in maths",
+      "speaking in front of other people",
+      "finding part-time jobs"
+     ],
+     1
+    ]
+   ],
+   "tf": [
+    [
+     "t",
+     "Each episode lasts about twenty minutes.",
+     "T"
+    ],
+    [
+     "t",
+     "The pupils paid for the microphones themselves.",
+     "F"
+    ],
+    [
+     "t",
+     "Mia liked the sound of her own voice from the start.",
+     "F"
+    ],
+    [
+     "t",
+     "Many parents listen to the podcast too.",
+     "N"
+    ]
+   ]
+  }
+ ],
+ "spk": [
+  "🔧 Should everyone learn to repair things?",
+  "🦔 Wild gardens or tidy gardens?",
+  "🎮 Can video games teach us something?",
+  "🤟 Should all pupils learn sign language?",
+  "🏛️ Museums: boring or exciting?",
+  "🩹 First aid lessons for every pupil",
+  "🎙️ Would you like to start a podcast?",
+  "🐦 How can we help wild animals in towns?"
+ ],
+ "jam": [
+  "🦔 Hedgehogs",
+  "🧤 Gloves",
+  "🍪 Biscuits",
+  "🎻 Musical instruments",
+  "🗝️ Keys",
+  "🌊 The sea",
+  "🥕 Vegetables",
+  "🐧 Penguins",
+  "🧭 Maps",
+  "🥪 Sandwiches",
+  "🎢 Theme parks",
+  "🕯️ Candles"
+ ]
+}
