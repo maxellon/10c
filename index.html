@@ -1507,6 +1507,15 @@ details.prfold[open] > summary { margin: 0 -10px 12px; }
 .zaskb h3 { margin: 0 0 10px; font-size: 20px; }
 .zaskb ul { margin: 0 0 16px; padding: 0; list-style: none; color: var(--soft); font-size: 15px; line-height: 1.6; }
 .zaskb .btn { display: block; width: 100%; margin-top: 8px; }
+.wbhd { display: flex; flex-direction: column; gap: 4px; margin: 10px 0; padding: 14px 16px; border-radius: 18px; background: var(--bg2); } .wbhd b { font: 700 17px var(--display); } .wbhd span { color: var(--soft); font-size: 14px; }
+.wblv { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; } .wblv .btn.on { outline: 3px solid var(--sun); outline-offset: 1px; }
+.wbfb { margin: 10px 0; padding: 14px 16px; border-radius: 18px; background: color-mix(in srgb, var(--sun) 16%, var(--card)); border: 2px solid var(--sun); } .wbfb small { display: block; font-weight: 700; color: var(--soft); text-transform: uppercase; letter-spacing: .04em; font-size: 12px; } .wbfb b { display: block; margin-top: 10px; font: 700 16px var(--display); } .wbfb p { margin: 4px 0 0; white-space: pre-line; line-height: 1.45; }
+.wbop { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 14px; background: var(--bg2); margin: 6px 0; } .wbop b { font: 700 16px var(--display); } .wbop span { color: var(--soft); font-size: 14px; }
+textarea.wbta { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; min-height: 140px; } textarea.wbta[readonly] { opacity: .8; }
+.wbmu { margin: 10px 0; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--lime) 16%, var(--card)); line-height: 1.5; } .wbmu p { margin: 4px 0; } .wbmu small { color: var(--soft); }
+.wbck { display: grid; gap: 8px; margin: 8px 0; } .wbck label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--bg2); cursor: pointer; line-height: 1.35; } .wbck input { width: 22px; height: 22px; flex: 0 0 auto; margin: 0; }
+.wbfk { margin-top: 4px; font-weight: 700; }
+.wbtl { display: grid; gap: 12px; margin: 10px 0; } .wbtr { display: grid; gap: 8px; padding: 12px 14px; border-radius: 16px; background: var(--bg2); } .wbtn { display: flex; flex-direction: column; gap: 2px; } .wbtn small { color: var(--soft); } .wbtr textarea { width: 100%; box-sizing: border-box; }
 .tcode { display: flex; flex-direction: column; align-items: center; background: #1F1E1D; color: #FFFFFF; border-radius: 24px; padding: 18px; }
 .tcode small { font-weight: 600; opacity: .75; font-size: 18px; }
 .tcode b { font-family: var(--display); font-size: clamp(64px, 12vw, 140px); letter-spacing: 10px; line-height: 1; }
@@ -7303,7 +7312,7 @@ document.addEventListener("click", e => { const t = e.target && e.target.closest
 // ====================================================================================================
 // v63 · Class challenge counts only accounts with the current app version · the app fetches a new version by itself
 // ====================================================================================================
-var APPV = 143, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
+var APPV = 144, CC_MINV = 64, CCV = {}, ccvRef = null, ccvId = "", ccvDone = "";
 function ccOk(id) { return !!(me && id === me.id) || +((CCV || {})[id]) >= CC_MINV; }
 function ccSum() { const c = ccCfg(); if (!c) return 0; let s = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id)) s += Math.max(0, +v || 0); }); return Math.round(s + (me ? Math.max(ccMine(), +(CCU || {})[me.id] || 0) : 0)); }
 function ccHelpers() { try { const c = ccCfg(); if (!c) return 0; const mx = c.minX || 1; let n = 0; Object.entries(CCU || {}).forEach(([id, v]) => { if ((!me || id !== me.id) && ccOk(id) && +v >= mx) n++; }); if (me && Math.max(ccMine(), +(CCU || {})[me.id] || 0) >= mx) n++; return n; } catch (e) { return 0; } }
@@ -9765,6 +9774,7 @@ walkClose = function (q) { if (WK) wkNetOff(); return walkClose0(q); };
 // v91 · Patch notes since the last visit at the top of the start page (folded, tap to read, × to close)
 // ====================================================================================================
 var NEWS = [
+  [144, "New area WBS: practise for the WBS test on 14 January · mistakes come back · open tasks · does not count for English"],
   [143, "Leaner app: fewer tiles and shop items, class challenge done · Talk together asks for the microphone when you call"],
   [142, "Feeding: zoo animals and your pet need food once a week now"],
   [141, "The class test is written: the final check is gone"],
@@ -14674,6 +14684,416 @@ vcGo = async function (room, other, otherN, caller) {
 var vcEnd143 = vcEnd;
 vcEnd = function () { const v = VC; try { if (v) vcLog143({ dur: Math.round((Date.now() - v.t0) / 1000), rx: v.rb || 0, heard: v.heard ? 1 : 0, st: v.pc ? v.pc.connectionState : "" }); } catch (e) {}
   const r = vcEnd143.apply(this, arguments); vcLogSave143(); try { if (VC_PRE) { VC_PRE.getTracks().forEach(t => t.stop()); VC_PRE = null; } } catch (e) {} return r; };
+
+// ---------- v144 · WBS: Lernbereich für die Klassenarbeit am 14.1. · eigene WBS-Punkte, zählt nicht für Englisch-XP und Challenges ----------
+QI.wbs = '<path d="M9 4h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3V6a2 2 0 0 1 2-2zm0 3h6V6H9zm-5 4v2h16v-2z" fill="currentColor"/>';
+AREAS.push(["wbs", "WBS"]); AREAC.wbs = "var(--sun)"; AREAI.wbs = "wbs"; AREAD.wbs = "Klassenarbeit 14. Januar · alle Themen";
+const curArea4 = () => ["gram", "read", "listen", "speak", "write", "wbs"].includes(st.area) ? st.area : "voc";
+modeColor = function () { if (hTab !== "learn" && NAVC[hTab]) return NAVC[hTab]; return AREAC[curArea4()]; };
+areaBar = function () { const a = curArea4(), n = (AREAS.find(x => x[0] === a) || ["", ""])[1];
+  return `<div class="areahd" style="--c:${AREAC[a]}"><span class="nvi">${qi(AREAI[a])}</span><b>${esc(n)}</b><button type="button" class="btn small" data-apick="1">Change area</button></div>`; };
+areaScreen = function () {
+  mode = "apick"; try { stopSpeed(); } catch (e) {} const a = curArea4();
+  shell("Choose your area", `<p class="note">Stay with one area for a while. That helps you to concentrate.</p><div class="apick">${AREAS.map(([k, n]) =>
+    `<button type="button" class="apb${k === a ? " on" : ""}" style="--c:${AREAC[k]}" data-area="${k}"><span class="nvi">${qi(AREAI[k])}</span><span><b>${esc(n)}</b><small>${AREAD[k]}${k === a ? " · you are here" : ""}</small></span></button>`).join("")}</div>`);
+  window.scrollTo(0, 0);
+};
+var tabLearnVoc0wb = tabLearnVoc;
+tabLearnVoc = function () { if (st.area === "wbs") return areaBar() + tabWbs(); return tabLearnVoc0wb.apply(this, arguments); };
+var fillLearnVoc0wb = fillLearnVoc;
+fillLearnVoc = function () { if (st.area === "wbs") { try { drawTop(); } catch (e) {} return; } return fillLearnVoc0wb.apply(this, arguments); };
+var drawTop0wb = drawTop;
+drawTop = function () { drawTop0wb.apply(this, arguments); try { if (st.area === "wbs") { $("unitName").classList.remove("pick"); $("unitName").textContent = "WBS · Klassenarbeit 14.1."; } } catch (e) {} };
+
+const WBT = { vers: "Versicherungen", steu: "Steuern", rech: "Rechnen", staat: "Staat und Sozialstaat", unt: "Unternehmer" };
+const WBTD = { vers: "Risiken, Sozial- und Individualversicherung", steu: "Arten, Gründe, wer sie bekommt", rech: "Umsatzsteuer, Lohn, Gewinn: immer neue Zahlen", staat: "Haushalt, Sozialleistungen, Prinzipien", unt: "Selbstständig, Gewinn, Ziele" };
+const WBLV = { 1: "Leicht", 2: "Mittel", 3: "Schwer" };
+const WBTS = { vers: "Versicherung", steu: "Steuern", rech: "Rechnen", staat: "Staat", unt: "Unternehmer" };
+// [Thema, Stufe, Frage, richtige Antwort, [falsche Antworten], Erklärung, Lernheft]
+const WBQ = [
+ // Versicherungen
+ ["vers", 1, "Beim Radfahren einen Helm tragen: Was ist das?", "Abmildern", ["Vermeiden", "Absichern"], "Der Unfall kann passieren, aber der Schaden wird kleiner.", "Lernheft 4"],
+ ["vers", 1, "Eine Hausratversicherung abschließen: Was ist das?", "Absichern", ["Vermeiden", "Abmildern"], "Die Folgen werden bezahlt.", "Lernheft 4"],
+ ["vers", 1, "Bei Glatteis das Auto stehen lassen: Was ist das?", "Vermeiden", ["Abmildern", "Absichern"], "Man geht das Risiko gar nicht erst ein.", "Lernheft 4"],
+ ["vers", 1, "Einen Rauchmelder aufhängen: Was ist das?", "Abmildern", ["Vermeiden", "Absichern"], "Der Brand kann passieren, aber der Schaden wird kleiner.", "Lernheft 4"],
+ ["vers", 1, "Welches ist ein Lebensrisiko?", "Ein Unfall", ["Ein Geburtstag", "Ein gutes Zeugnis", "Ein Urlaub"], "Weitere: Krankheit, Arbeitslosigkeit, Brand, Einbruch, Pflegebedürftigkeit.", "Lernheft 4"],
+ ["vers", 1, "Welche Versicherung gehört NICHT zur Sozialversicherung?", "Hausratversicherung", ["Rentenversicherung", "Pflegeversicherung", "Unfallversicherung"], "Die fünf Varianten: Kranken-, Pflege-, Renten-, Arbeitslosen- und Unfallversicherung.", "Lernheft 5"],
+ ["vers", 1, "Wie viele Varianten hat die Sozialversicherung?", "Fünf", ["Drei", "Vier", "Sieben"], "Kranken-, Pflege-, Renten-, Arbeitslosen- und Unfallversicherung.", "Lernheft 5"],
+ ["vers", 1, "Wer bezahlt Kranken-, Pflege-, Renten- und Arbeitslosenversicherung?", "Beschäftigte und Betrieb je zur Hälfte", ["Nur die Beschäftigten", "Nur der Betrieb", "Der Staat"], "Die Unfallversicherung zahlt der Betrieb allein.", "Lernheft 5"],
+ ["vers", 1, "Wer ist der Versicherungsnehmer?", "Wer den Vertrag abschließt und den Beitrag zahlt", ["Das Unternehmen, das im Schadensfall zahlt", "Wer den Schaden verursacht hat", "Der Vermittler der Versicherung"], "Der Versicherer ist das Unternehmen, das zahlt.", "Lernheft 3"],
+ ["vers", 1, "Du machst aus Versehen das Handy eines Freundes kaputt. Wer zahlt?", "Die Privathaftpflicht", ["Die Hausratversicherung", "Die Kfz-Haftpflicht", "Die Krankenversicherung"], "Sie zahlt Schäden, die man anderen aus Versehen zufügt.", "Lernheft 6"],
+ ["vers", 2, "Wie funktioniert das Versicherungsprinzip?", "Viele zahlen kleine Beiträge, daraus werden die Schäden der wenigen bezahlt.", ["Der Staat zahlt alle Schäden aus Steuern.", "Jeder spart nur für seine eigenen Schäden.", "Nur wer einen Schaden hatte, zahlt danach Beiträge."], "Niemand weiß vorher, wen es trifft.", "Lernheft 4"],
+ ["vers", 2, "Was ist die Deckungssumme?", "Der höchste Betrag, den die Versicherung für einen Schaden zahlt", ["Der Teil des Schadens, den man selbst zahlt", "Der Beitrag, den man jeden Monat zahlt", "Die Summe aller Schäden in einem Jahr"], "", "Lernheft 3"],
+ ["vers", 2, "Was ist die Selbstbeteiligung?", "Der Teil des Schadens, den man selbst zahlt", ["Der höchste Betrag, den die Versicherung zahlt", "Ein Bonus, wenn man keinen Schaden hat", "Der Anteil, den der Betrieb zahlt"], "", "Lernheft 3"],
+ ["vers", 2, "Wonach richtet sich der Beitrag zur Sozialversicherung?", "Nach dem Einkommen", ["Nach dem Risiko", "Nach dem Alter", "Nach dem Wohnort"], "Bei Individualversicherungen richtet sich der Beitrag nach Risiko und Leistung.", "Lernheft 5"],
+ ["vers", 2, "Wie hoch ist der Beitrag zur Rentenversicherung 2026 insgesamt?", "18,6 %", ["17,5 %", "3,6 %", "2,6 %"], "Halb und halb: Beschäftigte und Betrieb zahlen je 9,3 %.", "Lernheft 5"],
+ ["vers", 2, "Wie hoch ist der Beitrag zur Krankenversicherung 2026 insgesamt?", "17,5 %", ["18,6 %", "3,6 %", "2,6 %"], "", "Lernheft 5"],
+ ["vers", 2, "Wie hoch ist der Beitrag zur Arbeitslosenversicherung 2026 insgesamt?", "2,6 %", ["3,6 %", "17,5 %", "18,6 %"], "", "Lernheft 5"],
+ ["vers", 2, "Wie hoch ist der Beitrag zur Pflegeversicherung 2026 insgesamt?", "3,6 %", ["2,6 %", "17,5 %", "18,6 %"], "", "Lernheft 5"],
+ ["vers", 2, "Wer zahlt die gesetzliche Unfallversicherung für Schülerinnen und Schüler?", "Das Land", ["Die Eltern", "Die Schule aus ihrem Etat", "Die Krankenkasse"], "Für Beschäftigte zahlt der Betrieb allein.", "Lernheft 5"],
+ ["vers", 2, "Jonas verletzt sich am Wochenende beim Mountainbiken. Zahlt die gesetzliche Unfallversicherung?", "Nein, sie zahlt nur bei Arbeit, Schule und dem Weg dorthin.", ["Ja, sie zahlt bei jedem Unfall.", "Ja, aber nur die Hälfte.", "Nein, dafür ist die Haftpflicht da."], "Für Freizeitunfälle gibt es die private Unfallversicherung.", "Lernheft 6"],
+ ["vers", 2, "Mia fährt mit ihrem Roller gegen ein parkendes Auto. Wer zahlt?", "Die Kfz-Haftpflicht des Rollers", ["Die Privathaftpflicht der Eltern", "Die Hausratversicherung", "Die gesetzliche Unfallversicherung"], "Die Privathaftpflicht zahlt bei Fahrzeugen nie.", "Lernheft 6"],
+ ["vers", 2, "Familie Roth ist im Urlaub in den USA. Die Tochter muss ins Krankenhaus. Was braucht die Familie?", "Eine Auslandsreise-Krankenversicherung", ["Nichts, die gesetzliche Krankenversicherung zahlt", "Eine Reiserücktrittsversicherung", "Eine Hausratversicherung"], "Außerhalb Europas zahlt die gesetzliche Krankenversicherung nicht.", "Lernheft 6"],
+ ["vers", 2, "Welche Versicherung zahlt eine Rente, wenn man seinen Beruf auf Dauer nicht mehr ausüben kann?", "Berufsunfähigkeitsversicherung", ["Risikolebensversicherung", "Private Unfallversicherung", "Arbeitslosenversicherung"], "", "Lernheft 6"],
+ ["vers", 2, "Ein Rohr platzt und das Sofa in der Mietwohnung ist kaputt. Welche Versicherung zahlt?", "Die Hausratversicherung", ["Die Privathaftpflicht", "Die Krankenversicherung", "Die Kfz-Haftpflicht"], "Sie zahlt Sachen in der Wohnung bei Feuer, Leitungswasser, Sturm und Einbruch.", "Lernheft 6"],
+ ["vers", 2, "Eine teure Reise muss wegen Krankheit abgesagt werden. Welche Versicherung zahlt die Kosten?", "Die Reiserücktrittsversicherung", ["Die Auslandsreise-Krankenversicherung", "Die Hausratversicherung", "Die Krankenversicherung"], "", "Lernheft 6"],
+ ["vers", 2, "Lena zieht in ihre erste eigene Wohnung. Welche Versicherungen braucht sie jetzt?", "Eine eigene Haftpflicht und eine Hausratversicherung", ["Eine Risikolebensversicherung", "Eine Kfz-Haftpflicht", "Eine Reiserücktrittsversicherung"], "", "Lernheft 6"],
+ ["vers", 2, "Was trifft auf eine Individualversicherung zu?", "Sie ist privat und meist freiwillig, der Beitrag richtet sich nach dem Risiko.", ["Sie ist Pflicht für alle Beschäftigten.", "Der Beitrag richtet sich nach dem Einkommen.", "Der Betrieb zahlt immer die Hälfte."], "", "Lernheft 3"],
+ ["vers", 2, "Brauchen auch Roller eine Kfz-Haftpflicht?", "Ja, sie ist Pflicht, auch für Roller.", ["Nein, nur Autos", "Nur wenn man über 18 ist", "Nein, die Privathaftpflicht reicht"], "", "Lernheft 6"],
+ ["vers", 3, "Die meisten zahlen ihr Leben lang für die Hausratversicherung und haben nie einen Schaden. Warum gibt es sie trotzdem?", "Niemand weiß vorher, wen es trifft. Die Beiträge vieler zahlen die Schäden der wenigen.", ["Weil die Versicherung das Geld später zurückzahlt", "Weil der Staat sie vorschreibt", "Weil man sonst keine Wohnung mieten darf"], "Das ist das Versicherungsprinzip.", "Lernheft 4"],
+ ["vers", 3, "Warum sollte man eine Berufsunfähigkeitsversicherung schon in der Ausbildung abschließen?", "Wer jung und gesund ist, zahlt weniger, denn der Beitrag richtet sich nach dem Risiko.", ["Weil sie nur bis 18 erlaubt ist", "Weil der Betrieb sie dann zahlt", "Weil sie dann zur Sozialversicherung gehört"], "", "Lernheft 6"],
+ ["vers", 3, "Was passiert, wenn eine Versicherung viel mehr Schäden zahlen muss als geplant?", "Das Geld im Topf reicht nicht, die Beiträge müssen steigen.", ["Der Staat zahlt immer den Rest", "Die Kunden bekommen Geld zurück", "Nichts, die Beiträge bleiben gleich"], "Der Beitrag muss zum Risiko passen.", "Lernheft 4"],
+ ["vers", 3, "Familie Koch hat ein Haus mit Kredit gekauft. Welche Versicherung schützt die Familie, wenn ein Elternteil stirbt?", "Risikolebensversicherung", ["Hausratversicherung", "Berufsunfähigkeitsversicherung", "Privathaftpflicht"], "Sie zahlt Geld für die Familie, zum Beispiel für den Kredit.", "Lernheft 6"],
+ ["vers", 3, "Jemand zerkratzt absichtlich ein Auto. Zahlt seine Haftpflicht?", "Nein, bei Absicht zahlt sie nie.", ["Ja, immer", "Ja, aber nur die Hälfte", "Nur wenn die Polizei kommt"], "Die Haftpflicht zahlt nur Schäden aus Versehen.", "Lernheft 6"],
+ ["vers", 3, "Ein Azubi zahlt 21,15 % seines Bruttolohns an die Sozialversicherung. Wie kommt diese Zahl zustande?", "Die vier Beiträge ergeben zusammen 42,3 %, er zahlt die Hälfte.", ["Das ist der Beitrag zur Rentenversicherung", "Der Betrieb zahlt nichts dazu", "Das ist seine Lohnsteuer"], "17,5 + 3,6 + 18,6 + 2,6 = 42,3 %", "Lernheft 5"],
+ ["vers", 3, "Warum zahlt die Privathaftpflicht nicht, wenn Mia mit ihrem Roller ein Auto beschädigt?", "Schäden mit Fahrzeugen zahlt die Kfz-Haftpflicht, die Privathaftpflicht nie.", ["Weil Mia noch keine 18 ist", "Weil der Schaden zu hoch ist", "Weil Roller gar nicht versichert sind"], "", "Lernheft 6"],
+ ["vers", 3, "Wie unterscheidet sich der Beitrag bei Sozial- und Individualversicherung?", "Sozialversicherung nach dem Einkommen, Individualversicherung nach Risiko und Leistung", ["Beide nach dem Einkommen", "Beide nach dem Risiko", "Sozialversicherung nach dem Alter, Individualversicherung nach dem Wohnort"], "", "Lernheft 3"],
+ ["vers", 3, "Lea stürzt in der Pause auf dem Schulhof und bricht sich den Arm. Wer zahlt?", "Die gesetzliche Unfallversicherung, für Schüler zahlt das Land", ["Die private Unfallversicherung", "Die Privathaftpflicht der Schule", "Die Eltern selbst"], "", "Lernheft 5"],
+ ["vers", 3, "Paul fährt mit dem Fahrrad zur Arbeit und stürzt. Wer zahlt?", "Die gesetzliche Unfallversicherung", ["Die private Unfallversicherung", "Die Privathaftpflicht", "Niemand"], "Sie zahlt auch auf dem Weg zur Arbeit oder zur Schule.", "Lernheft 5"],
+
+ // Steuern
+ ["steu", 1, "37 € für den neuen Personalausweis: Steuer, Beitrag oder Gebühr?", "Gebühr", ["Steuer", "Beitrag"], "Man zahlt für eine bestimmte Leistung einer Behörde.", "Lernheft 7"],
+ ["steu", 1, "Die Krankenversicherung auf dem Gehaltszettel: Steuer, Beitrag oder Gebühr?", "Beitrag", ["Steuer", "Gebühr"], "Man erwirbt einen Anspruch auf Leistungen.", "Lernheft 7"],
+ ["steu", 1, "Die Hundesteuer an die Gemeinde: Steuer, Beitrag oder Gebühr?", "Steuer", ["Beitrag", "Gebühr"], "Pflichtzahlung ohne bestimmte Gegenleistung.", "Lernheft 7"],
+ ["steu", 1, "Die Kosten für die Müllabfuhr: Steuer, Beitrag oder Gebühr?", "Gebühr", ["Steuer", "Beitrag"], "", "Lernheft 7"],
+ ["steu", 1, "Die Lohnsteuer auf dem Gehaltszettel: Steuer, Beitrag oder Gebühr?", "Steuer", ["Beitrag", "Gebühr"], "", "Lernheft 7"],
+ ["steu", 1, "Wie hoch ist die Umsatzsteuer auf Brot?", "7 %", ["19 %", "0 %", "12 %"], "Lebensmittel, Bücher und Essen im Restaurant: 7 %.", "Lernheft 7"],
+ ["steu", 1, "Wie hoch ist die Umsatzsteuer auf ein Handy?", "19 %", ["7 %", "16 %", "25 %"], "", "Lernheft 7"],
+ ["steu", 1, "Wer bekommt die Hundesteuer?", "Die Gemeinde", ["Der Bund", "Das Land", "Bund, Land und Gemeinde"], "", "Lernheft 9"],
+ ["steu", 1, "Was wird mit Steuern bezahlt?", "Schulen, Straßen, Polizei", ["Der eigene Urlaub", "Die private Haftpflicht", "Das Gehalt im eigenen Betrieb"], "", "Lernheft 7"],
+ ["steu", 1, "Wie hoch ist die Umsatzsteuer auf ein Buch?", "7 %", ["19 %", "0 %", "12 %"], "", "Lernheft 7"],
+ ["steu", 2, "Was ist eine Steuer?", "Eine Pflichtzahlung an den Staat ohne bestimmte Gegenleistung", ["Eine Zahlung für eine bestimmte Leistung", "Ein freiwilliger Beitrag", "Ein Beitrag, mit dem man einen Anspruch erwirbt"], "", "Lernheft 3"],
+ ["steu", 2, "Die Tabaksteuer steigt. Welcher Zweck steckt vor allem dahinter?", "Lenken", ["Ausgleichen", "Bezahlen"], "Was teuer wird, wird weniger gekauft.", "Lernheft 7"],
+ ["steu", 2, "Mit Steuern werden Schulen, Straßen und Polizei bezahlt. Welcher Zweck ist das?", "Bezahlen", ["Lenken", "Ausgleichen"], "", "Lernheft 7"],
+ ["steu", 2, "Wer wenig hat, bekommt Unterstützung. Welcher Zweck von Steuern ist das?", "Ausgleichen", ["Lenken", "Bezahlen"], "", "Lernheft 7"],
+ ["steu", 2, "Was bedeutet Besteuerung nach der Leistungsfähigkeit?", "Wer mehr hat, soll mehr beitragen.", ["Alle zahlen denselben Betrag.", "Wer mehr arbeitet, zahlt weniger.", "Nur Betriebe zahlen Steuern."], "", "Lernheft 7"],
+ ["steu", 2, "Welche Steuer ist eine direkte Steuer?", "Lohnsteuer", ["Umsatzsteuer", "Energiesteuer", "Tabaksteuer"], "Direkte Steuern zahlt man selbst oder der Betrieb zieht sie ab.", "Lernheft 7"],
+ ["steu", 2, "Welche Steuer ist eine indirekte Steuer?", "Umsatzsteuer", ["Lohnsteuer", "Einkommensteuer", "Kfz-Steuer"], "Indirekte Steuern stecken im Preis.", "Lernheft 7"],
+ ["steu", 2, "Wie viel Einkommen bleibt im Jahr steuerfrei?", "12.348 €", ["1.000 €", "5.000 €", "24.000 €"], "Darüber steigt der Steuersatz von 14 bis 42 %.", "Lernheft 7"],
+ ["steu", 2, "Wie hoch ist die Umsatzsteuer auf Essen im Restaurant?", "7 %", ["19 %", "0 %", "25 %"], "", "Lernheft 7"],
+ ["steu", 2, "Wer bekommt die Gewerbesteuer?", "Die Gemeinde", ["Der Bund", "Das Land", "Die Krankenkasse"], "Sie ist die wichtigste eigene Steuer der Gemeinde.", "Lernheft 9"],
+ ["steu", 2, "Wer bekommt die Grundsteuer?", "Die Gemeinde", ["Der Bund", "Das Land", "Bund und Land"], "Man zahlt sie jedes Jahr für ein Grundstück.", "Lernheft 9"],
+ ["steu", 2, "Wer bekommt die Energiesteuer auf Benzin?", "Der Bund", ["Die Gemeinde", "Das Land", "Die Tankstelle"], "", "Lernheft 9"],
+ ["steu", 2, "Wer bekommt die Kfz-Steuer?", "Der Bund", ["Die Gemeinde", "Das Land", "Die Werkstatt"], "", "Lernheft 9"],
+ ["steu", 2, "Wer bekommt die Erbschaftsteuer?", "Das Land", ["Der Bund", "Die Gemeinde", "Bund und Land"], "", "Lernheft 9"],
+ ["steu", 2, "Wer entscheidet, wofür die Steuern ausgegeben werden?", "Bundestag, Landtag und Gemeinderat", ["Das Finanzamt", "Die Banken", "Der Bundespräsident allein"], "Sie werden gewählt.", "Lernheft 7"],
+ ["steu", 2, "Auf welche Zahlungen fällt die Versicherungsteuer an?", "Auf Beiträge für private Versicherungen", ["Auf Beiträge zur Sozialversicherung", "Auf jeden Einkauf", "Auf Zinsen"], "Meist 19 %, sie geht an den Bund.", "Lernheft 9"],
+ ["steu", 3, "Warum trifft die Umsatzsteuer Familien mit kleinem Einkommen stärker?", "Sie geben fast ihr ganzes Einkommen aus.", ["Sie zahlen einen höheren Steuersatz.", "Sie bekommen keine Rechnung.", "Sie kaufen nur Dinge mit 19 %."], "Wer viel verdient, spart einen Teil und zahlt darauf keine Umsatzsteuer.", "Lernheft 7"],
+ ["steu", 3, "Tim ist Azubi und verdient 1.000 € brutto im Monat. Warum zahlt er keine Lohnsteuer?", "Im Jahr sind das 12.000 €, weniger als die 12.348 €, die steuerfrei bleiben.", ["Azubis zahlen nie Steuern", "Der Betrieb zahlt sie für ihn", "Er ist noch nicht 18"], "", "Lernheft 7"],
+ ["steu", 3, "„Der höhere Steuersatz gilt nur für die zusätzlichen Euros.“ Was heißt das?", "Nur der Teil des Einkommens über der Grenze wird höher besteuert.", ["Wer mehr verdient, zahlt auf alles den höchsten Satz.", "Ab einer Grenze zahlt man keine Steuern mehr.", "Alle zahlen 42 %."], "", "Lernheft 7"],
+ ["steu", 3, "Eine Bäckerei in Weinstadt macht 90.000 € Gewinn. Welche Steuer geht an die Gemeinde?", "Gewerbesteuer", ["Grundsteuer", "Umsatzsteuer", "Erbschaftsteuer"], "", "Lernheft 9"],
+ ["steu", 3, "Frau Kaya kauft ein Haus. Welche Steuer fällt an und wer bekommt sie?", "Grunderwerbsteuer, das Land", ["Grundsteuer, die Gemeinde", "Erbschaftsteuer, das Land", "Umsatzsteuer, der Bund"], "In Baden-Württemberg 5 %.", "Lernheft 9"],
+ ["steu", 3, "Wie hoch ist der Steuersatz bei sehr hohen Einkommen?", "45 %", ["42 %", "50 %", "19 %"], "", "Lernheft 7"],
+ ["steu", 3, "Wie viel dürfen Kinder steuerfrei erben?", "400.000 €", ["12.348 €", "1.000 €", "Alles"], "", "Lernheft 9"],
+ ["steu", 3, "Wie hoch ist die Kapitalertragsteuer auf Zinsen?", "25 %, 1.000 € im Jahr bleiben frei", ["19 %, ohne Freibetrag", "7 %", "45 %"], "", "Lernheft 9"],
+ ["steu", 3, "Die Energiesteuer auf Benzin steigt. Welche zwei Zwecke kann das haben?", "Bezahlen und lenken", ["Nur ausgleichen", "Ausgleichen und lenken", "Keinen, sie ist eine Gebühr"], "Der Staat nimmt Geld ein, und es wird weniger gefahren.", "Lernheft 7"],
+ ["steu", 3, "Welche Steuer bekommen Bund, Land und Gemeinde gemeinsam?", "Umsatzsteuer", ["Hundesteuer", "Kfz-Steuer", "Grunderwerbsteuer"], "Auch die Lohnsteuer teilen sie sich.", "Lernheft 9"],
+
+ // Staat und Sozialstaat
+ ["staat", 1, "Wie viel Kindergeld gibt es je Kind im Monat?", "259 €", ["150 €", "300 €", "563 €"], "", "Lernheft 11"],
+ ["staat", 1, "Nenne die drei Prinzipien des Sozialstaats.", "Versicherung, Versorgung, Fürsorge", ["Bezahlen, ausgleichen, lenken", "Vermeiden, abmildern, absichern", "Bund, Land, Gemeinde"], "", "Lernheft 11"],
+ ["staat", 1, "Was ist ein Sozialstaat?", "Ein Staat, der Menschen in Notlagen absichert und für Ausgleich sorgt", ["Ein Staat ohne Steuern", "Ein Staat, in dem jeder gleich viel verdient", "Ein Staat, der nur für Arbeitslose zahlt"], "", "Lernheft 3"],
+ ["staat", 1, "Nach welchem Prinzip gibt es Arbeitslosengeld?", "Versicherung", ["Versorgung", "Fürsorge"], "Wer Beiträge gezahlt hat, bekommt eine Leistung.", "Lernheft 11"],
+ ["staat", 1, "Nach welchem Prinzip gibt es Kindergeld?", "Versorgung", ["Versicherung", "Fürsorge"], "Alle in derselben Lage bekommen es, egal ob arm oder reich.", "Lernheft 11"],
+ ["staat", 1, "Was ist ein Haushalt beim Staat?", "Ein Plan über Einnahmen und Ausgaben", ["Die Wohnung des Bundeskanzlers", "Die Summe aller Steuern eines Bürgers", "Eine Versicherung des Staates"], "Es gibt ihn für Bund, Land und Gemeinde.", "Lernheft 3"],
+ ["staat", 1, "Wer bekommt Kindergeld?", "Alle Eltern, für Kinder bis 18, in Ausbildung bis 25", ["Nur Eltern mit kleinem Einkommen", "Nur Eltern, die arbeiten", "Nur Kinder unter 6"], "", "Lernheft 11"],
+ ["staat", 1, "Wer bekommt Elterngeld?", "Eltern nach der Geburt eines Kindes", ["Alle Eltern bis das Kind 18 ist", "Nur arbeitslose Eltern", "Großeltern"], "", "Lernheft 11"],
+ ["staat", 1, "Wer bekommt BAföG?", "Studierende, wenn die Eltern wenig verdienen", ["Alle Schülerinnen und Schüler", "Nur Azubis", "Alle Studierenden gleich viel"], "", "Lernheft 11"],
+ ["staat", 1, "Wer bekommt Wohngeld?", "Haushalte mit kleinem Einkommen", ["Alle Mieter", "Nur Hausbesitzer", "Alle Familien mit Kindern"], "", "Lernheft 11"],
+ ["staat", 2, "Nach welchem Prinzip gibt es Wohngeld?", "Fürsorge", ["Versicherung", "Versorgung"], "Nur, wenn das eigene Geld nicht reicht. Das Einkommen wird geprüft.", "Lernheft 11"],
+ ["staat", 2, "Nach welchem Prinzip gibt es BAföG?", "Fürsorge", ["Versicherung", "Versorgung"], "", "Lernheft 11"],
+ ["staat", 2, "Nach welchem Prinzip gibt es Elterngeld?", "Versorgung", ["Versicherung", "Fürsorge"], "", "Lernheft 11"],
+ ["staat", 2, "Wie viel Arbeitslosengeld bekommt man ohne Kind?", "60 % vom Netto", ["67 % vom Netto", "100 % vom Netto", "50 % vom Brutto"], "Mit Kind sind es 67 %.", "Lernheft 11"],
+ ["staat", 2, "Wie viel Elterngeld gibt es?", "65 % vom Netto", ["259 € im Monat", "100 % vom Netto", "60 % vom Brutto"], "", "Lernheft 11"],
+ ["staat", 2, "Welche zwei Steuern bringen dem Staat am meisten Geld?", "Umsatzsteuer und Lohnsteuer", ["Hundesteuer und Kfz-Steuer", "Erbschaftsteuer und Grundsteuer", "Tabaksteuer und Energiesteuer"], "Zusammen fast 60 % der Steuereinnahmen.", "Lernheft 10"],
+ ["staat", 2, "Wofür gibt der Bund das meiste Geld aus?", "Arbeit und Soziales, vor allem den Zuschuss zur Rente", ["Bundeswehr", "Zinsen für Schulden", "Schulen"], "Von 100 € gehen 37,60 € an Arbeit und Soziales.", "Lernheft 10"],
+ ["staat", 2, "Wofür zahlt das Land Baden-Württemberg?", "Lehrkräfte, Polizei, Hochschulen", ["Bundeswehr und Rente", "Kitas und Schwimmbäder", "Autobahnen und Bundeswehr"], "", "Lernheft 10"],
+ ["staat", 2, "Wofür zahlt die Gemeinde?", "Kitas, Schulgebäude, Straßen vor Ort, Schwimmbad", ["Bundeswehr", "Polizei und Hochschulen", "Rente"], "", "Lernheft 10"],
+ ["staat", 2, "Wie hieß das Grundsicherungsgeld bis Juni 2026?", "Bürgergeld", ["Wohngeld", "Kindergeld", "Arbeitslosengeld"], "", "Lernheft 11"],
+ ["staat", 2, "Wie hoch war die Abgabenquote in Deutschland 2024?", "38,0 %", ["25,6 %", "45,2 %", "34,1 %"], "USA 25,6 %, Dänemark 45,2 %, Durchschnitt der Industrieländer 34,1 %.", "Lernheft 10"],
+ ["staat", 3, "Was passiert, wenn jemand mit Grundsicherungsgeld eine zumutbare Arbeit ablehnt?", "Er bekommt drei Monate lang 30 % weniger.", ["Nichts", "Er bekommt sofort gar nichts mehr.", "Er muss alles zurückzahlen."], "", "Lernheft 11"],
+ ["staat", 3, "Welches Land hat eine höhere Abgabenquote als Deutschland?", "Dänemark", ["USA", "Durchschnitt der Industrieländer"], "Dänemark 45,2 %, Deutschland 38,0 %.", "Lernheft 10"],
+ ["staat", 3, "Von 100 € Arbeitskosten: Wie viel geht an Staat und Sozialkassen?", "49,30 €", ["25,60 €", "38,00 €", "19,00 €"], "Nur in Belgien ist es mehr.", "Lernheft 10"],
+ ["staat", 3, "Was ist ein Vorteil hoher Abgaben?", "Absicherung bei Krankheit und im Alter, Schule ohne Gebühren", ["Mehr Netto vom Brutto", "Arbeit ist für Betriebe billiger", "Mehrarbeit lohnt sich mehr"], "", "Lernheft 10"],
+ ["staat", 3, "Was ist ein Nachteil hoher Abgaben?", "Weniger Netto vom Brutto, Arbeit ist für Betriebe teuer", ["Weniger Armut", "Bessere Straßen", "Schule ohne Gebühren"], "", "Lernheft 10"],
+ ["staat", 3, "Was bedeutet das Prinzip Fürsorge?", "Hilfe nur, wenn das eigene Geld nicht reicht. Das Einkommen wird geprüft.", ["Alle in derselben Lage bekommen die Leistung.", "Wer Beiträge gezahlt hat, bekommt eine Leistung.", "Der Betrieb zahlt die Leistung."], "", "Lernheft 11"],
+ ["staat", 3, "Was bedeutet das Prinzip Versorgung?", "Alle in derselben Lage bekommen die Leistung, egal ob arm oder reich.", ["Hilfe nur, wenn das eigene Geld nicht reicht", "Nur wer Beiträge gezahlt hat, bekommt etwas", "Nur Beamte bekommen die Leistung"], "", "Lernheft 11"],
+ ["staat", 3, "Wann bekommt man Arbeitslosengeld?", "Nach 12 Monaten mit Beiträgen zur Arbeitslosenversicherung", ["Sofort, auch ohne Beiträge", "Nur mit Kind", "Erst nach fünf Jahren Arbeit"], "", "Lernheft 11"],
+ ["staat", 3, "Wie viel Geld hat der Staat 2025 insgesamt an Steuern eingenommen?", "989,8 Mrd. €", ["310,2 Mrd. €", "98,9 Mrd. €", "9.898 Mrd. €"], "Davon Umsatzsteuer 310,2 Mrd. €.", "Lernheft 10"],
+ ["staat", 3, "Wie viel Grundsicherungsgeld bekommt ein Erwachsener?", "563 € plus Miete", ["259 €", "1.200 € ohne Miete", "65 % vom letzten Netto"], "", "Lernheft 11"],
+
+ // Unternehmer
+ ["unt", 1, "Wer bekommt jeden Monat einen festen Lohn?", "Angestellte", ["Selbstständige", "Beide"], "Selbstständige leben vom Gewinn, der ist unsicher.", "Teil 2: 2"],
+ ["unt", 1, "Wer zahlt seine Altersvorsorge ganz allein?", "Selbstständige", ["Angestellte", "Beide"], "Bei Angestellten zahlt der Betrieb die Hälfte.", "Teil 2: 2"],
+ ["unt", 1, "Wer bekommt Arbeitslosengeld, wenn die Arbeit wegfällt?", "Angestellte", ["Selbstständige", "Beide"], "Selbstständige machen Verlust, der Kredit läuft weiter.", "Teil 2: 2"],
+ ["unt", 1, "Wer bestimmt bei Selbstständigen, wann Urlaub ist?", "Sie selbst", ["Der Chef", "Der Staat", "Die Kunden"], "", "Teil 2: 2"],
+ ["unt", 1, "Wie berechnet man den Gewinn?", "Gewinn = Umsatz − Kosten", ["Gewinn = Umsatz + Kosten", "Gewinn = Kosten − Umsatz", "Gewinn = Umsatz : 12"], "", "Teil 2: 3"],
+ ["unt", 1, "Welche drei Arten von Unternehmenszielen gibt es?", "Wirtschaftlich, sozial, ökologisch", ["Bezahlen, ausgleichen, lenken", "Versicherung, Versorgung, Fürsorge", "Umsatz, Kosten, Gewinn"], "", "Teil 2: 6"],
+ ["unt", 1, "„Wir verkaufen Kaffee nur in Mehrwegbechern.“ Welches Ziel ist das?", "Ökologisch", ["Wirtschaftlich", "Sozial"], "", "Teil 2: 6"],
+ ["unt", 1, "„Jedes Jahr bilden wir einen jungen Menschen aus.“ Welches Ziel ist das?", "Sozial", ["Wirtschaftlich", "Ökologisch"], "", "Teil 2: 6"],
+ ["unt", 1, "„Wir wollen 20 neue Stammkunden gewinnen.“ Welches Ziel ist das?", "Wirtschaftlich", ["Sozial", "Ökologisch"], "", "Teil 2: 6"],
+ ["unt", 1, "Herr Bauer ist Kfz-Meister. Welche Eigenschaft zeigt das?", "Fachwissen", ["Mut", "Verantwortung", "Ausdauer"], "", "Teil 2: 4"],
+ ["unt", 2, "Ein Selbstständiger ist drei Monate krank. Was passiert?", "Er bekommt keinen Lohn, wenn er nicht selbst vorgesorgt hat.", ["Der Lohn läuft weiter.", "Der Staat zahlt seinen Gewinn.", "Seine Beschäftigten zahlen ihm Lohn."], "", "Teil 2: 2"],
+ ["unt", 2, "Welcher ist ein Vorteil der Selbstständigkeit?", "Man ist sein eigener Chef.", ["Das Einkommen ist sicher.", "Der Betrieb zahlt die Vorsorge.", "Man arbeitet weniger."], "", "Teil 2: 2"],
+ ["unt", 2, "Welcher ist ein Nachteil der Selbstständigkeit?", "Man trägt das Risiko allein.", ["Ein Chef bestimmt alles.", "Der Gewinn gehört einem.", "Man kann etwas Eigenes aufbauen."], "", "Teil 2: 2"],
+ ["unt", 2, "Was ist der Umsatz?", "Alles Geld, das ein Betrieb für seine Waren und Leistungen einnimmt", ["Das Geld, das am Ende übrig bleibt", "Alles, was der Betrieb bezahlen muss", "Das Geld, das die Bank leiht"], "", "Teil 2: 1"],
+ ["unt", 2, "Was gehört zu den Kosten eines Betriebs?", "Löhne, Material, Miete, Strom und Zinsen", ["Alles Geld, das Kunden bezahlen", "Der Gewinn im Monat", "Das Geld, das übrig bleibt"], "", "Teil 2: 1"],
+ ["unt", 2, "Wann macht ein Betrieb Verlust?", "Wenn die Kosten höher sind als der Umsatz", ["Wenn der Umsatz höher ist als die Kosten", "Wenn er einen Kredit aufnimmt", "Wenn er Steuern zahlt"], "", "Teil 2: 1"],
+ ["unt", 2, "Was ist ein Kredit?", "Geld, das die Bank leiht und das mit Zinsen zurückgezahlt wird", ["Geld, das Kunden bezahlen", "Ein Zuschuss vom Staat", "Der Gewinn eines Jahres"], "", "Teil 2: 1"],
+ ["unt", 2, "Herr Bauer hat seine sichere Stelle gekündigt und einen Kredit aufgenommen. Welche Eigenschaft zeigt das?", "Mut", ["Fachwissen", "Ausdauer", "Planen und Rechnen"], "", "Teil 2: 4"],
+ ["unt", 2, "Am Anfang hat Herr Bauer 60 Stunden in der Woche gearbeitet. Welche Eigenschaft zeigt das?", "Ausdauer", ["Mut", "Fachwissen", "Ideen"], "", "Teil 2: 4"],
+ ["unt", 2, "Herr Bauer sorgt für sieben Beschäftigte und eine Auszubildende. Welche Eigenschaft zeigt das?", "Verantwortung", ["Ausdauer", "Fachwissen", "Mut"], "", "Teil 2: 4"],
+ ["unt", 2, "Welche Frage prüft, ob es für eine Geschäftsidee Kunden gibt?", "Zahlt jemand dafür?", ["Schadet sie niemandem?", "Können wir das selbst?", "Gibt es das Problem wirklich?"], "", "Teil 2: 5"],
+ ["unt", 2, "Welche Prüffrage gehört zu: „Der Preis ist höher als die Kosten“?", "Bleibt ein Gewinn?", ["Zahlt jemand dafür?", "Können wir das selbst?", "Was machen wir besser?"], "", "Teil 2: 5"],
+ ["unt", 2, "„Meine Leute bekommen Weihnachtsgeld.“ Welches Ziel ist das?", "Sozial", ["Wirtschaftlich", "Ökologisch"], "", "Teil 2: 6"],
+ ["unt", 2, "„Altöl lassen wir fachgerecht entsorgen.“ Welches Ziel ist das?", "Ökologisch", ["Wirtschaftlich", "Sozial"], "", "Teil 2: 6"],
+ ["unt", 2, "Was ist ein Zielkonflikt?", "Ein Ziel geht auf Kosten eines anderen.", ["Zwei Ziele passen zusammen.", "Ein Betrieb hat gar keine Ziele.", "Zwei Betriebe haben dasselbe Ziel."], "", "Teil 2: 1"],
+ ["unt", 2, "LED-Licht spart Strom und Geld. Was ist das?", "Zielharmonie", ["Zielkonflikt", "Verlust"], "Ökologisches und wirtschaftliches Ziel passen zusammen.", "Teil 2: 6"],
+ ["unt", 2, "Samstag öffnen bringt mehr Umsatz, die Beschäftigten wollen frei haben. Welche Ziele streiten sich?", "Wirtschaftlich und sozial", ["Ökologisch und sozial", "Wirtschaftlich und ökologisch"], "Das ist ein Zielkonflikt.", "Teil 2: 6"],
+ ["unt", 3, "Herr Bauer macht 80.000 € Gewinn. Warum bleibt ihm nicht alles?", "Er zahlt Steuern, seine Vorsorge allein und den Kredit ab.", ["Er muss den Gewinn an die Beschäftigten verteilen.", "Der Gewinn geht an die Gemeinde.", "Doch, ihm bleibt alles."], "", "Teil 2: 3"],
+ ["unt", 3, "Warum ist der Gewinn die Voraussetzung für die anderen Ziele?", "Ohne Gewinn gibt es keine Löhne und keine Ausbildung.", ["Weil der Staat es so vorschreibt", "Weil Kunden nur bei Gewinn kaufen", "Weil Umweltschutz nichts kostet"], "", "Teil 2: 6"],
+ ["unt", 3, "Eine Solaranlage für 40.000 € ist gut für die Umwelt, senkt aber jetzt den Gewinn. Welche Ziele streiten sich?", "Ökologisch und wirtschaftlich", ["Sozial und ökologisch", "Sozial und wirtschaftlich"], "Auf lange Sicht spart sie Geld, dann passen beide zusammen.", "Teil 2: 6"],
+ ["unt", 3, "Billige Ersatzteile erhöhen den Gewinn, landen aber schneller im Müll. Welche Ziele streiten sich?", "Wirtschaftlich und ökologisch", ["Sozial und ökologisch", "Sozial und wirtschaftlich"], "", "Teil 2: 6"],
+ ["unt", 3, "Ein Café will abends bis 22 Uhr öffnen. Welcher Zielkonflikt entsteht?", "Mehr Umsatz gegen freie Abende der Beschäftigten", ["Mehr Umsatz gegen weniger Kunden", "Umweltschutz gegen Ausbildung", "Es gibt keinen Konflikt"], "Wirtschaftlich gegen sozial.", "Teil 2: 6"],
+ ["unt", 3, "Eine Geschäftsidee bekommt bei den Prüffragen zweimal „nein“. Was sollte das Team tun?", "Die Idee verbessern oder eine andere wählen", ["Trotzdem sofort gründen", "Einen größeren Kredit aufnehmen", "Die Prüffragen weglassen"], "", "Teil 2: 5"],
+ ["unt", 3, "Was passiert bei einem Selbstständigen, wenn das Geschäft schlecht läuft?", "Er macht Verlust und muss den Kredit trotzdem zahlen.", ["Er bekommt Arbeitslosengeld.", "Der Betrieb zahlt ihm einen festen Lohn.", "Die Bank erlässt ihm den Kredit."], "", "Teil 2: 2"],
+ ["unt", 3, "Herr Bauer sagt: „Erst müssen alle Löhne bezahlt sein, dann bleibt etwas für mich.“ Welche Eigenschaft zeigt das?", "Planen und Rechnen", ["Mut", "Ausdauer", "Fachwissen"], "", "Teil 2: 4"],
+ ["unt", 3, "Herr Bauer brauchte 150.000 € für seine Werkstatt und hatte 30.000 € gespart. Wie viel Kredit brauchte er?", "120.000 €", ["180.000 €", "30.000 €", "150.000 €"], "150.000 − 30.000 = 120.000 €", "Arbeitsblatt Herr Bauer"],
+ ["unt", 3, "Herr Bauer hat 80.000 € Gewinn, Nina verdient 3.000 € brutto im Monat. Welche Aussage stimmt?", "Er verdient zwar mehr, trägt aber das Risiko und zahlt seine Vorsorge allein.", ["Er verdient weniger als Nina.", "Sein Gewinn ist sein Netto.", "Nina trägt dasselbe Risiko."], "80.000 : 12 ≈ 6.667 € im Monat, davon gehen noch Steuern und Vorsorge ab.", "Teil 2: 3"]
+];
+// Zahlen im deutschen Format
+const wbN = (x, d = 2) => x.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+const wbE = (x, d = 2) => wbN(x, d) + " €";
+const wbPick = a => a[Math.floor(Math.random() * a.length)];
+const wbUniq = (right, wrong) => { const seen = new Set([right]); return wrong.filter(w => !seen.has(w) && seen.add(w)).slice(0, 3); };
+// Rechenaufgaben mit neuen Zahlen: [Thema, Stufe, Frage, Antwort, falsche, Rechenweg, Lernheft, Schlüssel]
+const WBGEN = [
+  [1, () => { const u = wbPick([120, 180, 240, 300, 360, 450, 600]) * 1000, k = u - wbPick([12, 18, 24, 30, 36, 48]) * 1000, g = u - k;
+    return ["rech", 1, `Ein Betrieb hat ${wbE(u, 0)} Umsatz und ${wbE(k, 0)} Kosten. Wie hoch ist der Gewinn?`, wbE(g, 0), wbUniq(wbE(g, 0), [wbE(u + k, 0), wbE(g / 12, 0), wbE(g * 2, 0)]), `Gewinn = Umsatz − Kosten = ${wbE(g, 0)}`, "Teil 2: 3", "gew"]; }],
+  [1, () => { const g = wbPick([24, 36, 48, 60, 72, 84, 96]) * 1000, m = g / 12;
+    return ["rech", 1, `Ein Betrieb macht ${wbE(g, 0)} Gewinn im Jahr. Wie viel ist das im Monat?`, wbE(m, 0), wbUniq(wbE(m, 0), [wbE(g / 10, 0), wbE(g / 52, 0), wbE(m * 2, 0)]), `${wbN(g, 0)} : 12 = ${wbE(m, 0)}`, "Teil 2: 3", "gewm"]; }],
+  [2, () => { const net = wbPick([20, 25, 30, 40, 50, 60, 80, 100, 120, 150, 200, 250]), p = net * 1.19, t = net * 0.19, it = wbPick(["Kopfhörer kosten", "Eine Jacke kostet", "Ein Rucksack kostet", "Ein Fahrradhelm kostet", "Turnschuhe kosten"]);
+    return ["rech", 2, `${it} ${wbE(p)}. Wie viel Umsatzsteuer (19 %) steckt im Preis?`, wbE(t), wbUniq(wbE(t), [wbE(p * 0.19), wbE(p / 107 * 7), wbE(t * 2)]), `${wbN(p)} : 119 × 19 = ${wbE(t)}`, "Lernheft 8", "ust19"]; }],
+  [2, () => { const net = wbPick([2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 30]), p = net * 1.07, t = net * 0.07, it = wbPick(["Ein Einkauf im Supermarkt kostet", "Ein Buch kostet", "Ein Kuchen kostet", "Ein Brot kostet"]);
+    return ["rech", 2, `${it} ${wbE(p)}. Wie viel Umsatzsteuer (7 %) steckt im Preis?`, wbE(t), wbUniq(wbE(t), [wbE(p * 0.07), wbE(p / 119 * 19), wbE(t * 10)]), `${wbN(p)} : 107 × 7 = ${wbE(t)}`, "Lernheft 8", "ust7"]; }],
+  [2, () => { const b = wbPick([700, 800, 850, 900, 950, 1000]), sv = b * 0.2115;
+    return ["rech", 2, `Ein Azubi verdient ${wbE(b, 0)} brutto. Wie viel zahlt er an die Sozialversicherung? Die Beiträge sind zusammen 42,3 %.`, wbE(sv), wbUniq(wbE(sv), [wbE(b * 0.423), wbE(b * 0.186), wbE(b * 0.175)]), `Er zahlt die Hälfte: 21,15 %. ${wbN(b, 0)} × 0,2115 = ${wbE(sv)}`, "Lernheft 5", "sv"]; }],
+  [2, () => { const b = wbPick([2500, 3000, 3500, 4000]), p = wbPick([8, 9, 10, 11, 12, 13]), x = b * p / 100;
+    return ["rech", 2, `Sarah verdient ${wbE(b, 0)} brutto und zahlt ${wbE(x, 0)} Lohnsteuer. Wie viel Prozent sind das?`, p + " %", wbUniq(p + " %", [(p + 2) + " %", (p - 3) + " %", (p * 2) + " %"]), `${wbN(x, 0)} : ${wbN(b, 0)} × 100 = ${p} %`, "Lernheft 8", "ant"]; }],
+  [2, () => { const n = wbPick([1500, 1800, 2000, 2200, 2500]), k = Math.random() < 0.5, r = k ? 0.67 : 0.6, a = n * r;
+    return ["staat", 2, `Herr Krüger ${k ? "hat ein Kind" : "hat kein Kind"}. Er verdiente ${wbE(n, 0)} netto und verliert seine Stelle. Wie viel Arbeitslosengeld bekommt er?`, wbE(a, 0), wbUniq(wbE(a, 0), [wbE(n * (k ? 0.6 : 0.67), 0), wbE(n, 0), wbE(n * 0.5, 0)]), `${k ? "Mit Kind 67 %" : "Ohne Kind 60 %"}: ${wbN(n, 0)} × ${k ? "0,67" : "0,6"} = ${wbE(a, 0)}`, "Lernheft 11", "alg"]; }],
+  [3, () => { const b = wbPick([700, 800, 850, 900, 950, 1000]), n = b - b * 0.2115;
+    return ["rech", 3, `Ein Azubi verdient ${wbE(b, 0)} brutto und zahlt keine Lohnsteuer. Die Beiträge zur Sozialversicherung sind zusammen 42,3 %. Wie hoch ist sein Nettolohn?`, wbE(n), wbUniq(wbE(n), [wbE(b - b * 0.423), wbE(b * 0.2115), wbE(b - b * 0.186)]), `Sein Anteil: 21,15 %. ${wbN(b, 0)} − ${wbN(b * 0.2115)} = ${wbE(n)}`, "Lernheft 5", "netto"]; }],
+  [3, () => { const l = wbPick([80, 90, 100, 110]) * 1000, w = wbPick([40, 50, 60]) * 1000, m = wbPick([24, 30, 36]) * 1000, s = wbPick([6, 12, 18]) * 1000, k = l + w + m + s, u = k + wbPick([12, 18, 24, 30, 36, 48]) * 1000, g = u - k;
+    return ["rech", 3, `Ein Café hat ${wbE(u, 0)} Umsatz. Kosten: Löhne ${wbE(l, 0)}, Waren ${wbE(w, 0)}, Miete und Strom ${wbE(m, 0)}, Sonstiges ${wbE(s, 0)}. Wie hoch ist der Gewinn im Monat?`, wbE(g / 12, 0), wbUniq(wbE(g / 12, 0), [wbE(g, 0), wbE((u - l) / 12, 0), wbE(k / 12, 0)]), `Kosten: ${wbN(k, 0)} €. Gewinn: ${wbN(u, 0)} − ${wbN(k, 0)} = ${wbE(g, 0)}. Im Monat: ${wbE(g / 12, 0)}`, "Teil 2: 3", "cafe"]; }],
+  [3, () => { const net = wbPick([200, 300, 400, 500, 600, 800]), p = net * 1.19, t = net * 0.19, n2 = wbPick([2, 3, 4, 5, 6, 8, 10]), p2 = n2 * 1.07, t2 = n2 * 0.07;
+    return ["rech", 3, `Du kaufst ein Handy für ${wbE(p)} und ein Buch für ${wbE(p2)}. Wie viel Umsatzsteuer steckt insgesamt darin?`, wbE(t + t2), wbUniq(wbE(t + t2), [wbE((p + p2) / 119 * 19), wbE(t), wbE(t + p2 * 0.07)]), `Handy 19 %: ${wbN(p)} : 119 × 19 = ${wbE(t)}. Buch 7 %: ${wbN(p2)} : 107 × 7 = ${wbE(t2)}`, "Lernheft 8", "ust2"]; }]
+];
+let WB = null;
+function wbStat(t) { const s = (st.wbs || {})[t]; return s && s.n ? s : null; }
+const wbLv = () => [1, 2, 3].includes(st.wbl) ? st.wbl : 0;
+function tabWbs() {
+  const lv = wbLv();
+  const btn = (k, n, d) => { const s = wbStat(k); return `<button type="button" class="apb" style="--c:${AREAC.wbs}" data-wbt="${k}"><span class="nvi">${qi("wbs")}</span><span><b>${esc(n)}</b><small>${esc(d)}${s ? ` · ${Math.round(100 * s.ok / s.n)} % richtig` : ""}</small></span></button>`; };
+  try { wbFbListen(); } catch (e) {} const nf = wbFk().length, od = Object.keys(st.wbo || {}).length;
+  return `<div id="wbfb">${wbFbH()}</div><div class="wbhd"><b>Klassenarbeit: Donnerstag, 14. Januar</b><span>Deine WBS-Punkte: ${num(st.wbp || 0)} · zählen nicht für Englisch</span></div>
+    <div class="wblv" role="group" aria-label="Stufe">${[[0, "Alle Stufen"], [1, "Leicht"], [2, "Mittel"], [3, "Schwer"]].map(([k, n]) => `<button type="button" class="btn small${k === lv ? " on" : ""}" data-wbl="${k}" aria-pressed="${k === lv}">${n}</button>`).join("")}</div>
+    <div class="apick">${btn("mix", "Alles gemischt", "Alle fünf Themen wie in der Arbeit")}${nf ? `<button type="button" class="apb" style="--c:var(--coral)" data-wbt="err"><span class="nvi">${qi("wbs")}</span><span><b>Meine Fehler: ${nf}</b><small>Jede Frage kommt wieder, bis du sie zweimal richtig hast</small></span></button>` : ""}<button type="button" class="apb" style="--c:var(--lime)" data-wbopen="1"><span class="nvi">${qi("wbs")}</span><span><b>Offene Aufgaben</b><small>Erkläre, begründe, nimm Stellung · selbst schreiben, dann mit der Lösung vergleichen${od ? ` · ${od} von ${WBO.length} bearbeitet` : ""}</small></span></button>${Object.keys(WBT).map(k => btn(k, WBT[k], WBTD[k])).join("")}</div>
+    <details class="exhow"><summary>How it works</summary><ul><li>Leicht 1 Punkt, Mittel 2, Schwer 3.</li><li>Falsch? Die Lösung bleibt stehen, dazu die Stelle im Lernheft.</li><li>Rechnen: immer neue Zahlen.</li><li>Falsche Fragen kommen in deinen Fehlerkorb.</li><li>Offene Aufgaben: Erst schreiben, dann selbst prüfen, dann Musterlösung. Sei ehrlich.</li></ul></details>`;
+}
+function wbStart(t) {
+  if (t === "err") { const ids = shuffle(wbFk()).slice(0, 8); if (!ids.length) return home();
+    WB = { t, list: ids.map(id => id.indexOf("g:") === 0 ? { gen: WBGK[id.slice(2)][1] } : { q: WBQ[+id.slice(1)], id }), i: 0, ok: 0, pts: 0, miss: [] };
+    mode = "wbs"; combo = 0; RENDER.wbs(); window.scrollTo(0, 0); return; }
+  const lv = wbLv(), okLv = l => !lv || l === lv, okT = x => t === "mix" || x === t;
+  const pool = shuffle(WBQ.map((q, i) => ({ q, id: "q" + i })).filter(x => okT(x.q[0]) && okLv(x.q[1])));
+  const gens = WBGEN.filter(([l, g]) => okLv(l) && okT(g()[0])).map(x => x[1]);
+  let nGen = !gens.length ? 0 : t === "rech" ? 10 : t === "mix" ? 3 : 2;
+  let list = pool.slice(0, 10 - nGen).map(x => ({ q: x.q, id: x.id }));
+  nGen = Math.min(10 - list.length, gens.length ? 10 : 0);
+  for (let i = 0; i < nGen; i++) list.push({ gen: gens[i % gens.length] });
+  if (!list.length) return toast(`<b>Keine Fragen</b><span>Wähle eine andere Stufe.</span>`);
+  WB = { t, list: shuffle(list), i: 0, ok: 0, pts: 0, miss: [] };
+  mode = "wbs"; combo = 0; RENDER.wbs(); window.scrollTo(0, 0);
+}
+RENDER.wbs = function () {
+  if (!WB) return home();
+  if (WB.i >= WB.list.length) return wbEnd();
+  const it = WB.list[WB.i++], q = it.gen ? it.gen() : it.q, id = it.gen ? "g:" + q[7] : it.id;
+  const [t, l, prompt, answer, wrong, ex, lh] = q;
+  WB.cur = { t, lh, l, id, it, done: false };
+  // eigene Stufen: die Englisch-Schwierigkeit (8-Sekunden-Timer, weniger Antworten) gilt hier nicht
+  const d0 = st.diff; st.diff = "normal";
+  try { choice({ title: WB.t === "err" ? `Fehlerkorb · ${WB.i}/${WB.list.length}` : `${WBTS[t]} · ${WBLV[l]} · ${WB.i}/${WB.list.length}`, prompt, options: [answer, ...wrong], answer, en: "wbs:" + id, explain: (ex ? ex + " " : "") + "→ " + lh, xp: l }); }
+  finally { st.diff = d0; }
+};
+// WBS zählt nicht für Englisch: keine XP, keine Challenges, kein Ranking. Eigene WBS-Punkte.
+var award0wb = award;
+award = function (en, ok) {
+  if (typeof en === "string" && en.indexOf("wbs:") === 0) {
+    try { if (WB && WB.cur && !WB.cur.done) { const c = WB.cur; c.done = true; const s = st.wbs || (st.wbs = {}), x = s[c.t] || (s[c.t] = { n: 0, ok: 0 });
+      x.n++; if (ok) { x.ok++; WB.ok++; WB.pts += c.l; st.wbp = (st.wbp || 0) + c.l; } else WB.miss.push([c.t, c.lh]);
+      // Fehlerkorb: falsch = rein, zweimal richtig = raus
+      const f = st.wbf || (st.wbf = {});
+      if (!ok) { f[c.id] = 0; c.fk = "in"; }
+      else if (c.id in f) { f[c.id]++; if (f[c.id] >= 2) { delete f[c.id]; c.fk = "out"; } else { c.fk = "once"; if (WB.t === "err" && !c.it.re) WB.list.push(Object.assign({}, c.it, { re: 1 })); } } } } catch (e) {}
+    if (ok) combo++; else combo = 0; save(); return;
+  }
+  return award0wb.apply(this, arguments);
+};
+var feedback0wb = feedback;
+feedback = function (ok) {
+  const r = feedback0wb.apply(this, arguments);
+  try { if (mode === "wbs" && WB && WB.cur) { const x = document.querySelector("#fb .xp"); if (x) x.textContent = `+${WB.cur.l} WBS-Punkt${WB.cur.l > 1 ? "e" : ""}`;
+    const k = { in: "Kommt in deinen Fehlerkorb.", once: "Fehlerkorb: Noch einmal richtig, dann ist sie raus.", out: "Raus aus dem Fehlerkorb!" }[WB.cur.fk], b = document.querySelector("#fb .fb > div");
+    if (k && b) b.insertAdjacentHTML("beforeend", `<div class="note wbfk">${k}</div>`); } } catch (e) {}
+  return r;
+};
+function wbEnd() {
+  mode = "wbsend"; const n = WB.list.length, ok = WB.ok, lh = [...new Set(WB.miss.map(m => m[1]))], nf = wbFk().length, err = WB.t === "err"; wbSync();
+  shell("WBS · Ergebnis", `<div class="spacer"></div><p class="prompt center">${ok} von ${n} richtig</p>
+    <p class="note center">+${WB.pts} WBS-Punkte · ${ok === n ? "Alles richtig. Stark!" : ok >= n * 0.7 ? "Gut. Lies noch die Stellen unten." : "Lies dir diese Stellen noch einmal durch."}</p>
+    ${err ? `<div class="wbhd"><b>${nf ? `Noch ${nf} im Fehlerkorb` : "Fehlerkorb leer. Stark!"}</b><span>Eine Frage ist raus, wenn du sie zweimal richtig hast.</span></div>` : nf ? `<p class="note center">Im Fehlerkorb: ${nf}</p>` : ""}
+    ${lh.length ? `<div class="wbhd"><b>Noch einmal lesen</b><span>${lh.map(esc).join(" · ")}</span></div>` : ""}
+    <div class="row center">${err && !nf ? "" : `<button type="button" class="btn go" id="wbAgain">Noch eine Runde</button>`}<button type="button" class="btn" id="wbBack">Anderes Thema</button></div>`);
+  if ($("wbAgain")) $("wbAgain").addEventListener("click", () => wbStart(WB.t)); $("wbBack").addEventListener("click", home);
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-wbt]"); if (b) return wbStart(b.dataset.wbt);
+  const o = e.target.closest && e.target.closest("[data-wbopen]"); if (o) return wbOpenPick();
+  const l = e.target.closest && e.target.closest("[data-wbl]"); if (l) { st.wbl = +l.dataset.wbl; save(); home(); } });
+
+// ---------- Fehlerkorb: falsch beantwortete Fragen kommen wieder, bis sie zweimal richtig sind ----------
+const WBGK = {}; WBGEN.forEach(([l, g]) => { try { WBGK[g()[7]] = [l, g]; } catch (e) {} });
+const wbFk = () => Object.keys(st.wbf || {}).filter(id => id.indexOf("g:") === 0 ? WBGK[id.slice(2)] : WBQ[+id.slice(1)]);
+
+// ---------- Offene Aufgaben: selbst schreiben, mit Musterlösung und Checkliste vergleichen, Punkte selbst vergeben ----------
+const WBOP = {
+  "Erkläre": "Zusammenhänge in ganzen Sätzen darstellen. Mit Beispiel.",
+  "Begründe": "Deine Aussage mit Argumenten stützen. Mit weil und deshalb.",
+  "Vergleiche": "Gemeinsamkeiten und Unterschiede gegenüberstellen.",
+  "Nimm Stellung": "Argumente dafür und dagegen, am Ende deine eigene Meinung."
+};
+// [Thema, Stufe, Operator, Aufgabe, Musterlösung, [Checkliste: je 1 Punkt], Lernheft]
+const WBO = [
+ ["vers", 2, "Erkläre", "Erkläre das Versicherungsprinzip.", "Viele Menschen zahlen regelmäßig kleine Beiträge in einen gemeinsamen Topf. Daraus werden die Schäden der wenigen bezahlt, die es trifft. Niemand weiß vorher, wen es trifft.", ["Viele zahlen kleine Beiträge", "Daraus werden die Schäden der wenigen bezahlt", "Niemand weiß vorher, wen es trifft"], "Lernheft 3"],
+ ["vers", 2, "Vergleiche", "Vergleiche die Sozialversicherung mit einer Individualversicherung.", "Die Sozialversicherung ist Pflicht für Beschäftigte. Der Beitrag richtet sich nach dem Einkommen. Beschäftigte und Betrieb zahlen je die Hälfte. Eine Individualversicherung ist privat und meist freiwillig. Der Beitrag richtet sich nach Risiko und Leistung.", ["Sozialversicherung Pflicht, Individualversicherung meist freiwillig", "Sozialversicherung: Beitrag nach dem Einkommen", "Individualversicherung: Beitrag nach Risiko und Leistung", "Beschäftigte und Betrieb zahlen je die Hälfte"], "Lernheft 5"],
+ ["vers", 3, "Begründe", "Lena zieht in ihre erste eigene Wohnung. Begründe, welche zwei Versicherungen sie jetzt braucht.", "Lena braucht eine eigene Privathaftpflicht. Wenn sie aus Versehen etwas von anderen beschädigt, kann das sehr teuer werden. Außerdem braucht sie eine Hausratversicherung. Sie zahlt ihre Sachen in der Wohnung bei Feuer, Leitungswasser oder Einbruch.", ["Privathaftpflicht genannt", "Begründung: Schäden an anderen können sehr teuer werden", "Hausratversicherung genannt", "Begründung: Sachen in der Wohnung bei Feuer, Wasser, Einbruch"], "Lernheft 6"],
+ ["vers", 3, "Nimm Stellung", "„Eine Berufsunfähigkeitsversicherung brauche ich erst später.“ Nimm Stellung.", "Dagegen spricht: Wer jung und gesund ist, zahlt weniger, denn der Beitrag richtet sich nach dem Risiko. Ohne die Versicherung fehlt das Einkommen, wenn man seinen Beruf auf Dauer nicht mehr ausüben kann. Dafür spricht: In der Ausbildung ist wenig Geld da. Meine Meinung: Man sollte sie früh abschließen, weil sie dann günstig ist.", ["Beitrag nach Risiko: Jung ist günstiger", "Folge ohne Versicherung: Das Einkommen fehlt", "Ein Gegenargument genannt", "Eigene Meinung am Ende"], "Lernheft 6"],
+ ["steu", 2, "Erkläre", "Erkläre die drei Zwecke von Steuern mit je einem Beispiel.", "Bezahlen: Der Staat bezahlt damit Schulen, Straßen und Polizei. Lenken: Die Tabaksteuer macht Zigaretten teurer, dann wird weniger gekauft. Ausgleichen: Wer mehr hat, zahlt mehr, wer wenig hat, bekommt Unterstützung.", ["Bezahlen mit Beispiel", "Lenken mit Beispiel", "Ausgleichen mit Beispiel"], "Lernheft 7"],
+ ["steu", 2, "Erkläre", "Erkläre den Unterschied zwischen direkten und indirekten Steuern. Nenne je ein Beispiel.", "Direkte Steuern zahlt man selbst oder der Betrieb zieht sie vom Lohn ab, zum Beispiel die Lohnsteuer. Indirekte Steuern stecken im Preis, zum Beispiel die Umsatzsteuer.", ["Direkt: Man zahlt sie selbst oder sie wird vom Lohn abgezogen", "Beispiel direkt: Lohnsteuer oder Einkommensteuer", "Indirekt: Sie steckt im Preis", "Beispiel indirekt: Umsatzsteuer, Energiesteuer oder Tabaksteuer"], "Lernheft 7"],
+ ["steu", 3, "Begründe", "Begründe, warum die Umsatzsteuer Familien mit kleinem Einkommen stärker trifft.", "Beim Einkauf zahlen alle denselben Steuersatz. Familien mit kleinem Einkommen geben fast ihr ganzes Einkommen aus. Deshalb geht bei ihnen ein größerer Teil des Einkommens an die Umsatzsteuer. Wer viel verdient, kann einen Teil sparen.", ["Gleicher Steuersatz für alle", "Kleines Einkommen wird fast ganz ausgegeben", "Deshalb größerer Teil des Einkommens"], "Lernheft 7"],
+ ["steu", 3, "Nimm Stellung", "„Wer mehr verdient, soll einen höheren Steuersatz zahlen.“ Nimm Stellung.", "Dafür spricht: Wer mehr hat, kann mehr beitragen. Das ist die Besteuerung nach der Leistungsfähigkeit. Bis 12.348 € im Jahr bleibt das Einkommen frei, darüber steigt der Satz von 14 bis 42 %. Dagegen spricht: Mehrarbeit lohnt sich dann weniger. Aber der höhere Satz gilt nur für die zusätzlichen Euros. Meine Meinung: Ich finde das gerecht.", ["Fachbegriff Leistungsfähigkeit", "Eine Zahl: Grundfreibetrag oder Steuersatz", "Ein Gegenargument genannt", "Eigene Meinung am Ende"], "Lernheft 7"],
+ ["staat", 2, "Erkläre", "Erkläre die drei Prinzipien des Sozialstaats mit je einem Beispiel.", "Versicherung: Wer Beiträge gezahlt hat, bekommt eine Leistung, zum Beispiel Arbeitslosengeld. Versorgung: Alle in derselben Lage bekommen die Leistung, egal ob arm oder reich, zum Beispiel Elterngeld. Fürsorge: Hilfe nur, wenn das eigene Geld nicht reicht. Das Einkommen wird geprüft, zum Beispiel beim Wohngeld oder BAföG.", ["Versicherung mit Beispiel", "Versorgung mit Beispiel", "Fürsorge mit Beispiel"], "Lernheft 11"],
+ ["staat", 2, "Erkläre", "Erkläre, wofür Bund, Land und Gemeinde Geld ausgeben. Nenne je ein Beispiel.", "Der Bund gibt das meiste Geld für Arbeit und Soziales aus, vor allem für den Zuschuss zur Rente. Das Land Baden-Württemberg bezahlt Lehrkräfte, Polizei und Hochschulen. Die Gemeinde bezahlt Kitas, Schulgebäude, Straßen vor Ort und das Schwimmbad.", ["Bund mit Beispiel", "Land mit Beispiel", "Gemeinde mit Beispiel"], "Lernheft 10"],
+ ["staat", 3, "Begründe", "Herr Krüger verliert seine Stelle. Er hat ein Kind und hat drei Jahre lang Beiträge gezahlt. Begründe, ob und wie viel Arbeitslosengeld er bekommt.", "Herr Krüger bekommt Arbeitslosengeld, weil er mehr als 12 Monate Beiträge zur Arbeitslosenversicherung gezahlt hat. Weil er ein Kind hat, bekommt er 67 % vom Netto. Das ist das Prinzip Versicherung.", ["Ja, weil mehr als 12 Monate Beiträge", "67 % vom Netto, weil er ein Kind hat", "Prinzip Versicherung genannt"], "Lernheft 11"],
+ ["staat", 3, "Nimm Stellung", "„In Deutschland sind die Abgaben zu hoch.“ Nimm Stellung.", "Dafür spricht: Man hat weniger Netto vom Brutto und Arbeit ist für Betriebe teuer. Die Abgabenquote liegt mit 38,0 % über dem Durchschnitt der Industrieländer (34,1 %). Dagegen spricht: Man ist bei Krankheit und im Alter abgesichert und die Schule kostet keine Gebühren. Dänemark liegt mit 45,2 % noch höher. Meine Meinung: …", ["Mindestens ein Vorteil hoher Abgaben", "Mindestens ein Nachteil", "Eine Zahl zum Vergleich", "Eigene Meinung am Ende"], "Lernheft 10"],
+ ["unt", 2, "Vergleiche", "Vergleiche Selbstständige und Angestellte. Nenne zwei Unterschiede.", "Selbstständige sind ihr eigener Chef und der Gewinn gehört ihnen. Sie tragen das Risiko allein und zahlen ihre Vorsorge selbst. Angestellte haben einen Chef und bekommen einen festen Lohn, der auch bei Krankheit weiterläuft. Der Betrieb zahlt die Hälfte der Sozialversicherung.", ["Unterschied 1 mit beiden Seiten", "Unterschied 2 mit beiden Seiten"], "Teil 2: 2"],
+ ["unt", 2, "Erkläre", "Erkläre die Begriffe Umsatz, Kosten und Gewinn.", "Der Umsatz ist alles Geld, das ein Betrieb für seine Waren und Leistungen einnimmt. Kosten sind alles, was der Betrieb bezahlen muss, zum Beispiel Löhne, Material, Miete, Strom und Zinsen. Der Gewinn ist das, was übrig bleibt: Gewinn = Umsatz − Kosten. Sind die Kosten höher als der Umsatz, macht der Betrieb Verlust.", ["Umsatz erklärt", "Kosten erklärt mit Beispiel", "Gewinn = Umsatz − Kosten", "Verlust erwähnt"], "Teil 2: 1"],
+ ["unt", 3, "Erkläre", "Erkläre an einem Beispiel, was ein Zielkonflikt ist.", "Bei einem Zielkonflikt geht ein Ziel auf Kosten eines anderen. Beispiel: Samstags öffnen bringt mehr Umsatz. Das ist ein wirtschaftliches Ziel. Die Beschäftigten wollen aber frei haben. Das ist ein soziales Ziel. Das Gegenteil ist eine Zielharmonie: LED-Licht spart Strom und Geld.", ["Ein Ziel geht auf Kosten eines anderen", "Passendes Beispiel", "Beide Zielarten benannt"], "Teil 2: 6"],
+ ["unt", 3, "Begründe", "Begründe, warum der Gewinn die Voraussetzung für soziale und ökologische Ziele ist.", "Ohne Gewinn kann ein Betrieb keine Löhne zahlen und nicht ausbilden. Auch Umweltschutz kostet erst einmal Geld, zum Beispiel eine Solaranlage. Nur ein Betrieb, der Gewinn macht, bleibt bestehen und kann sich diese Ziele leisten.", ["Ohne Gewinn keine Löhne oder Ausbildung", "Umweltschutz kostet Geld, mit Beispiel", "Nur mit Gewinn bleibt der Betrieb bestehen"], "Teil 2: 6"],
+ ["unt", 3, "Nimm Stellung", "„Selbstständig sein ist besser als angestellt sein.“ Nimm Stellung.", "Dafür spricht: Man ist sein eigener Chef, der Gewinn gehört einem und man kann etwas Eigenes aufbauen. Dagegen spricht: Man trägt das Risiko allein, das Einkommen ist nicht sicher und die Vorsorge zahlt man selbst. Am Anfang arbeitet man oft sehr viel. Meine Meinung: Es passt zu Menschen mit Mut, Ausdauer und Fachwissen.", ["Mindestens ein Vorteil", "Mindestens ein Nachteil", "Eigenschaften eines Unternehmers genannt", "Eigene Meinung am Ende"], "Teil 2: 2 und 4"]
+];
+let WO = null;
+const wbOD = i => st.wbo && st.wbo[i] != null;
+function wbOpenPick() {
+  mode = "wbopick"; const n = t => WBO.filter(o => t === "mix" || o[0] === t).length, d = t => WBO.filter((o, i) => (t === "mix" || o[0] === t) && wbOD(i)).length;
+  const btn = (k, nm) => `<button type="button" class="apb" style="--c:var(--lime)" data-wbo="${k}"><span class="nvi">${qi("wbs")}</span><span><b>${esc(nm)}</b><small>${d(k)} von ${n(k)} bearbeitet</small></span></button>`;
+  shell("Offene Aufgaben", `<p class="note">Wie in der Arbeit: Du schreibst deine Antwort selbst. Dann prüfst du sie mit einer Checkliste: Jeder Punkt, den du drin hast, ist ein WBS-Punkt. Erst danach kommt die Musterlösung.</p>
+    <div class="apick">${btn("mix", "Alles gemischt")}${["vers", "steu", "staat", "unt"].map(k => btn(k, WBT[k])).join("")}</div>
+    <div class="row"><button type="button" class="btn" data-wbback="1">Zurück</button></div>`);
+  window.scrollTo(0, 0);
+}
+function wbOpen(t) {
+  const lv = wbLv(); let pool = WBO.map((o, i) => ({ o, i })).filter(x => t === "mix" || x.o[0] === t);
+  if (lv >= 2 && pool.some(x => x.o[1] === lv)) pool = pool.filter(x => x.o[1] === lv);
+  pool = shuffle(pool).sort((a, b) => (wbOD(a.i) ? 1 : 0) - (wbOD(b.i) ? 1 : 0));
+  WO = { t, list: pool.slice(0, 3), i: 0, pts: 0, max: 0 }; mode = "wbo"; RENDER.wbo(); window.scrollTo(0, 0);
+}
+RENDER.wbo = function () {
+  if (!WO) return home(); if (WO.i >= WO.list.length) return wbOEnd();
+  const { o, i } = WO.list[WO.i], [t, l, op, task, mu, ck, lh] = o;
+  shell(`${WBTS[t]} · ${WO.i + 1}/${WO.list.length}`, `<div class="wbop"><b>${esc(op)}</b><span>${esc(WBOP[op] || "")}</span></div>
+    <p class="prompt">${esc(task)}</p>
+    <textarea class="inp wbta" id="wboA" rows="6" maxlength="1500" placeholder="Schreib hier deine Antwort in ganzen Sätzen."></textarea>
+    <p class="note" id="wboN"></p><div id="wboR"></div><div class="spacer"></div>
+    <div class="row" id="wboB"><button type="button" class="btn go" id="wboS">Fertig: Selbst prüfen</button><button type="button" class="btn" id="wboX">Tipp</button><button type="button" class="btn" id="wboK">Überspringen</button></div>`);
+  // 1. schreiben · 2. mit der Checkliste selbst prüfen, Punkte eintragen · 3. erst dann die Musterlösung
+  const check = () => {
+    $("wboA").readOnly = true; $("wboB").innerHTML = ""; $("wboN").textContent = "";
+    $("wboR").innerHTML = `<p class="note"><b>Was hast du drin?</b> Hake nur ab, was wirklich in deiner Antwort steht.</p>
+      <div class="wbck">${ck.map((c, k) => `<label><input type="checkbox" data-wbck="${k}"><span>${esc(c)}</span></label>`).join("")}</div>
+      <div class="row" id="wboOkR"><button type="button" class="btn go" id="wboOk">Punkte eintragen: <span id="wboP">0</span> von ${ck.length}</button></div><div id="wboM"></div>`;
+    const cnt = () => document.querySelectorAll("[data-wbck]:checked").length;
+    document.querySelectorAll("[data-wbck]").forEach(c => c.addEventListener("change", () => { if ($("wboP")) $("wboP").textContent = cnt(); }));
+    $("wboOk").addEventListener("click", () => { const p = cnt(); WO.pts += p; WO.max += ck.length;
+      st.wbp = (st.wbp || 0) + p; const d = st.wbo || (st.wbo = {}); d[i] = Math.max(d[i] || 0, p); save();
+      document.querySelectorAll("[data-wbck]").forEach(c => c.disabled = true);
+      $("wboOkR").innerHTML = `<p class="note"><b>+${p} WBS-Punkt${p === 1 ? "" : "e"}</b></p>`;
+      $("wboM").innerHTML = `<div class="wbmu"><b>Musterlösung</b><p>${esc(mu)}</p><small>→ ${esc(lh)}</small></div><div class="row"><button type="button" class="btn go" id="wboW">Weiter</button></div>`;
+      $("wboW").addEventListener("click", () => { WO.i++; RENDER.wbo(); window.scrollTo(0, 0); });
+      $("wboM").scrollIntoView({ behavior: "smooth", block: "start" }); });
+    $("wboR").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  $("wboS").addEventListener("click", () => { const a = $("wboA").value.trim(); if (a.length < 30) { $("wboN").textContent = "Schreib zuerst deine Antwort. Mindestens ein ganzer Satz."; return; } check(); });
+  // Tipp: nur der erste Punkt der Checkliste, keine Lösung
+  $("wboX").addEventListener("click", () => { $("wboN").innerHTML = `<b>Tipp:</b> ${esc(ck[0])} …`; $("wboX").remove(); });
+  $("wboK").addEventListener("click", () => { WO.i++; RENDER.wbo(); window.scrollTo(0, 0); });
+};
+function wbOEnd() {
+  mode = "wbsend"; wbSync();
+  shell("Offene Aufgaben · Ergebnis", `<div class="spacer"></div><p class="prompt center">${WO.pts} von ${WO.max} Punkten</p>
+    <p class="note center">+${WO.pts} WBS-Punkte · ${WO.max && WO.pts >= WO.max * 0.75 ? "Stark geschrieben!" : "Lies die Musterlösungen noch einmal und merk dir die Fachbegriffe."}</p>
+    <div class="row center"><button type="button" class="btn go" id="wboAg">Noch drei Aufgaben</button><button type="button" class="btn" data-wbback="1">Zurück zu WBS</button></div>`);
+  $("wboAg").addEventListener("click", () => wbOpen(WO.t));
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-wbo]"); if (b) return wbOpen(b.dataset.wbo);
+  const k = e.target.closest && e.target.closest("[data-wbback]"); if (k) { hTab = "learn"; home(); } });
+
+// ---------- Stand für Herrn Hees: WBS-Punkte, % je Thema, offene Aufgaben, Fehlerkorb ----------
+function wbSync() { try { const d = getDb(); if (!d || !me || teacher) return;
+  d.ref(ROOT + "/wbsst/" + me.id).set({ s: st.wbs || {}, p: st.wbp || 0, o: Object.keys(st.wbo || {}).length, f: wbFk().length, t: Date.now() }).catch(() => {}); } catch (e) {} }
+
+// ---------- Rückmeldung von Herrn Hees vor der Arbeit: Das läuft gut / Ausbaufähig ----------
+let WBFB = null, WBFB_ON = "";
+const wbDt = t => t ? new Date(t).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) : "";
+function wbFbListen() { try { const d = getDb(); if (!d || !me || teacher || WBFB_ON === me.id) return; WBFB_ON = me.id;
+  d.ref(ROOT + "/wbsfb/" + me.id).on("value", s => { WBFB = s.val() || null; const el = $("wbfb"); if (el) el.innerHTML = wbFbH(); wbFbShow(); }, () => {}); } catch (e) {} }
+setInterval(() => { try { if (me && !teacher) { if (WBFB_ON !== me.id) wbFbListen(); else wbFbShow(); } } catch (e) {} }, 3000);
+function wbFbH() { const f = WBFB; if (!f || !(f.g || f.a)) return "";
+  return `<div class="wbfb"><small>Rückmeldung von Herrn Hees · ${wbDt(f.t)}</small>${f.g ? `<b>Das läuft gut</b><p>${esc(f.g)}</p>` : ""}${f.a ? `<b>Ausbaufähig</b><p>${esc(f.a)}</p>` : ""}</div>`; }
+function wbFbShow() {
+  const f = WBFB; if (!f || !(f.g || f.a) || !f.t || f.t <= (st.wbfbSeen || 0) || mode !== "home" || $("fbPop") || $("wbfbPop")) return;
+  if (st.area === "wbs" && hTab === "learn") { st.wbfbSeen = f.t; save(); return; }
+  const p = document.createElement("div"); p.id = "wbfbPop"; p.className = "fbpop";
+  p.innerHTML = `<div class="fbbox"><small>WBS · Klassenarbeit 14.1.</small><b>Neue Rückmeldung von Herrn Hees</b><span>Was gut läuft und was du bis zur Arbeit noch üben kannst.</span><button type="button" class="btn go" id="wbfbGo">Lesen</button></div>`;
+  document.body.appendChild(p);
+  $("wbfbGo").addEventListener("click", () => { st.wbfbSeen = f.t; st.area = "wbs"; save(); p.remove(); try { drawTop(); } catch (e) {} hTab = "learn"; home(); setTimeout(() => { const c = $("wbfb"); if (c) c.scrollIntoView({ block: "start" }); }, 80); });
+}
+// Lehrer: eintragen
+async function wbTScreen() {
+  mode = "twbs"; shell("Rückmeldung", `<p class="note center">Loading …</p>`);
+  let U = {}, F = {}, S = {}; const g = async p => { try { return (await getDb().ref(ROOT + p).get()).val() || {}; } catch (e) { return {}; } };
+  U = await g("/users"); F = await g("/wbsfb"); S = await g("/wbsst");
+  if (mode !== "twbs") return;
+  const L = Object.entries(U).filter(([id, u]) => u && u.name && id !== ADMIN_ID && !badName(u.name)).map(([id, u]) => ({ id, n: u.name, f: F[id] || {}, s: S[id] })).sort((a, b) => a.n.localeCompare(b.n, "de"));
+  const line = s => { if (!s || !s.t) return "Noch nicht in WBS geübt"; const t = Object.keys(WBTS).filter(k => s.s && s.s[k] && s.s[k].n).map(k => `${WBTS[k]} ${Math.round(100 * s.s[k].ok / s.s[k].n)} %`);
+    return `${num(s.p || 0)} WBS-Punkte${t.length ? " · " + t.join(" · ") : ""} · Offene Aufgaben ${s.o || 0} · Fehlerkorb ${s.f || 0} · zuletzt ${wbDt(s.t)}`; };
+  shell("Rückmeldung", `<p class="sphow">Etwa eine Woche vor der Arbeit: Kurz eintragen, was gut läuft und was ausbaufähig ist. Sie sehen es im Bereich WBS.</p>
+    <div class="wbtl">${L.map(x => `<div class="wbtr"><div class="wbtn"><b>${esc(x.n)}</b><small>${esc(line(x.s))}</small><small class="wbsv" data-wbsv="${esc(x.id)}">${x.f.t ? "Gespeichert am " + wbDt(x.f.t) : "Noch nichts eingetragen"}</small></div>
+      <label class="fld"><span>Das läuft gut</span><textarea rows="3" maxlength="600" data-wbg="${esc(x.id)}">${esc(x.f.g || "")}</textarea></label>
+      <label class="fld"><span>Ausbaufähig</span><textarea rows="3" maxlength="600" data-wba="${esc(x.id)}">${esc(x.f.a || "")}</textarea></label>
+      <div class="row"><button type="button" class="btn small go" data-wbsave="${esc(x.id)}" data-wbn="${esc(x.n)}">Speichern</button></div></div>`).join("") || `<p class="note">No students yet.</p>`}</div>
+    <div class="row"><button class="btn" type="button" id="wbTB">Back</button></div>`);
+  document.querySelectorAll("[data-wbsave]").forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.wbsave, q = k => document.querySelector(`[${k}="${CSS.escape(id)}"]`), gg = q("data-wbg").value.trim(), aa = q("data-wba").value.trim(), r = getDb().ref(ROOT + "/wbsfb/" + id);
+    (gg || aa ? r.set({ g: gg.slice(0, 600), a: aa.slice(0, 600), t: Date.now() }) : r.remove()).then(() => { q("data-wbsv").textContent = gg || aa ? "Gespeichert am " + wbDt(Date.now()) : "Noch nichts eingetragen"; toast(`<b>${gg || aa ? "Gespeichert" : "Leer"}</b><span>${esc(b.dataset.wbn)}</span>`); },
+      () => { q("data-wbsv").textContent = "Hat nicht geklappt. Internet prüfen."; });
+  }));
+  $("wbTB").addEventListener("click", teacherHome); window.scrollTo(0, 0);
+}
+var teacherHome0wb = teacherHome;
+teacherHome = function () { const r = teacherHome0wb.apply(this, arguments);
+  try { const a = $("tFbB") || $("tTestB"); if (a && !$("tWbB")) { a.insertAdjacentHTML("afterend", `<button class="tile wide big" type="button" id="tWbB"><span class="ic" style="background:var(--sun)">${qi("wbs")}</span><span class="txt"><b>WBS: Rückmeldung vor der Arbeit</b><span>Was gut läuft und was ausbaufähig ist, für jede Schülerin und jeden Schüler</span></span></button>`); $("tWbB").addEventListener("click", wbTScreen); } } catch (e) {} return r; };
 
 $("liveBar").addEventListener("click", () => lessonScreen());
 $("unitName").addEventListener("click", () => { if (st.area !== "gram" && topicsOpen() && mode !== "sets") setScreen(); });
